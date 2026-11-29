@@ -1,29 +1,27 @@
-# Phase 1 : nom de marque (version 3)
+# Phase 1 : nom de marque (version 4)
 
-Date de vérification : 29/11/2026. Critère du fondateur : un nom français qui
-évoque la veste sans dire « veste ».
+Date de vérification : 29/11/2026. Choix du fondateur : un nom propre, son prénom.
 
-## Recommandation : VENT DEBOUT
+## Recommandation : MAISON MARWAN (signature sur le produit : MARWAN)
 
-- Le vent : c'est le rôle du coupe-vent. On pense veste sans la nommer.
-- Debout : les supporters se lèvent pour l'hymne de leur pays.
-- « Vent debout » (expression de marin) : avancer face au vent, sans reculer.
-- Accroche : « Debout pour ton pays. »
-- Drops : « Vent Debout — Maroc », « — Algérie », « — Brésil »…
+Modèle : les marques au nom du fondateur (Jacquemus, Amiri, Lacoste).
+Drops : « MARWAN — Maroc 001 », « MARWAN — Algérie 002 »…
 
-Domaines : ventdebout.com, vent-debout.com et ventdebout.fr pris ;
-maisonventdebout.com et maisonventdebout.fr libres.
-Aucune marque de vêtements « Vent Debout » trouvée en recherche web.
+## Domaines (registre)
 
-## Alternatives
+| Domaine | Statut |
+|---|---|
+| marwan.com, marwan.fr, marwan.co, marwane.com, marwane.fr | Pris |
+| maisonmarwan.com | Libre |
+| maisonmarwan.fr | Libre |
+| marwanstudio.com, wearmarwan.com, marwan.paris | Libres |
 
-| Nom | Idée | Domaines libres |
-|---|---|---|
-| Paravent | « Pare le vent », élégant | maisonparavent.com (.fr pris) |
-| Contrevent | « Contre le vent » | contrevent.co, maisoncontrevent.com (.fr pris) |
-| Pare-Vent | Le plus direct | pare-vent.com, pare-vent.fr |
-| Maison Rafale | Rafale de vent, énergie | maisonrafale.com (risque : avion Rafale) |
+Recherche web : aucune marque de vêtements « Marwan » trouvée. Le rappeur égyptien
+Marwan Pablo a une marque de vêtements sous un autre nom.
 
-Éliminé : Vareuse (nom d'un type de vêtement breton, déjà utilisé par Le Glazik, Armor Lux, Le Minor).
+## Risques
+
+- Prénom courant : vérifier l'INPI/EUIPO classe 25 avant tout achat.
+- La marque porte votre nom : si un jour vous la vendez, le nom part avec elle.
 
 Non vérifiés depuis l'environnement : Instagram, TikTok, INPI/EUIPO.
