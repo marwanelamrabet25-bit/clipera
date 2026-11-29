@@ -1,38 +1,40 @@
-# Phase 1 : concept et nom de marque
+# Phase 1 : nom de marque (version 2)
 
-Date de vérification : 29/11/2026.
+Date de vérification : 29/11/2026. Critères ajoutés après le retour du fondateur :
+le nom doit dire « vestes », sonner français et inspirer confiance.
 
-## Recommandation : FANION
+## Recommandation : VESTE D'ORIGINE
 
-Le fanion est le petit drapeau triangulaire que les deux capitaines échangent
-avant chaque match international. Il réunit les trois idées de la marque :
-les nations, le football et l'échange entre cultures.
+- Dit le produit (veste) et le concept (les origines) en trois mots.
+- « D'origine » = authentique, pas une copie : promesse de confiance.
+- Monogramme VO (comme « version originale ») pour l'étiquette, la capuche, le zip.
+- Collections : « Veste d'Origine — Maroc », « — Algérie », « — Brésil »…
+- Phrase d'accroche : « La veste de ton pays. »
 
-- Un mot français connu, de six lettres, facile à dire en français comme à l'étranger.
-- Le nom ne vise ni un pays ni un produit : il marche pour la veste, le sweat ou la casquette.
-- Le logo est déjà dans le mot : un triangle. Signature produit proposée : une étiquette
-  tissée triangulaire cousue sur la veste, comme un vrai fanion.
-- Les collections se nomment naturellement : « Fanion 001 — Maroc », « Fanion 002 — Brésil »…
+## Domaines (vérifiés un par un au registre)
 
-## Vérifications
+| Domaine | Statut |
+|---|---|
+| vestedorigine.com | Libre |
+| vestedorigine.fr | Libre |
+| vestesdorigine.com / .fr | Libres (à prendre en protection) |
+| mavestedorigine.com | Libre |
 
-| Point | Résultat | Méthode |
-|---|---|---|
-| fanion.com / fanion.fr | Pris | Registre (Vercel) |
-| maisonfanion.com / maisonfanion.fr | Libres | Registre (Vercel) |
-| maison-fanion.com, fanion.paris, fanion.store, wearfanion.com, fanionclub.com/.fr | Libres | Registre (Vercel) |
-| Marque de vêtements « Fanion » | Aucune trouvée | Recherche web |
-| Instagram / TikTok | Non vérifié | Sites inaccessibles depuis l'environnement |
-| INPI / EUIPO, classe 25 | Non vérifié | Site inaccessible depuis l'environnement |
+Note : la vérification groupée des .fr renvoyait « pris » à tort ; seules les
+vérifications individuelles sont fiables.
 
-Domaine conseillé : maisonfanion.com et maisonfanion.fr (à acheter ensemble).
+## Classement
 
-## Classement des 5 finalistes
+1. VESTE D'ORIGINE — vestedorigine.com et .fr libres. Aucune marque trouvée.
+2. MAISON AVANT-MATCH — la veste d'avant-match est la vraie veste des hymnes. maisonavantmatch.com et .fr libres.
+3. COMPAGNIE DES VESTES — très rassurant, maison française classique. .com et .fr libres. Plus générique.
+4. MAISON COUPE-VENT — le plus clair, mais trop descriptif pour être protégé. .com et .fr libres.
+5. LA VESTE DES NATIONS — clair, mais long. .com et .fr libres.
 
-1. FANION — sens parfait, simple, logo intégré.
-2. PAVOIS — « pavoiser » = sortir les drapeaux pour fêter une victoire. Plus chic, moins connu, plus dur à prononcer à l'étranger. Domaines : pavois.co, maisonpavois.com, pavoiser.com/.fr libres.
-3. ALLÉGEANCE — fort et émotionnel, mais connotation politique. allegeance.fr et .co libres, .com pris.
-4. DOUZIÈME (le 12e homme) — très football, mais tous les domaines courts sont pris.
-5. AMBASSADE — idée « l'ambassade de ton pays », mais terme officiel : risque juridique et de confusion. ambassade.fr signalé libre mais probablement terme réservé.
+## Risque à traiter
 
-Éliminé : HYMNE (marque streetwear existante à Los Angeles, collaboration Reebok).
+Un nom qui contient « veste » est en partie descriptif. L'INPI peut refuser un
+nom purement descriptif en classe 25. Parade : déposer une marque
+semi-figurative (nom + logo VO) et faire une recherche d'antériorité avant dépôt.
+
+Non vérifiés depuis l'environnement : Instagram, TikTok, base INPI/EUIPO.
