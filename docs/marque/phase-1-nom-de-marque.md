@@ -1,40 +1,29 @@
-# Phase 1 : nom de marque (version 2)
+# Phase 1 : nom de marque (version 3)
 
-Date de vérification : 29/11/2026. Critères ajoutés après le retour du fondateur :
-le nom doit dire « vestes », sonner français et inspirer confiance.
+Date de vérification : 29/11/2026. Critère du fondateur : un nom français qui
+évoque la veste sans dire « veste ».
 
-## Recommandation : VESTE D'ORIGINE
+## Recommandation : VENT DEBOUT
 
-- Dit le produit (veste) et le concept (les origines) en trois mots.
-- « D'origine » = authentique, pas une copie : promesse de confiance.
-- Monogramme VO (comme « version originale ») pour l'étiquette, la capuche, le zip.
-- Collections : « Veste d'Origine — Maroc », « — Algérie », « — Brésil »…
-- Phrase d'accroche : « La veste de ton pays. »
+- Le vent : c'est le rôle du coupe-vent. On pense veste sans la nommer.
+- Debout : les supporters se lèvent pour l'hymne de leur pays.
+- « Vent debout » (expression de marin) : avancer face au vent, sans reculer.
+- Accroche : « Debout pour ton pays. »
+- Drops : « Vent Debout — Maroc », « — Algérie », « — Brésil »…
 
-## Domaines (vérifiés un par un au registre)
+Domaines : ventdebout.com, vent-debout.com et ventdebout.fr pris ;
+maisonventdebout.com et maisonventdebout.fr libres.
+Aucune marque de vêtements « Vent Debout » trouvée en recherche web.
 
-| Domaine | Statut |
-|---|---|
-| vestedorigine.com | Libre |
-| vestedorigine.fr | Libre |
-| vestesdorigine.com / .fr | Libres (à prendre en protection) |
-| mavestedorigine.com | Libre |
+## Alternatives
 
-Note : la vérification groupée des .fr renvoyait « pris » à tort ; seules les
-vérifications individuelles sont fiables.
+| Nom | Idée | Domaines libres |
+|---|---|---|
+| Paravent | « Pare le vent », élégant | maisonparavent.com (.fr pris) |
+| Contrevent | « Contre le vent » | contrevent.co, maisoncontrevent.com (.fr pris) |
+| Pare-Vent | Le plus direct | pare-vent.com, pare-vent.fr |
+| Maison Rafale | Rafale de vent, énergie | maisonrafale.com (risque : avion Rafale) |
 
-## Classement
+Éliminé : Vareuse (nom d'un type de vêtement breton, déjà utilisé par Le Glazik, Armor Lux, Le Minor).
 
-1. VESTE D'ORIGINE — vestedorigine.com et .fr libres. Aucune marque trouvée.
-2. MAISON AVANT-MATCH — la veste d'avant-match est la vraie veste des hymnes. maisonavantmatch.com et .fr libres.
-3. COMPAGNIE DES VESTES — très rassurant, maison française classique. .com et .fr libres. Plus générique.
-4. MAISON COUPE-VENT — le plus clair, mais trop descriptif pour être protégé. .com et .fr libres.
-5. LA VESTE DES NATIONS — clair, mais long. .com et .fr libres.
-
-## Risque à traiter
-
-Un nom qui contient « veste » est en partie descriptif. L'INPI peut refuser un
-nom purement descriptif en classe 25. Parade : déposer une marque
-semi-figurative (nom + logo VO) et faire une recherche d'antériorité avant dépôt.
-
-Non vérifiés depuis l'environnement : Instagram, TikTok, base INPI/EUIPO.
+Non vérifiés depuis l'environnement : Instagram, TikTok, INPI/EUIPO.
