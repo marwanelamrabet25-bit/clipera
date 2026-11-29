@@ -1,27 +1,26 @@
-# Phase 1 : nom de marque (version 4)
+# Phase 1 : nom de marque (version 5)
 
-Date de vérification : 29/11/2026. Choix du fondateur : un nom propre, son prénom.
+Date de vérification : 29/11/2026. Critère du fondateur : un nom court et
+iconique, comme Nike (un vrai mot avec une origine, pas des lettres au hasard).
 
-## Recommandation : MAISON MARWAN (signature sur le produit : MARWAN)
+## Recommandation : RAYA
 
-Modèle : les marques au nom du fondateur (Jacquemus, Amiri, Lacoste).
-Drops : « MARWAN — Maroc 001 », « MARWAN — Algérie 002 »…
+« Raya » (راية) veut dire « drapeau, étendard » en arabe. Chaque veste est un
+drapeau qu'on porte. Quatre lettres, deux syllabes, se dit pareil partout.
+Drops : « RAYA — Maroc 001 », « RAYA — Algérie 002 »…
 
-## Domaines (registre)
+Domaines : raya.com et raya.fr pris ; maisonraya.com, wearraya.com, rayaparis.com, raya.store libres.
+Marques : aucune marque de streetwear « Raya » trouvée (une boutique à Detroit, une marque de bijoux à Lagos).
+Risque : film Disney « Raya et le dernier dragon » ; vérifier les dépôts Disney en classe 25.
 
-| Domaine | Statut |
-|---|---|
-| marwan.com, marwan.fr, marwan.co, marwane.com, marwane.fr | Pris |
-| maisonmarwan.com | Libre |
-| maisonmarwan.fr | Libre |
-| marwanstudio.com, wearmarwan.com, marwan.paris | Libres |
+## Finalistes
 
-Recherche web : aucune marque de vêtements « Marwan » trouvée. Le rappeur égyptien
-Marwan Pablo a une marque de vêtements sous un autre nom.
-
-## Risques
-
-- Prénom courant : vérifier l'INPI/EUIPO classe 25 avant tout achat.
-- La marque porte votre nom : si un jour vous la vendez, le nom part avec elle.
+| Nom | Sens | Domaines libres | Problème |
+|---|---|---|---|
+| RAYA | drapeau (arabe) | maisonraya.com, wearraya.com, raya.store | Disney, prénom courant |
+| IZEM | lion (amazigh) | wearizem.com, izemparis.com/.fr, izemofficial.com | izem.com/.fr/.store/.shop pris : nom déjà utilisé |
+| TOTEM | animal emblème des sélections | maisontotem.com | mot très courant |
+| ORIGO | origine (latin) | wearorigo.com | origo.com pris |
+| VEXIL | drapeau (latin) | vexil.co | ÉLIMINÉ : marque US déposée pour des vestes |
 
 Non vérifiés depuis l'environnement : Instagram, TikTok, INPI/EUIPO.
