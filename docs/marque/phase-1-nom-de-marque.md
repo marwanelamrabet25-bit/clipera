@@ -94,3 +94,16 @@ existante, dépôt INPI facile.
 
 Testés et pris (.com) : arvento, noventa, tribano, mavento, kavelo, norvane,
 solvane, vestano, avanzo, kortaz, vantez, zorvel et une trentaine d'autres.
+
+---
+
+# Version 10 : 30 noms inventés avec .com libre (vérifiés au registre le 30/11/2026)
+
+.com ET .fr libres + aucune marque trouvée en recherche web :
+MONVENZA, CORVAZE, DREVANTI, MARVENZO, BELVAZE, MONTERZA, BELVANZA, LORVAZE, VARZELLE, MARVAZE, SELVAZE
+
+.com libre (.fr non vérifié) :
+AUBRAZE, KAVANEZ, DARVENZO, MORVAZE, KERVAZE, VARNEZO, DREVANZA, NERVANTI, SARVENZO,
+DELVANZO, GARVENZO, FALVENZA, CORZANTI, VORZANE, KALVAZE, MONTRAZO, SEVRANZO, BELZANTI, GREVANTI
+
+Non vérifiés depuis l'environnement : Instagram, TikTok, INPI/EUIPO.
