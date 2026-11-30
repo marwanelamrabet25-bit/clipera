@@ -41,3 +41,18 @@ Le fondateur aime RAYA mais veut d'autres options.
 | DUNYA | le monde | maisondunya.com, weardunya.com | ÉCARTÉ : marques streetwear déjà existantes |
 
 Tous les .com courts (garra.com, izza.com, asala.com…) sont pris.
+
+---
+
+# Version 7 : noms au style marocain
+
+| Nom | Origine | Domaines libres | Marques trouvées |
+|---|---|---|---|
+| DIMA | « toujours » en darija (« Dima Maghrib ») | weardima.com, dima.paris | aucune « Dima » ; attention à DIME (streetwear, Montréal), son proche |
+| KHAWA | « les frères » en darija | wearkhawa.com, maisonkhawa.com | aucune |
+| ZIRI | prénom amazigh, « clair de lune » | wearziri.com | aucune |
+| TIZI | « le col de montagne » en amazigh | weartizi.com | non recherché |
+| HAYBA | l'aura, le respect (darija) | wearhayba.com | non recherché |
+| SELHAM | cape marocaine à capuche | non vérifié | nom d'un vêtement traditionnel, déjà vendu sous ce nom |
+
+Pris : dima.com, maisondima.com, khawa.com, ziri.com, maisonziri.com, wearniya.com.
