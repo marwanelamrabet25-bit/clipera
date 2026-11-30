@@ -1,7 +1,7 @@
 <title>Monvenza Identité</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Cairo:wght@800&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday brand board, confident and clean
    IDEA a fashion house lookbook page: wordmark, the jackets themselves, the woven label
@@ -88,6 +88,25 @@ footer{font-size:14px;color:var(--soft)}
 
 <section class="band" style="background:var(--panel)">
   <div class="wrap">
+    <h2>Drop 001 : on garde la veste, on change tout ce qui ne nous appartient pas</h2>
+    <p class="muted">Même coupe que les modèles du fournisseur : capuche réglable, empiècement poitrine, poche zippée verticale, poches zippées sur les côtés. Trois coloris : rose, noir, blanc cassé.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Emplacement</th><th>Modèle fournisseur</th><th>Version Monvenza</th></tr></thead>
+      <tbody>
+        <tr><td>Poitrine droite (haut)</td><td>المغرب</td><td>المغرب, notre propre lettrage : c'est le nom du pays, on le garde</td></tr>
+        <tr><td>Poitrine droite</td><td>Logo Puma</td><td>Monogramme V Monvenza</td></tr>
+        <tr><td>Poitrine gauche</td><td>Écusson de la Fédération (FRMF), 2 étoiles</td><td>« MAROC » + notre étoile à 8 branches du zellige, n° 001</td></tr>
+        <tr><td>Sous l'écusson</td><td>Royal Air Maroc</td><td>Rien</td></tr>
+        <tr><td>Manche gauche</td><td>Afriquia</td><td>MONVENZA à la verticale</td></tr>
+        <tr><td>Manche droite</td><td>Logo de sponsor</td><td>Rien, ou « 001/050 »</td></tr>
+        <tr><td>Intérieur</td><td>Étiquette inconnue</td><td>Étiquette tissée numérotée Monvenza</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
     <h2>Le logo</h2>
     <p class="muted">Un mot-symbole large et gras, et un monogramme : le V du col zippé. Proposition de départ, à affiner ensemble.</p>
     <div class="logo-row">
@@ -99,7 +118,7 @@ footer{font-size:14px;color:var(--soft)}
   </div>
 </section>
 
-<section class="band">
+<section class="band" style="background:var(--panel)">
   <div class="wrap two">
     <div>
       <h2>Couleurs et lettres</h2>
@@ -118,7 +137,7 @@ footer{font-size:14px;color:var(--soft)}
   </div>
 </section>
 
-<section class="band" style="background:var(--panel)">
+<section class="band">
   <div class="wrap">
     <h2>Un système de drops</h2>
     <p class="muted">Un numéro, un pays, une quantité. Ordre proposé, à ajuster selon la demande.</p>
@@ -129,7 +148,7 @@ footer{font-size:14px;color:var(--soft)}
   </div>
 </section>
 
-<section class="band">
+<section class="band" style="background:var(--panel)">
   <div class="wrap two">
     <div>
       <h2>Sur Instagram et TikTok</h2>
@@ -158,28 +177,30 @@ footer{font-size:14px;color:var(--soft)}
 <script>
 {
 const jackets=[
- {n:'Rose',f:'#e9a6b8',s:'#c97f95',l:'#9d5a70',t:'#5a2433'},
- {n:'Noir',f:'#1b1c1f',s:'#0c0d0f',l:'#000000',t:'#f2f2ef'},
- {n:'Blanc',f:'#f4f4f1',s:'#d9d9d3',l:'#b5b5ae',t:'#0d0e10'}];
-const jacket=(c,i)=>`<svg viewBox="0 0 300 330" role="img" aria-label="Veste ${c.n}">
-<defs><clipPath id="b${i}"><path d="M95,80 Q150,62 205,80 L216,300 Q150,312 84,300Z"/></clipPath></defs>
+ {n:'Rose',f:'#ebbcbe',s:'#d9a3a6',l:'#b98287',t:'#a83a6a',z:'#c99498'},
+ {n:'Noir',f:'#1d1e21',s:'#111214',l:'#050506',t:'#f2f2ef',z:'#2c2d31'},
+ {n:'Blanc cassé',f:'#ede9e0',s:'#d8d3c8',l:'#bdb7aa',t:'#a83a6a',z:'#cfcabe'}];
+const jacket=(c,i)=>`<svg viewBox="0 0 300 330" role="img" aria-label="Veste ${c.n} Monvenza">
+<defs><clipPath id="b${i}"><path d="M95,80 Q150,64 205,80 L214,300 Q150,310 86,300Z"/></clipPath></defs>
 <ellipse cx="150" cy="318" rx="118" ry="9" fill="#000" opacity=".22"/>
-<path d="M104,84 Q96,18 150,16 Q204,18 196,84 Q150,72 104,84Z" fill="${c.s}" stroke="${c.l}" stroke-width="2"/>
-<path d="M121,80 Q120,40 150,38 Q180,40 179,80 Q150,72 121,80Z" fill="${c.l}" opacity=".55"/>
-<path d="M97,82 L36,246 L64,258 L104,150Z" fill="${c.f}" stroke="${c.l}" stroke-width="2"/>
-<path d="M203,82 L264,246 L236,258 L196,150Z" fill="${c.s}" stroke="${c.l}" stroke-width="2"/>
-<path d="M36,246 L64,258 L59,270 L31,258Z" fill="${c.l}" opacity=".7"/>
-<path d="M264,246 L236,258 L241,270 L269,258Z" fill="${c.l}" opacity=".7"/>
-<path d="M95,80 Q150,62 205,80 L216,300 Q150,312 84,300Z" fill="${c.f}" stroke="${c.l}" stroke-width="2"/>
-<rect x="150" y="60" width="80" height="260" fill="#000" opacity=".09" clip-path="url(#b${i})"/>
-<path d="M84,290 Q150,302 216,290 L216,300 Q150,312 84,300Z" fill="${c.l}" opacity=".45"/>
-<line x1="150" y1="72" x2="150" y2="306" stroke="${c.l}" stroke-width="3"/>
-<path d="M146,98 L154,98 L152,116 L148,116Z" fill="${c.t}"/>
-<path d="M104,214 L122,262 M196,214 L178,262" stroke="${c.l}" stroke-width="2.5" fill="none"/>
-<path d="M139,80 L136,122 M161,80 L164,122" stroke="${c.t}" stroke-width="2" opacity=".8"/>
-<circle cx="136" cy="125" r="3" fill="${c.t}"/><circle cx="164" cy="125" r="3" fill="${c.t}"/>
-<text x="183" y="122" text-anchor="middle" font-family="Archivo" font-weight="800" font-stretch="125%" font-size="10" letter-spacing=".6" fill="${c.t}">MONVENZA</text>
-<polyline points="226,118 231,128 236,118" fill="none" stroke="${c.t}" stroke-width="2.2" transform="rotate(20 231 123)"/>
+<path d="M106,86 Q98,16 150,14 Q202,16 194,86 Q150,74 106,86Z" fill="${c.s}" stroke="${c.l}" stroke-width="2"/>
+<path d="M150,14 Q152,50 150,74" stroke="${c.l}" stroke-width="1.5" fill="none"/>
+<path d="M122,82 Q121,44 150,42 Q179,44 178,82 Q150,74 122,82Z" fill="${c.l}" opacity=".5"/>
+<path d="M97,82 L38,250 L64,260 L104,150Z" fill="${c.f}" stroke="${c.l}" stroke-width="2"/>
+<path d="M203,82 L262,250 L236,260 L196,150Z" fill="${c.s}" stroke="${c.l}" stroke-width="2"/>
+<path d="M95,80 Q150,64 205,80 L214,300 Q150,310 86,300Z" fill="${c.f}" stroke="${c.l}" stroke-width="2"/>
+<rect x="150" y="60" width="80" height="260" fill="#000" opacity=".08" clip-path="url(#b${i})"/>
+<path d="M97,122 Q150,116 203,122" stroke="${c.l}" stroke-width="1.6" fill="none"/>
+<line x1="150" y1="74" x2="150" y2="304" stroke="${c.z}" stroke-width="3.5"/>
+<line x1="172" y1="128" x2="172" y2="178" stroke="${c.z}" stroke-width="2.5"/>
+<path d="M106,226 L111,268 M194,226 L189,268" stroke="${c.z}" stroke-width="2.5" fill="none"/>
+<circle cx="133" cy="88" r="3" fill="${c.l}"/><circle cx="167" cy="88" r="3" fill="${c.l}"/>
+<text x="121" y="110" text-anchor="middle" font-family="Cairo,sans-serif" font-weight="800" font-size="13" fill="${c.t}">المغرب</text>
+<text x="184" y="108" text-anchor="middle" font-family="Archivo" font-weight="800" font-stretch="125%" font-size="11" letter-spacing=".5" fill="${c.t}">MAROC</text>
+<polyline points="113,136 121,152 129,136" fill="none" stroke="${c.t}" stroke-width="3"/>
+<g transform="translate(190 150)" fill="none" stroke="${c.t}" stroke-width="1.8"><rect x="-9" y="-9" width="18" height="18"/><rect x="-9" y="-9" width="18" height="18" transform="rotate(45)"/></g>
+<text x="190" y="152.5" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="6.5" fill="${c.t}">001</text>
+<text x="228" y="168" text-anchor="middle" font-family="Archivo" font-weight="800" font-stretch="125%" font-size="9.5" letter-spacing=".6" fill="${c.t}" transform="rotate(71 228 168)">MONVENZA</text>
 </svg>`;
 document.getElementById('stage').innerHTML=jackets.map((c,i)=>`<figure>${jacket(c,i)}<figcaption>Veste ${c.n}</figcaption></figure>`).join('');
 const sw=[['Noir encre','#0d0e10'],['Blanc craie','#f2f2ef'],['Vert terrain','#0f5c3a']];
