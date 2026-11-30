@@ -40,3 +40,8 @@ Autres coûts par veste : emballage 1,20 € ; provision retours 1,00 € ; paie
 | 35 | 2096 € | 1541 € | **556 €** |
 | 50 | 2995 € | 2158 € | **837 €** |
 
+
+## DÉCISION : prix de vente 44,99 € (choix du fondateur)
+
+Marge par veste : 5,89 €. Résultat : 10 vestes -41 € ; 20 vestes 18 € ; 35 vestes 106 € ; 50 vestes 194 €.
+Point mort : 17 vestes.
