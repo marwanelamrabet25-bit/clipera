@@ -1,0 +1,155 @@
+<title>Monvenza Pistes Logo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Reem+Kufi:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a design studio's logo presentation, three bold routes
+   IDEA each route is a real object of football culture: a sleeve patch, a club crest, a shirt print
+   PICTURE each logo drawn large on its own colour field, then on avatar, fabric and label
+   COLOUR deep Moroccan red and green, off-white, black
+   TYPE Archivo expanded/italic for latin + Reem Kufi for arabic
+   LAYOUT each route is a full-width band: logo large left, name and uses right; stacks on phone */
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ec,#0b0b0c);--ink:light-dark(#0b0b0c,#f6f3ec);--soft:light-dark(#585b60,#a9abae);--line:light-dark(#dedad0,#2a2a2c);--red:#b3121f;--green:#0b5134;--off:#f6f3ec;--blk:#0b0b0c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(36px,5vw,76px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--blk);color:var(--off);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.6rem);padding-bottom:2.4rem}
+h1{font-weight:900;font-stretch:125%;font-size:clamp(32px,5vw,56px);line-height:1.02;letter-spacing:-.01em;margin:0 0 10px}
+.top p{max-width:60ch;opacity:.85;margin:0}
+.route{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.stage{border-radius:14px;display:grid;place-items:center;padding:clamp(24px,4vw,56px);min-height:420px}
+.stage svg{width:100%;max-width:440px;height:auto}
+.r-red{background:var(--red)}.r-green{background:var(--green)}.r-blk{background:var(--blk)}.r-off{background:var(--off);border:1px solid var(--line)}
+.num{font-weight:900;font-stretch:125%;font-size:15px;color:var(--red)}
+h2{font-weight:900;font-stretch:120%;font-size:clamp(28px,3.4vw,40px);line-height:1.05;margin:4px 0 12px}
+p{margin:0 0 12px;max-width:60ch}
+.muted{color:var(--soft)}
+.uses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.use{display:grid;justify-items:center;gap:6px;font-size:13px;color:var(--soft);text-align:center}
+.ava{width:100%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;overflow:hidden}
+.ava svg{width:72%;height:auto}
+.fab{width:100%;aspect-ratio:1;border-radius:10px;display:grid;place-items:center;position:relative;overflow:hidden}
+.fab::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;background:rgba(0,0,0,.25)}
+.fab svg{position:absolute;width:38%;height:auto;left:10%;top:22%}
+.fab.right svg{left:auto;right:10%}
+.pal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:18px}
+.sw{border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.sw i{display:block;height:120px}
+.sw div{padding:12px 14px;font-size:14px;background:light-dark(#fff,#151516)}
+.sw b{display:block;font-stretch:115%}
+.sw code{color:var(--soft);font-size:13px}
+hr{border:0;border-top:1px solid var(--line);margin:0}
+@media(max-width:820px){.route{grid-template-columns:minmax(0,1fr)}.stage{min-height:320px}}
+</style>
+
+<header class="band top"><div class="wrap">
+  <h1>Monvenza, trois pistes</h1>
+  <p>Trois logos très différents, chacun tiré d'un objet de la culture foot : l'écusson de manche, le blason de club, le flocage. Rouge et vert pour le Maroc, noir et blanc cassé pour la maison.</p>
+</div></header>
+
+<section class="band"><div class="wrap route">
+  <div class="stage r-blk"><svg id="patch" viewBox="0 0 300 300" role="img" aria-label="Piste 1, l'écusson"></svg></div>
+  <div>
+    <span class="num">Piste 1</span>
+    <h2>L'écusson</h2>
+    <p>Un patch rond qu'on coud sur la manche, comme les grandes marques d'outerwear. Au centre, l'étoile à huit branches du zellige : une rose des vents, toutes les directions, toutes les nations.</p>
+    <p class="muted">Se reconnaît de loin, se collectionne : un patch par drop, dans les couleurs du pays.</p>
+    <div class="uses">
+      <div class="use"><div class="ava" style="background:var(--blk)" data-u="patch"></div>Profil</div>
+      <div class="use"><div class="fab" style="background:#e9b9bb" data-u="patch"></div>Veste rose</div>
+      <div class="use"><div class="fab right" style="background:#1d1e21" data-u="patch"></div>Veste noire</div>
+    </div>
+  </div>
+</div></section>
+<hr>
+
+<section class="band"><div class="wrap route">
+  <div class="stage r-off"><svg id="crest" viewBox="0 0 300 330" role="img" aria-label="Piste 2, le blason"></svg></div>
+  <div>
+    <span class="num">Piste 2</span>
+    <h2>Le blason</h2>
+    <p>Un vrai écusson de club. Sa forme est l'arc outrepassé des portes de Fès et de Marrakech. Dedans, un grand M et l'étoile du premier drop, comme les étoiles des champions.</p>
+    <p class="muted">Le plus « équipe de foot » des trois : il se porte sur le cœur.</p>
+    <div class="uses">
+      <div class="use"><div class="ava" style="background:var(--green)" data-u="crestW"></div>Profil</div>
+      <div class="use"><div class="fab" style="background:#ede9e0" data-u="crest"></div>Veste blanche</div>
+      <div class="use"><div class="fab right" style="background:#1d1e21" data-u="crest"></div>Veste noire</div>
+    </div>
+  </div>
+</div></section>
+<hr>
+
+<section class="band"><div class="wrap route">
+  <div class="stage r-red"><svg id="print" viewBox="0 0 440 220" role="img" aria-label="Piste 3, le flocage"></svg></div>
+  <div>
+    <span class="num">Piste 3</span>
+    <h2>Le flocage</h2>
+    <p>Le nom en grand, penché et lourd comme un flocage de maillot, doublé en arabe : <bdi>مونفينزا</bdi>. Les deux écritures se répondent, comme ceux qui vivent entre deux pays.</p>
+    <p class="muted">Le plus streetwear des trois, dans l'esprit des marques londoniennes et parisiennes.</p>
+    <div class="uses">
+      <div class="use"><div class="ava" style="background:var(--red)" data-u="printMono"></div>Profil</div>
+      <div class="use"><div class="fab" style="background:#ede9e0" data-u="printInk"></div>Veste blanche</div>
+      <div class="use"><div class="fab right" style="background:#e9b9bb" data-u="printInk"></div>Veste rose</div>
+    </div>
+  </div>
+</div></section>
+<hr>
+
+<section class="band"><div class="wrap">
+  <h2>Les couleurs</h2>
+  <p class="muted">Plus de vert « terrain » : un rouge et un vert profonds, ceux du Maroc, posés sur du noir et du blanc cassé. Pour les drops suivants, rouge et vert laissent la place aux couleurs du pays.</p>
+  <div class="pal">
+    <div class="sw"><i style="background:#b3121f"></i><div><b>Rouge</b><code>#B3121F</code></div></div>
+    <div class="sw"><i style="background:#0b5134"></i><div><b>Vert</b><code>#0B5134</code></div></div>
+    <div class="sw"><i style="background:#0b0b0c"></i><div><b>Noir</b><code>#0B0B0C</code></div></div>
+    <div class="sw"><i style="background:#f6f3ec"></i><div><b>Blanc cassé</b><code>#F6F3EC</code></div></div>
+  </div>
+</div></section>
+
+<script>
+{
+const R='#b3121f',G='#0b5134',O='#f6f3ec',K='#0b0b0c';
+const star=(cx,cy,r,fill,extra='')=>`<g transform="translate(${cx} ${cy})" ${extra}><rect x="${-r}" y="${-r}" width="${2*r}" height="${2*r}" fill="${fill}"/><rect x="${-r}" y="${-r}" width="${2*r}" height="${2*r}" fill="${fill}" transform="rotate(45)"/></g>`;
+const starLine=(cx,cy,r,col,w)=>`<g transform="translate(${cx} ${cy})" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="miter"><rect x="${-r}" y="${-r}" width="${2*r}" height="${2*r}"/><rect x="${-r}" y="${-r}" width="${2*r}" height="${2*r}" transform="rotate(45)"/></g>`;
+let uid=0;
+const patch=()=>{const i=uid++;return `
+<defs><path id="pt${i}" d="M40,150 A110,110 0 0 1 260,150"/><path id="pb${i}" d="M28,150 A122,122 0 0 0 272,150"/></defs>
+<circle cx="150" cy="150" r="146" fill="${O}"/>
+<circle cx="150" cy="150" r="140" fill="${R}"/>
+<circle cx="150" cy="150" r="96" fill="${O}"/>
+<circle cx="150" cy="150" r="90" fill="${G}"/>
+${star(150,150,52,O)}
+${starLine(150,150,40,G,5)}
+${star(150,150,24,R)}
+<circle cx="150" cy="150" r="7" fill="${O}"/>
+<text font-family="Archivo" font-weight="900" font-stretch="125%" font-size="27" letter-spacing="6" fill="${O}" text-anchor="middle"><textPath href="#pt${i}" startOffset="50%">MONVENZA</textPath></text>
+<text font-family="Archivo" font-weight="700" font-stretch="115%" font-size="13.5" letter-spacing="4.5" fill="${O}" text-anchor="middle"><textPath href="#pb${i}" startOffset="50%">VESTES DES NATIONS</textPath></text>
+${star(22.5,150,5,O)}${star(277.5,150,5,O)}`};
+const arch=(s,dx,dy)=>`M${dx+39.4*s},${dy+200*s} V${dy+125*s} A${70*s},${70*s} 0 1 1 ${dx+160.6*s},${dy+125*s} V${dy+200*s} Z`;
+const crestShape=(fill,line,mono)=>`
+<path d="M30,250 V140 A120,120 0 1 1 270,140 V250 Q150,322 30,250 Z" fill="${mono||fill}"/>
+<path d="M44,244 V142 A106,106 0 1 1 256,142 V244 Q150,304 44,244 Z" fill="none" stroke="${mono?K:line}" stroke-width="4"/>
+${mono?'':`<path d="M52,240 V143 A98,98 0 1 1 248,143 V240 Z" fill="${R}" opacity="0"/>`}
+${star(150,72,13,mono?K:R)}
+<text x="150" y="196" text-anchor="middle" font-family="Archivo" font-weight="900" font-stretch="100%" font-size="128" fill="${mono?K:line}">M</text>
+<rect x="84" y="208" width="132" height="4" fill="${mono?K:R}"/>
+<text x="150" y="240" text-anchor="middle" font-family="Archivo" font-weight="800" font-stretch="125%" font-size="15" letter-spacing="2.5" fill="${mono?K:line}">MONVENZA</text>`;
+const crest=()=>`<g transform="translate(0 4)">${crestShape(G,O)}</g>`;
+const crestW=()=>`<g transform="translate(0 4)">${crestShape(G,O)}</g>`;
+const printLock=(main,sub,acc)=>`
+<text x="220" y="112" text-anchor="middle" font-family="Archivo" font-style="italic" font-weight="900" font-stretch="105%" font-size="58" letter-spacing="0" fill="${main}">MONVENZA</text>
+<rect x="70" y="126" width="210" height="6" fill="${acc}" transform="skewX(-14)" />
+<text x="372" y="172" text-anchor="end" font-family="'Reem Kufi',sans-serif" font-weight="700" font-size="38" fill="${sub}">مونفينزا</text>
+${star(82,158,8,acc)}`;
+const print=()=>printLock(O,K,O);
+const printInk=()=>printLock(K,R,R);
+const printMono=()=>`<text x="220" y="140" text-anchor="middle" font-family="Archivo" font-style="italic" font-weight="900" font-stretch="112%" font-size="150" fill="${O}">MV</text>${star(220,182,12,O)}`;
+document.getElementById('patch').innerHTML=patch();
+document.getElementById('crest').innerHTML=crest();
+document.getElementById('print').innerHTML=print();
+const vb={patch:'0 0 300 300',crest:'0 0 300 330',crestW:'0 0 300 330',printInk:'0 0 440 220',printMono:'0 0 440 220'};
+const fn={patch,crest,crestW,printInk,printMono};
+document.querySelectorAll('[data-u]').forEach(el=>{const k=el.dataset.u;el.innerHTML=`<svg viewBox="${vb[k]}" aria-hidden="true">${fn[k]()}</svg>`});
+}
+</script>
