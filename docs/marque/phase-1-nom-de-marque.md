@@ -107,3 +107,13 @@ AUBRAZE, KAVANEZ, DARVENZO, MORVAZE, KERVAZE, VARNEZO, DREVANZA, NERVANTI, SARVE
 DELVANZO, GARVENZO, FALVENZA, CORZANTI, VORZANE, KALVAZE, MONTRAZO, SEVRANZO, BELZANTI, GREVANTI
 
 Non vérifiés depuis l'environnement : Instagram, TikTok, INPI/EUIPO.
+
+---
+
+# DÉCISION : MONVENZA (30/11/2026)
+
+- monvenza.com, .fr, .co, .eu, .store, .shop, .paris : libres (registre).
+- Prix .com chez Vercel : 6,99 $ la 1re année, 12,03 $ ensuite.
+- Recherche web « Monvenza » : aucun résultat (nom inédit).
+- Reste à vérifier : INPI/EUIPO classe 25, Instagram, TikTok.
+- Planche d'identité : docs/marque/monvenza-identite.html

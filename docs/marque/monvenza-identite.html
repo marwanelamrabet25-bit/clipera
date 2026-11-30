@@ -1,0 +1,197 @@
+<title>Monvenza Identité</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday brand board, confident and clean
+   IDEA a fashion house lookbook page: wordmark, the jackets themselves, the woven label
+   PICTURE the three Drop 001 jackets (rose, noir, blanc) drawn on the pitch-green field
+   COLOUR pitch green field, black ink, white; nation colours only inside drops
+   TYPE Archivo expanded 800 for the mark and titles + Archivo for text
+   LAYOUT laptop: wordmark across the top, jackets in a row beneath; phone: wordmark, jackets scroll in one row */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e10);--ink:light-dark(#0d0e10,#f2f2ef);--soft:light-dark(#5b5f66,#a4a8ad);--line:light-dark(#e3e4e1,#26282c);--panel:light-dark(#f4f5f2,#16181b);--green:#0f5c3a;--green2:#0b4a2f;--chalk:#f2f2ef}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--green);color:var(--chalk);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem);padding-bottom:0}
+.mark{font-weight:800;font-stretch:125%;letter-spacing:.03em;line-height:.95;margin:0;font-size:clamp(44px,10.5vw,150px)}
+.lead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;margin-top:18px;font-size:18px}
+.lead b{font-stretch:115%}
+.stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,28px);margin-top:28px;align-items:end}
+.stage figure{margin:0;text-align:center}
+.stage svg{width:100%;height:auto;display:block}
+.stage figcaption{font-size:14px;padding:8px 0 22px;opacity:.85}
+.floor{height:18px;background:var(--green2);margin-left:calc(-1*max(5vw,16px));margin-right:calc(-1*max(5vw,16px))}
+h2{font-stretch:115%;font-weight:800;font-size:clamp(28px,3.6vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px}
+h3{font-size:18px;margin:0 0 6px;font-stretch:110%}
+p{margin:0 0 12px;max-width:66ch}
+.muted{color:var(--soft)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(20px,4vw,56px)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
+.logo-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:20px}
+.tile{border-radius:10px;min-height:190px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:20px;text-align:center}
+.tile small{font-size:13px;opacity:.8}
+.t-dark{background:#0d0e10;color:var(--chalk)}.t-light{background:#fff;color:#0d0e10;border:1px solid var(--line)}.t-green{background:var(--green);color:var(--chalk)}
+.wm{font-weight:800;font-stretch:125%;letter-spacing:.03em;font-size:clamp(24px,3vw,34px)}
+.label{background:#f2f2ef;color:#0d0e10;border-radius:3px;padding:14px 22px;box-shadow:inset 0 0 0 1px #c9c9c4;font-size:12px;line-height:1.5;min-width:170px}
+.label b{display:block;font-size:17px;font-stretch:125%;letter-spacing:.03em}
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+.sw{border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+.sw i{display:block;height:84px}
+.sw div{padding:10px 12px;font-size:14px}
+.sw code{font-size:13px;color:var(--soft)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;color:var(--soft);font-size:14px}
+td:first-child{white-space:nowrap;font-weight:700}
+.chip{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:3px;border:1px solid rgba(0,0,0,.15)}
+.insta{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.avatar{width:84px;height:84px;border-radius:50%;background:#0d0e10;display:grid;place-items:center}
+.grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:16px}
+.grid9 span{aspect-ratio:4/5;display:grid;place-items:center;font-size:12px;font-weight:700;font-stretch:120%;color:var(--chalk);text-align:center;padding:4px}
+.check{list-style:none;padding:0;margin:0}
+.check li{display:grid;grid-template-columns:28px 1fr auto;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
+.check li i{width:20px;height:20px;border:2px solid var(--ink);border-radius:5px;margin-top:3px}
+.check li em{font-style:normal;color:var(--soft);white-space:nowrap;font-size:14px}
+footer{font-size:14px;color:var(--soft)}
+@media(max-width:600px){.stage{grid-template-columns:repeat(3,72%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}.stage figure{scroll-snap-align:center}.check li{grid-template-columns:28px 1fr}.check li em{grid-column:2}table{font-size:13px}th,td{padding:8px 6px}}
+</style>
+
+<header class="band hero">
+  <div class="wrap">
+    <h1 class="mark">MONVENZA</h1>
+    <div class="lead"><span><b>Vestes des nations.</b> Une maison, un pays par drop.</span><span>Drop 001 — Maroc · 50 pièces numérotées</span></div>
+    <div class="stage" id="stage"></div>
+  </div>
+  <div class="floor"></div>
+</header>
+
+<section class="band">
+  <div class="wrap two">
+    <div>
+      <h2>Porte ton pays.</h2>
+      <p>Monvenza ne veut rien dire, et c'est voulu. Comme Moncler ou Kappa, le nom est inventé : il n'appartient qu'à nous, il se dépose, et il ne ferme aucune porte. Le Maroc d'abord, puis l'Algérie, le Sénégal, le Brésil, le Portugal…</p>
+      <p class="muted">Il se dit « mon-venn-za ». Il sonne comme une maison européenne de vestes, sérieuse et chaleureuse.</p>
+    </div>
+    <div class="cards" style="margin-top:0">
+      <div class="card"><h3>La promesse</h3><p>Une veste qu'on porte tous les jours, avec la fierté d'un soir de match.</p></div>
+      <div class="card"><h3>Le ton</h3><p>Court, fier, jamais vulgaire. On tutoie. Pas de faux luxe, pas de promo criarde.</p></div>
+      <div class="card"><h3>La règle d'or</h3><p>Aucun logo de fédération ni de sponsor. Nos propres dessins, nos propres couleurs.</p></div>
+      <div class="card"><h3>La signature</h3><p>Chaque veste numérotée sur son étiquette : N° 027 / 050.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>Le logo</h2>
+    <p class="muted">Un mot-symbole large et gras, et un monogramme : le V du col zippé. Proposition de départ, à affiner ensemble.</p>
+    <div class="logo-row">
+      <div class="tile t-dark"><span class="wm">MONVENZA</span><small>Sur fond noir</small></div>
+      <div class="tile t-light"><span class="wm">MONVENZA</span><small>Sur fond blanc</small></div>
+      <div class="tile t-green"><svg width="72" height="72" viewBox="0 0 60 60" aria-label="Monogramme"><rect width="60" height="60" rx="6" fill="#f2f2ef"/><polyline points="15,17 30,44 45,17" fill="none" stroke="#0f5c3a" stroke-width="7" stroke-linejoin="miter"/></svg><small>Monogramme : avatar, tirette du zip, broderie de manche</small></div>
+      <div class="tile t-light"><div class="label"><b>MONVENZA</b>Drop 001 — Maroc<br>N° 027 / 050</div><small>Étiquette tissée numérotée</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap two">
+    <div>
+      <h2>Couleurs et lettres</h2>
+      <p>La maison reste sobre : noir, blanc et un vert terrain. Les couleurs vives appartiennent aux pays, une palette par drop.</p>
+      <div class="swatches" id="sw"></div>
+    </div>
+    <div>
+      <h3>Typographie</h3>
+      <p style="font-weight:800;font-stretch:125%;font-size:34px;line-height:1.05;margin:8px 0 6px">Archivo Expanded</p>
+      <p class="muted">Pour le logo, les titres et les numéros de drop.</p>
+      <p style="font-size:20px;margin:16px 0 6px">Archivo Regular</p>
+      <p class="muted">Pour le texte du site et des fiches produits. Gratuite (Google Fonts), lisible sur mobile.</p>
+      <h3 style="margin-top:22px">Palette du Drop 001 — Maroc</h3>
+      <p><span class="chip" style="background:#c1272d"></span> Rouge <span class="chip" style="background:#006233"></span> Vert : détails, étiquettes, visuels.<br><span class="chip" style="background:#e9a6b8"></span> Rose <span class="chip" style="background:#1b1c1f"></span> Noir <span class="chip" style="background:#f2f2ef"></span> Blanc : les trois vestes.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>Un système de drops</h2>
+    <p class="muted">Un numéro, un pays, une quantité. Ordre proposé, à ajuster selon la demande.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Drop</th><th>Pays</th><th>Couleurs de détail</th><th>Pièces</th></tr></thead>
+      <tbody id="drops"></tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap two">
+    <div>
+      <h2>Sur Instagram et TikTok</h2>
+      <div class="insta">
+        <div class="avatar"><svg width="46" height="46" viewBox="0 0 60 60"><polyline points="15,17 30,44 45,17" fill="none" stroke="#f2f2ef" stroke-width="7"/></svg></div>
+        <div><b>@monvenza</b><br><span class="muted">Vestes des nations. Porte ton pays.<br>Drop 001 — Maroc · 50 pièces · bientôt</span></div>
+      </div>
+      <div class="grid9" id="g9"></div>
+    </div>
+    <div>
+      <h2>À faire maintenant</h2>
+      <p class="muted">Avec votre représentant légal, dans cet ordre.</p>
+      <ul class="check">
+        <li><i></i><span>Vérifier « MONVENZA » sur data.inpi.fr et sur EUIPO (classe 25).</span><em>gratuit</em></li>
+        <li><i></i><span>Réserver @monvenza sur Instagram, TikTok et Snapchat.</span><em>gratuit</em></li>
+        <li><i></i><span>Acheter monvenza.com et monvenza.fr (vérifiés libres le 30/11).</span><em>≈ 7 $ puis 12 $/an pour le .com</em></li>
+        <li><i></i><span>Déposer la marque à l'INPI, classes 25 (vêtements) et 35 (vente en ligne).</span><em>190 € + 40 €</em></li>
+        <li><i></i><span>Commander une étiquette tissée test au fournisseur.</span><em>à chiffrer</em></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap">Les illustrations sont des esquisses de principe, pas les photos du produit. Domaines vérifiés au registre le 30/11/2026 ; Instagram, TikTok et INPI restent à vérifier.</div></footer>
+
+<script>
+{
+const jackets=[
+ {n:'Rose',f:'#e9a6b8',s:'#c97f95',l:'#9d5a70',t:'#5a2433'},
+ {n:'Noir',f:'#1b1c1f',s:'#0c0d0f',l:'#000000',t:'#f2f2ef'},
+ {n:'Blanc',f:'#f4f4f1',s:'#d9d9d3',l:'#b5b5ae',t:'#0d0e10'}];
+const jacket=(c,i)=>`<svg viewBox="0 0 300 330" role="img" aria-label="Veste ${c.n}">
+<defs><clipPath id="b${i}"><path d="M95,80 Q150,62 205,80 L216,300 Q150,312 84,300Z"/></clipPath></defs>
+<ellipse cx="150" cy="318" rx="118" ry="9" fill="#000" opacity=".22"/>
+<path d="M104,84 Q96,18 150,16 Q204,18 196,84 Q150,72 104,84Z" fill="${c.s}" stroke="${c.l}" stroke-width="2"/>
+<path d="M121,80 Q120,40 150,38 Q180,40 179,80 Q150,72 121,80Z" fill="${c.l}" opacity=".55"/>
+<path d="M97,82 L36,246 L64,258 L104,150Z" fill="${c.f}" stroke="${c.l}" stroke-width="2"/>
+<path d="M203,82 L264,246 L236,258 L196,150Z" fill="${c.s}" stroke="${c.l}" stroke-width="2"/>
+<path d="M36,246 L64,258 L59,270 L31,258Z" fill="${c.l}" opacity=".7"/>
+<path d="M264,246 L236,258 L241,270 L269,258Z" fill="${c.l}" opacity=".7"/>
+<path d="M95,80 Q150,62 205,80 L216,300 Q150,312 84,300Z" fill="${c.f}" stroke="${c.l}" stroke-width="2"/>
+<rect x="150" y="60" width="80" height="260" fill="#000" opacity=".09" clip-path="url(#b${i})"/>
+<path d="M84,290 Q150,302 216,290 L216,300 Q150,312 84,300Z" fill="${c.l}" opacity=".45"/>
+<line x1="150" y1="72" x2="150" y2="306" stroke="${c.l}" stroke-width="3"/>
+<path d="M146,98 L154,98 L152,116 L148,116Z" fill="${c.t}"/>
+<path d="M104,214 L122,262 M196,214 L178,262" stroke="${c.l}" stroke-width="2.5" fill="none"/>
+<path d="M139,80 L136,122 M161,80 L164,122" stroke="${c.t}" stroke-width="2" opacity=".8"/>
+<circle cx="136" cy="125" r="3" fill="${c.t}"/><circle cx="164" cy="125" r="3" fill="${c.t}"/>
+<text x="183" y="122" text-anchor="middle" font-family="Archivo" font-weight="800" font-stretch="125%" font-size="10" letter-spacing=".6" fill="${c.t}">MONVENZA</text>
+<polyline points="226,118 231,128 236,118" fill="none" stroke="${c.t}" stroke-width="2.2" transform="rotate(20 231 123)"/>
+</svg>`;
+document.getElementById('stage').innerHTML=jackets.map((c,i)=>`<figure>${jacket(c,i)}<figcaption>Veste ${c.n}</figcaption></figure>`).join('');
+const sw=[['Noir encre','#0d0e10'],['Blanc craie','#f2f2ef'],['Vert terrain','#0f5c3a']];
+document.getElementById('sw').innerHTML=sw.map(([n,h])=>`<div class="sw"><i style="background:${h}"></i><div>${n}<br><code>${h}</code></div></div>`).join('');
+const drops=[
+ ['001','Maroc',['#c1272d','#006233'],'50 · précommande'],
+ ['002','Algérie',['#006233','#ffffff','#d21034'],'selon le 001'],
+ ['003','Sénégal',['#00853f','#fdef42','#e31b23'],'selon le 001'],
+ ['004','Brésil',['#009c3b','#ffdf00','#002776'],'selon le 001'],
+ ['005','Portugal',['#006600','#ff0000'],'selon le 001']];
+document.getElementById('drops').innerHTML=drops.map(([n,p,c,q])=>`<tr><td>Drop ${n}</td><td>MONVENZA — ${p}</td><td>${c.map(h=>`<span class="chip" style="background:${h}"></span>`).join('')}</td><td>${q}</td></tr>`).join('');
+const g=[['#0f5c3a','DROP 001'],['#1b1c1f','MAROC'],['#e9a6b8','ROSE'],['#c1272d','N° 001/050'],['#f2f2ef',''],['#006233','BIENTÔT'],['#1b1c1f','NOIR'],['#0f5c3a','PORTE TON PAYS'],['#b5b5ae','BLANC']];
+document.getElementById('g9').innerHTML=g.map(([c,t])=>`<span style="background:${c};color:${c==='#f2f2ef'||c==='#e9a6b8'||c==='#b5b5ae'?'#0d0e10':'#f2f2ef'}">${t}</span>`).join('');
+}
+</script>
