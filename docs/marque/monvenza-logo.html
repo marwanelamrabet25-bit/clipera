@@ -1,0 +1,122 @@
+<title>Monvenza Logo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a brand guidelines sheet, precise and calm
+   IDEA the logo page of a real outerwear house's brand book
+   PICTURE the symbol drawn large with its construction lines and three callouts
+   COLOUR pitch green field, black ink, chalk white
+   TYPE Archivo expanded for headings + Archivo for text
+   LAYOUT laptop: construction drawing left, meaning right; phone: drawing then text */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e10);--ink:light-dark(#0d0e10,#f2f2ef);--soft:light-dark(#5b5f66,#a4a8ad);--line:light-dark(#e3e4e1,#2a2c30);--panel:light-dark(#f4f5f2,#16181b);--green:#0f5c3a;--chalk:#f2f2ef;--blk:#0d0e10}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--green);color:var(--chalk);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+h1{font-weight:800;font-stretch:120%;font-size:clamp(32px,4.4vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 16px}
+h2{font-weight:800;font-stretch:115%;font-size:clamp(26px,3.2vw,36px);line-height:1.08;letter-spacing:-.02em;margin:0 0 12px}
+h3{font-size:17px;margin:0 0 4px;font-stretch:110%}
+p{margin:0 0 12px;max-width:62ch}
+.muted{color:var(--soft)}
+.hero p{opacity:.92}
+.build{position:relative}
+.build svg{width:100%;height:auto;display:block}
+.meaning{display:grid;gap:14px;margin-top:18px}
+.meaning div{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+.meaning b.n{width:30px;height:30px;border-radius:50%;background:var(--chalk);color:var(--green);display:grid;place-items:center;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:20px}
+.tile{border-radius:10px;min-height:220px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:28px 24px;text-align:center}
+.tile small{font-size:13px;opacity:.75}
+.w{background:#fff;color:var(--blk);border:1px solid var(--line)}.k{background:var(--blk);color:var(--chalk)}.g{background:var(--green);color:var(--chalk)}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px;margin-top:20px}
+.app{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;min-height:260px;justify-content:center}
+.avatar{width:120px;height:120px;border-radius:50%;background:var(--green);display:grid;place-items:center}
+.label{background:#f2f2ef;color:#0d0e10;width:180px;padding:16px 14px 12px;border-radius:2px;box-shadow:inset 0 0 0 1px #c9c9c4, inset 0 0 0 5px #f2f2ef, inset 0 0 0 6px #d8d8d2;display:grid;justify-items:center;gap:8px;font-size:11px;line-height:1.35}
+.tag{background:var(--blk);color:var(--chalk);width:150px;height:230px;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:26px 14px 18px;position:relative;font-size:11px}
+.tag::before{content:"";position:absolute;top:10px;width:10px;height:10px;border-radius:50%;background:var(--panel)}
+.box{background:#c9a97a;width:220px;height:150px;border-radius:4px;display:grid;place-items:center;box-shadow:inset 0 -18px 0 #b8956a}
+.sticker{background:var(--green);border-radius:50%;width:92px;height:92px;display:grid;place-items:center}
+.tab{width:240px;background:light-dark(#dfe1e4,#2a2c30);border-radius:10px 10px 0 0;padding:8px 12px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:24px;margin-top:20px}
+.rules ul{margin:0;padding-left:18px}
+.rules li{margin-bottom:6px}
+.clear{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;place-items:center}
+.files{font-size:14px;color:var(--soft)}
+.files code{font-size:13px;overflow-wrap:anywhere}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<header class="band hero">
+  <div class="wrap">
+    <div class="build">
+      <svg viewBox="-40 -10 240 175" role="img" aria-label="Construction du symbole Monvenza">
+        <g fill="none" stroke="#f2f2ef" stroke-opacity=".35" stroke-width=".6">
+          <circle cx="60" cy="60" r="50" stroke-dasharray="2 2"/>
+          <line x1="10" y1="-6" x2="10" y2="150"/><line x1="110" y1="-6" x2="110" y2="150"/>
+          <line x1="-30" y1="60" x2="150" y2="60"/><line x1="-30" y1="140" x2="150" y2="140"/>
+          <line x1="60" y1="-6" x2="60" y2="150"/>
+          <line x1="35.5" y1="-6" x2="60" y2="80" /><line x1="84.5" y1="-6" x2="60" y2="80"/>
+        </g>
+        <path fill="#f2f2ef" d="M10,140 V60 A50,50 0 0 1 41,13.75 L60,80 L79,13.75 A50,50 0 0 1 110,60 V140 H63 V98 H57 V140 Z"/>
+        <g font-family="Archivo,sans-serif" font-size="7" font-weight="700" fill="#f2f2ef">
+          <line x1="20" y1="28" x2="-12" y2="14" stroke="#f2f2ef" stroke-width=".7"/><circle cx="-14" cy="13" r="5" fill="#f2f2ef"/><text x="-14" y="15.4" text-anchor="middle" fill="#0f5c3a">1</text>
+          <line x1="68" y1="40" x2="132" y2="18" stroke="#f2f2ef" stroke-width=".7"/><circle cx="135" cy="17" r="5" fill="#f2f2ef"/><text x="135" y="19.4" text-anchor="middle" fill="#0f5c3a">2</text>
+          <line x1="63" y1="122" x2="132" y2="122" stroke="#f2f2ef" stroke-width=".7"/><circle cx="135" cy="122" r="5" fill="#f2f2ef"/><text x="135" y="124.4" text-anchor="middle" fill="#0f5c3a">3</text>
+          <text x="60" y="160" text-anchor="middle" font-size="6" font-weight="400" fill-opacity=".7">cercle de rayon 50 · fût de la fente 6 · encoche jusqu'à 80</text>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <h1>Une veste, un M, un V</h1>
+      <p>Le symbole Monvenza est une veste vue de face, réduite à trois gestes. Il se lit aussi comme un M, et son col dessine le V du nom.</p>
+      <div class="meaning">
+        <div><b class="n">1</b><span><b>L'arche.</b> Les épaules et la capuche. C'est aussi la forme d'une porte de stade, d'une porte de médina : on entre dans un pays.</span></div>
+        <div><b class="n">2</b><span><b>Le col en V.</b> L'ouverture de la veste, et le V de MonVenza. Avec l'arche, il forme un M.</span></div>
+        <div><b class="n">3</b><span><b>Le zip.</b> Une fente nette au bas : le détail qui dit « veste » au premier coup d'œil.</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Le logo complet</h2>
+    <p class="muted">Les lettres sont dessinées pour la marque, pas tapées dans une police. Le A reprend l'arche du symbole, le O a la forme d'un stade vu du ciel.</p>
+    <div class="grid">
+      <div class="tile w"><svg viewBox="0 0 876 140" width="100%" role="img" aria-label="Monvenza"><path transform="translate(-10 0)" fill="#0d0e10" d="M10,140 V60 A50,50 0 0 1 41,13.75 L60,80 L79,13.75 A50,50 0 0 1 110,60 V140 H63 V98 H57 V140 Z"/><g transform="translate(144 62) scale(.78)" fill="#0d0e10" fill-rule="evenodd"><path transform="translate(0 0)" d="M0,100 V0 H24 L60,62 L96,0 H120 V100 H98 V38 L70,86 H50 L22,38 V100 Z"/><path transform="translate(136 0)" d="M50,0 H66 A50,50 0 0 1 66,100 H50 A50,50 0 0 1 50,0 Z M50,22 A28,28 0 0 0 50,78 H66 A28,28 0 0 0 66,22 Z"/><path transform="translate(268 0)" d="M0,100 V0 H24 L78,64 V0 H100 V100 H76 L22,36 V100 Z"/><path transform="translate(384 0)" d="M0,0 H24 L56,72 L88,0 H112 L68,100 H44 Z"/><path transform="translate(512 0)" d="M0,0 H84 V21 H22 V40 H76 V60 H22 V79 H84 V100 H0 Z"/><path transform="translate(612 0)" d="M0,100 V0 H24 L78,64 V0 H100 V100 H76 L22,36 V100 Z"/><path transform="translate(728 0)" d="M0,0 H92 V20 L30,80 H92 V100 H0 V80 L62,20 H0 Z"/><path transform="translate(836 0)" d="M0,100 V50 A50,50 0 0 1 100,50 V100 H78 V70 H22 V100 Z M22,50 A28,28 0 0 1 78,50 Z"/></g></svg><small>Version principale, sur fond clair</small></div>
+      <div class="tile k"><svg viewBox="0 0 876 140" width="100%" role="img" aria-label="Monvenza"><path transform="translate(-10 0)" fill="#f2f2ef" d="M10,140 V60 A50,50 0 0 1 41,13.75 L60,80 L79,13.75 A50,50 0 0 1 110,60 V140 H63 V98 H57 V140 Z"/><g transform="translate(144 62) scale(.78)" fill="#f2f2ef" fill-rule="evenodd"><path transform="translate(0 0)" d="M0,100 V0 H24 L60,62 L96,0 H120 V100 H98 V38 L70,86 H50 L22,38 V100 Z"/><path transform="translate(136 0)" d="M50,0 H66 A50,50 0 0 1 66,100 H50 A50,50 0 0 1 50,0 Z M50,22 A28,28 0 0 0 50,78 H66 A28,28 0 0 0 66,22 Z"/><path transform="translate(268 0)" d="M0,100 V0 H24 L78,64 V0 H100 V100 H76 L22,36 V100 Z"/><path transform="translate(384 0)" d="M0,0 H24 L56,72 L88,0 H112 L68,100 H44 Z"/><path transform="translate(512 0)" d="M0,0 H84 V21 H22 V40 H76 V60 H22 V79 H84 V100 H0 Z"/><path transform="translate(612 0)" d="M0,100 V0 H24 L78,64 V0 H100 V100 H76 L22,36 V100 Z"/><path transform="translate(728 0)" d="M0,0 H92 V20 L30,80 H92 V100 H0 V80 L62,20 H0 Z"/><path transform="translate(836 0)" d="M0,100 V50 A50,50 0 0 1 100,50 V100 H78 V70 H22 V100 Z M22,50 A28,28 0 0 1 78,50 Z"/></g></svg><small>Sur fond noir</small></div>
+      <div class="tile g"><svg viewBox="0 0 376 216" width="62%" role="img" aria-label="Monvenza"><path transform="translate(128 0)" fill="#f2f2ef" d="M10,140 V60 A50,50 0 0 1 41,13.75 L60,80 L79,13.75 A50,50 0 0 1 110,60 V140 H63 V98 H57 V140 Z"/><g transform="translate(1 176) scale(.4)" fill="#f2f2ef" fill-rule="evenodd"><path transform="translate(0 0)" d="M0,100 V0 H24 L60,62 L96,0 H120 V100 H98 V38 L70,86 H50 L22,38 V100 Z"/><path transform="translate(136 0)" d="M50,0 H66 A50,50 0 0 1 66,100 H50 A50,50 0 0 1 50,0 Z M50,22 A28,28 0 0 0 50,78 H66 A28,28 0 0 0 66,22 Z"/><path transform="translate(268 0)" d="M0,100 V0 H24 L78,64 V0 H100 V100 H76 L22,36 V100 Z"/><path transform="translate(384 0)" d="M0,0 H24 L56,72 L88,0 H112 L68,100 H44 Z"/><path transform="translate(512 0)" d="M0,0 H84 V21 H22 V40 H76 V60 H22 V79 H84 V100 H0 Z"/><path transform="translate(612 0)" d="M0,100 V0 H24 L78,64 V0 H100 V100 H76 L22,36 V100 Z"/><path transform="translate(728 0)" d="M0,0 H92 V20 L30,80 H92 V100 H0 V80 L62,20 H0 Z"/><path transform="translate(836 0)" d="M0,100 V50 A50,50 0 0 1 100,50 V100 H78 V70 H22 V100 Z M22,50 A28,28 0 0 1 78,50 Z"/></g></svg><small>Version verticale, sur le vert terrain</small></div>
+      <div class="tile w"><svg viewBox="10 0 100 140" width="90" aria-hidden="true" ><path fill="#0d0e10" d="M10,140 V60 A50,50 0 0 1 41,13.75 L60,80 L79,13.75 A50,50 0 0 1 110,60 V140 H63 V98 H57 V140 Z"/></svg><small>Symbole seul : manche, zip, réseaux sociaux</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>En situation</h2>
+    <div class="apps">
+      <div class="app"><div class="avatar"><svg viewBox="10 0 100 140" width="52" aria-hidden="true" ><path fill="#f2f2ef" d="M10,140 V60 A50,50 0 0 1 41,13.75 L60,80 L79,13.75 A50,50 0 0 1 110,60 V140 H63 V98 H57 V140 Z"/></svg></div><span><b>@monvenza</b><br><span class="muted">Photo de profil Instagram et TikTok</span></span></div>
+      <div class="app"><div class="label"><svg viewBox="10 0 100 140" width="26" aria-hidden="true" ><path fill="#0d0e10" d="M10,140 V60 A50,50 0 0 1 41,13.75 L60,80 L79,13.75 A50,50 0 0 1 110,60 V140 H63 V98 H57 V140 Z"/></svg><svg viewBox="0 0 936 100" width="120" role="img" aria-label="Monvenza"><g fill="#0d0e10" fill-rule="evenodd"><path transform="translate(0 0)" d="M0,100 V0 H24 L60,62 L96,0 H120 V100 H98 V38 L70,86 H50 L22,38 V100 Z"/><path transform="translate(136 0)" d="M50,0 H66 A50,50 0 0 1 66,100 H50 A50,50 0 0 1 50,0 Z M50,22 A28,28 0 0 0 50,78 H66 A28,28 0 0 0 66,22 Z"/><path transform="translate(268 0)" d="M0,100 V0 H24 L78,64 V0 H100 V100 H76 L22,36 V100 Z"/><path transform="translate(384 0)" d="M0,0 H24 L56,72 L88,0 H112 L68,100 H44 Z"/><path transform="translate(512 0)" d="M0,0 H84 V21 H22 V40 H76 V60 H22 V79 H84 V100 H0 Z"/><path transform="translate(612 0)" d="M0,100 V0 H24 L78,64 V0 H100 V100 H76 L22,36 V100 Z"/><path transform="translate(728 0)" d="M0,0 H92 V20 L30,80 H92 V100 H0 V80 L62,20 H0 Z"/><path transform="translate(836 0)" d="M0,100 V50 A50,50 0 0 1 100,50 V100 H78 V70 H22 V100 Z M22,50 A28,28 0 0 1 78,50 Z"/></g></svg><span>Drop 001 — Maroc<br>N° 027 / 050</span></div><span class="muted">Étiquette tissée</span></div>
+      <div class="app"><div class="tag"><svg viewBox="10 0 100 140" width="40" aria-hidden="true" ><path fill="#f2f2ef" d="M10,140 V60 A50,50 0 0 1 41,13.75 L60,80 L79,13.75 A50,50 0 0 1 110,60 V140 H63 V98 H57 V140 Z"/></svg><span><svg viewBox="0 0 936 100" width="112" role="img" aria-label="Monvenza"><g fill="#f2f2ef" fill-rule="evenodd"><path transform="translate(0 0)" d="M0,100 V0 H24 L60,62 L96,0 H120 V100 H98 V38 L70,86 H50 L22,38 V100 Z"/><path transform="translate(136 0)" d="M50,0 H66 A50,50 0 0 1 66,100 H50 A50,50 0 0 1 50,0 Z M50,22 A28,28 0 0 0 50,78 H66 A28,28 0 0 0 66,22 Z"/><path transform="translate(268 0)" d="M0,100 V0 H24 L78,64 V0 H100 V100 H76 L22,36 V100 Z"/><path transform="translate(384 0)" d="M0,0 H24 L56,72 L88,0 H112 L68,100 H44 Z"/><path transform="translate(512 0)" d="M0,0 H84 V21 H22 V40 H76 V60 H22 V79 H84 V100 H0 Z"/><path transform="translate(612 0)" d="M0,100 V0 H24 L78,64 V0 H100 V100 H76 L22,36 V100 Z"/><path transform="translate(728 0)" d="M0,0 H92 V20 L30,80 H92 V100 H0 V80 L62,20 H0 Z"/><path transform="translate(836 0)" d="M0,100 V50 A50,50 0 0 1 100,50 V100 H78 V70 H22 V100 Z M22,50 A28,28 0 0 1 78,50 Z"/></g></svg><br><br>Veste coupe-vent<br>Taille M · Rose</span></div><span class="muted">Étiquette carton</span></div>
+      <div class="app"><div class="box"><div class="sticker"><svg viewBox="10 0 100 140" width="34" aria-hidden="true" ><path fill="#f2f2ef" d="M10,140 V60 A50,50 0 0 1 41,13.75 L60,80 L79,13.75 A50,50 0 0 1 110,60 V140 H63 V98 H57 V140 Z"/></svg></div></div><span class="muted">Sticker sur le colis</span></div>
+      <div class="app"><div class="tab"><svg viewBox="10 0 100 140" width="12" aria-hidden="true" ><path fill="currentColor" d="M10,140 V60 A50,50 0 0 1 41,13.75 L60,80 L79,13.75 A50,50 0 0 1 110,60 V140 H63 V98 H57 V140 Z"/></svg><span>Monvenza — Vestes des nations</span></div><span class="muted">Icône de l'onglet du site</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Les règles</h2>
+    <div class="rules">
+      <div><h3>Couleurs</h3><ul><li>Noir encre #0D0E10</li><li>Blanc craie #F2F2EF</li><li>Vert terrain #0F5C3A</li><li>Toujours en aplat : une seule couleur à la fois.</li></ul></div>
+      <div><h3>Tailles minimum</h3><ul><li>Symbole seul : 16 px à l'écran, 6 mm imprimé.</li><li>Logo horizontal : 120 px, 30 mm imprimé.</li><li>En dessous, utiliser le symbole seul.</li></ul></div>
+      <div><h3>Ne jamais</h3><ul><li>Ajouter une ombre, un dégradé ou un contour.</li><li>Étirer, pencher ou changer l'espacement des lettres.</li><li>Poser le logo sur une photo chargée sans aplat derrière.</li><li>Retaper MONVENZA avec une police : toujours le fichier.</li></ul></div>
+      <div class="clear"><svg viewBox="-40 -40 956 220" width="100%" aria-label="Zone de protection"><rect x="-40" y="-40" width="956" height="220" fill="none" stroke="currentColor" stroke-dasharray="6 6" stroke-opacity=".5"/><path transform="translate(-10 0)" fill="currentColor" d="M10,140 V60 A50,50 0 0 1 41,13.75 L60,80 L79,13.75 A50,50 0 0 1 110,60 V140 H63 V98 H57 V140 Z"/><g transform="translate(144 62) scale(.78)" fill="currentColor" fill-rule="evenodd"><path transform="translate(0 0)" d="M0,100 V0 H24 L60,62 L96,0 H120 V100 H98 V38 L70,86 H50 L22,38 V100 Z"/><path transform="translate(136 0)" d="M50,0 H66 A50,50 0 0 1 66,100 H50 A50,50 0 0 1 50,0 Z M50,22 A28,28 0 0 0 50,78 H66 A28,28 0 0 0 66,22 Z"/><path transform="translate(268 0)" d="M0,100 V0 H24 L78,64 V0 H100 V100 H76 L22,36 V100 Z"/><path transform="translate(384 0)" d="M0,0 H24 L56,72 L88,0 H112 L68,100 H44 Z"/><path transform="translate(512 0)" d="M0,0 H84 V21 H22 V40 H76 V60 H22 V79 H84 V100 H0 Z"/><path transform="translate(612 0)" d="M0,100 V0 H24 L78,64 V0 H100 V100 H76 L22,36 V100 Z"/><path transform="translate(728 0)" d="M0,0 H92 V20 L30,80 H92 V100 H0 V80 L62,20 H0 Z"/><path transform="translate(836 0)" d="M0,100 V50 A50,50 0 0 1 100,50 V100 H78 V70 H22 V100 Z M22,50 A28,28 0 0 1 78,50 Z"/></g></svg><small class="muted" style="margin-top:8px">Zone de protection : la hauteur du O autour du logo</small></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band files" style="padding-block:24px 40px"><div class="wrap">Fichiers vectoriels dans <code>docs/marque/logo/</code> : symbole, logo horizontal (noir et blanc), logo vertical, mot seul, avatar 1080 × 1080, en SVG et PNG.</div></footer>
