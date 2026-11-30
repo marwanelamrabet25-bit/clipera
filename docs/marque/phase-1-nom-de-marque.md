@@ -56,3 +56,21 @@ Tous les .com courts (garra.com, izza.com, asala.com…) sont pris.
 | SELHAM | cape marocaine à capuche | non vérifié | nom d'un vêtement traditionnel, déjà vendu sous ce nom |
 
 Pris : dima.com, maisondima.com, khawa.com, ziri.com, maisonziri.com, wearniya.com.
+
+---
+
+# Version 8 : noms marocains qui sonnent français
+
+Recommandation : ZELLIGE (mot du dictionnaire français, venu du Maroc : la mosaïque).
+Idée de marque : chaque pays a sa mosaïque ; toutes les nations forment une seule mosaïque.
+
+| Nom | Domaines libres | Marques trouvées |
+|---|---|---|
+| ZELLIGE | maisonzellige.com, maisonzellige.fr, wearzellige.com, zellige.paris | aucune marque de vêtements ; une Jordan « Zellige » (Opium Paris x Nike, 2024) = nom de produit |
+| IFRANE | maisonifrane.com, maisonifrane.fr, ifrane.paris | aucune |
+| ASILAH | maisonasilah.com, maisonasilah.fr | non recherché |
+| VOLUBILIS | maisonvolubilis.com | Volubilis Paris (chaussons), boutique Volubilis à Tanger : risque |
+| CHERGUI | maisonchergui.com | non recherché |
+| SAHARIENNE | maisonsaharienne.com | nom d'un type de veste : impossible à protéger |
+
+Pris : oudaya.com, mogador.com, maisonmogador.com, mazagan.fr, maisonmazagan.com, maisontangerine.com.
