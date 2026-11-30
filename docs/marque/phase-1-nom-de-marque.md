@@ -24,3 +24,20 @@ Risque : film Disney « Raya et le dernier dragon » ; vérifier les dépôts Di
 | VEXIL | drapeau (latin) | vexil.co | ÉLIMINÉ : marque US déposée pour des vestes |
 
 Non vérifiés depuis l'environnement : Instagram, TikTok, INPI/EUIPO.
+
+---
+
+# Version 6 : nouveaux noms dans l'esprit de RAYA
+
+Le fondateur aime RAYA mais veut d'autres options.
+
+| Nom | Sens | Domaines libres | Marques trouvées |
+|---|---|---|---|
+| GARRA | la « garra » : la rage de vaincre du football sud-américain | maisongarra.com, weargarra.com | aucune |
+| IZZA | fierté, dignité (arabe عزة) | wearizza.com | aucune marque de vêtements (une créatrice à Singapour porte ce prénom) |
+| ASALA | authenticité, racines (arabe أصالة) | wearasala.com | aucune |
+| AYUR | lune (amazigh) | wearayur.com | non recherché |
+| ITRI | étoile (amazigh) | wearitri.com | non recherché |
+| DUNYA | le monde | maisondunya.com, weardunya.com | ÉCARTÉ : marques streetwear déjà existantes |
+
+Tous les .com courts (garra.com, izza.com, asala.com…) sont pris.
