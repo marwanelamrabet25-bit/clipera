@@ -74,3 +74,23 @@ Idée de marque : chaque pays a sa mosaïque ; toutes les nations forment une se
 | SAHARIENNE | maisonsaharienne.com | nom d'un type de veste : impossible à protéger |
 
 Pris : oudaya.com, mogador.com, maisonmogador.com, mazagan.fr, maisonmazagan.com, maisontangerine.com.
+
+---
+
+# Version 9 : noms inventés, style vraies marques
+
+Principe : comme Moncler, Kappa, Corteiz ou Arc'teryx, un nom inventé qui
+n'appartient qu'à la marque. Avantage : .com et .fr libres, aucune marque
+existante, dépôt INPI facile.
+
+| Nom | Style | .com | .fr | Recherche web |
+|---|---|---|---|---|
+| MONVENZA | maison d'outerwear premium | libre | libre | aucun résultat |
+| CORVAZE | streetwear court et sec | libre | libre | aucun résultat |
+| DREVANTI | marque de sport italienne | libre | libre | aucun résultat |
+| MARVENZO | sport italien | libre | libre | aucun résultat |
+| BELVAZE | maison française | libre | libre | non recherché |
+| AUBRAZE, KAVANEZ, LAVENDRAN, AUVEZAN | | .com libres | non vérifié | non recherché |
+
+Testés et pris (.com) : arvento, noventa, tribano, mavento, kavelo, norvane,
+solvane, vestano, avanzo, kortaz, vantez, zorvel et une trentaine d'autres.
