@@ -132,14 +132,15 @@ Recommandé : **Vercel** (créateurs de Next.js, offre gratuite adaptée à un s
 Avec le site lancé (`pnpm start`) :
 ```bash
 BASE_URL=http://localhost:3000 node scripts/qa.mjs --shots ./captures   # 13 pages × 2 largeurs
-BASE_URL=http://localhost:3000 node scripts/e2e.cjs                     # 25 parcours réels
+BASE_URL=http://localhost:3000 node scripts/e2e.cjs                     # 29 vérifications réelles
 ```
-`qa.mjs` contrôle : statut HTTP, erreurs console, images cassées, attributs alt, débordement horizontal, H1 unique, titles et descriptions uniques et de bonne longueur, canonical, JSON-LD valide, liens internes. `e2e.cjs` teste les deux formulaires (erreurs, focus, piège à robots, repli sans configuration), la présélection d'offre depuis les tarifs, le menu mobile (focus, Échap, blocage du défilement), le menu Services, le lien d'évitement, la FAQ, le rendu sans JavaScript et avec mouvement réduit.
+`qa.mjs` contrôle : statut HTTP, erreurs console, images cassées, attributs alt, débordement horizontal, H1 unique, titles et descriptions uniques et de bonne longueur, canonical, JSON-LD valide, liens internes. `e2e.cjs` teste les deux formulaires (erreurs, focus, piège à robots, repli sans configuration), la présélection d'offre depuis les tarifs, la barre d'action mobile, le menu mobile (focus, Échap, blocage du défilement), le menu Services, le lien d'évitement, la FAQ, le rendu sans JavaScript et avec mouvement réduit.
 
-Résultats au moment de la livraison :
-- `qa.mjs` : aucun problème ; `e2e.cjs` : 25/25.
-- Lighthouse mobile avec bridage réel (4G lente, processeur ×4) : **Performance 93–98, Accessibilité 100, Bonnes pratiques 100** ; **LCP 1,6–1,8 s**, CLS 0. SEO 100 avec `NEXT_PUBLIC_SITE_URL` définie ; sans elle, le site est volontairement en `noindex` et Lighthouse affiche 69 (« page bloquée à l'indexation »).
-- En mode « simulé » par défaut, Lighthouse estime un LCP de 2,7–3,0 s sur les pages dont le titre est animé ; la mesure réelle de Chrome (PerformanceObserver) place pourtant le LCP au premier affichage, l'animation ne masquant jamais totalement le titre.
+Résultats de la dernière vérification (4 décembre 2026, serveur de production local) :
+- `e2e.cjs` : 29/29. Audit responsive 13 pages × 6 largeurs (360, 390, 430, 768, 1024, 1440) : aucun débordement horizontal, aucun texte sous 12 px, aucune erreur console (hors 404 volontaire).
+- Lighthouse mobile avec bridage réel (4G lente, processeur ×4) : accueil **91** (médiane de 3 passages), création de sites 92, réseaux sociaux 94, tarifs 91, maquette gratuite 95, contact 94 ; **LCP 1,7–1,9 s**, **CLS 0**, Accessibilité 100, Bonnes pratiques 100. SEO 100 avec `NEXT_PUBLIC_SITE_URL` définie ; sans elle, le site est volontairement en `noindex` et Lighthouse affiche 69.
+- Réactivité (Chromium, processeur normal) : pire interaction mesurée 120 ms (ouverture du menu mobile), formulaires ≤ 64 ms. Ce n'est pas l'INP réel des visiteurs : il sera visible dans Search Console après la mise en ligne.
+- Ces mesures sont faites en laboratoire ; seules les données terrain (Search Console, Core Web Vitals) feront foi après publication.
 
 Typographie française : `python3 scripts/fr-typo.py src` pose les espaces insécables avant « ? ! : ; » et dans les guillemets après une modification de textes.
 

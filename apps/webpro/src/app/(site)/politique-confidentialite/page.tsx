@@ -17,13 +17,22 @@ export default function Page() {
   return (
     <>
       <PageHero
-        crumbs={[{ name: "Politique de confidentialité", path: "/politique-confidentialite" }]}
+        crumbs={[
+          {
+            name: "Politique de confidentialité",
+            path: "/politique-confidentialite",
+          },
+        ]}
         eyebrow="Données personnelles"
         title={["Politique de confidentialité"]}
         wide
-        lead={<p>Ce site collecte le minimum de données : uniquement ce que vous choisissez de nous transmettre pour être recontacté.</p>}
+        lead={
+          <p>
+            Ce site collecte le minimum de données : uniquement ce que vous choisissez de nous transmettre pour être recontacté.
+          </p>
+        }
       />
-      <div className="shell pb-28 md:pb-40">
+      <div className="shell pb-20 md:pb-32">
         <LegalSection id="pc-responsable" title="Responsable du traitement">
           <p>
             <LegalValue value={legal.publisherName} label="nom de l'exploitant" />, exerçant sous le nom {brand.name} —{" "}
@@ -44,17 +53,22 @@ export default function Page() {
               (facultatif).
             </li>
           </ul>
-          <p>Aucune donnée n&apos;est collectée à votre insu. Le site ne dépose pas de cookie de mesure d&apos;audience ni de cookie publicitaire.</p>
+          <p>
+            Aucune donnée n&apos;est collectée à votre insu. Le site ne dépose pas de cookie de mesure d&apos;audience ni de
+            cookie publicitaire.
+          </p>
         </LegalSection>
         <LegalSection id="pc-finalite" title="Finalité et base légale">
           <p>
-            Les données servent exclusivement à <strong>répondre à votre demande</strong>, à <strong>préparer la maquette demandée</strong> et, le cas échéant, à <strong>établir une proposition commerciale</strong>. Le traitement repose sur votre consentement, recueilli dans le formulaire, et sur
-            les mesures précontractuelles prises à votre demande (article 6.1 a et b du RGPD).
+            Les données servent exclusivement à <strong>répondre à votre demande</strong>, à{" "}
+            <strong>préparer la maquette demandée</strong> et, le cas échéant, à{" "}
+            <strong>établir une proposition commerciale</strong>. Le traitement repose sur votre consentement, recueilli dans le
+            formulaire, et sur les mesures précontractuelles prises à votre demande (article 6.1 a et b du RGPD).
           </p>
           <p>Elles ne sont ni vendues, ni cédées, ni utilisées à des fins de prospection sans votre accord.</p>
           <p>
-            Si l&apos;accusé de réception automatique est activé, un email de confirmation vous est envoyé à l&apos;adresse saisie,
-            sans autre usage.
+            Si l&apos;accusé de réception automatique est activé, un email de confirmation vous est envoyé à l&apos;adresse
+            saisie, sans autre usage.
           </p>
         </LegalSection>
         <LegalSection id="pc-destinataires" title="Destinataires et prestataires">
@@ -75,14 +89,22 @@ export default function Page() {
           </ul>
           <p>
             Ces prestataires peuvent traiter des données hors de l&apos;Union européenne. Garanties applicables :{" "}
-            <LegalValue value={null} label="garanties de transfert (clauses contractuelles types, cadre UE–États-Unis…) à vérifier pour chaque prestataire" />
+            <LegalValue
+              value={null}
+              label="garanties de transfert (clauses contractuelles types, cadre UE–États-Unis…) à vérifier pour chaque prestataire"
+            />
           </p>
           <p>Aucune donnée n&apos;est vendue, cédée ou transmise à d&apos;autres tiers.</p>
         </LegalSection>
         <LegalSection id="pc-duree" title="Durée de conservation">
           <p>
             Les demandes sont conservées le temps nécessaire au traitement de votre demande puis, si aucune relation commerciale
-            ne s&apos;ensuit, au maximum <LegalValue value={null} label="durée retenue (la CNIL recommande 3 ans après le dernier contact pour les données de prospects)" />.
+            ne s&apos;ensuit, au maximum{" "}
+            <LegalValue
+              value={null}
+              label="durée retenue (la CNIL recommande 3 ans après le dernier contact pour les données de prospects)"
+            />
+            .
           </p>
         </LegalSection>
         <LegalSection id="pc-droits" title="Vos droits">

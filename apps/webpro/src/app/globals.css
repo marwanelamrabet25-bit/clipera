@@ -39,8 +39,8 @@
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
   --header-h: 4.75rem;
   --dur-ui: 180ms;
-  --dur-move: 520ms;
-  --dur-reveal: 1000ms;
+  --dur-move: 420ms;
+  --dur-reveal: 620ms;
   color-scheme: dark;
 }
 
@@ -203,7 +203,7 @@
 /* Révélation simple */
 .js [data-reveal] {
   opacity: 0;
-  transform: translate3d(0, 1.75rem, 0);
+  transform: translate3d(0, 1.1rem, 0);
   transition:
     opacity var(--dur-reveal) var(--ease-out-expo),
     transform var(--dur-reveal) var(--ease-out-expo);
@@ -213,7 +213,7 @@
   transform: none;
 }
 .js [data-reveal="scale"] {
-  transform: scale(0.965);
+  transform: scale(0.98);
 }
 .js [data-reveal][data-in] {
   opacity: 1;
@@ -229,7 +229,7 @@
 }
 .js [data-reveal="mask"] > * {
   clip-path: inset(100% 0 0 0);
-  transition: clip-path 1.2s var(--ease-in-out-quart);
+  transition: clip-path 0.8s var(--ease-in-out-quart);
   transition-delay: calc(var(--d, 0) * 1ms);
 }
 .js [data-reveal="mask"][data-in] > * {
@@ -249,8 +249,8 @@
 }
 .js [data-words] .rw > span {
   transform: translate3d(0, 108%, 0);
-  transition: transform 1.05s var(--ease-out-expo);
-  transition-delay: calc(var(--base, 0ms) + var(--i) * 42ms);
+  transition: transform 0.72s var(--ease-out-expo);
+  transition-delay: calc(var(--base, 0ms) + var(--i) * 26ms);
 }
 .js [data-words][data-in] .rw > span {
   transform: none;
@@ -263,8 +263,8 @@
 }
 .js .orbit-draw path {
   stroke-dashoffset: 1;
-  transition: stroke-dashoffset 1.6s var(--ease-in-out-quart);
-  transition-delay: var(--od, 600ms);
+  transition: stroke-dashoffset 1s var(--ease-in-out-quart);
+  transition-delay: var(--od, 400ms);
 }
 .js [data-in] .orbit-draw path,
 .js .orbit-draw[data-in] path {
@@ -273,7 +273,7 @@
 
 /* Hero : entrée orchestrée au chargement (sans attendre le défilement) */
 @keyframes rise {
-  from { opacity: 0; transform: translate3d(0, 1.5rem, 0); }
+  from { opacity: 0; transform: translate3d(0, 1rem, 0); }
   to { opacity: 1; transform: none; }
 }
 @keyframes fade {
@@ -284,20 +284,12 @@
   0% { transform: scale(0.6); opacity: 0.9; }
   100% { transform: scale(2.6); opacity: 0; }
 }
-@keyframes drift {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(0, -10px, 0); }
-}
 @keyframes playhead {
-  from { left: 0%; }
-  to { left: 100%; }
-}
-@keyframes marquee {
   from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(-50%, 0, 0); }
+  to { transform: translate3d(100%, 0, 0); }
 }
 .js .enter {
-  animation: rise 1.1s var(--ease-out-expo) both;
+  animation: rise 0.7s var(--ease-out-expo) both;
   animation-delay: calc(var(--d, 0) * 1ms);
 }
 /* Pour les grands visuels en haut de page (candidats LCP) : jamais totalement invisibles. */
@@ -306,10 +298,10 @@
   to { opacity: 1; transform: none; }
 }
 .js .enter-soft {
-  animation: rise-soft 1.1s var(--ease-out-expo) both;
+  animation: rise-soft 0.7s var(--ease-out-expo) both;
 }
 .js .enter-fade {
-  animation: fade 1.4s var(--ease-out-expo) both;
+  animation: fade 0.8s var(--ease-out-expo) both;
   animation-delay: calc(var(--d, 0) * 1ms);
 }
 .pulse-dot {
@@ -323,26 +315,19 @@
   background: currentColor;
   animation: pulse-ring 2.4s var(--ease-out-expo) infinite;
 }
-.float-slow {
-  animation: drift 7s ease-in-out infinite;
-}
 
 /* Transitions de page (View Transitions natives, sans bibliothèque) — voir app/(site)/template.tsx */
 ::view-transition-old(.page-exit) {
-  animation: 200ms var(--ease-out-expo) both vt-out;
+  animation: 160ms var(--ease-out-expo) both vt-out;
 }
 ::view-transition-new(.page-enter) {
-  animation: 560ms var(--ease-out-expo) both vt-in;
+  animation: 380ms var(--ease-out-expo) both vt-in;
 }
 @keyframes vt-out {
   to { opacity: 0; }
 }
 @keyframes vt-in {
-  from { opacity: 0; transform: translate3d(0, 12px, 0); }
-}
-::view-transition-group(.project-visual) {
-  animation-duration: 620ms;
-  animation-timing-function: var(--ease-out-expo);
+  from { opacity: 0; transform: translate3d(0, 8px, 0); }
 }
 
 /* Accordéon FAQ natif (<details>), hauteur animée là où le navigateur le permet */
@@ -381,8 +366,7 @@ details.faq summary::-webkit-details-marker {
   .js .orbit-draw path {
     stroke-dashoffset: 0 !important;
   }
-  .pulse-dot::before,
-  .float-slow {
+  .pulse-dot::before {
     animation: none !important;
   }
   ::view-transition-group(*),
@@ -397,47 +381,49 @@ details.faq summary::-webkit-details-marker {
   from { opacity: 0; transform: translate3d(0, -6px, 0); }
 }
 .enter-panel {
-  animation: panel-in 380ms var(--ease-out-expo);
+  animation: panel-in 240ms var(--ease-out-expo);
 }
 
 /* ─── Menu mobile : rideau + cascade ────────────────────────────────────── */
 .mnav {
   clip-path: inset(0 0 100% 0);
   transition:
-    clip-path 700ms var(--ease-in-out-quart),
-    visibility 0s linear 700ms;
+    clip-path 380ms var(--ease-in-out-quart),
+    visibility 0s linear 380ms;
 }
 .mnav[data-open] {
   clip-path: inset(0 0 0 0);
   transition:
-    clip-path 700ms var(--ease-in-out-quart),
+    clip-path 420ms var(--ease-in-out-quart),
     visibility 0s;
 }
 .mnav .mnav-item {
   opacity: 0;
-  transform: translate3d(0, 1.25rem, 0);
+  transform: translate3d(0, 0.75rem, 0);
   transition:
-    opacity 300ms ease,
-    transform 300ms ease;
+    opacity 180ms ease,
+    transform 180ms ease;
 }
 .mnav[data-open] .mnav-item {
   opacity: 1;
   transform: none;
   transition:
-    opacity 800ms var(--ease-out-expo),
-    transform 800ms var(--ease-out-expo);
-  transition-delay: calc(260ms + var(--mi, 0) * 55ms);
+    opacity 420ms var(--ease-out-expo),
+    transform 420ms var(--ease-out-expo);
+  transition-delay: calc(140ms + var(--mi, 0) * 35ms);
 }
 
 /* ─── Capture pleine page qui défile au survol ─────────────────────────── */
+/* Déplacement en transform (composité par le GPU) : aucun recalcul d'image pendant le défilement. */
 .scrollshot img {
-  object-position: 50% 0% !important;
-  transition: object-position 6s cubic-bezier(0.45, 0, 0.2, 1) !important;
+  transform: translate3d(0, 0, 0);
+  transition: transform 5s cubic-bezier(0.45, 0, 0.2, 1);
 }
+.scrollshot:hover img,
 .group:hover .scrollshot img,
 .group:focus-visible .scrollshot img {
-  object-position: 50% 100% !important;
-  transition-duration: 9s !important;
+  transform: translate3d(0, var(--shift, 0%), 0);
+  transition-duration: 7s;
 }
 @media (prefers-reduced-motion: reduce) {
   .orbit-dot {
@@ -446,10 +432,6 @@ details.faq summary::-webkit-details-marker {
 }
 
 /* ─── Titre du hero : animé dès le premier affichage (pas d'attente du JavaScript) ── */
-@keyframes word-up {
-  from { transform: translate3d(0, 108%, 0); }
-  to { transform: none; }
-}
 @keyframes draw {
   from { stroke-dashoffset: 1; }
   to { stroke-dashoffset: 0; }
@@ -460,12 +442,12 @@ details.faq summary::-webkit-details-marker {
   to { transform: none; opacity: 1; }
 }
 .js [data-words-auto] .rw > span {
-  animation: word-in 1s var(--ease-out-expo) both;
-  animation-delay: calc(var(--base, 0ms) + var(--i) * 34ms);
+  animation: word-in 0.75s var(--ease-out-expo) both;
+  animation-delay: calc(var(--base, 0ms) + var(--i) * 24ms);
 }
 .js [data-words-auto] .orbit-draw path {
-  animation: draw 1.5s var(--ease-in-out-quart) both;
-  animation-delay: 950ms;
+  animation: draw 0.9s var(--ease-in-out-quart) both;
+  animation-delay: 620ms;
 }
 @media (prefers-reduced-motion: reduce) {
   .js [data-words-auto] .rw > span,
@@ -478,13 +460,12 @@ details.faq summary::-webkit-details-marker {
 }
 
 .playhead {
-  left: 0;
   animation: playhead 9s linear infinite;
 }
 @media (prefers-reduced-motion: reduce) {
   .playhead {
     animation: none !important;
-    left: 38%;
+    transform: translate3d(38%, 0, 0);
   }
 }
 
@@ -492,11 +473,15 @@ details.faq summary::-webkit-details-marker {
   0% { transform: scale(0.6); opacity: 0.9; }
   100% { transform: scale(2.8); opacity: 0; }
 }
-.map-pulse {
-  animation: map-pulse 2.8s var(--ease-out-expo) infinite;
+.js .map-pulse {
+  opacity: 0;
+}
+.js [data-in] .map-pulse {
+  animation: map-pulse 2.6s var(--ease-out-expo) 700ms 4 both;
 }
 @media (prefers-reduced-motion: reduce) {
-  .map-pulse { animation: none !important; opacity: 0.5; }
+  .js .map-pulse,
+  .js [data-in] .map-pulse { animation: none !important; opacity: 0.5; }
 }
 @media (prefers-reduced-motion: reduce) {
   .js [data-reveal="mask"] > * {
@@ -509,4 +494,37 @@ details.faq summary::-webkit-details-marker {
 .demo-static button {
   pointer-events: none;
   cursor: default;
+}
+
+/* ═══ SECTIONS CLAIRES ═══════════════════════════════════════════════════
+   Le blanc de la charte est réservé à la maquette gratuite : la « feuille blanche »
+   sur laquelle se dessine le futur site. Texte noir, accents en bleu profond (contraste AA).
+   ═══════════════════════════════════════════════════════════════════════ */
+.tone-light {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  color-scheme: light;
+}
+.tone-light :focus-visible {
+  outline-color: var(--color-deep);
+}
+.tone-light ::selection {
+  background: var(--color-deep);
+  color: var(--color-paper);
+}
+
+/* Barre d'actions mobile : glisse depuis le bas (transform uniquement). */
+.action-bar {
+  transform: translate3d(0, calc(100% + 1rem), 0);
+  visibility: hidden;
+  transition:
+    transform 260ms var(--ease-out-expo),
+    visibility 0s linear 260ms;
+}
+.action-bar[data-show] {
+  transform: none;
+  visibility: visible;
+  transition:
+    transform 320ms var(--ease-out-expo),
+    visibility 0s;
 }

@@ -15,6 +15,7 @@ Aucun de ces outils n'est configuré à ce jour : ces listes décrivent ce qu'il
 - [ ] Définir le processus de traitement des demandes de maquette gratuite.
 - [ ] Valider l'engagement du formulaire (« ni cédées ni utilisées à d'autres fins »).
 - [ ] Fournir le logo en SVG si disponible et remplacer les fichiers de `public/brand/`.
+- [ ] (Facultatif, recommandé) Fournir nom, rôle, photo et courte présentation de la personne derrière l'agence : renseigner `founder` dans `src/config/site.ts` pour afficher le bloc « Qui est derrière WEBPRO AGENCY ».
 
 ### Technique
 - [ ] Acheter / choisir le nom de domaine ; définir `NEXT_PUBLIC_SITE_URL`.

@@ -38,7 +38,7 @@ export function FieldShell({
             </span>
           )}
         </span>
-        {optional && <span className="t-label text-[0.65rem] text-slate">Facultatif</span>}
+        {optional && <span className="t-label text-[0.75rem] text-slate">Facultatif</span>}
         {hint}
       </label>
       {children}
@@ -57,7 +57,15 @@ export const BotTraps = forwardRef<HTMLInputElement>(function BotTraps(_props, r
     <>
       <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
         <label htmlFor="hp-confirm">Laisser ce champ vide</label>
-        <input id="hp-confirm" name={HONEYPOT_FIELD} type="text" tabIndex={-1} autoComplete="off" data-lpignore="true" data-1p-ignore="" />
+        <input
+          id="hp-confirm"
+          name={HONEYPOT_FIELD}
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          data-lpignore="true"
+          data-1p-ignore=""
+        />
       </div>
       <input ref={ref} type="hidden" name="startedAt" defaultValue="" />
     </>
@@ -127,17 +135,33 @@ export function SubmitRow({ pending, label }: { pending: boolean; label: string 
 type AlertStatus = "unconfigured" | "failed" | "limited" | "blocked" | "too-fast";
 
 const ALERTS: Record<AlertStatus, { title: string; fallback: boolean }> = {
-  unconfigured: { title: "L'envoi en ligne n'est pas encore activé sur ce site : votre demande n'a pas été transmise.", fallback: true },
-  failed: { title: "Votre demande n'a pas pu être envoyée pour le moment.", fallback: true },
+  unconfigured: {
+    title: "L'envoi en ligne n'est pas encore activé sur ce site : votre demande n'a pas été transmise.",
+    fallback: true,
+  },
+  failed: {
+    title: "Votre demande n'a pas pu être envoyée pour le moment.",
+    fallback: true,
+  },
   blocked: { title: "Votre demande n'a pas pu être envoyée.", fallback: true },
-  limited: { title: "Plusieurs demandes ont été envoyées depuis votre connexion en peu de temps. Réessayez dans quelques minutes.", fallback: true },
-  "too-fast": { title: "Le formulaire a été envoyé un peu trop vite. Vérifiez vos informations, puis cliquez de nouveau sur le bouton d'envoi.", fallback: false },
+  limited: {
+    title: "Plusieurs demandes ont été envoyées depuis votre connexion en peu de temps. Réessayez dans quelques minutes.",
+    fallback: true,
+  },
+  "too-fast": {
+    title:
+      "Le formulaire a été envoyé un peu trop vite. Vérifiez vos informations, puis cliquez de nouveau sur le bouton d'envoi.",
+    fallback: false,
+  },
 };
 
 export const isAlertStatus = (s: string): s is AlertStatus => s in ALERTS;
 
 /** Message affiché quand la demande n'a PAS été transmise : jamais de faux succès, solution de repli proposée. */
-export const DeliveryAlert = forwardRef<HTMLDivElement, { status: AlertStatus; mailto: string }>(function DeliveryAlert({ status, mailto }, ref) {
+export const DeliveryAlert = forwardRef<HTMLDivElement, { status: AlertStatus; mailto: string }>(function DeliveryAlert(
+  { status, mailto },
+  ref,
+) {
   const a = ALERTS[status];
   return (
     <div ref={ref} tabIndex={-1} role="alert" className="mb-10 border-l-2 border-[#ff8a8a] bg-ink-3 p-6 outline-none">
@@ -145,8 +169,8 @@ export const DeliveryAlert = forwardRef<HTMLDivElement, { status: AlertStatus; m
       {a.fallback && (
         <>
           <p className="mt-2 text-mist">
-            Vos informations sont conservées dans le formulaire. Vous pouvez aussi nous écrire depuis votre messagerie, ou
-            nous appeler au{" "}
+            Vos informations sont conservées dans le formulaire. Vous pouvez aussi nous écrire depuis votre messagerie, ou nous
+            appeler au{" "}
             <a href={`tel:${contact.phoneE164}`} className="link-inline whitespace-nowrap">
               {contact.phoneDisplay}
             </a>
@@ -164,7 +188,10 @@ export const DeliveryAlert = forwardRef<HTMLDivElement, { status: AlertStatus; m
   );
 });
 
-export const SuccessPanel = forwardRef<HTMLDivElement, { title: string; children: ReactNode }>(function SuccessPanel({ title, children }, ref) {
+export const SuccessPanel = forwardRef<HTMLDivElement, { title: string; children: ReactNode }>(function SuccessPanel(
+  { title, children },
+  ref,
+) {
   return (
     <div ref={ref} tabIndex={-1} role="status" className="rounded-[6px] border border-line bg-ink-2 p-8 outline-none md:p-12">
       <span className="grid size-12 place-items-center rounded-full bg-electric text-ink">

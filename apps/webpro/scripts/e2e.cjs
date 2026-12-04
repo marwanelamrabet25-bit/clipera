@@ -64,6 +64,22 @@ const check = (name, ok, detail = "") => results.push({ name, ok: Boolean(ok), d
     await page.close();
   }
 
+  // 2 bis. Barre d'action mobile : cachée sur le premier écran, visible ensuite, retirée devant le pied de page
+  {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
+    const bar = page.getByRole("navigation", { name: "Actions rapides" });
+    check("Barre mobile : masquée sur le premier écran", !(await bar.isVisible()));
+    await page.evaluate(() => window.scrollTo(0, 2400));
+    await page.waitForTimeout(600);
+    check("Barre mobile : visible après le premier écran", await bar.isVisible());
+    check("Barre mobile : lien d'appel", (await bar.getByRole("link", { name: "Appeler" }).getAttribute("href")).startsWith("tel:"));
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await page.waitForTimeout(600);
+    check("Barre mobile : retirée devant le pied de page", !(await bar.isVisible()));
+    await page.close();
+  }
+
   // 3. Menu mobile
   {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
@@ -154,7 +170,7 @@ const check = (name, ok, detail = "") => results.push({ name, ok: Boolean(ok), d
     await page.goto(`${BASE}/`, { waitUntil: "load" });
     const op = await page.evaluate(() => getComputedStyle(document.querySelector("[data-reveal]")).opacity);
     check("Sans JavaScript : contenus visibles", op === "1", op);
-    check("Sans JavaScript : FAQ lisible", (await page.locator("details.faq").count()) >= 8);
+    check("Sans JavaScript : FAQ lisible", (await page.locator("details.faq").count()) >= 6);
     await ctx.close();
   }
 

@@ -1,5 +1,6 @@
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { MobileActionBar } from "@/components/layout/mobile-action-bar";
 import { RevealObserver } from "@/components/ui/reveal-observer";
 import { JsonLd } from "@/components/seo/json-ld";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
@@ -18,6 +19,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         {children}
       </main>
       <Footer />
+      <MobileActionBar />
       <RevealObserver />
       <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
     </>

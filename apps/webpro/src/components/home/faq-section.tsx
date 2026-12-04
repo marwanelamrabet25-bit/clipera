@@ -17,7 +17,7 @@ export function FaqSection({
   titleMuted?: string;
 }) {
   return (
-    <section aria-labelledby="faq-title" className="relative border-t border-line py-28 md:py-40">
+    <section aria-labelledby="faq-title" className="relative border-t border-line py-20 md:py-32">
       <div className="shell grid-12 gap-y-12">
         <div className="col-span-4 md:col-span-12 lg:col-span-4">
           <div className="lg:sticky lg:top-[calc(var(--header-h)+3rem)]">

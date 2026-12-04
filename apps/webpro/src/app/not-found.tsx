@@ -30,21 +30,21 @@ export default function NotFound() {
               Nous contacter
             </ButtonLink>
           </div>
-          <ul className="mt-16 flex flex-wrap gap-x-8 gap-y-3 border-t border-line pt-8">
+          <ul className="mt-16 flex flex-wrap gap-x-8 gap-y-1 border-t border-line pt-8">
             {services.map((s) => (
               <li key={s.slug}>
-                <Link href={s.href} className="link-underline text-mist hover:text-paper">
+                <Link href={s.href} className="link-underline inline-block py-1 text-mist hover:text-paper">
                   {s.title}
                 </Link>
               </li>
             ))}
             <li>
-              <Link href="/maquette-gratuite" className="link-underline text-mist hover:text-paper">
+              <Link href="/maquette-gratuite" className="link-underline inline-block py-1 text-mist hover:text-paper">
                 Maquette gratuite
               </Link>
             </li>
             <li>
-              <Link href="/tarifs" className="link-underline text-mist hover:text-paper">
+              <Link href="/tarifs" className="link-underline inline-block py-1 text-mist hover:text-paper">
                 Tarifs
               </Link>
             </li>

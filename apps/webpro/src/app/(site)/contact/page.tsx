@@ -14,9 +14,18 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const next = [
-  { t: "Nous lisons votre message", d: "Pour comprendre votre activité et votre besoin." },
-  { t: "Nous échangeons", d: "Par téléphone ou par email, pour préciser le projet." },
-  { t: "Vous recevez une proposition", d: "Un devis détaillé, adapté à ce dont vous avez réellement besoin." },
+  {
+    t: "Nous lisons votre message",
+    d: "Pour comprendre votre activité et votre besoin.",
+  },
+  {
+    t: "Nous échangeons",
+    d: "Par téléphone ou par email, pour préciser le projet.",
+  },
+  {
+    t: "Vous recevez une proposition",
+    d: "Un devis détaillé, adapté à ce dont vous avez réellement besoin.",
+  },
 ];
 
 export default function Page() {
@@ -24,7 +33,8 @@ export default function Page() {
     <>
       <PageHero
         crumbs={[{ name: "Contact", path: "/contact" }]}
-        eyebrow="Contact & devis"
+        eyebrow="Contact & devis · agence web dans le Doubs"
+        eyebrowInTitle
         title={["Parlons de", { text: "votre projet.", className: "text-electric" }]}
         lead={
           <p>
@@ -35,27 +45,37 @@ export default function Page() {
         className="!pb-12 md:!pb-16"
       />
 
-      <section aria-label="Formulaire et coordonnées" className="shell grid-12 gap-y-16 pb-28 md:pb-40">
+      <section aria-label="Formulaire et coordonnées" className="shell grid-12 gap-y-16 pb-20 md:pb-32">
         <div className="col-span-4 md:col-span-12 lg:col-span-7">
-          <div className="enter" style={{ "--d": 500 } as CSSProperties}>
+          <div className="enter" style={{ "--d": 200 } as CSSProperties}>
             <ContactForm />
           </div>
         </div>
 
         <aside className="col-span-4 md:col-span-12 lg:col-span-4 lg:col-start-9" aria-label="Coordonnées">
           <div className="space-y-px overflow-hidden rounded-[6px] border border-line bg-line lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
-            <a href={`tel:${contact.phoneE164}`} className="group flex items-start gap-4 bg-ink-2 p-6 transition-colors hover:bg-ink-3">
+            <a
+              href={`tel:${contact.phoneE164}`}
+              className="group flex items-start gap-4 bg-ink-2 p-6 transition-colors hover:bg-ink-3"
+            >
               <Phone className="mt-1 size-5 shrink-0 text-electric" aria-hidden />
               <span>
                 <span className="t-label block text-slate">Téléphone</span>
-                <span className="mt-2 block text-[1.4rem] font-bold tracking-[-0.02em] text-paper group-hover:text-glow">{contact.phoneDisplay}</span>
+                <span className="mt-2 block text-[1.4rem] font-bold tracking-[-0.02em] text-paper group-hover:text-glow">
+                  {contact.phoneDisplay}
+                </span>
               </span>
             </a>
-            <a href={`mailto:${contact.email}`} className="group flex items-start gap-4 bg-ink-2 p-6 transition-colors hover:bg-ink-3">
+            <a
+              href={`mailto:${contact.email}`}
+              className="group flex items-start gap-4 bg-ink-2 p-6 transition-colors hover:bg-ink-3"
+            >
               <Mail className="mt-1 size-5 shrink-0 text-electric" aria-hidden />
               <span className="min-w-0">
                 <span className="t-label block text-slate">Email</span>
-                <span className="mt-2 block text-[1.05rem] font-semibold break-all text-paper group-hover:text-glow">{contact.email}</span>
+                <span className="mt-2 block text-[1.05rem] font-semibold break-all text-paper group-hover:text-glow">
+                  {contact.email}
+                </span>
               </span>
             </a>
             <div className="flex items-start gap-4 bg-ink-2 p-6">

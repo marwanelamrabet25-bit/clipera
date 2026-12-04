@@ -33,8 +33,11 @@ export function OrbitUnderline({ className, delay = 700 }: { className?: string;
   );
 }
 
-/** Grande orbite elliptique, avec un point lumineux qui la parcourt lentement. */
-export function OrbitRing({ className, id = "ring" }: { className?: string; id?: string }) {
+/**
+ * Grande orbite elliptique. Avec `dot`, un point lumineux la parcourt une seule fois après l'affichage,
+ * puis s'immobilise : aucune animation permanente (économie de batterie et de processeur).
+ */
+export function OrbitRing({ className, id = "ring", dot = true }: { className?: string; id?: string; dot?: boolean }) {
   const d = "M40 300 A 360 150 -14 1 1 760 120 A 360 150 -14 1 1 40 300";
   return (
     <svg aria-hidden viewBox="0 0 800 420" className={cn("pointer-events-none", className)} fill="none">
@@ -52,9 +55,20 @@ export function OrbitRing({ className, id = "ring" }: { className?: string; id?:
         </radialGradient>
       </defs>
       <path d={d} stroke={`url(#${id}-g)`} strokeWidth="1.25" vectorEffect="non-scaling-stroke" />
-      <circle r="9" fill={`url(#${id}-dot)`} className="orbit-dot">
-        <animateMotion dur="14s" repeatCount="indefinite" path={d} />
-      </circle>
+      {dot && (
+        <circle r="9" fill={`url(#${id}-dot)`} className="orbit-dot">
+          <animateMotion
+            dur="4.5s"
+            repeatCount="1"
+            fill="freeze"
+            keyPoints="0;0.62"
+            keyTimes="0;1"
+            calcMode="spline"
+            keySplines="0.16 1 0.3 1"
+            path={d}
+          />
+        </circle>
+      )}
     </svg>
   );
 }

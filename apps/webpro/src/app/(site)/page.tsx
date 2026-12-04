@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/hero";
-import { Intro } from "@/components/home/intro";
 import { Expertises } from "@/components/home/expertises";
-import { Method } from "@/components/home/method";
+import { MethodCompact } from "@/components/home/method-compact";
 import { Local } from "@/components/home/local";
 import { FaqSection } from "@/components/home/faq-section";
 import { MockupOffer } from "@/components/offers/mockup-offer";
@@ -21,18 +20,21 @@ export const metadata: Metadata = pageMetadata({
   defaultImage: true,
 });
 
+/**
+ * Accueil : qui (héros + offres chiffrées) → quoi (2 expertises) → essayer sans risque (maquette, fond blanc)
+ * → combien (tarifs) → où et avec qui (ancrage local) → comment (méthode) → questions → contact.
+ */
 export default function Home() {
   return (
     <>
       <Hero />
-      <Intro />
-      <Expertises />
-      <MockupOffer index="03" />
-      <PricingSection index="04" />
-      <Method index="05" />
-      <Local index="06" />
-      <FaqSection items={homeFaq} index="07" />
-      <ClosingCta />
+      <Expertises index="01" />
+      <MockupOffer index="02" />
+      <PricingSection index="03" />
+      <Local index="04" />
+      <MethodCompact index="05" />
+      <FaqSection items={homeFaq} index="06" />
+      <ClosingCta orbit />
       <JsonLd data={offerCatalogJsonLd()} />
     </>
   );

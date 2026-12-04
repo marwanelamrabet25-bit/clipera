@@ -57,7 +57,7 @@ export function Header() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-40 transition-[background-color,border-color,backdrop-filter] duration-500",
+        "fixed inset-x-0 top-0 z-40 transition-[background-color,border-color,backdrop-filter] duration-300",
         scrolled
           ? "border-b border-line bg-ink/80 backdrop-blur-xl backdrop-saturate-150"
           : "border-b border-transparent bg-transparent",
@@ -65,7 +65,7 @@ export function Header() {
     >
       <div
         className={cn(
-          "shell flex items-center justify-between gap-6 transition-[height] duration-500 ease-[var(--ease-out-expo)]",
+          "shell flex items-center justify-between gap-6 transition-[height] duration-300 ease-[var(--ease-out-expo)]",
           scrolled ? "h-16" : "h-[var(--header-h)]",
         )}
       >
@@ -101,11 +101,7 @@ export function Header() {
                       className={cn("size-3.5 transition-transform duration-300", servicesOpen && "rotate-180")}
                     />
                   </button>
-                  <div
-                    id={panelId}
-                    hidden={!servicesOpen}
-                    className="absolute top-full left-1/2 w-[34rem] -translate-x-1/2 pt-3"
-                  >
+                  <div id={panelId} hidden={!servicesOpen} className="absolute top-full left-1/2 w-[34rem] -translate-x-1/2 pt-3">
                     <div className="enter-panel overflow-hidden rounded-[4px] border border-line bg-ink-2/95 shadow-2xl shadow-black/60 backdrop-blur-xl">
                       <ul>
                         {item.children.map((s) => (

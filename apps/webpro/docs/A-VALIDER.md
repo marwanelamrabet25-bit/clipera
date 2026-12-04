@@ -18,6 +18,7 @@ Rien de ce qui suit n'a été inventé sur le site : chaque information inconnue
 | URL Instagram, Facebook, TikTok | `src/config/site.ts` → `socials` | Aucun lien de réseau affiché |
 | Logo vectoriel (SVG) et fichiers sources | `public/brand/` | Logo extrait de la planche (PNG, fond transparent) : net en usage courant, moins parfait en très grand format |
 | Photos réelles (agence, coulisses, projets) | à ajouter | Le site s'appuie sur les visuels des démonstrations |
+| Nom, photo et présentation de la personne derrière l'agence | `src/config/site.ts` → `founder` (+ photo dans `public/`) | Bloc « Qui est derrière WEBPRO AGENCY » masqué (accueil et À propos) tant que nom, photo et présentation ne sont pas tous fournis |
 | Réalisations clients | — | Pas de page réalisations ; trois exemples de maquettes fictives sur la page maquette gratuite (masquables via `showMockupExamples`) |
 
 ## Offres et tarifs à valider (`src/config/offers.ts`)
@@ -51,6 +52,13 @@ Rien de ce qui suit n'a été inventé sur le site : chaque information inconnue
 - Suppression du webhook optionnel de copie des demandes (service non nécessaire) : les demandes ne transitent que par Resend.
 - Pas d'outil de mesure d'audience (donc pas de bandeau cookies). Si un outil est souhaité, préférer une solution sans cookie (ex. Vercel Web Analytics, Plausible) et mettre à jour la politique de confidentialité.
 - Hébergement recommandé : Vercel ; envoi d'emails : Resend. Alternatives possibles.
+
+## Choix de la refonte de décembre 2026 (modifiables)
+- Accueil réordonné et raccourci (−13 % de hauteur sur mobile) : hero avec les trois offres et la maquette gratuite visibles dès le premier écran → expertises → maquette gratuite (section claire) → tarifs → ancrage local → méthode courte → FAQ (6 questions) → appel final. Aucun texte supprimé du site : la méthode détaillée et les autres questions restent sur la page Création de sites.
+- Le surtitre fait partie du titre H1 sur l'accueil (« Agence web · Doubs (25) »), les tarifs et le contact, pour mieux décrire la page sans changer les textes.
+- Page Maquette gratuite : le formulaire suit directement l'en-tête (avant : 2 750 px de défilement sur mobile).
+- Barre d'action fixe sur mobile (« Appeler » / « Maquette gratuite ») ; masquée sur Contact et Maquette gratuite.
+- Dépendances non mises à jour : versions actuelles sans vulnérabilité connue (`pnpm audit` : 0) ; une montée de version n'apportait rien de mesurable et ajoutait un risque.
 
 ## Limites rencontrées pendant la réalisation
 - Les sites de référence M-Access et Okato n'étaient pas accessibles depuis l'environnement de travail (noms de domaine introuvables) : ils n'ont pas pu être analysés directement.

@@ -18,11 +18,28 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
   const { slug } = await params;
   const a = articleBySlug(slug);
   if (!a) return {};
-  const meta = pageMetadata({ title: a.metaTitle, description: a.description, path: `/blog/${a.slug}` });
-  return { ...meta, openGraph: { ...meta.openGraph, type: "article", publishedTime: a.published, modifiedTime: a.updated ?? a.published } };
+  const meta = pageMetadata({
+    title: a.metaTitle,
+    description: a.description,
+    path: `/blog/${a.slug}`,
+  });
+  return {
+    ...meta,
+    openGraph: {
+      ...meta.openGraph,
+      type: "article",
+      publishedTime: a.published,
+      modifiedTime: a.updated ?? a.published,
+    },
+  };
 }
 
-const fmt = (d: string) => new Date(d).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+const fmt = (d: string) =>
+  new Date(d).toLocaleDateString("fr-FR", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
 
 export default async function Page({ params }: PageProps<"/blog/[slug]">) {
   const { slug } = await params;
@@ -43,14 +60,14 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
         titleClassName="!text-[clamp(2.2rem,1.2rem+3.6vw,4.5rem)] max-w-[22ch]"
         lead={<p>{a.excerpt}</p>}
       />
-      <article className="shell grid-12 gap-y-12 pb-28 md:pb-36">
+      <article className="shell grid-12 gap-y-12 pb-20 md:pb-28">
         <aside className="col-span-4 md:col-span-12 lg:col-span-3">
           <nav aria-label="Sommaire" className="lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
             <p className="t-label text-slate">Sommaire</p>
-            <ol className="mt-4 space-y-2.5 border-l border-line pl-4 text-[0.92rem]">
+            <ol className="mt-3 space-y-0.5 border-l border-line pl-4 text-[0.92rem]">
               {toc.map((h) => (
                 <li key={h.id}>
-                  <a href={`#${h.id}`} className="text-mist transition-colors hover:text-paper">
+                  <a href={`#${h.id}`} className="inline-block py-1 text-mist transition-colors hover:text-paper">
                     {h.text}
                   </a>
                 </li>
@@ -66,7 +83,11 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
                   return <p key={i}>{b.text}</p>;
                 case "h2":
                   return (
-                    <h2 key={i} id={b.id} className="!mt-16 text-[clamp(1.5rem,1.25rem+0.9vw,2.1rem)] leading-tight font-bold tracking-[-0.03em] text-paper">
+                    <h2
+                      key={i}
+                      id={b.id}
+                      className="!mt-16 text-[clamp(1.5rem,1.25rem+0.9vw,2.1rem)] leading-tight font-bold tracking-[-0.03em] text-paper"
+                    >
                       {b.text}
                     </h2>
                   );
@@ -145,7 +166,10 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
               {a.related.map((r) => (
                 <li key={r.href}>
                   <Link href={r.href} className="group inline-flex items-center gap-2 font-semibold text-paper hover:text-glow">
-                    {r.label} <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
+                    {r.label}{" "}
+                    <span aria-hidden className="transition-transform group-hover:translate-x-1">
+                      →
+                    </span>
                   </Link>
                 </li>
               ))}

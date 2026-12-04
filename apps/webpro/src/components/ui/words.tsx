@@ -1,7 +1,13 @@
 import { createElement, Fragment, type CSSProperties, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-type Part = string | { text: string; className?: string; /** Décor ancré sous ce groupe de mots (groupe insécable). */ decoration?: ReactNode };
+type Part =
+  | string
+  | {
+      text: string;
+      className?: string;
+      /** Décor ancré sous ce groupe de mots (groupe insécable). */ decoration?: ReactNode;
+    };
 
 type WordsProps = {
   as?: "h1" | "h2" | "h3" | "p" | "span" | "div";
@@ -12,13 +18,15 @@ type WordsProps = {
   id?: string;
   /** Animation au chargement (hero) plutôt qu'à l'entrée dans l'écran. */
   auto?: boolean;
+  /** Contenu placé en tête du titre, avant les mots animés (ex. surtitre intégré au H1). */
+  before?: ReactNode;
 };
 
 /**
  * Titre révélé mot à mot derrière un masque.
  * Le texte reste un texte normal pour les lecteurs d'écran et les moteurs de recherche.
  */
-export function Words({ as = "h2", parts, className, delay = 0, id, auto }: WordsProps) {
+export function Words({ as = "h2", parts, className, delay = 0, id, auto, before }: WordsProps) {
   let i = 0;
   const children = parts.map((part, pi) => {
     const text = typeof part === "string" ? part : part.text;
@@ -52,5 +60,15 @@ export function Words({ as = "h2", parts, className, delay = 0, id, auto }: Word
     return <Fragment key={pi}>{spans}</Fragment>;
   });
   const flag = auto ? { "data-words-auto": "" } : { "data-words": "" };
-  return createElement(as, { className, id, ...flag, style: { "--base": `${delay}ms` } as CSSProperties }, children);
+  return createElement(
+    as,
+    {
+      className,
+      id,
+      ...flag,
+      style: { "--base": `${delay}ms` } as CSSProperties,
+    },
+    before,
+    children,
+  );
 }

@@ -1,14 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Check } from "lucide-react";
-import {
-  care,
-  formatPrice,
-  packMonthlySaving,
-  vatNote,
-  visibleOffers,
-  type Offer,
-} from "@/config/offers";
+import { care, formatPrice, packMonthlySaving, vatNote, visibleOffers, type Offer } from "@/config/offers";
 import { cn } from "@/lib/cn";
 
 const contactHref = (o: Offer) => `/contact?offre=${encodeURIComponent(o.id)}`;
@@ -20,7 +13,9 @@ function Billing({ offer }: { offer: Offer }) {
     return (
       <div className="mt-8">
         <p className="flex items-baseline gap-2">
-          <span className="text-[3rem] leading-none font-bold tracking-[-0.045em] text-paper tabular-nums">{formatPrice(l.amount)}</span>
+          <span className="text-[3rem] leading-none font-bold tracking-[-0.045em] text-paper tabular-nums">
+            {formatPrice(l.amount)}
+          </span>
           {l.period === "month" && <span className="text-lg font-semibold text-mist">/&nbsp;mois</span>}
         </p>
         <p className="t-label mt-3 text-electric">
@@ -35,7 +30,9 @@ function Billing({ offer }: { offer: Offer }) {
         <div key={l.label} className="flex items-baseline justify-between gap-4 py-4">
           <dt>
             <span className="block font-semibold text-paper">{l.label}</span>
-            <span className="t-label mt-1 block text-electric">{l.period === "once" ? "Paiement unique" : "Paiement mensuel"}</span>
+            <span className="t-label mt-1 block text-electric">
+              {l.period === "once" ? "Paiement unique" : "Paiement mensuel"}
+            </span>
           </dt>
           <dd className="text-right">
             <span className="text-[1.6rem] leading-none font-bold tracking-[-0.04em] whitespace-nowrap text-paper tabular-nums sm:text-[1.9rem]">
@@ -70,7 +67,7 @@ export function OfferCard({
       style={{ "--d": i * 110 } as CSSProperties}
       aria-labelledby={`offer-${offer.id}`}
       className={cn(
-        "relative flex h-full flex-col rounded-[6px] border p-7 md:p-8",
+        "relative flex h-full flex-col rounded-[6px] border p-6 sm:p-7 md:p-8",
         instant && "enter-soft",
         featured ? "border-electric bg-ink-3/70 shadow-[0_40px_100px_-50px_rgba(8,123,255,0.55)]" : "border-line-strong bg-ink-2",
       )}
@@ -98,7 +95,8 @@ export function OfferCard({
           {offer.billing.map((l, k) => (
             <span key={l.label}>
               {k > 0 && ", puis "}
-              <span className="whitespace-nowrap text-paper">{formatPrice(l.amount)}</span> {l.period === "once" ? "une seule fois" : "chaque mois"}
+              <span className="whitespace-nowrap text-paper">{formatPrice(l.amount)}</span>{" "}
+              {l.period === "once" ? "une seule fois" : "chaque mois"}
             </span>
           ))}
           .
@@ -130,7 +128,9 @@ export function OfferCard({
           href={contactHref(offer)}
           className={cn(
             "group/btn flex h-12 items-center justify-between rounded-[3px] px-5 font-semibold transition-colors",
-            featured ? "bg-electric text-ink hover:bg-glow" : "border border-line-strong text-paper hover:border-paper/60 hover:bg-paper/[0.04]",
+            featured
+              ? "bg-electric text-ink hover:bg-glow"
+              : "border border-line-strong text-paper hover:border-paper/60 hover:bg-paper/[0.04]",
           )}
         >
           Choisir cette offre
@@ -144,7 +144,15 @@ export function OfferCard({
 }
 
 /** Les offres visibles, côte à côte. */
-export function OfferGrid({ ids, headingLevel, instant }: { ids?: Offer["id"][]; headingLevel?: "h2" | "h3"; instant?: boolean }) {
+export function OfferGrid({
+  ids,
+  headingLevel,
+  instant,
+}: {
+  ids?: Offer["id"][];
+  headingLevel?: "h2" | "h3";
+  instant?: boolean;
+}) {
   const list = visibleOffers().filter((o) => !ids || ids.includes(o.id));
   return (
     <div className={cn("grid gap-5", list.length >= 3 ? "lg:grid-cols-3" : "md:grid-cols-2")}>
@@ -163,7 +171,10 @@ export function CareOption({ className }: { className?: string }) {
     <aside
       data-reveal
       aria-labelledby="care-title"
-      className={cn("grid gap-6 rounded-[6px] border border-dashed border-line-strong p-7 md:grid-cols-[1fr_auto] md:items-center md:p-8", className)}
+      className={cn(
+        "grid gap-6 rounded-[6px] border border-dashed border-line-strong p-7 md:grid-cols-[1fr_auto] md:items-center md:p-8",
+        className,
+      )}
     >
       <div>
         <p className="t-label text-slate">Option facultative</p>
@@ -194,7 +205,7 @@ export function CareOption({ className }: { className?: string }) {
             <span className="ml-1 text-mist">/&nbsp;mois</span>
           </p>
         )}
-        <Link href="/contact?offre=care" className="link-underline font-semibold text-paper hover:text-glow">
+        <Link href="/contact?offre=care" className="link-underline inline-block py-1.5 font-semibold text-paper hover:text-glow">
           {published ? "Ajouter cette option" : "Se renseigner"} →
         </Link>
       </div>
@@ -206,9 +217,9 @@ export function CareOption({ className }: { className?: string }) {
 export function PricingFootnote() {
   return (
     <p className="mt-8 text-sm text-slate">
-      {vatNote ? `${vatNote} · ` : ""}Les montants « par mois » sont facturés chaque mois ; les paiements uniques ne sont
-      facturés qu&apos;une fois. Les frais externes (nom de domaine, hébergement, licences éventuelles) sont distincts et
-      précisés avant la mise en ligne.
+      {vatNote ? `${vatNote} · ` : ""}Les montants « par mois » sont facturés chaque mois ; les paiements uniques ne sont facturés
+      qu&apos;une fois. Les frais externes (nom de domaine, hébergement, licences éventuelles) sont distincts et précisés avant la
+      mise en ligne.
     </p>
   );
 }

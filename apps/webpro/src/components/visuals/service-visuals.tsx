@@ -1,13 +1,18 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { BrowserFrame, PhoneFrame } from "./frames";
+import { fullShotSize } from "@/content/mockups";
 
 /** 01 — Sites : de la structure (maquette filaire) au site fini. La capture défile au survol. */
 export function WebVisual() {
   return (
     <div className="group relative pt-10 pl-6 sm:pt-14 sm:pl-14">
       {/* Maquette filaire en arrière-plan */}
-      <div data-reveal="fade" aria-hidden className="absolute top-0 left-0 w-[78%] rounded-[10px] border border-dashed border-line-strong p-4 sm:p-6">
+      <div
+        data-reveal="fade"
+        aria-hidden
+        className="absolute top-0 left-0 w-[78%] rounded-[10px] border border-dashed border-line-strong p-4 sm:p-6"
+      >
         <div className="flex items-center justify-between">
           <span className="h-2 w-16 rounded-full bg-paper/15" />
           <span className="flex gap-2">
@@ -30,13 +35,21 @@ export function WebVisual() {
         <BrowserFrame
           src="/projects/atelier-sylve/full.png"
           alt="Exemple de maquette de site vitrine pour une menuiserie fictive : la page complète défile au survol"
-          label="Exemple de maquette — menuiserie (fictive)"
+          label="Exemple fictif — menuiserie"
           sizes="(min-width: 1024px) 52vw, 92vw"
-          scrollOnHover
+          scrollOnHover={fullShotSize}
         />
       </div>
-      <div data-reveal style={{ "--d": 300 } as CSSProperties} className="absolute -right-2 -bottom-10 w-[26%] sm:right-6 sm:w-[22%]">
-        <PhoneFrame src="/projects/atelier-sylve/mobile.png" alt="Version mobile de l'exemple de maquette pour une menuiserie fictive" sizes="(min-width: 1024px) 12vw, 26vw" />
+      <div
+        data-reveal
+        style={{ "--d": 300 } as CSSProperties}
+        className="absolute -right-2 -bottom-10 w-[26%] sm:right-6 sm:w-[22%]"
+      >
+        <PhoneFrame
+          src="/projects/atelier-sylve/mobile.png"
+          alt="Version mobile de l'exemple de maquette pour une menuiserie fictive"
+          sizes="(min-width: 1024px) 12vw, 26vw"
+        />
       </div>
       <p className="t-label mt-14 hidden max-w-[60%] text-slate lg:block">Survolez l&apos;écran pour parcourir la page</p>
     </div>
@@ -77,13 +90,20 @@ export function SocialVisual() {
             </span>
             <span>
               <span className="block text-[0.8rem] font-semibold text-paper">Fil d&apos;actualité</span>
-              <span className="block font-mono text-[0.625rem] text-slate">exemples fictifs</span>
+              <span className="block font-mono text-[0.75rem] text-slate">exemples fictifs</span>
             </span>
           </div>
           <div className="grid grid-cols-3 gap-[3px] overflow-hidden rounded-[0.9rem]">
             {feed.map((src, i) => (
               <div key={src} className="relative aspect-square">
-                <Image src={src} alt="" fill sizes="(min-width: 1024px) 9vw, 22vw" className="object-cover" style={{ transitionDelay: `${i * 40}ms` }} />
+                <Image
+                  src={src}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 9vw, 22vw"
+                  className="object-cover"
+                  style={{ transitionDelay: `${i * 40}ms` }}
+                />
               </div>
             ))}
           </div>
@@ -100,10 +120,10 @@ export function SocialVisual() {
           <ul className="mt-4 grid gap-1.5">
             {plan.map((d) => (
               <li key={d.day} className="grid grid-cols-[2.2rem_1fr] items-center gap-2 border-t border-line pt-1.5">
-                <span className="font-mono text-[0.6875rem] text-slate">{d.day}</span>
+                <span className="font-mono text-[0.75rem] text-slate">{d.day}</span>
                 <span className="flex min-h-6 gap-1.5">
                   {d.items.map((it) => (
-                    <span key={it.t} className={`rounded-[3px] px-2 py-1 text-[0.6875rem] leading-none font-semibold ${it.c}`}>
+                    <span key={it.t} className={`rounded-[3px] px-2 py-1 text-[0.75rem] leading-none font-semibold ${it.c}`}>
                       {it.t}
                     </span>
                   ))}
@@ -118,10 +138,26 @@ export function SocialVisual() {
 }
 
 const reels = [
-  { src: "/projects/formats/reel-oree.png", alt: "Exemple de format vertical (entreprise fictive) : annonce de la nouvelle carte d'un restaurant", t: "0:12" },
-  { src: "/projects/formats/reel-sylve.png", alt: "Exemple de format vertical (entreprise fictive) : coulisses d'un atelier de menuiserie, sous-titré", t: "0:28" },
-  { src: "/projects/formats/reel-nacre.png", alt: "Exemple de format vertical (entreprise fictive) : rituel de soin en trois gestes", t: "0:20" },
-  { src: "/projects/formats/reel-meule.png", alt: "Exemple de format vertical (entreprise fictive) : conseil de dégustation d'une fromagerie", t: "0:15" },
+  {
+    src: "/projects/formats/reel-oree.png",
+    alt: "Exemple de format vertical (entreprise fictive) : annonce de la nouvelle carte d'un restaurant",
+    t: "0:12",
+  },
+  {
+    src: "/projects/formats/reel-sylve.png",
+    alt: "Exemple de format vertical (entreprise fictive) : coulisses d'un atelier de menuiserie, sous-titré",
+    t: "0:28",
+  },
+  {
+    src: "/projects/formats/reel-nacre.png",
+    alt: "Exemple de format vertical (entreprise fictive) : rituel de soin en trois gestes",
+    t: "0:20",
+  },
+  {
+    src: "/projects/formats/reel-meule.png",
+    alt: "Exemple de format vertical (entreprise fictive) : conseil de dégustation d'une fromagerie",
+    t: "0:15",
+  },
 ];
 
 /** 03 — Contenus : formats verticaux + timeline de montage. */
@@ -130,11 +166,21 @@ export function ContentVisual() {
     <div className="relative">
       <div className="grid grid-cols-4 items-start gap-2 sm:gap-4">
         {reels.map((r, i) => (
-          <figure key={r.src} data-reveal style={{ "--d": i * 110, marginTop: i % 2 ? "2.5rem" : 0 } as CSSProperties} className="relative">
+          <figure
+            key={r.src}
+            data-reveal
+            style={
+              {
+                "--d": i * 110,
+                marginTop: i % 2 ? "2.5rem" : 0,
+              } as CSSProperties
+            }
+            className="relative"
+          >
             <div className="relative aspect-[9/16] overflow-hidden rounded-[10px] ring-1 ring-paper/10 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)]">
               <Image src={r.src} alt={r.alt} fill sizes="(min-width: 1024px) 12vw, 23vw" className="object-cover" />
             </div>
-            <figcaption className="mt-2 flex justify-between font-mono text-[0.625rem] text-slate">
+            <figcaption className="mt-2 flex justify-between font-mono text-[0.75rem] text-slate">
               <span>9:16</span>
               <span>{r.t}</span>
             </figcaption>
@@ -143,13 +189,13 @@ export function ContentVisual() {
       </div>
       {/* Timeline de montage */}
       <div data-reveal="fade" className="mt-8 rounded-[6px] border border-line bg-ink-2 p-3 sm:p-4" aria-hidden>
-        <div className="flex justify-between font-mono text-[0.625rem] text-slate">
+        <div className="flex justify-between font-mono text-[0.75rem] text-slate">
           <span>00:00</span>
           <span>00:05</span>
           <span>00:10</span>
           <span>00:15</span>
         </div>
-        <div className="relative mt-2 grid gap-1.5">
+        <div className="relative mt-2 grid gap-1.5 overflow-x-clip">
           <div className="flex h-5 gap-1">
             <span className="w-[28%] rounded-[2px] bg-electric/70" />
             <span className="w-[22%] rounded-[2px] bg-electric/45" />
@@ -161,7 +207,9 @@ export function ContentVisual() {
             <span className="ml-[12%] w-[26%] rounded-[2px] bg-paper/25" />
           </div>
           <div className="h-3 rounded-[2px] bg-[repeating-linear-gradient(90deg,rgba(183,192,206,.35)_0_2px,transparent_2px_5px)] opacity-60" />
-          <span className="playhead absolute -top-1 -bottom-1 w-px bg-glow shadow-[0_0_8px_#00A8FF]" />
+          <span aria-hidden className="playhead absolute inset-x-0 -top-1 -bottom-1">
+            <span className="absolute inset-y-0 left-0 w-px bg-glow shadow-[0_0_8px_#00A8FF]" />
+          </span>
         </div>
       </div>
     </div>

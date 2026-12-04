@@ -21,7 +21,7 @@ export function PricingSection({
   id?: string;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="relative border-t border-line bg-ink-2/40 py-28 md:py-36">
+    <section id={id} aria-labelledby={`${id}-title`} className="relative border-t border-line bg-ink-2/40 py-20 md:py-28">
       <div className="shell">
         <div className="grid-12 gap-y-8">
           <div className="col-span-4 md:col-span-3">

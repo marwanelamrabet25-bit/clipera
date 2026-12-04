@@ -13,7 +13,12 @@ export const metadata: Metadata = pageMetadata({
   path: "/blog",
 });
 
-const fmt = (d: string) => new Date(d).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+const fmt = (d: string) =>
+  new Date(d).toLocaleDateString("fr-FR", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
 
 export default function Page() {
   return (
@@ -23,9 +28,13 @@ export default function Page() {
         eyebrow="Conseils"
         wide
         title={["Des conseils clairs", { text: "pour votre présence en ligne.", className: "text-slate" }]}
-        lead={<p>Peu d&apos;articles, mais utiles : des repères concrets, vérifiés et sans jargon, pour les professionnels du Doubs.</p>}
+        lead={
+          <p>
+            Peu d&apos;articles, mais utiles : des repères concrets, vérifiés et sans jargon, pour les professionnels du Doubs.
+          </p>
+        }
       />
-      <section aria-label="Articles" className="shell pb-28 md:pb-40">
+      <section aria-label="Articles" className="shell pb-20 md:pb-32">
         <ul className="border-t border-line">
           {articles.map((a, i) => (
             <li key={a.slug} data-reveal style={{ "--d": i * 100 } as CSSProperties} className="border-b border-line">
@@ -40,7 +49,10 @@ export default function Page() {
                   </h2>
                   <p className="mt-4 max-w-[60ch] text-mist">{a.excerpt}</p>
                 </div>
-                <span aria-hidden className="col-span-4 hidden self-center justify-self-end text-2xl text-mist transition-transform group-hover:translate-x-1 group-hover:text-electric md:col-span-1 md:block">
+                <span
+                  aria-hidden
+                  className="col-span-4 hidden self-center justify-self-end text-2xl text-mist transition-transform group-hover:translate-x-1 group-hover:text-electric md:col-span-1 md:block"
+                >
                   →
                 </span>
               </Link>

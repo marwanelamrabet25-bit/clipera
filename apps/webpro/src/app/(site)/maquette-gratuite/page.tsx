@@ -3,7 +3,7 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import { PageHero } from "@/components/ui/page-hero";
 import { ButtonLink, ArrowLink } from "@/components/ui/button";
-import { SectionHead } from "@/components/ui/section-head";
+import { SectionLabel } from "@/components/ui/section-label";
 import { MockupForm } from "@/components/forms/mockup-form";
 import { mockupSteps } from "@/components/offers/mockup-offer";
 import { FaqSection } from "@/components/home/faq-section";
@@ -47,7 +47,10 @@ export default function Page() {
       <PageHero
         crumbs={[{ name: "Maquette gratuite", path: "/maquette-gratuite" }]}
         eyebrow="Offert · Première maquette"
-        title={["Découvrez gratuitement une première maquette", { text: "de votre futur site internet.", className: "text-slate" }]}
+        title={[
+          "Découvrez gratuitement une première maquette",
+          { text: "de votre futur site internet.", className: "text-slate" },
+        ]}
         lead={
           <p>
             Vous souhaitez savoir à quoi pourrait ressembler votre futur site internet ? WEBPRO AGENCY vous propose de découvrir
@@ -64,98 +67,114 @@ export default function Page() {
         }
       />
 
-      <section aria-labelledby="mk-how" className="border-t border-line py-24 md:py-32">
-        <div className="shell">
-          <SectionHead index="01" label="Déroulé" id="mk-how" title={["Simple,", { text: "en trois étapes.", className: "text-slate" }]} />
-          <ol className="mt-14 grid gap-px overflow-hidden rounded-[6px] border border-line bg-line md:grid-cols-3">
-            {mockupSteps.map((s, i) => (
-              <li key={s.t} data-reveal style={{ "--d": i * 100 } as CSSProperties} className="bg-ink p-7 md:p-8">
-                <span className="font-mono text-sm text-electric">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-8 text-[1.3rem] leading-tight font-semibold tracking-[-0.02em] text-paper">{s.t}</h3>
-                <p className="mt-3 text-mist">{s.d}</p>
-              </li>
-            ))}
-          </ol>
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
-            <div data-reveal className="border-t border-line-strong pt-6">
-              <p className="t-label text-electric">Ce que c&apos;est</p>
-              <p className="mt-3 text-paper">
-                Une première proposition visuelle, conçue pour votre entreprise et votre activité, pour vous aider à imaginer
-                votre futur site.
-              </p>
-            </div>
-            <div data-reveal style={{ "--d": 100 } as CSSProperties} className="border-t border-line-strong pt-6">
-              <p className="t-label text-slate">Ce que ce n&apos;est pas</p>
-              <p className="mt-3 text-mist">
-                Ni la création gratuite d&apos;un site complet, ni un modèle généré automatiquement : chaque maquette est préparée
-                par nos soins.
-              </p>
-            </div>
+      <section
+        id="formulaire"
+        aria-labelledby="mk-form-title"
+        className="scroll-mt-24 border-t border-line bg-ink-2/40 py-20 md:py-28"
+      >
+        <div className="shell grid-12 gap-y-12">
+          <div className="col-span-4 md:col-span-12 lg:col-span-4 lg:row-start-1">
+            <SectionLabel index="01">Votre demande</SectionLabel>
+            <h2 id="mk-form-title" className="t-h2 mt-6 max-w-[12ch] text-paper">
+              Parlez-nous de <span className="text-slate">votre entreprise.</span>
+            </h2>
+            <p className="mt-6 max-w-[38ch] text-mist">Plus vous nous en dites, plus la maquette vous ressemblera.</p>
           </div>
-        </div>
-      </section>
 
-      <section id="formulaire" aria-labelledby="mk-form-title" className="scroll-mt-24 border-t border-line bg-ink-2/40 py-24 md:py-32">
-        <div className="shell grid-12 gap-y-14">
-          <div className="col-span-4 md:col-span-12 lg:col-span-4">
-            <div className="lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
-              <p className="t-label text-mist">02 — Votre demande</p>
-              <h2 id="mk-form-title" className="t-h2 mt-6 max-w-[12ch] text-paper">
-                Parlez-nous de <span className="text-slate">votre entreprise.</span>
-              </h2>
-              <p className="mt-6 max-w-[38ch] text-mist">
-                Plus vous nous en dites, plus la maquette vous ressemblera. Une question avant de remplir le formulaire ?
-              </p>
-              <p className="mt-4">
-                <a href={`tel:${contact.phoneE164}`} className="text-[1.3rem] font-bold tracking-[-0.02em] text-paper hover:text-glow">
-                  {contact.phoneDisplay}
-                </a>
-              </p>
-            </div>
-          </div>
-          <div className="col-span-4 md:col-span-12 lg:col-span-7 lg:col-start-6">
+          <div className="col-span-4 md:col-span-12 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
             <MockupForm />
+          </div>
+
+          <div className="col-span-4 md:col-span-12 lg:col-span-4 lg:row-start-2">
+            <p className="t-label text-slate">Comment ça se passe</p>
+            <ol className="mt-5 border-t border-line">
+              {mockupSteps.map((s, i) => (
+                <li key={s.t} className="grid grid-cols-[2.25rem_1fr] border-b border-line py-4">
+                  <span className="font-mono text-sm text-electric">{String(i + 1).padStart(2, "0")}</span>
+                  <div>
+                    <h3 className="text-base leading-snug font-semibold text-paper">{s.t}</h3>
+                    <p className="mt-1 text-[0.95rem] text-mist">{s.d}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <dl className="mt-8 space-y-5 text-[0.95rem]">
+              <div>
+                <dt className="t-label text-electric">Ce que c&apos;est</dt>
+                <dd className="mt-2 text-paper">
+                  Une première proposition visuelle, conçue pour votre entreprise et votre activité, pour vous aider à imaginer
+                  votre futur site.
+                </dd>
+              </div>
+              <div>
+                <dt className="t-label text-slate">Ce que ce n&apos;est pas</dt>
+                <dd className="mt-2 text-mist">
+                  Ni la création gratuite d&apos;un site complet, ni un modèle généré automatiquement : chaque maquette est
+                  préparée par nos soins.
+                </dd>
+              </div>
+            </dl>
+            <p className="mt-8 text-mist">Une question avant de remplir le formulaire ?</p>
+            <p className="mt-1">
+              <a
+                href={`tel:${contact.phoneE164}`}
+                className="inline-block py-1 text-[1.3rem] font-bold tracking-[-0.02em] text-paper hover:text-glow"
+              >
+                {contact.phoneDisplay}
+              </a>
+            </p>
           </div>
         </div>
       </section>
 
       {showMockupExamples && (
-        <section aria-labelledby="mk-examples" className="border-t border-line py-24 md:py-32">
+        <section aria-labelledby="mk-examples" className="tone-light py-20 md:py-28">
           <div className="shell">
-            <SectionHead index="03" label="Exemples" id="mk-examples" title={["À quoi peut ressembler", { text: "une maquette ?", className: "text-slate" }]}>
-              <p>
-                Trois exemples conçus pour des entreprises <strong className="font-semibold text-paper">fictives</strong> : ce ne
-                sont pas des réalisations clients. Chaque maquette part de l&apos;activité et de la clientèle de l&apos;entreprise.
-              </p>
-            </SectionHead>
-            <ul className="mt-16 grid gap-6 md:grid-cols-3">
+            <div className="grid-12 gap-y-8">
+              <div className="col-span-4 md:col-span-3">
+                <SectionLabel index="02" tone="light">
+                  Exemples
+                </SectionLabel>
+              </div>
+              <div className="col-span-4 md:col-span-9">
+                <h2 id="mk-examples" className="t-h2 max-w-[18ch] text-ink">
+                  À quoi peut ressembler <span className="text-ink/45">une maquette ?</span>
+                </h2>
+                <p data-reveal className="t-lead mt-8 max-w-[58ch] text-ink/70">
+                  Trois exemples conçus pour des entreprises <strong className="font-semibold text-ink">fictives</strong> : ce ne
+                  sont pas des réalisations clients. Chaque maquette part de l&apos;activité et de la clientèle de
+                  l&apos;entreprise.
+                </p>
+              </div>
+            </div>
+            <ul className="mt-14 grid gap-8 md:grid-cols-3 md:gap-6">
               {mockupExamples.map((m, i) => (
-                <li key={m.slug} data-reveal style={{ "--d": i * 120 } as CSSProperties}>
+                <li key={m.slug} data-reveal style={{ "--d": i * 100 } as CSSProperties}>
                   <a href={m.previewHref} target="_blank" rel="noopener" className="group block">
-                    <div className="relative aspect-[16/10] overflow-hidden rounded-[6px] ring-1 ring-paper/10">
+                    <div className="relative aspect-[16/10] overflow-hidden rounded-[6px] shadow-[0_24px_50px_-30px_rgba(5,6,8,0.6)] ring-1 ring-ink/10">
                       <Image
                         src={m.images.desktop}
                         alt={`Exemple de maquette pour un ${m.sector.toLowerCase()} (entreprise fictive « ${m.name} »)`}
                         fill
                         sizes="(min-width: 768px) 30vw, 92vw"
-                        className="object-cover object-top transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.03]"
+                        className="object-cover object-top transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:scale-[1.03]"
                       />
-                      <span className="t-label absolute top-3 left-3 rounded-[2px] bg-black/55 px-2 py-1 text-[0.6rem] text-paper/90 backdrop-blur-sm">
+                      <span className="t-label absolute top-3 left-3 rounded-[2px] bg-ink/75 px-2 py-1 text-[0.75rem] text-paper">
                         Exemple fictif
                       </span>
                     </div>
                     <div className="mt-4 flex items-center justify-between gap-4">
                       <span>
-                        <span className="block font-semibold text-paper">{m.sector}</span>
-                        <span className="block text-sm text-mist">Entreprise imaginaire « {m.name} »</span>
+                        <span className="block font-semibold text-ink">{m.sector}</span>
+                        <span className="block text-sm text-ink/65">Entreprise imaginaire « {m.name} »</span>
                       </span>
                       <span className="flex gap-1" role="img" aria-label="Palette de couleurs de l'exemple">
                         {m.palette.map((c) => (
-                          <span key={c} className="size-3 rounded-full ring-1 ring-paper/15" style={{ background: c }} />
+                          <span key={c} className="size-3 rounded-full ring-1 ring-ink/15" style={{ background: c }} />
                         ))}
                       </span>
                     </div>
-                    <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-paper group-hover:text-glow">
+                    <span className="mt-3 inline-flex items-center gap-1.5 py-1 text-sm font-semibold text-deep group-hover:underline">
                       Voir l&apos;exemple en plein écran <span aria-hidden>↗</span>
                     </span>
                   </a>
@@ -179,7 +198,7 @@ export default function Page() {
         </div>
       </section>
 
-      <FaqSection items={faq} index="04" title="Maquette gratuite :" titleMuted="vos questions." />
+      <FaqSection items={faq} index="03" title="Maquette gratuite :" titleMuted="vos questions." />
     </>
   );
 }

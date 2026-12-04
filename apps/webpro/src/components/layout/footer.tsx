@@ -39,10 +39,10 @@ export function Footer() {
 
           <nav aria-label="Plan du site" className="col-span-2 md:col-span-2">
             <p className="t-label mb-5 text-slate">Navigation</p>
-            <ul className="space-y-2.5 text-[0.95rem]">
+            <ul className="space-y-0.5 text-[0.95rem]">
               {navCols.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="link-underline text-mist transition-colors hover:text-paper">
+                  <Link href={l.href} className="link-underline inline-block py-1.5 text-mist transition-colors hover:text-paper">
                     {l.label}
                   </Link>
                 </li>
@@ -52,10 +52,10 @@ export function Footer() {
 
           <nav aria-label="Prestations" className="col-span-2 md:col-span-2">
             <p className="t-label mb-5 text-slate">Prestations</p>
-            <ul className="space-y-2.5 text-[0.95rem]">
+            <ul className="space-y-0.5 text-[0.95rem]">
               {services.map((s) => (
                 <li key={s.slug}>
-                  <Link href={s.href} className="link-underline text-mist transition-colors hover:text-paper">
+                  <Link href={s.href} className="link-underline inline-block py-1.5 text-mist transition-colors hover:text-paper">
                     {s.title}
                   </Link>
                 </li>
@@ -65,11 +65,11 @@ export function Footer() {
 
           <div className="col-span-4 md:col-span-3">
             <p className="t-label mb-5 text-slate">Contact</p>
-            <address className="space-y-2.5 text-[0.95rem] not-italic">
-              <a href={`tel:${contact.phoneE164}`} className="block text-paper transition-colors hover:text-glow">
+            <address className="space-y-0.5 text-[0.95rem] not-italic">
+              <a href={`tel:${contact.phoneE164}`} className="block py-1.5 text-paper transition-colors hover:text-glow">
                 {contact.phoneDisplay}
               </a>
-              <a href={`mailto:${contact.email}`} className="block break-all text-paper transition-colors hover:text-glow">
+              <a href={`mailto:${contact.email}`} className="block py-1.5 break-all text-paper transition-colors hover:text-glow">
                 {contact.email}
               </a>
               <p className="pt-2 text-mist">
@@ -81,10 +81,15 @@ export function Footer() {
               </p>
             </address>
             {activeSocials.length > 0 && (
-              <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[0.95rem]">
+              <ul className="mt-4 flex flex-wrap gap-x-5 text-[0.95rem]">
                 {activeSocials.map((s) => (
                   <li key={s.name}>
-                    <a href={s.url} target="_blank" rel="noopener noreferrer" className="link-underline text-mist hover:text-paper">
+                    <a
+                      href={s.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="link-underline inline-block py-1.5 text-mist hover:text-paper"
+                    >
                       {s.name}
                     </a>
                   </li>
@@ -94,14 +99,14 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-20 flex flex-col gap-4 border-t border-line pt-6 text-sm text-slate md:flex-row md:items-center md:justify-between">
+        <div className="mt-20 flex flex-col gap-3 border-t border-line pt-6 text-sm text-slate md:flex-row md:items-center md:justify-between">
           <p>
             © {COPYRIGHT_YEAR} {brand.name} · Agence digitale à {location.locality}, {location.department}
           </p>
-          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+          <ul className="flex flex-wrap gap-x-6">
             {legalNav.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="link-underline transition-colors hover:text-paper">
+                <Link href={l.href} className="link-underline inline-block py-1.5 transition-colors hover:text-paper">
                   {l.label}
                 </Link>
               </li>

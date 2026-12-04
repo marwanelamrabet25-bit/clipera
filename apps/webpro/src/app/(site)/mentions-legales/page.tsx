@@ -8,7 +8,8 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Mentions légales",
-  description: "Mentions légales du site de WEBPRO AGENCY : éditeur, directeur de la publication, hébergeur et propriété intellectuelle.",
+  description:
+    "Mentions légales du site de WEBPRO AGENCY : éditeur, directeur de la publication, hébergeur et propriété intellectuelle.",
   path: "/mentions-legales",
   defaultImage: true,
 });
@@ -16,11 +17,17 @@ export const metadata: Metadata = pageMetadata({
 export default function Page() {
   return (
     <>
-      <PageHero crumbs={[{ name: "Mentions légales", path: "/mentions-legales" }]} eyebrow="Informations légales" title={["Mentions légales"]} wide />
-      <div className="shell pb-28 md:pb-40">
+      <PageHero
+        crumbs={[{ name: "Mentions légales", path: "/mentions-legales" }]}
+        eyebrow="Informations légales"
+        title={["Mentions légales"]}
+        wide
+      />
+      <div className="shell pb-20 md:pb-32">
         {!legalIsComplete() && (
           <p role="note" className="mb-12 border-l-2 border-[#ffb020] bg-[#ffb020]/10 p-5 text-[#ffd58a]">
-            Certaines informations obligatoires restent à compléter avant la mise en ligne (fichier <code>src/config/legal.ts</code>).
+            Certaines informations obligatoires (identité de l&apos;éditeur, immatriculation, adresse, coordonnées complètes de
+            l&apos;hébergeur) restent à compléter avant la mise en ligne publique du site.
           </p>
         )}
         <LegalSection id="ml-editeur" title="Éditeur du site">
@@ -83,16 +90,17 @@ export default function Page() {
             interdite.
           </p>
           <p>
-            Les exemples de maquettes, de publications et de vidéos présentés sur ce site concernent des entreprises fictives imaginées par {brand.name} ; ce ne sont pas des réalisations clients.
-            Toute ressemblance avec une entreprise existante serait fortuite.
+            Les exemples de maquettes, de publications et de vidéos présentés sur ce site concernent des entreprises fictives
+            imaginées par {brand.name} ; ce ne sont pas des réalisations clients. Toute ressemblance avec une entreprise existante
+            serait fortuite.
           </p>
         </LegalSection>
         <LegalSection id="ml-credits" title="Crédits">
           <ul className="space-y-1.5">
             <li>Conception et réalisation : {brand.name}.</li>
             <li>
-              Carte du Doubs : contours et communes issus des données IGN / INSEE (Licence Ouverte Etalab), via le projet
-              open source france-geojson.
+              Carte du Doubs : contours et communes issus des données IGN / INSEE (Licence Ouverte Etalab), via le projet open
+              source france-geojson.
             </li>
             <li>Polices de caractères : Manrope, Geist Mono, Fraunces et Archivo, sous licence SIL Open Font License 1.1.</li>
             <li>Icônes : Lucide (licence ISC).</li>

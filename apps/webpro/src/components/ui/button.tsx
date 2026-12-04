@@ -6,7 +6,7 @@ import { cn } from "@/lib/cn";
 type Variant = "primary" | "outline" | "light";
 
 const base =
-  "group/btn relative inline-flex items-center justify-between gap-5 rounded-[3px] font-semibold tracking-[-0.01em] transition-[background-color,color,border-color,transform] duration-200 ease-out active:scale-[0.985] select-none";
+  "group/btn relative inline-flex items-center justify-between gap-3 sm:gap-5 rounded-[3px] font-semibold tracking-[-0.01em] transition-[background-color,color,border-color,transform] duration-200 ease-out active:scale-[0.985] select-none";
 
 const variants: Record<Variant, string> = {
   primary: "bg-electric text-ink hover:bg-glow",
@@ -16,7 +16,7 @@ const variants: Record<Variant, string> = {
 
 const sizes = {
   md: "h-12 pl-5 pr-3.5 text-[0.95rem]",
-  lg: "h-14 pl-6 pr-4 text-base",
+  lg: "h-14 pl-5 pr-3.5 text-[0.95rem] sm:pl-6 sm:pr-4 sm:text-base",
 };
 
 export function ButtonLink({
@@ -42,9 +42,15 @@ export function ButtonLink({
       {icon !== "none" && (
         <span aria-hidden className="relative grid size-5 place-items-center overflow-hidden">
           {icon === "up" ? (
-            <ArrowUpRight className="size-[1.1rem] transition-transform duration-300 ease-out group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" strokeWidth={2} />
+            <ArrowUpRight
+              className="size-[1.1rem] transition-transform duration-300 ease-out group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+              strokeWidth={2}
+            />
           ) : (
-            <ArrowRight className="size-[1.1rem] transition-transform duration-300 ease-out group-hover/btn:translate-x-1" strokeWidth={2} />
+            <ArrowRight
+              className="size-[1.1rem] transition-transform duration-300 ease-out group-hover/btn:translate-x-1"
+              strokeWidth={2}
+            />
           )}
         </span>
       )}

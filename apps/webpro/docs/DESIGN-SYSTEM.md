@@ -34,6 +34,8 @@ Les sites d'agences locales se ressemblent : héros centré, cartes de services 
 | Bleu lumineux | `#00A8FF` | Survols, focus clavier, point de l'orbite |
 | Bleu profond | `#064FCB` | Réserve (dégradés de l'orbite) |
 
+**Sections claires** (`.tone-light`, fond `#F7F9FC`, texte `#050608`) : réservées à la maquette gratuite (accueil, page tarifs, exemples de la page maquette) pour rythmer la lecture et signaler l'offre. Sur fond clair, les accents passent au bleu profond `#064FCB` et les textes secondaires restent ≥ 4,5:1 (`ink/65` minimum en petit corps).
+
 Règles : le bleu n'apparaît que sur ce qui est interactif ou signifiant. Pas de halo derrière les titres, pas de glassmorphism généralisé (seul l'en-tête au défilement utilise un flou, pour la lisibilité).
 **Accessibilité** : le texte des boutons bleus est noir (`#050608` sur `#087BFF` : 5,2:1), le blanc sur ce bleu n'atteignant que 3,9:1.
 
@@ -58,7 +60,8 @@ Les titres associent une partie blanche et une partie grise : une hiérarchie in
 ### Grille et espacements
 - Conteneur max. 1472 px, gouttière fluide `clamp(20px, 4vw, 56px)`.
 - 4 colonnes en mobile, 12 colonnes dès 768 px, gouttière 16 / 24 px.
-- Sections : 112 px (mobile) → 160 px (desktop) de respiration verticale ; sections alternées par un très léger changement de fond et un filet.
+- Sections : 80 px (mobile) → 112 à 128 px (desktop) de respiration verticale ; sections alternées par un filet, un très léger changement de fond ou une section claire.
+- Cibles tactiles : 32 px de haut au minimum pour les liens isolés (pied de page, fil d'Ariane, sommaire), 48 px pour les boutons.
 - Compositions asymétriques : libellé sur 3 colonnes, contenu sur 9 ; services en alternance texte/visuel ; réalisations en deux colonnes décalées.
 
 ### Style visuel des images
@@ -69,13 +72,16 @@ Les titres associent une partie blanche et une partie grise : une hiérarchie in
 | Composant | Fichier | Notes |
 | --- | --- | --- |
 | En-tête | `components/layout/header.tsx` | Transparent puis fond flouté au défilement ; menu Services accessible (clic, survol, Échap, clic extérieur) ; état actif souligné en bleu |
-| Menu mobile | `components/layout/mobile-nav.tsx` | Rideau plein écran, cascade, focus piégé, Échap, blocage du défilement, retour du focus |
+| Menu mobile | `components/layout/mobile-nav.tsx` | Rideau plein écran, cascade, focus piégé, Échap, blocage du défilement, retour du focus ; bouton d'appel |
+| Barre d'action mobile | `components/layout/mobile-action-bar.tsx` | « Appeler » + « Maquette gratuite », sous 1024 px uniquement ; apparaît après le premier écran, se retire devant un formulaire ou le pied de page ; absente de Contact et Maquette gratuite |
 | Pied de page | `components/layout/footer.tsx` | Logo, signature, plan du site, prestations, coordonnées, réseaux (s'ils sont renseignés) |
 | Boutons | `components/ui/button.tsx` | Rectangulaires (rayon 3 px, pas de « pilule »), flèche animée au survol, enfoncement au clic |
 | Titres révélés | `components/ui/words.tsx` | Mots révélés derrière un masque ; texte intact pour l'accessibilité et le SEO |
 | Cadres | `components/visuals/frames.tsx` | Navigateur (défilement de la page au survol) et téléphone |
 | Orbite | `components/visuals/orbit.tsx` | Soulignement dessiné et grande orbite |
 | Carte du Doubs | `components/visuals/doubs-map.tsx` | Une commune = un point ; liaisons vers des repères, sans rayon |
+| Méthode (courte / détaillée) | `components/home/method-compact.tsx`, `components/home/method.tsx` | Frise sans JavaScript sur l'accueil ; version détaillée avec fil de progression sur la page Création de sites |
+| Bloc fondateur | `components/ui/founder.tsx` | Masqué tant que `founder` (nom, photo, présentation) n'est pas renseigné dans `config/site.ts` |
 | FAQ | `components/ui/faq.tsx` | `<details>` natif : fonctionne sans JavaScript |
 | Encadré « ce que nous ne promettons pas » | `components/ui/honest-note.tsx` | Signature de ton : honnêteté |
 | Cartes tarifaires | `components/offers/offer-cards.tsx` | Montants lus dans `config/offers.ts` ; paiements uniques et mensuels toujours séparés ; offre combinée mise en avant |
@@ -93,13 +99,17 @@ Principes : le mouvement accompagne la lecture, il ne la retarde jamais. Pas de 
 
 | Élément | Animation | Durée / courbe |
 | --- | --- | --- |
-| Titre du hero | Mots qui montent derrière un masque, dès le premier affichage (sans attendre le JavaScript) | 1,1 s, `cubic-bezier(.16,1,.3,1)`, 45 ms entre les mots |
-| Soulignement orbite | Tracé qui se dessine | 1,5 s, `cubic-bezier(.76,0,.24,1)` |
-| Composition du hero | Entrées échelonnées + parallaxe légère au pointeur (souris uniquement) | 1,1 s |
-| Sections | Apparition (fondu + 28 px) à l'entrée dans l'écran | 1 s |
-| Exemples de maquettes | Apparition échelonnée de la pile ; survol : la page défile dans le cadre | 1 s / 6–9 s |
-| Méthode | Fil de progression lié au défilement, étape active mise en valeur | continu |
-| Carte | Liaisons tracées, point de la base qui pulse | 1,6 s / 2,8 s |
-| Navigation | Transition de page native (fondu + léger glissement) | 200 / 560 ms |
+| Titre du hero | Mots qui montent derrière un masque, dès le premier affichage (sans attendre le JavaScript) | 0,75 s, `cubic-bezier(.16,1,.3,1)`, 24 ms entre les mots |
+| Titres de section | Mots révélés à l'entrée dans l'écran | 0,72 s, 26 ms entre les mots |
+| Soulignement orbite | Tracé qui se dessine | 0,9 s |
+| Composition du hero | Entrées échelonnées (toutes terminées en moins d'1,4 s) + parallaxe légère au pointeur (souris uniquement) ; point lumineux qui parcourt l'orbite une seule fois | 0,7 s / 4,5 s |
+| Sections | Apparition (fondu + 1,1 rem) à l'entrée dans l'écran | 0,62 s |
+| Exemples de maquettes | Apparition échelonnée ; survol : la page défile dans le cadre (animé en `transform`) | 0,62 s / 7 s |
+| Méthode (page Création) | Fil de progression lié au défilement (`transform: scaleY`), étape active par attribut, sans rendu React | continu, 300 ms |
+| Carte | Liaisons tracées, point de la base qui pulse 4 fois puis s'arrête | 1 s / 2,6 s |
+| Barre d'action mobile | Glissement depuis le bas | 320 ms |
+| Navigation | Transition de page native (fondu + léger glissement) | 160 / 380 ms |
+
+Aucune animation ne tourne en continu une fois la page affichée : au repos, l'accueil ne déclenche plus aucun recalcul de mise en page (mesure : 0 layout sur 3 s, contre 360 avant la refonte).
 
 Technique : CSS + un unique `IntersectionObserver` (`components/ui/reveal-observer.tsx`) + View Transitions natives (`app/(site)/template.tsx`). Le contenu est visible sans JavaScript (les états initiaux ne s'appliquent qu'avec la classe `.js`), et `prefers-reduced-motion` désactive toutes les animations.

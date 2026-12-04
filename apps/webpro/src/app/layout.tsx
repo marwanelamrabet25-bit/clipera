@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: `${brand.name} — Agence web à Pierrefontaine-les-Varans, Doubs`,
-    template: `%s · ${brand.shortName}`,
+    template: `%s · ${brand.name}`,
   },
   description: brand.description,
   applicationName: brand.name,
@@ -38,7 +38,13 @@ export const metadata: Metadata = {
   // Vérification Google Search Console / Bing Webmaster Tools (balise meta), si les codes sont fournis.
   verification: {
     ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } : {}),
-    ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } } : {}),
+    ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? {
+          other: {
+            "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION,
+          },
+        }
+      : {}),
   },
 };
 

@@ -20,7 +20,8 @@ export const metadata: Metadata = pageMetadata({
 const externalDetails: Record<(typeof externalCosts)[number], string> = {
   "Nom de domaine": "L'adresse de votre site (ex. votre-entreprise.fr), enregistrée à votre nom auprès d'un registraire.",
   Hébergement: "Le service qui rend votre site accessible en ligne. Plusieurs solutions existent selon les besoins.",
-  "Licences éventuelles": "Certaines polices, photos ou outils peuvent nécessiter une licence payante. Nous vous prévenons avant.",
+  "Licences éventuelles":
+    "Certaines polices, photos ou outils peuvent nécessiter une licence payante. Nous vous prévenons avant.",
   "Frais externes": "Tout autre service tiers éventuel (outil spécifique, prestataire externe), toujours précisé à l'avance.",
 };
 
@@ -58,7 +59,8 @@ export default function Page() {
     <>
       <PageHero
         crumbs={[{ name: "Tarifs", path: "/tarifs" }]}
-        eyebrow="Tarifs"
+        eyebrow="Tarifs · site internet et réseaux sociaux · Doubs"
+        eyebrowInTitle
         wide
         title={["Des tarifs clairs,", { text: "sans surprise.", className: "text-slate" }]}
         lead={
@@ -78,8 +80,16 @@ export default function Page() {
 
       <section aria-labelledby="tf-external" className="border-t border-line bg-ink-2/40 py-24 md:py-32">
         <div className="shell">
-          <SectionHead index="01" label="À prévoir séparément" id="tf-external" title={["Ce qui est facturé", { text: "à part.", className: "text-slate" }]}>
-            <p>Ces frais ne dépendent pas de nous : ils sont distincts de nos prestations et toujours précisés avant la mise en ligne.</p>
+          <SectionHead
+            index="01"
+            label="À prévoir séparément"
+            id="tf-external"
+            title={["Ce qui est facturé", { text: "à part.", className: "text-slate" }]}
+          >
+            <p>
+              Ces frais ne dépendent pas de nous : ils sont distincts de nos prestations et toujours précisés avant la mise en
+              ligne.
+            </p>
           </SectionHead>
           <ul className="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {externalCosts.map((c, i) => (
@@ -94,7 +104,11 @@ export default function Page() {
 
       <MockupBand />
       <FaqSection items={faq} index="02" title="Tarifs :" titleMuted="vos questions." />
-      <ClosingCta title="Une question" highlight="sur nos offres ?" text="Écrivez-nous ou appelez-nous : nous vous aidons à choisir la formule adaptée à votre activité." />
+      <ClosingCta
+        title="Une question"
+        highlight="sur nos offres ?"
+        text="Écrivez-nous ou appelez-nous : nous vous aidons à choisir la formule adaptée à votre activité."
+      />
       <JsonLd data={offerCatalogJsonLd()} />
     </>
   );

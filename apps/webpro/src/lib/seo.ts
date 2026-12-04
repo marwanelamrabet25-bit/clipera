@@ -18,7 +18,7 @@ type PageMeta = {
 
 /** Construit les métadonnées d'une page : title unique, description, canonical, Open Graph. */
 export function pageMetadata({ title, absoluteTitle, description, path, noindex, defaultImage }: PageMeta): Metadata {
-  const fullTitle = absoluteTitle ? title : `${title} · ${brand.shortName}`;
+  const fullTitle = absoluteTitle ? title : `${title} · ${brand.name}`;
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
@@ -32,9 +32,25 @@ export function pageMetadata({ title, absoluteTitle, description, path, noindex,
       siteName: brand.name,
       locale: "fr_FR",
       type: "website",
-      ...(defaultImage ? { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${brand.name} — agence web à Pierrefontaine-les-Varans, Doubs` }] } : {}),
+      ...(defaultImage
+        ? {
+            images: [
+              {
+                url: "/opengraph-image",
+                width: 1200,
+                height: 630,
+                alt: `${brand.name} — agence web à Pierrefontaine-les-Varans, Doubs`,
+              },
+            ],
+          }
+        : {}),
     },
-    twitter: { card: "summary_large_image", title: fullTitle, description, ...(defaultImage ? { images: ["/opengraph-image"] } : {}) },
+    twitter: {
+      card: "summary_large_image",
+      title: fullTitle,
+      description,
+      ...(defaultImage ? { images: ["/opengraph-image"] } : {}),
+    },
     // Clé absente (et non `undefined`) quand la page est indexable : la règle du layout racine s'applique.
     ...(noindex ? { robots: { index: false, follow: true } } : {}),
   };
@@ -75,9 +91,19 @@ export function organizationJsonLd() {
     areaServed: {
       "@type": "AdministrativeArea",
       name: "Doubs",
-      containedInPlace: { "@type": "AdministrativeArea", name: location.region },
+      containedInPlace: {
+        "@type": "AdministrativeArea",
+        name: location.region,
+      },
     },
-    knowsAbout: ["Création de sites internet", "Sites vitrines", "Référencement naturel de base", "Gestion des réseaux sociaux", "Montage vidéo et Reels", "Création de visuels"],
+    knowsAbout: [
+      "Création de sites internet",
+      "Sites vitrines",
+      "Référencement naturel de base",
+      "Gestion des réseaux sociaux",
+      "Montage vidéo et Reels",
+      "Création de visuels",
+    ],
   };
 }
 
@@ -118,14 +144,23 @@ function offerSchema(o: Offer) {
     areaServed: { "@type": "AdministrativeArea", name: "Doubs" },
     priceSpecification: o.billing.map((l) =>
       l.period === "once"
-        ? { "@type": "PriceSpecification", name: l.label, price: l.amount.toFixed(2), priceCurrency: "EUR" }
+        ? {
+            "@type": "PriceSpecification",
+            name: l.label,
+            price: l.amount.toFixed(2),
+            priceCurrency: "EUR",
+          }
         : {
             "@type": "UnitPriceSpecification",
             name: l.label,
             price: l.amount.toFixed(2),
             priceCurrency: "EUR",
             unitCode: "MON",
-            referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" },
+            referenceQuantity: {
+              "@type": "QuantitativeValue",
+              value: 1,
+              unitCode: "MON",
+            },
           },
     ),
   };
@@ -141,7 +176,13 @@ export function offerCatalogJsonLd() {
   };
 }
 
-export function serviceJsonLd(s: { name: string; description: string; path: string; serviceType: string; offerIds?: Offer["id"][] }) {
+export function serviceJsonLd(s: {
+  name: string;
+  description: string;
+  path: string;
+  serviceType: string;
+  offerIds?: Offer["id"][];
+}) {
   const offers = (s.offerIds ?? []).map(offerById).filter((o) => o.visible);
   return {
     "@context": "https://schema.org",

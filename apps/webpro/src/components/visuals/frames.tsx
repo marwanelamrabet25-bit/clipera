@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import { cn } from "@/lib/cn";
 
 /** Fenêtre de navigateur minimale (sans marque de navigateur) pour présenter un site. */
@@ -18,8 +19,8 @@ export function BrowserFrame({
   className?: string;
   sizes?: string;
   preload?: boolean;
-  /** Si renseigné : capture pleine page qui défile au survol. */
-  scrollOnHover?: boolean;
+  /** Si renseigné (dimensions réelles de la capture pleine page) : la page défile au survol, animée en transform. */
+  scrollOnHover?: { width: number; height: number };
   quality?: 75 | 90;
 }) {
   return (
@@ -34,24 +35,48 @@ export function BrowserFrame({
         <span className="size-2 rounded-full bg-paper/15" />
         <span className="size-2 rounded-full bg-paper/15" />
         {label && (
-          <span className="mx-auto flex h-[1.15rem] max-w-[60%] min-w-0 items-center justify-center truncate rounded-[3px] bg-paper/[0.05] px-3 font-mono text-[0.625rem] text-mist sm:h-5">
+          <span className="mx-auto block h-[1.15rem] max-w-[70%] min-w-0 truncate rounded-[3px] bg-paper/[0.05] px-3 text-center font-mono text-[0.75rem] leading-[1.15rem] text-mist sm:h-5 sm:leading-5">
             {label}
           </span>
         )}
         {label && <span className="w-[2.625rem]" aria-hidden />}
       </div>
-      <div className={cn("relative aspect-[16/10] overflow-hidden", scrollOnHover && "scrollshot")}>
-        <Image
-          src={src}
-          alt={alt}
-          fill
-          sizes={sizes}
-          preload={preload}
-          fetchPriority={preload ? "high" : undefined}
-          quality={quality}
-          className="object-cover object-top"
-        />
-      </div>
+      {scrollOnHover ? (
+        <div
+          className="scrollshot relative aspect-[16/10] overflow-hidden"
+          // Décalage final = hauteur de la capture moins la hauteur visible, en % de la capture.
+          style={
+            {
+              "--shift": `${(-(1 - (10 / 16) * (scrollOnHover.width / scrollOnHover.height)) * 100).toFixed(2)}%`,
+            } as CSSProperties
+          }
+        >
+          <Image
+            src={src}
+            alt={alt}
+            width={scrollOnHover.width}
+            height={scrollOnHover.height}
+            sizes={sizes}
+            preload={preload}
+            fetchPriority={preload ? "high" : undefined}
+            quality={quality}
+            className="absolute inset-x-0 top-0 h-auto w-full"
+          />
+        </div>
+      ) : (
+        <div className="relative aspect-[16/10] overflow-hidden">
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            sizes={sizes}
+            preload={preload}
+            fetchPriority={preload ? "high" : undefined}
+            quality={quality}
+            className="object-cover object-top"
+          />
+        </div>
+      )}
     </div>
   );
 }

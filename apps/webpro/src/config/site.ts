@@ -24,9 +24,7 @@ export const SITE_URL = (
  * une adresse provisoire ou un site aux mentions légales incomplètes).
  */
 export const INDEXABLE =
-  Boolean(process.env.NEXT_PUBLIC_SITE_URL) &&
-  process.env.VERCEL_ENV !== "preview" &&
-  process.env.VERCEL_ENV !== "development";
+  Boolean(process.env.NEXT_PUBLIC_SITE_URL) && process.env.VERCEL_ENV !== "preview" && process.env.VERCEL_ENV !== "development";
 
 export const brand = {
   name: "WEBPRO AGENCY",
@@ -95,13 +93,38 @@ export const serviceArea = {
  * Réseaux sociaux : renseigner l'URL complète du profil quand il existe.
  * Un réseau à `null` n'est affiché nulle part.
  */
-export const socials: { name: "Instagram" | "Facebook" | "TikTok"; url: string | null }[] = [
+export const socials: {
+  name: "Instagram" | "Facebook" | "TikTok";
+  url: string | null;
+}[] = [
   { name: "Instagram", url: null },
   { name: "Facebook", url: null },
   { name: "TikTok", url: null },
 ];
 
 export const activeSocials = socials.filter((s): s is { name: typeof s.name; url: string } => Boolean(s.url));
+
+/**
+ * QUI EST DERRIÈRE L'AGENCE
+ * Sans clients ni avis à montrer, la personne est le premier gage de confiance.
+ * Le bloc « Qui est derrière WEBPRO AGENCY » (accueil et À propos) reste MASQUÉ tant que `name`
+ * et `photo` ne sont pas renseignés. Utiliser une vraie photo (placer le fichier dans public/team/).
+ */
+export const founder: {
+  name: string | null;
+  /** Ex. « Fondateur de WEBPRO AGENCY ». */
+  role: string | null;
+  photo: { src: string; width: number; height: number; alt: string } | null;
+  /** Quelques phrases à la première personne : parcours, pourquoi l'agence, pourquoi le Haut-Doubs. */
+  bio: string[];
+} = {
+  name: null,
+  role: null,
+  photo: null,
+  bio: [],
+};
+
+export const founderIsComplete = () => Boolean(founder.name && founder.photo && founder.bio.length);
 
 /** Année de référence pour le pied de page (évaluée à la construction du site). */
 export const COPYRIGHT_YEAR = 2026;

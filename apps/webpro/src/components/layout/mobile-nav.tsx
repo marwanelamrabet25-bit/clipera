@@ -74,18 +74,11 @@ export function MobileNav() {
       aria-modal="true"
       aria-label="Menu"
       data-open={open ? "" : undefined}
-      className={cn(
-        "mnav fixed inset-0 z-50 flex flex-col bg-ink lg:hidden",
-        open ? "visible" : "invisible",
-      )}
+      className={cn("mnav fixed inset-0 z-50 flex flex-col bg-ink lg:hidden", open ? "visible" : "invisible")}
     >
       <div className="shell flex h-[var(--header-h)] shrink-0 items-center justify-between">
         <Logo onClick={close} />
-        <button
-          type="button"
-          onClick={close}
-          className="t-label -mr-2 flex h-11 items-center gap-2.5 rounded-sm px-2 text-paper"
-        >
+        <button type="button" onClick={close} className="t-label -mr-2 flex h-11 items-center gap-2.5 rounded-sm px-2 text-paper">
           Fermer
           <span aria-hidden className="relative block size-4">
             <span className="absolute top-1/2 left-0 h-px w-4 rotate-45 bg-current" />
@@ -99,7 +92,7 @@ export function MobileNav() {
           {links.slice(0, 1).map((l) => (
             <MobileItem key={l.href} l={l} i={i++} active={isActive(l.href)} onClick={close} />
           ))}
-          <li className="mnav-item border-b border-line py-5" style={{ "--mi": i++ } as CSSProperties}>
+          <li className="mnav-item border-b border-line py-4 sm:py-5" style={{ "--mi": i++ } as CSSProperties}>
             <p className="t-label mb-3 text-slate">Services</p>
             <ul className="space-y-1">
               {services.map((s) => (
@@ -108,7 +101,7 @@ export function MobileNav() {
                     href={s.href}
                     onClick={close}
                     aria-current={isActive(s.href) ? "page" : undefined}
-                    className="flex items-baseline gap-3 py-1.5 text-xl font-semibold tracking-[-0.02em] text-paper"
+                    className="flex items-baseline gap-3 py-1.5 text-[1.15rem] font-semibold sm:text-xl tracking-[-0.02em] text-paper"
                   >
                     <span className="t-label text-electric">{s.index}</span>
                     {s.title}
@@ -122,19 +115,23 @@ export function MobileNav() {
           ))}
         </ul>
 
-        <div className="mnav-item mt-8 space-y-6" style={{ "--mi": i++ } as CSSProperties}>
+        <div className="mnav-item mt-6 space-y-5" style={{ "--mi": i++ } as CSSProperties}>
           <Link
             href={primaryCta.href}
             onClick={close}
-            className="flex h-14 items-center justify-between rounded-[3px] bg-electric px-5 font-semibold text-ink"
+            className="flex h-14 items-center justify-between gap-3 rounded-[3px] bg-electric px-5 font-semibold text-ink"
           >
             {primaryCta.longLabel}
             <span aria-hidden>→</span>
           </Link>
+          <a
+            href={`tel:${contact.phoneE164}`}
+            className="flex h-12 items-center justify-between rounded-[3px] border border-line-strong px-5 font-semibold text-paper"
+          >
+            Appeler le {contact.phoneDisplay}
+            <span aria-hidden>↗</span>
+          </a>
           <div className="grid gap-1 text-mist">
-            <a href={`tel:${contact.phoneE164}`} className="py-1 text-paper">
-              {contact.phoneDisplay}
-            </a>
             <a href={`mailto:${contact.email}`} className="py-1 break-all text-paper">
               {contact.email}
             </a>
@@ -183,7 +180,7 @@ function MobileItem({
         href={l.href}
         onClick={onClick}
         aria-current={active ? "page" : undefined}
-        className="flex items-center justify-between py-5 text-[2rem] leading-none font-bold tracking-[-0.04em] text-paper"
+        className="flex items-center justify-between py-4 text-[1.75rem] leading-none font-bold tracking-[-0.04em] text-paper sm:py-5 sm:text-[2rem]"
       >
         {l.label}
         {active && <span aria-hidden className="size-2 bg-electric" />}
