@@ -2,9 +2,10 @@ import type { MetadataRoute } from "next";
 import { abs } from "@/lib/seo";
 import { articles } from "@/content/articles";
 
-/** Plan du site : pages publiques uniquement (les exemples de maquettes /apercu sont exclus et en noindex). */
+/** Plan du site : pages publiques uniquement. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date("2026-11-26");
+  // Date de la dernière mise à jour des contenus (à modifier lors d'un changement de contenu significatif).
+  const now = new Date("2026-12-04");
   const pages: { path: string; priority: number; freq: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
     { path: "/", priority: 1, freq: "monthly" },
     { path: "/creation-site-web", priority: 0.9, freq: "monthly" },

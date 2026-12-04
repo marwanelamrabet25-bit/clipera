@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import type { CSSProperties } from "react";
 import { PageHero } from "@/components/ui/page-hero";
-import { ButtonLink } from "@/components/ui/button";
+import { ArrowLink, ButtonLink } from "@/components/ui/button";
 import { SectionHead } from "@/components/ui/section-head";
 import { FeatureList } from "@/components/ui/feature-list";
 import { HonestNote } from "@/components/ui/honest-note";
 import { ContentVisual, SocialVisual } from "@/components/visuals/service-visuals";
+import { WirePost, type PostKind, type WireThemeName } from "@/components/visuals/wire";
 import { FaqSection } from "@/components/home/faq-section";
 import { ClosingCta } from "@/components/ui/closing-cta";
 import { PricingSection } from "@/components/offers/pricing-section";
@@ -150,6 +150,22 @@ const faq: QA[] = [
   },
 ];
 
+/** Deux chartes appliquées avec la même rigueur (illustrations, sans marque réelle ni fictive). */
+const brandBoards: { name: string; d: string; theme: WireThemeName; posts: PostKind[] }[] = [
+  {
+    name: "Univers sombre et contrasté",
+    d: "Une couleur d'accent, un cadrage, un ton.",
+    theme: "night",
+    posts: ["orbit", "quote", "reel", "stat", "glow", "carousel"],
+  },
+  {
+    name: "Univers clair et chaleureux",
+    d: "Une autre charte, la même régularité.",
+    theme: "sand",
+    posts: ["glow", "stat", "orbit", "carousel", "quote", "reel"],
+  },
+];
+
 export default function Page() {
   return (
     <>
@@ -191,6 +207,9 @@ export default function Page() {
               Les réseaux sociaux complètent votre site : l&apos;un rassure et informe, l&apos;autre fait vivre votre activité au
               quotidien.
             </p>
+            <p className="text-base">
+              <ArrowLink href="/blog/site-internet-ou-reseaux-sociaux">Lire : site internet ou réseaux sociaux, faut-il choisir ?</ArrowLink>
+            </p>
           </SectionHead>
         </div>
       </section>
@@ -221,7 +240,7 @@ export default function Page() {
           </SectionHead>
           <div className="mt-16">
             <ContentVisual />
-            <p className="t-label mt-6 text-slate">Exemples de formats · entreprises fictives</p>
+            <p className="t-label mt-6 text-slate">Formats verticaux · illustrations schématiques</p>
           </div>
           <div className="mt-20 grid-12 gap-y-14">
             <ol className="col-span-4 border-t border-line md:col-span-12 lg:col-span-6">
@@ -274,31 +293,22 @@ export default function Page() {
           >
             <p>
               Couleurs, typographies, ton, cadrages : quand chaque publication respecte les mêmes règles, votre entreprise devient
-              reconnaissable avant même que l&apos;on lise son nom. Deux exemples, pour deux entreprises imaginaires.
+              reconnaissable avant même que l&apos;on lise son nom. Ci-dessous, la même règle appliquée à deux univers différents.
             </p>
           </SectionHead>
           <div className="mt-16 grid gap-6 md:grid-cols-2">
-            {[
-              {
-                src: "/projects/oree/social.png",
-                name: "Restaurant (exemple fictif)",
-                d: "Annonces de carte, plats, réservations du soir.",
-              },
-              {
-                src: "/projects/la-meule/social.png",
-                name: "Fromagerie (exemple fictif)",
-                d: "Arrivages, conseils de dégustation, temps forts.",
-              },
-            ].map((k, i) => (
+            {brandBoards.map((k, i) => (
               <figure key={k.name} data-reveal style={{ "--d": i * 140 } as CSSProperties}>
-                <div className="relative aspect-[4/3] overflow-hidden rounded-[6px] ring-1 ring-paper/10">
-                  <Image
-                    src={k.src}
-                    alt={`Exemples de publications pour un ${k.name.toLowerCase()}`}
-                    fill
-                    sizes="(min-width: 768px) 46vw, 92vw"
-                    className="object-cover"
-                  />
+                <div
+                  role="img"
+                  aria-label={`Illustration : six publications cohérentes, ${k.name.toLowerCase()}`}
+                  className="grid grid-cols-3 gap-[3px] overflow-hidden rounded-[6px] ring-1 ring-paper/10"
+                >
+                  {k.posts.map((kind, j) => (
+                    <div key={j} className="relative aspect-square">
+                      <WirePost kind={kind} theme={k.theme} />
+                    </div>
+                  ))}
                 </div>
                 <figcaption className="mt-4 flex flex-wrap items-baseline justify-between gap-2">
                   <span className="font-semibold text-paper">{k.name}</span>
@@ -317,7 +327,12 @@ export default function Page() {
             label="Pour qui"
             id="rs-who"
             title={["Chaque activité", { text: "a quelque chose à montrer.", className: "text-slate" }]}
-          />
+          >
+            <p>
+              Du Haut-Doubs à Besançon, chaque entreprise a ses temps forts à partager. Selon votre activité, voici ce que les
+              réseaux sociaux permettent de montrer.
+            </p>
+          </SectionHead>
           <FeatureList items={audiences} columns={4} numbered={false} className="mt-16" />
         </div>
       </section>

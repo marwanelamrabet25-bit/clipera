@@ -1,9 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Words } from "@/components/ui/words";
 import { ButtonLink } from "@/components/ui/button";
 import { BrowserFrame, PhoneFrame } from "@/components/visuals/frames";
+import { WirePhone, WirePost, WireSite } from "@/components/visuals/wire";
 import { OrbitRing, OrbitUnderline } from "@/components/visuals/orbit";
 import { ParallaxGroup } from "./parallax-group";
 import { serviceArea } from "@/config/site";
@@ -130,39 +130,30 @@ export function Hero() {
               className="enter absolute top-[3%] left-0 w-[100%] lg:top-[4%] lg:left-[2%] lg:w-[132%]"
               style={{ "--d": 160, ...layer(10) } as CSSProperties}
             >
-              <BrowserFrame
-                src="/projects/oree/desktop.png"
-                alt="Exemple de maquette de site vitrine pour un restaurant fictif : titre « Ce que la saison a de meilleur » et illustration d'une assiette"
-                label="Exemple fictif — restaurant"
-                sizes="(min-width: 1024px) 60vw, 92vw"
-                preload
-              />
+              <BrowserFrame label="votre-site.fr" ariaLabel="Illustration : maquette filaire d'un site vitrine sur ordinateur">
+                <WireSite theme="night" />
+              </BrowserFrame>
             </div>
 
             <div
               className="enter absolute right-[4%] bottom-[2%] w-[38%] sm:w-[30%] lg:right-auto lg:bottom-[1%] lg:left-[3%] lg:w-[31%]"
               style={{ "--d": 300, ...layer(22) } as CSSProperties}
             >
-              <PhoneFrame
-                src="/projects/nacre/mobile.png"
-                alt="Exemple de maquette mobile pour un institut de beauté fictif"
-                sizes="(min-width: 1024px) 15vw, 36vw"
-              />
+              <PhoneFrame ariaLabel="Illustration : maquette filaire sur téléphone">
+                <WirePhone theme="paper" />
+              </PhoneFrame>
             </div>
 
             <div
               className="enter absolute bottom-[10%] left-[2%] hidden w-[34%] sm:block lg:right-[-2%] lg:bottom-[4%] lg:left-auto lg:w-[34%]"
               style={{ "--d": 380, ...layer(16) } as CSSProperties}
             >
-              <div className="overflow-hidden rounded-[12px] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.95)] ring-1 ring-paper/10">
-                <Image
-                  src="/projects/oree/post-1.png"
-                  alt="Exemple de publication pour les réseaux sociaux d'un restaurant fictif : « L'automne s'invite à table »"
-                  width={714}
-                  height={714}
-                  sizes="(min-width: 1024px) 16vw, 34vw"
-                  className="h-auto w-full"
-                />
+              <div
+                role="img"
+                aria-label="Illustration : publication pour les réseaux sociaux"
+                className="relative aspect-square overflow-hidden rounded-[12px] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.95)] ring-1 ring-paper/10"
+              >
+                <WirePost kind="glow" theme="night" />
               </div>
             </div>
 
@@ -176,7 +167,6 @@ export function Hero() {
               Réseaux sociaux
             </Tag>
           </ParallaxGroup>
-          <p className="t-label mt-10 text-slate lg:mt-14 lg:text-right">Exemples de maquettes · entreprises fictives</p>
         </div>
       </div>
 

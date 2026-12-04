@@ -1,30 +1,29 @@
-import Image from "next/image";
-import type { CSSProperties } from "react";
+import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-/** Fenêtre de navigateur minimale (sans marque de navigateur) pour présenter un site. */
+/** Libellé accessible d'une illustration (les dessins filaires eux-mêmes sont masqués aux lecteurs d'écran). */
+const a11y = (label?: string) => (label ? { role: "img" as const, "aria-label": label } : { "aria-hidden": true as const });
+
+/** Fenêtre de navigateur minimale (sans marque de navigateur) pour présenter un site schématique. */
 export function BrowserFrame({
-  src,
-  alt,
+  children,
   label,
+  ariaLabel,
   className,
-  sizes = "(min-width: 1024px) 50vw, 100vw",
-  preload,
-  scrollOnHover,
-  quality = 75,
+  scroll,
 }: {
-  src: string;
-  alt: string;
+  children: ReactNode;
+  /** Texte de la barre d'adresse. */
   label?: string;
+  /** Description de l'illustration pour les lecteurs d'écran. */
+  ariaLabel?: string;
   className?: string;
-  sizes?: string;
-  preload?: boolean;
-  /** Si renseigné (dimensions réelles de la capture pleine page) : la page défile au survol, animée en transform. */
-  scrollOnHover?: { width: number; height: number };
-  quality?: 75 | 90;
+  /** La page longue défile au survol (animée en transform). */
+  scroll?: boolean;
 }) {
   return (
     <div
+      {...a11y(ariaLabel)}
       className={cn(
         "overflow-hidden rounded-[10px] border border-line-strong bg-ink-2 shadow-[0_50px_120px_-40px_rgba(0,0,0,0.9)]",
         className,
@@ -41,69 +40,23 @@ export function BrowserFrame({
         )}
         {label && <span className="w-[2.625rem]" aria-hidden />}
       </div>
-      {scrollOnHover ? (
-        <div
-          className="scrollshot relative aspect-[16/10] overflow-hidden"
-          // Décalage final = hauteur de la capture moins la hauteur visible, en % de la capture.
-          style={
-            {
-              "--shift": `${(-(1 - (10 / 16) * (scrollOnHover.width / scrollOnHover.height)) * 100).toFixed(2)}%`,
-            } as CSSProperties
-          }
-        >
-          <Image
-            src={src}
-            alt={alt}
-            width={scrollOnHover.width}
-            height={scrollOnHover.height}
-            sizes={sizes}
-            preload={preload}
-            fetchPriority={preload ? "high" : undefined}
-            quality={quality}
-            className="absolute inset-x-0 top-0 h-auto w-full"
-          />
-        </div>
-      ) : (
-        <div className="relative aspect-[16/10] overflow-hidden">
-          <Image
-            src={src}
-            alt={alt}
-            fill
-            sizes={sizes}
-            preload={preload}
-            fetchPriority={preload ? "high" : undefined}
-            quality={quality}
-            className="object-cover object-top"
-          />
-        </div>
-      )}
+      <div className={cn("relative aspect-[16/10] overflow-hidden", scroll && "scrollshot")}>{children}</div>
     </div>
   );
 }
 
 /** Téléphone stylisé (cadre neutre). */
-export function PhoneFrame({
-  src,
-  alt,
-  className,
-  sizes = "240px",
-  preload,
-}: {
-  src: string;
-  alt: string;
-  className?: string;
-  sizes?: string;
-  preload?: boolean;
-}) {
+export function PhoneFrame({ children, ariaLabel, className }: { children: ReactNode; ariaLabel?: string; className?: string }) {
   return (
     <div
+      {...a11y(ariaLabel)}
       className={cn(
         "relative overflow-hidden rounded-[2.1rem] border-[5px] border-[#1b2230] bg-black shadow-[0_50px_100px_-30px_rgba(0,0,0,0.95)] ring-1 ring-paper/10",
         className,
       )}
     >
       <div className="relative aspect-[390/844] overflow-hidden rounded-[1.75rem]">
-        <Image src={src} alt={alt} fill sizes={sizes} preload={preload} className="object-cover object-top" />
+        {children}
         <span aria-hidden className="absolute top-2 left-1/2 h-[0.9rem] w-[30%] -translate-x-1/2 rounded-full bg-black" />
       </div>
     </div>

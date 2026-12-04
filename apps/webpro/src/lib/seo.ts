@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SITE_URL, brand, contact, location } from "@/config/site";
+import { SITE_URL, activeSocials, brand, contact, founder, founderIsComplete, location, serviceArea } from "@/config/site";
 import { offerById, visibleOffers, type Offer } from "@/config/offers";
 
 export const abs = (path = "/") => `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
@@ -60,11 +60,34 @@ export function pageMetadata({ title, absoluteTitle, description, path, noindex,
 
 export const ORG_ID = `${SITE_URL}/#organisation`;
 export const WEBSITE_ID = `${SITE_URL}/#site`;
+export const OFFERS_ID = `${SITE_URL}/tarifs#offres`;
+
+/**
+ * Zone desservie : le département entier, plus quelques communes citées comme repères (sans rayon, sans limite).
+ * Les communes sont rattachées au Doubs pour lever toute ambiguïté d'homonymie.
+ */
+export function areaServedJsonLd() {
+  const doubs = {
+    "@type": "AdministrativeArea",
+    name: location.department,
+    containedInPlace: { "@type": "AdministrativeArea", name: location.region },
+  };
+  return [
+    doubs,
+    { "@type": "Place", name: "Haut-Doubs", containedInPlace: { "@type": "AdministrativeArea", name: location.department } },
+    ...serviceArea.towns.map((name) => ({
+      "@type": "City",
+      name,
+      containedInPlace: { "@type": "AdministrativeArea", name: location.department },
+    })),
+  ];
+}
 
 /**
  * Entité principale. ProfessionalService est utilisé car les informations publiées sont réelles
  * (nom, commune, téléphone, email, zone desservie). Aucune adresse précise, aucun horaire,
  * aucune note ni aucun avis ne sont déclarés : ils n'existent pas encore.
+ * Réseaux sociaux (`sameAs`) et fondateur : ajoutés automatiquement dès qu'ils sont renseignés dans `config/site.ts`.
  */
 export function organizationJsonLd() {
   return {
@@ -88,14 +111,17 @@ export function organizationJsonLd() {
       addressCountry: location.countryCode,
       ...(location.streetAddress ? { streetAddress: location.streetAddress } : {}),
     },
-    areaServed: {
-      "@type": "AdministrativeArea",
-      name: "Doubs",
-      containedInPlace: {
-        "@type": "AdministrativeArea",
-        name: location.region,
-      },
+    areaServed: areaServedJsonLd(),
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      telephone: contact.phoneE164,
+      email: contact.email,
+      availableLanguage: "French",
+      areaServed: location.countryCode,
     },
+    hasOfferCatalog: { "@id": OFFERS_ID },
+    knowsLanguage: "fr",
     knowsAbout: [
       "Création de sites internet",
       "Sites vitrines",
@@ -104,6 +130,10 @@ export function organizationJsonLd() {
       "Montage vidéo et Reels",
       "Création de visuels",
     ],
+    ...(activeSocials.length ? { sameAs: activeSocials.map((s) => s.url) } : {}),
+    ...(founderIsComplete() && founder.name
+      ? { founder: { "@type": "Person", name: founder.name, ...(founder.role ? { jobTitle: founder.role } : {}) } }
+      : {}),
   };
 }
 
@@ -114,8 +144,29 @@ export function websiteJsonLd() {
     "@id": WEBSITE_ID,
     url: SITE_URL,
     name: brand.name,
+    description: brand.description,
     inLanguage: "fr-FR",
     publisher: { "@id": ORG_ID },
+  };
+}
+
+/** Page « typée » (À propos, Contact, liste d'articles) rattachée au site et à l'agence. */
+export function webPageJsonLd(p: {
+  type: "AboutPage" | "ContactPage" | "CollectionPage" | "WebPage";
+  name: string;
+  description: string;
+  path: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": p.type,
+    "@id": `${abs(p.path)}#page`,
+    url: abs(p.path),
+    name: p.name,
+    description: p.description,
+    inLanguage: "fr-FR",
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": ORG_ID },
   };
 }
 
@@ -141,7 +192,7 @@ function offerSchema(o: Offer) {
     url: abs("/tarifs"),
     priceCurrency: "EUR",
     seller: { "@id": ORG_ID },
-    areaServed: { "@type": "AdministrativeArea", name: "Doubs" },
+    areaServed: { "@type": "AdministrativeArea", name: location.department },
     priceSpecification: o.billing.map((l) =>
       l.period === "once"
         ? {
@@ -170,6 +221,7 @@ export function offerCatalogJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "OfferCatalog",
+    "@id": OFFERS_ID,
     name: `Offres ${brand.name}`,
     url: abs("/tarifs"),
     itemListElement: visibleOffers().map(offerSchema),
@@ -187,12 +239,22 @@ export function serviceJsonLd(s: {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
+    "@id": `${abs(s.path)}#service`,
     name: s.name,
     serviceType: s.serviceType,
     description: s.description,
     url: abs(s.path),
     provider: { "@id": ORG_ID },
-    areaServed: { "@type": "AdministrativeArea", name: "Doubs" },
+    areaServed: areaServedJsonLd(),
+    audience: {
+      "@type": "BusinessAudience",
+      audienceType: "Entreprises, artisans, commerçants et indépendants",
+    },
+    availableChannel: {
+      "@type": "ServiceChannel",
+      servicePhone: { "@type": "ContactPoint", telephone: contact.phoneE164, contactType: "customer service" },
+      serviceUrl: abs("/contact"),
+    },
     inLanguage: "fr-FR",
     ...(offers.length ? { offers: offers.map(offerSchema) } : {}),
   };

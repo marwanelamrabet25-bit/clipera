@@ -4,14 +4,14 @@ import type { CSSProperties } from "react";
 import { PageHero } from "@/components/ui/page-hero";
 import { ClosingCta } from "@/components/ui/closing-cta";
 import { articles } from "@/content/articles";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/json-ld";
+import { abs, pageMetadata, webPageJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Conseils pour votre présence en ligne",
-  description:
-    "Visibilité locale sur Google, site internet, réseaux sociaux : des conseils concrets et vérifiés pour les entreprises, artisans et commerçants du Doubs.",
-  path: "/blog",
-});
+const TITLE = "Conseils pour votre présence en ligne";
+const DESCRIPTION =
+  "Visibilité locale sur Google, site internet, réseaux sociaux : des conseils concrets et vérifiés pour les entreprises, artisans et commerçants du Doubs.";
+
+export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/blog" });
 
 const fmt = (d: string) =>
   new Date(d).toLocaleDateString("fr-FR", {
@@ -61,6 +61,15 @@ export default function Page() {
         </ul>
       </section>
       <ClosingCta />
+      <JsonLd
+        data={{
+          ...webPageJsonLd({ type: "CollectionPage", name: TITLE, description: DESCRIPTION, path: "/blog" }),
+          mainEntity: {
+            "@type": "ItemList",
+            itemListElement: articles.map((a, i) => ({ "@type": "ListItem", position: i + 1, url: abs(`/blog/${a.slug}`), name: a.title })),
+          },
+        }}
+      />
     </>
   );
 }

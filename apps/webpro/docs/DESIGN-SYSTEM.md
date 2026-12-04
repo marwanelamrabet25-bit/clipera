@@ -9,10 +9,10 @@
 | **BASIC/DEPT** | Les réalisations au centre du discours ; présentations de projets éditoriales plutôt que des vignettes ; affirmation par le contenu. |
 | **Ex Nihilo** (Paris) | Le mouvement comme signature, mais toujours au service du récit ; détails soignés au survol. |
 | **Awwwards** (sélections) | Hiérarchies très contrastées (gros titre / petit libellé), grilles visibles, libellés techniques en chasse fixe. |
-| **M-Access, Okato** (références locales) | Domaines introuvables depuis l'environnement de travail (erreurs DNS) : aucune analyse directe n'a pu être faite. À la place, les sites d'agences du Doubs visibles dans les annuaires ont servi de repère : promesses génériques, peu de preuves visuelles, ancrage local souvent limité à une ville. Le site se distingue sur ces trois points : démonstrations navigables, honnêteté sur les projets, ancrage départemental. |
+| **M-Access, Okato** (références locales) | Domaines introuvables depuis l'environnement de travail (erreurs DNS) : aucune analyse directe n'a pu être faite. À la place, les sites d'agences du Doubs visibles dans les annuaires ont servi de repère : promesses génériques, peu de preuves visuelles, ancrage local souvent limité à une ville. Le site se distingue sur ces trois points : prix et démarche lisibles, honnêteté sur les projets, ancrage départemental. |
 
 ### Constat et parti pris
-Les sites d'agences locales se ressemblent : héros centré, cartes de services identiques, chiffres invérifiables, logos clients. WEBPRO AGENCY ne peut ni ne veut afficher de faux chiffres ni de faux clients : le site **montre** au lieu d'affirmer, avec des prix clairs et une maquette gratuite. Trois exemples de maquettes, conçus pour des entreprises fictives et présentés comme tels, sont de vrais mini-sites navigables : ils illustrent l'offre de maquette gratuite et servent de matière visuelle, sans jamais être présentés comme des réalisations clients.
+Les sites d'agences locales se ressemblent : héros centré, cartes de services identiques, chiffres invérifiables, logos clients. WEBPRO AGENCY ne peut ni ne veut afficher de faux chiffres ni de faux clients : le site **explique** au lieu d'affirmer, avec des prix clairs et une maquette gratuite. Aucun faux site n'est montré : les visuels sont des illustrations schématiques (maquettes filaires). Une page de vrais sites de démonstration, publiés sur leur propre nom de domaine, viendra plus tard.
 
 ## 2. Système graphique
 
@@ -42,7 +42,6 @@ Règles : le bleu n'apparaît que sur ce qui est interactif ou signifiant. Pas d
 ### Typographie
 - **Manrope** (variable 200–800) pour tout le texte. Choisie pour ses formes géométriques tendues qui répondent au mot-symbole du logo, sa très bonne tenue en grande taille avec un interlettrage serré (-0,05 em), ses chiffres lisibles et sa lisibilité en petit corps sur mobile. Inter était plus neutre, Sora trop « tech », Plus Jakarta Sans plus douce ; Manrope offre le meilleur équilibre entre caractère et sérieux.
 - **Geist Mono** pour les détails éditoriaux : libellés, numéros, légendes techniques (formats, minutages). Elle apporte la précision d'un plan d'atelier.
-- Exemples de maquettes : **Fraunces** (restaurant, fromagerie, institut) et **Archivo étroit** (menuiserie), chargées uniquement sur ces exemples.
 
 Échelle (utilitaires dans `globals.css`) :
 | Utilitaire | Taille (fluide) | Interligne | Usage |
@@ -62,10 +61,10 @@ Les titres associent une partie blanche et une partie grise : une hiérarchie in
 - 4 colonnes en mobile, 12 colonnes dès 768 px, gouttière 16 / 24 px.
 - Sections : 80 px (mobile) → 112 à 128 px (desktop) de respiration verticale ; sections alternées par un filet, un très léger changement de fond ou une section claire.
 - Cibles tactiles : 32 px de haut au minimum pour les liens isolés (pied de page, fil d'Ariane, sommaire), 48 px pour les boutons.
-- Compositions asymétriques : libellé sur 3 colonnes, contenu sur 9 ; services en alternance texte/visuel ; réalisations en deux colonnes décalées.
+- Compositions asymétriques : libellé sur 3 colonnes, contenu sur 9 ; services en alternance texte/visuel .
 
 ### Style visuel des images
-- Les visuels sont des **captures d'exemples de maquettes** (entreprises fictives, étiquetées comme telles) présentées dans des cadres neutres de navigateur et de téléphone, sans marque d'appareil.
+- Les visuels sont des **illustrations schématiques** dessinées en code (`components/visuals/wire.tsx`) : maquette filaire de site, structure de page, direction visuelle (typographie, couleurs), publications et vidéos verticales. Cinq palettes (nuit, papier, sauge, sable, rose poudré) montrent qu'une même structure change d'allure selon la charte. Aucun faux site, aucune fausse marque. Présentées dans des cadres neutres de navigateur et de téléphone, sans marque d'appareil.
 - Photographie à venir (équipe, coulisses, projets clients) : lumière naturelle, cadrages serrés sur les mains et les matières, tons neutres un peu froids pour s'accorder au noir et au bleu ; pas de photos de banque d'images génériques (poignées de main, open spaces).
 
 ## 3. Composants
@@ -77,7 +76,8 @@ Les titres associent une partie blanche et une partie grise : une hiérarchie in
 | Pied de page | `components/layout/footer.tsx` | Logo, signature, plan du site, prestations, coordonnées, réseaux (s'ils sont renseignés) |
 | Boutons | `components/ui/button.tsx` | Rectangulaires (rayon 3 px, pas de « pilule »), flèche animée au survol, enfoncement au clic |
 | Titres révélés | `components/ui/words.tsx` | Mots révélés derrière un masque ; texte intact pour l'accessibilité et le SEO |
-| Cadres | `components/visuals/frames.tsx` | Navigateur (défilement de la page au survol) et téléphone |
+| Cadres | `components/visuals/frames.tsx` | Navigateur (défilement de la page au survol) et téléphone ; libellé accessible de l'illustration |
+| Illustrations filaires | `components/visuals/wire.tsx` | `WireSite`, `WireStructure`, `WireDirection`, `WirePhone`, `WirePost`, `WireReel` ; tailles en unités de conteneur (`cqw`), masquées aux lecteurs d'écran |
 | Orbite | `components/visuals/orbit.tsx` | Soulignement dessiné et grande orbite |
 | Carte du Doubs | `components/visuals/doubs-map.tsx` | Une commune = un point ; liaisons vers des repères, sans rayon |
 | Méthode (courte / détaillée) | `components/home/method-compact.tsx`, `components/home/method.tsx` | Frise sans JavaScript sur l'accueil ; version détaillée avec fil de progression sur la page Création de sites |
@@ -85,7 +85,7 @@ Les titres associent une partie blanche et une partie grise : une hiérarchie in
 | FAQ | `components/ui/faq.tsx` | `<details>` natif : fonctionne sans JavaScript |
 | Encadré « ce que nous ne promettons pas » | `components/ui/honest-note.tsx` | Signature de ton : honnêteté |
 | Cartes tarifaires | `components/offers/offer-cards.tsx` | Montants lus dans `config/offers.ts` ; paiements uniques et mensuels toujours séparés ; offre combinée mise en avant |
-| Maquette gratuite | `components/offers/mockup-offer.tsx` | Section d'accueil, pile d'exemples fictifs, bandeau de rappel |
+| Maquette gratuite | `components/offers/mockup-offer.tsx` | Section d'accueil, pile illustrée structure → direction visuelle → maquette, bandeau de rappel |
 | Formulaires | `components/forms/` | Briques communes : champs, consentement, pièges à robots, alertes, confirmation |
 
 ### États interactifs
@@ -104,7 +104,7 @@ Principes : le mouvement accompagne la lecture, il ne la retarde jamais. Pas de 
 | Soulignement orbite | Tracé qui se dessine | 0,9 s |
 | Composition du hero | Entrées échelonnées (toutes terminées en moins d'1,4 s) + parallaxe légère au pointeur (souris uniquement) ; point lumineux qui parcourt l'orbite une seule fois | 0,7 s / 4,5 s |
 | Sections | Apparition (fondu + 1,1 rem) à l'entrée dans l'écran | 0,62 s |
-| Exemples de maquettes | Apparition échelonnée ; survol : la page défile dans le cadre (animé en `transform`) | 0,62 s / 7 s |
+| Illustrations de site | Apparition échelonnée ; survol : la page filaire défile dans le cadre (animé en `transform`) | 0,62 s / 7 s |
 | Méthode (page Création) | Fil de progression lié au défilement (`transform: scaleY`), étape active par attribut, sans rendu React | continu, 300 ms |
 | Carte | Liaisons tracées, point de la base qui pulse 4 fois puis s'arrête | 1 s / 2,6 s |
 | Barre d'action mobile | Glissement depuis le bas | 320 ms |

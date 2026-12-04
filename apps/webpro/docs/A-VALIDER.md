@@ -19,7 +19,7 @@ Rien de ce qui suit n'a été inventé sur le site : chaque information inconnue
 | Logo vectoriel (SVG) et fichiers sources | `public/brand/` | Logo extrait de la planche (PNG, fond transparent) : net en usage courant, moins parfait en très grand format |
 | Photos réelles (agence, coulisses, projets) | à ajouter | Le site s'appuie sur les visuels des démonstrations |
 | Nom, photo et présentation de la personne derrière l'agence | `src/config/site.ts` → `founder` (+ photo dans `public/`) | Bloc « Qui est derrière WEBPRO AGENCY » masqué (accueil et À propos) tant que nom, photo et présentation ne sont pas tous fournis |
-| Réalisations clients | — | Pas de page réalisations ; trois exemples de maquettes fictives sur la page maquette gratuite (masquables via `showMockupExamples`) |
+| Réalisations clients | — | Pas de page réalisations ni d'exemple fictif ; visuels = illustrations schématiques. Page de vrais sites de démonstration (avec leur nom de domaine) à créer plus tard |
 
 ## Offres et tarifs à valider (`src/config/offers.ts`)
 - **Mention fiscale** : les prix sont affichés sans mention TTC / HT. Renseigner `vatNote` selon le statut (ex. « TVA non applicable, art. 293 B du CGI » pour une micro-entreprise en franchise). Obligatoire vis-à-vis des particuliers.

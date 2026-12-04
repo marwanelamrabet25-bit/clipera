@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import type { CSSProperties } from "react";
 import { PageHero } from "@/components/ui/page-hero";
 import { ButtonLink, ArrowLink } from "@/components/ui/button";
 import { SectionLabel } from "@/components/ui/section-label";
@@ -9,7 +7,6 @@ import { mockupSteps } from "@/components/offers/mockup-offer";
 import { FaqSection } from "@/components/home/faq-section";
 import { contact } from "@/config/site";
 import { formatPrice, offerById } from "@/config/offers";
-import { mockupExamples, showMockupExamples } from "@/content/mockups";
 import { pageMetadata } from "@/lib/seo";
 import type { QA } from "@/content/faq";
 
@@ -113,6 +110,13 @@ export default function Page() {
                   préparée par nos soins.
                 </dd>
               </div>
+              <div>
+                <dt className="t-label text-slate">Pour qui</dt>
+                <dd className="mt-2 text-mist">
+                  Les entreprises, artisans, commerçants et indépendants de Pierrefontaine-les-Varans, du Haut-Doubs et de tout le
+                  Doubs, quel que soit leur secteur d&apos;activité.
+                </dd>
+              </div>
             </dl>
             <p className="mt-8 text-mist">Une question avant de remplir le formulaire ?</p>
             <p className="mt-1">
@@ -127,64 +131,6 @@ export default function Page() {
         </div>
       </section>
 
-      {showMockupExamples && (
-        <section aria-labelledby="mk-examples" className="tone-light py-20 md:py-28">
-          <div className="shell">
-            <div className="grid-12 gap-y-8">
-              <div className="col-span-4 md:col-span-3">
-                <SectionLabel index="02" tone="light">
-                  Exemples
-                </SectionLabel>
-              </div>
-              <div className="col-span-4 md:col-span-9">
-                <h2 id="mk-examples" className="t-h2 max-w-[18ch] text-ink">
-                  À quoi peut ressembler <span className="text-ink/45">une maquette ?</span>
-                </h2>
-                <p data-reveal className="t-lead mt-8 max-w-[58ch] text-ink/70">
-                  Trois exemples conçus pour des entreprises <strong className="font-semibold text-ink">fictives</strong> : ce ne
-                  sont pas des réalisations clients. Chaque maquette part de l&apos;activité et de la clientèle de
-                  l&apos;entreprise.
-                </p>
-              </div>
-            </div>
-            <ul className="mt-14 grid gap-8 md:grid-cols-3 md:gap-6">
-              {mockupExamples.map((m, i) => (
-                <li key={m.slug} data-reveal style={{ "--d": i * 100 } as CSSProperties}>
-                  <a href={m.previewHref} target="_blank" rel="noopener" className="group block">
-                    <div className="relative aspect-[16/10] overflow-hidden rounded-[6px] shadow-[0_24px_50px_-30px_rgba(5,6,8,0.6)] ring-1 ring-ink/10">
-                      <Image
-                        src={m.images.desktop}
-                        alt={`Exemple de maquette pour un ${m.sector.toLowerCase()} (entreprise fictive « ${m.name} »)`}
-                        fill
-                        sizes="(min-width: 768px) 30vw, 92vw"
-                        className="object-cover object-top transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:scale-[1.03]"
-                      />
-                      <span className="t-label absolute top-3 left-3 rounded-[2px] bg-ink/75 px-2 py-1 text-[0.75rem] text-paper">
-                        Exemple fictif
-                      </span>
-                    </div>
-                    <div className="mt-4 flex items-center justify-between gap-4">
-                      <span>
-                        <span className="block font-semibold text-ink">{m.sector}</span>
-                        <span className="block text-sm text-ink/65">Entreprise imaginaire « {m.name} »</span>
-                      </span>
-                      <span className="flex gap-1" role="img" aria-label="Palette de couleurs de l'exemple">
-                        {m.palette.map((c) => (
-                          <span key={c} className="size-3 rounded-full ring-1 ring-ink/15" style={{ background: c }} />
-                        ))}
-                      </span>
-                    </div>
-                    <span className="mt-3 inline-flex items-center gap-1.5 py-1 text-sm font-semibold text-deep group-hover:underline">
-                      Voir l&apos;exemple en plein écran <span aria-hidden>↗</span>
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      )}
-
       <section aria-label="Et ensuite" className="border-t border-line py-20">
         <div className="shell flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div>
@@ -194,7 +140,10 @@ export default function Page() {
               {formatPrice(packSite.amount)} en paiement unique, puis réseaux sociaux à {formatPrice(packSocial.amount)}/mois).
             </p>
           </div>
-          <ArrowLink href="/tarifs">Détail des tarifs</ArrowLink>
+          <div className="flex flex-col gap-4 sm:flex-row sm:gap-8">
+            <ArrowLink href="/creation-site-web">La création de sites internet</ArrowLink>
+            <ArrowLink href="/tarifs">Détail des tarifs</ArrowLink>
+          </div>
         </div>
       </section>
 

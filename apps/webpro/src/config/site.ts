@@ -87,6 +87,11 @@ export const serviceArea = {
     "Ornans",
     "Maîche",
   ],
+  /**
+   * Communes citées comme repères dans les données structurées (`areaServed`), en plus du département entier.
+   * Ce sont des exemples de secteurs desservis, pas une liste limitative.
+   */
+  towns: ["Pierrefontaine-les-Varans", "Valdahon", "Pontarlier", "Morteau", "Besançon", "Ornans", "Maîche"],
 } as const;
 
 /**

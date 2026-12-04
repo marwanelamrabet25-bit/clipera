@@ -9,16 +9,16 @@ import { DoubsMap } from "@/components/visuals/doubs-map";
 import { OrbitUnderline } from "@/components/visuals/orbit";
 import { ClosingCta } from "@/components/ui/closing-cta";
 import { FounderBlock } from "@/components/ui/founder";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/json-ld";
+import { pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { brand, serviceArea } from "@/config/site";
 import { services } from "@/config/services";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Agence digitale à Pierrefontaine-les-Varans",
-  description:
-    "WEBPRO AGENCY, agence digitale à Pierrefontaine-les-Varans : notre vision, nos valeurs et notre accompagnement des professionnels dans tout le Doubs.",
-  path: "/a-propos",
-});
+const TITLE = "Agence digitale à Pierrefontaine-les-Varans";
+const DESCRIPTION =
+  "WEBPRO AGENCY, agence digitale à Pierrefontaine-les-Varans : notre vision, nos valeurs et notre accompagnement des professionnels dans tout le Doubs.";
+
+export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/a-propos" });
 
 const values = [
   {
@@ -202,6 +202,7 @@ export default function Page() {
         highlight="connaissance."
         text="Parlez-nous de votre activité : un premier échange suffit souvent à y voir plus clair."
       />
+      <JsonLd data={webPageJsonLd({ type: "AboutPage", name: TITLE, description: DESCRIPTION, path: "/a-propos" })} />
     </>
   );
 }

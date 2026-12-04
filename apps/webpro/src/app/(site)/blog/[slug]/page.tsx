@@ -188,6 +188,8 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
           dateModified: a.updated ?? a.published,
           inLanguage: "fr-FR",
           mainEntityOfPage: abs(`/blog/${a.slug}`),
+          isPartOf: { "@id": `${abs("/blog")}#page` },
+          keywords: a.tags.join(", "),
           author: { "@type": "Organization", "@id": ORG_ID, name: brand.name },
           publisher: { "@id": ORG_ID },
           image: abs(brand.logo.icon512),

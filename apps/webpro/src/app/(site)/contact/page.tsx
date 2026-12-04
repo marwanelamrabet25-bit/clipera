@@ -3,15 +3,15 @@ import type { CSSProperties } from "react";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { PageHero } from "@/components/ui/page-hero";
 import { ContactForm } from "@/components/contact/contact-form";
-import { contact, location, serviceArea } from "@/config/site";
-import { pageMetadata } from "@/lib/seo";
+import { brand, contact, location, serviceArea } from "@/config/site";
+import { JsonLd } from "@/components/seo/json-ld";
+import { pageMetadata, webPageJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Contact et devis — agence web dans le Doubs",
-  description:
-    "Un projet de site internet, de réseaux sociaux ou de vidéo ? Contactez WEBPRO AGENCY à Pierrefontaine-les-Varans au 07 68 35 50 56.",
-  path: "/contact",
-});
+const TITLE = "Contact et devis — agence web dans le Doubs";
+const DESCRIPTION =
+  "Un projet de site internet, de réseaux sociaux ou de vidéo ? Contactez WEBPRO AGENCY à Pierrefontaine-les-Varans au 07 68 35 50 56.";
+
+export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/contact" });
 
 const next = [
   {
@@ -47,12 +47,16 @@ export default function Page() {
 
       <section aria-label="Formulaire et coordonnées" className="shell grid-12 gap-y-16 pb-20 md:pb-32">
         <div className="col-span-4 md:col-span-12 lg:col-span-7">
+          <h2 className="sr-only">Formulaire de contact</h2>
           <div className="enter" style={{ "--d": 200 } as CSSProperties}>
             <ContactForm />
           </div>
         </div>
 
-        <aside className="col-span-4 md:col-span-12 lg:col-span-4 lg:col-start-9" aria-label="Coordonnées">
+        <aside className="col-span-4 md:col-span-12 lg:col-span-4 lg:col-start-9" aria-labelledby="ct-coords">
+          <h2 id="ct-coords" className="sr-only">
+            Coordonnées de {brand.name}
+          </h2>
           <div className="space-y-px overflow-hidden rounded-[6px] border border-line bg-line lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
             <a
               href={`tel:${contact.phoneE164}`}
@@ -105,6 +109,7 @@ export default function Page() {
           </div>
         </aside>
       </section>
+      <JsonLd data={webPageJsonLd({ type: "ContactPage", name: TITLE, description: DESCRIPTION, path: "/contact" })} />
     </>
   );
 }

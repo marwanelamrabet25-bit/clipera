@@ -69,6 +69,8 @@ export function Words({ as = "h2", parts, className, delay = 0, id, auto, before
       style: { "--base": `${delay}ms` } as CSSProperties,
     },
     before,
+    // Espace après le surtitre : le texte du titre reste « Surtitre Titre » (et non « SurtitreTitre ») pour les moteurs.
+    before ? " " : null,
     children,
   );
 }

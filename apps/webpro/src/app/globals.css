@@ -415,13 +415,13 @@ details.faq summary::-webkit-details-marker {
 
 /* ─── Capture pleine page qui défile au survol ─────────────────────────── */
 /* Déplacement en transform (composité par le GPU) : aucun recalcul d'image pendant le défilement. */
-.scrollshot img {
+.scrollshot [data-scroll] {
   transform: translate3d(0, 0, 0);
   transition: transform 5s cubic-bezier(0.45, 0, 0.2, 1);
 }
-.scrollshot:hover img,
-.group:hover .scrollshot img,
-.group:focus-visible .scrollshot img {
+.scrollshot:hover [data-scroll],
+.group:hover .scrollshot [data-scroll],
+.group:focus-visible .scrollshot [data-scroll] {
   transform: translate3d(0, var(--shift, 0%), 0);
   transition-duration: 7s;
 }
@@ -487,13 +487,6 @@ details.faq summary::-webkit-details-marker {
   .js [data-reveal="mask"] > * {
     clip-path: none !important;
   }
-}
-
-/* Exemples de maquettes : liens et boutons fictifs désactivés (aucune action trompeuse) */
-.demo-static a,
-.demo-static button {
-  pointer-events: none;
-  cursor: default;
 }
 
 /* ═══ SECTIONS CLAIRES ═══════════════════════════════════════════════════

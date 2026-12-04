@@ -90,9 +90,8 @@ export default function Page() {
             interdite.
           </p>
           <p>
-            Les exemples de maquettes, de publications et de vidéos présentés sur ce site concernent des entreprises fictives
-            imaginées par {brand.name} ; ce ne sont pas des réalisations clients. Toute ressemblance avec une entreprise existante
-            serait fortuite.
+            Les visuels de sites, de publications et de vidéos présentés sur ce site sont des illustrations schématiques
+            réalisées par {brand.name} : ils ne représentent ni des clients ni des réalisations.
           </p>
         </LegalSection>
         <LegalSection id="ml-credits" title="Crédits">
@@ -102,7 +101,7 @@ export default function Page() {
               Carte du Doubs : contours et communes issus des données IGN / INSEE (Licence Ouverte Etalab), via le projet open
               source france-geojson.
             </li>
-            <li>Polices de caractères : Manrope, Geist Mono, Fraunces et Archivo, sous licence SIL Open Font License 1.1.</li>
+            <li>Polices de caractères : Manrope et Geist Mono, sous licence SIL Open Font License 1.1.</li>
             <li>Icônes : Lucide (licence ISC).</li>
           </ul>
         </LegalSection>

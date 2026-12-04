@@ -51,6 +51,9 @@ const nextConfig: NextConfig = {
       { source: "/realisation", destination: "/maquette-gratuite", permanent: false },
       { source: "/portfolio", destination: "/maquette-gratuite", permanent: false },
       { source: "/maquette", destination: "/maquette-gratuite", permanent: true },
+      // Anciennes pages d'exemples (entreprises fictives) retirées : elles seront remplacées par de vrais sites.
+      { source: "/apercu", destination: "/maquette-gratuite", permanent: false },
+      { source: "/apercu/:path*", destination: "/maquette-gratuite", permanent: false },
       { source: "/prix", destination: "/tarifs", permanent: true },
       { source: "/offres", destination: "/tarifs", permanent: true },
       { source: "/creation-site-internet", destination: "/creation-site-web", permanent: true },

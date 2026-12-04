@@ -52,9 +52,8 @@ Vérifications : `pnpm typecheck`, `pnpm lint`, `pnpm build` (ou `pnpm check` po
 | `/contact` | Formulaire et coordonnées (`/contact?offre=site|social|pack|care` présélectionne l'offre) |
 | `/blog` · `/blog/[slug]` | Conseils (2 articles) |
 | `/mentions-legales` · `/politique-confidentialite` | Pages légales (à compléter) |
-| `/apercu/[slug]` | Exemples de maquettes en plein écran (entreprises fictives, non indexés) |
 
-Pas de page « Réalisations » : l'agence ne présente pas de réalisations clients pour l'instant. Les anciennes adresses (`/realisations`, `/portfolio`) redirigent temporairement vers la maquette gratuite ; `/creation-contenu` redirige vers la section vidéos de la page réseaux sociaux. Voir `next.config.ts`.
+Pas de page « Réalisations » : l'agence ne présente pas de réalisations clients pour l'instant. Les anciennes adresses (`/realisations`, `/portfolio`, `/apercu/...`) redirigent temporairement vers la maquette gratuite ; `/creation-contenu` redirige vers la section vidéos de la page réseaux sociaux. Voir `next.config.ts`.
 
 ## Modifier les contenus
 Toutes les informations modifiables sont centralisées :
@@ -66,12 +65,11 @@ Toutes les informations modifiables sont centralisées :
 | `src/config/offers.ts` | **Offres et tarifs** (voir ci-dessous) |
 | `src/config/legal.ts` | **Informations légales** : à compléter avant publication |
 | `src/config/navigation.ts` | Menus et appel à l'action principal |
-| `src/content/mockups.ts` | Exemples de maquettes (entreprises fictives) affichés sur la page maquette gratuite |
 | `src/content/faq.ts` | FAQ de l'accueil (montants lus dans `offers.ts`) |
 | `src/content/articles.ts` | Articles de conseils |
 
 ## Offres et tarifs
-**Un seul fichier : `src/config/offers.ts`.** Cartes tarifaires, pages services, FAQ, formulaires, images de partage et données structurées y lisent les montants : aucun prix n'est écrit ailleurs (contrôle : `grep -rn "€" src` ne doit rien trouver hors de ce fichier et des maquettes fictives).
+**Un seul fichier : `src/config/offers.ts`.** Cartes tarifaires, pages services, FAQ, formulaires, images de partage et données structurées y lisent les montants : aucun prix n'est écrit ailleurs (contrôle : `grep -rn "€" src` ne doit rien trouver hors de ce fichier et de `src/config/legal.ts`).
 
 | Offre | Montant | Facturation |
 | --- | --- | --- |
@@ -82,15 +80,10 @@ Toutes les informations modifiables sont centralisées :
 
 Pour chaque offre : nom, description, lignes de facturation (`once` / `month`), contenu, éléments non compris, conditions (vide = non communiquées, rien n'est inventé), visibilité (`visible`). Les quantités de la gestion des réseaux sociaux (`socialQuantities`) restent à `null` tant qu'elles ne sont pas validées. La mention de TVA (`vatNote`) s'affiche dès qu'elle est renseignée.
 
-### Exemples de maquettes
-Les trois exemples (restaurant, menuiserie, institut de beauté) sont des maquettes conçues pour des **entreprises fictives**, présentées comme telles partout (« exemple fictif », « pas une réalisation client »). Pour les masquer : `showMockupExamples = false` dans `src/content/mockups.ts`. Quand l'agence aura des réalisations clients réelles (avec accord écrit), une page dédiée pourra être recréée (implémentation disponible dans l'historique Git, commit `e4818da`).
+### Visuels : des illustrations, pas de faux sites
+Le site ne montre **aucun site fictif** ni capture d'écran d'entreprise inventée. Les visuels (accueil, pages services, maquette gratuite) sont des **illustrations schématiques** dessinées en code (`src/components/visuals/wire.tsx`) : maquettes filaires, structure de page, direction visuelle, publications et vidéos verticales. Elles sont présentées comme des illustrations (libellés accessibles, légendes) et ne représentent ni des clients ni des réalisations.
 
-### Régénérer les visuels des projets de démonstration
-Les visuels sont des captures des exemples en plein écran (`/apercu/...`) :
-```bash
-pnpm build && pnpm start &          # ou pnpm dev
-BASE_URL=http://localhost:3000 node scripts/capture-demos.cjs
-```
+Les anciens exemples de maquettes (entreprises fictives, pages `/apercu/...`) ont été **mis de côté** : les adresses redirigent vers `/maquette-gratuite`. Le code reste disponible dans l'historique Git (commit `ba53c54`). **À venir** : une page présentant de vrais sites de démonstration, publiés sur leur propre nom de domaine.
 
 ### Logo
 Le logo officiel a été extrait de la planche d'identité fournie (`brand/source/planche-identite-visuelle.png`) avec fond transparent, sans modification des proportions (script : `brand/extract-logo.py`). Fichiers : `public/brand/`, favicon et icônes : `src/app/`.

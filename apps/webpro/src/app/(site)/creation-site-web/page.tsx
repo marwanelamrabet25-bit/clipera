@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import type { CSSProperties } from "react";
 import { PageHero } from "@/components/ui/page-hero";
 import { ButtonLink, ArrowLink } from "@/components/ui/button";
@@ -16,7 +15,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { pageMetadata, serviceJsonLd } from "@/lib/seo";
 import { formatPrice, offerById } from "@/config/offers";
 import { primaryCta } from "@/config/navigation";
-import { mockupExamples, mockupBySlug, fullShotSize } from "@/content/mockups";
+import { WirePhone, WireSite, wireThemes, type WireThemeName } from "@/components/visuals/wire";
 import { faqItems, priceSentences, type QA } from "@/content/faq";
 
 const PATH = "/creation-site-web";
@@ -98,8 +97,14 @@ const faq: QA[] = [
   },
 ];
 
+/** Trois directions visuelles pour une même structure (illustrations, aucun site réel ni fictif). */
+const universes: { theme: WireThemeName; name: string; hint: string }[] = [
+  { theme: "sage", name: "Univers chaleureux", hint: "par exemple pour un restaurant" },
+  { theme: "sand", name: "Univers matière", hint: "pour un artisan" },
+  { theme: "blush", name: "Univers doux", hint: "pour un institut" },
+];
+
 export default function Page() {
-  const sylve = mockupBySlug("atelier-sylve")!;
   return (
     <>
       <PageHero
@@ -129,31 +134,28 @@ export default function Page() {
         }
       />
 
-      <section aria-label="Exemple de maquette de site vitrine" className="shell relative -mt-6 pb-20 md:pb-32">
+      <section aria-label="Illustration : structure type d'un site vitrine" className="shell relative -mt-6 pb-20 md:pb-32">
         <div className="group relative">
           <div className="enter-soft">
             <BrowserFrame
-              src={sylve.images.full ?? sylve.images.desktop}
-              alt="Exemple de maquette de site vitrine pour une menuiserie fictive (la page défile au survol)"
-              label="Exemple fictif — menuiserie"
-              sizes="(min-width: 1440px) 1330px, 94vw"
-              scrollOnHover={sylve.images.full ? fullShotSize : undefined}
-              preload
-            />
+              label="votre-site.fr"
+              ariaLabel="Illustration : maquette filaire d'un site vitrine complet (accueil, services, présentation, contact), qui défile au survol"
+              scroll
+            >
+              <WireSite theme="night" long />
+            </BrowserFrame>
           </div>
           <div
             style={{ "--d": 480 } as CSSProperties}
             className="enter absolute right-[4%] -bottom-10 w-[24%] max-w-[15rem] md:-bottom-16"
           >
-            <PhoneFrame
-              src={sylve.images.mobile}
-              alt="Version mobile de l'exemple de maquette pour une menuiserie fictive"
-              sizes="(min-width: 1024px) 15rem, 24vw"
-            />
+            <PhoneFrame ariaLabel="Illustration : la même structure sur téléphone">
+              <WirePhone theme="night" />
+            </PhoneFrame>
           </div>
         </div>
         <p className="t-label mt-20 text-slate md:mt-10">
-          Exemple de maquette · entreprise fictive
+          Structure type d&apos;un site vitrine · illustration
           <span className="hidden lg:inline"> · survolez pour parcourir la page</span>
         </p>
       </section>
@@ -206,8 +208,8 @@ export default function Page() {
                 propre à votre activité : couleurs, typographies, images, ton des textes.
               </p>
               <p>
-                Un restaurant, une menuiserie et un institut de beauté n&apos;ont pas besoin du même site : ces trois exemples de
-                maquettes, conçus pour des entreprises fictives, le montrent.
+                Un restaurant, une menuiserie et un institut de beauté n&apos;ont pas besoin du même site : une même structure,
+                habillée de trois directions visuelles, change complètement d&apos;allure.
               </p>
             </div>
             <div data-reveal className="mt-10">
@@ -216,28 +218,26 @@ export default function Page() {
           </div>
           <div className="col-span-4 md:col-span-12 lg:col-span-6 lg:col-start-7">
             <ul className="grid grid-cols-2 gap-3 sm:gap-4">
-              {mockupExamples.map((m, i) => (
+              {universes.map((m, i) => (
                 <li
-                  key={m.slug}
+                  key={m.theme}
                   data-reveal
                   style={{ "--d": i * 90 } as CSSProperties}
                   className={i === 0 ? "col-span-2" : undefined}
                 >
-                  <div className="relative aspect-[16/10] overflow-hidden rounded-[6px] ring-1 ring-paper/10">
-                    <Image
-                      src={m.images.desktop}
-                      alt={`Exemple de maquette pour un ${m.sector.toLowerCase()} (entreprise fictive)`}
-                      fill
-                      sizes="(min-width: 1024px) 40vw, 92vw"
-                      className="object-cover object-top"
-                    />
+                  <div
+                    role="img"
+                    aria-label={`Illustration : la même structure de site, direction visuelle ${m.name.toLowerCase()}`}
+                    className="relative aspect-[16/10] overflow-hidden rounded-[6px] ring-1 ring-paper/10"
+                  >
+                    <WireSite theme={m.theme} />
                   </div>
                   <div className="mt-3 flex items-center justify-between gap-3">
                     <span className="text-sm font-semibold text-paper">
-                      {m.sector} <span className="font-normal text-slate">· exemple fictif</span>
+                      {m.name} <span className="font-normal text-slate">· {m.hint}</span>
                     </span>
-                    <span className="flex gap-1" role="img" aria-label="Palette de couleurs de l'exemple">
-                      {m.palette.map((c) => (
+                    <span className="flex gap-1" aria-hidden>
+                      {[wireThemes[m.theme].bg, wireThemes[m.theme].surface, wireThemes[m.theme].accent].map((c) => (
                         <span key={c} className="size-3 rounded-full ring-1 ring-paper/15" style={{ background: c }} />
                       ))}
                     </span>
@@ -269,9 +269,9 @@ export default function Page() {
           </div>
           <div className="col-span-4 md:col-span-12 lg:order-1 lg:col-span-6">
             <div className="flex items-end justify-center gap-3 sm:gap-6">
-              {mockupExamples.map((m, i) => (
+              {universes.map((m, i) => (
                 <div
-                  key={m.slug}
+                  key={m.theme}
                   data-reveal
                   className="w-[31%] max-w-[13.5rem]"
                   style={
@@ -281,11 +281,9 @@ export default function Page() {
                     } as CSSProperties
                   }
                 >
-                  <PhoneFrame
-                    src={m.images.mobile}
-                    alt={`Exemple de maquette mobile pour un ${m.sector.toLowerCase()} (entreprise fictive)`}
-                    sizes="(min-width: 1024px) 13.5rem, 31vw"
-                  />
+                  <PhoneFrame ariaLabel={`Illustration : version mobile, direction visuelle ${m.name.toLowerCase()}`}>
+                    <WirePhone theme={m.theme} />
+                  </PhoneFrame>
                 </div>
               ))}
             </div>
@@ -306,7 +304,8 @@ export default function Page() {
             <div data-reveal className="t-lead mt-8 max-w-[48ch] text-mist">
               <p>
                 Une optimisation SEO de base est comprise dans la création : un site bien structuré, rapide et rédigé pour vos
-                clients est mieux compris par les moteurs de recherche, notamment pour les recherches locales dans le Doubs.
+                clients est mieux compris par les moteurs de recherche, notamment pour les recherches locales dans le Doubs, du type
+                « menuisier Pontarlier » ou « coiffeur Valdahon ».
               </p>
             </div>
             <HonestNote title="Ce que nous ne promettons pas" className="mt-10">

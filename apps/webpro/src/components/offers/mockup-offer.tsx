@@ -1,10 +1,9 @@
-import Image from "next/image";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { SectionLabel } from "@/components/ui/section-label";
 import { Words } from "@/components/ui/words";
 import { ButtonLink } from "@/components/ui/button";
 import { primaryCta } from "@/config/navigation";
-import { mockupExamples } from "@/content/mockups";
+import { WireDirection, WireSite, WireStructure } from "@/components/visuals/wire";
 import { cn } from "@/lib/cn";
 
 export const mockupSteps = [
@@ -22,15 +21,27 @@ export const mockupSteps = [
   },
 ];
 
-/** Pile de trois exemples de maquettes (entreprises fictives), décalés. Conçue pour un fond blanc. */
+/**
+ * Les trois temps d'une première maquette, en cadres décalés : le plan, la direction visuelle, la page.
+ * Dessins schématiques (aucun site réel ni fictif). Conçue pour un fond blanc.
+ */
+const stages: { label: string; node: ReactNode }[] = [
+  { label: "Structure", node: <WireStructure theme="paper" /> },
+  { label: "Direction visuelle", node: <WireDirection theme="paper" /> },
+  { label: "Maquette", node: <WireSite theme="night" /> },
+];
+
 export function MockupStack({ className }: { className?: string }) {
-  const order = [mockupExamples[1], mockupExamples[2], mockupExamples[0]].filter(Boolean);
   return (
     <figure className={cn("relative", className)}>
-      <div className="relative aspect-[16/13.5]">
-        {order.map((m, i) => (
+      <div
+        role="img"
+        aria-label="Illustration : les trois temps d'une maquette, de la structure à la direction visuelle puis à la page"
+        className="relative aspect-[16/13.5]"
+      >
+        {stages.map((st, i) => (
           <div
-            key={m.slug}
+            key={st.label}
             data-reveal
             className="absolute overflow-hidden rounded-[8px] shadow-[0_30px_70px_-30px_rgba(5,6,8,0.55)] ring-1 ring-ink/10"
             style={
@@ -40,7 +51,6 @@ export function MockupStack({ className }: { className?: string }) {
                 left: `${i * 9}%`,
                 top: `${i * 13}%`,
                 zIndex: i,
-                filter: i === order.length - 1 ? undefined : `brightness(${0.82 + i * 0.08})`,
               } as CSSProperties
             }
           >
@@ -49,25 +59,14 @@ export function MockupStack({ className }: { className?: string }) {
               <span className="size-1.5 rounded-full bg-paper/25" />
               <span className="size-1.5 rounded-full bg-paper/25" />
               <span className="ml-auto min-w-0 truncate pl-2 font-mono text-[0.75rem] text-mist">
-                <span className="hidden sm:inline">Exemple fictif · </span>
-                {m.sector.toLowerCase()}
+                {String(i + 1).padStart(2, "0")} · {st.label.toLowerCase()}
               </span>
             </div>
-            <div className="relative aspect-[16/10]">
-              <Image
-                src={m.images.desktop}
-                alt={`Exemple de maquette pour un ${m.sector.toLowerCase()} (entreprise fictive)`}
-                fill
-                sizes="(min-width: 1024px) 40vw, 80vw"
-                className="object-cover object-top"
-              />
-            </div>
+            <div className="relative aspect-[16/10]">{st.node}</div>
           </div>
         ))}
       </div>
-      <figcaption className="t-label mt-6 text-ink/60">
-        Exemples de maquettes · entreprises fictives, pas des réalisations clients
-      </figcaption>
+      <figcaption className="t-label mt-6 text-ink/60">De la structure à la maquette · illustration</figcaption>
     </figure>
   );
 }

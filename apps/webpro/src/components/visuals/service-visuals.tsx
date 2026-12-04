@@ -1,9 +1,8 @@
-import Image from "next/image";
 import type { CSSProperties } from "react";
 import { BrowserFrame, PhoneFrame } from "./frames";
-import { fullShotSize } from "@/content/mockups";
+import { WirePhone, WirePost, WireReel, WireSite, type PostKind, type WireThemeName } from "./wire";
 
-/** 01 — Sites : de la structure (maquette filaire) au site fini. La capture défile au survol. */
+/** 01 — Sites : du plan (zones pointillées) à la page structurée, qui défile au survol. */
 export function WebVisual() {
   return (
     <div className="group relative pt-10 pl-6 sm:pt-14 sm:pl-14">
@@ -32,41 +31,26 @@ export function WebVisual() {
         <p className="t-label mt-4 text-slate">Structure</p>
       </div>
       <div data-reveal style={{ "--d": 150 } as CSSProperties} className="relative">
-        <BrowserFrame
-          src="/projects/atelier-sylve/full.png"
-          alt="Exemple de maquette de site vitrine pour une menuiserie fictive : la page complète défile au survol"
-          label="Exemple fictif — menuiserie"
-          sizes="(min-width: 1024px) 52vw, 92vw"
-          scrollOnHover={fullShotSize}
-        />
+        <BrowserFrame label="votre-site.fr" ariaLabel="Illustration : maquette filaire d'une page de site vitrine, qui défile au survol" scroll>
+          <WireSite theme="night" long />
+        </BrowserFrame>
       </div>
       <div
         data-reveal
         style={{ "--d": 300 } as CSSProperties}
         className="absolute -right-2 -bottom-10 w-[26%] sm:right-6 sm:w-[22%]"
       >
-        <PhoneFrame
-          src="/projects/atelier-sylve/mobile.png"
-          alt="Version mobile de l'exemple de maquette pour une menuiserie fictive"
-          sizes="(min-width: 1024px) 12vw, 26vw"
-        />
+        <PhoneFrame ariaLabel="Illustration : la version mobile">
+          <WirePhone theme="night" />
+        </PhoneFrame>
       </div>
       <p className="t-label mt-14 hidden max-w-[60%] text-slate lg:block">Survolez l&apos;écran pour parcourir la page</p>
     </div>
   );
 }
 
-const feed = [
-  "/projects/oree/post-1.png",
-  "/projects/la-meule/post-1.png",
-  "/projects/oree/post-2.png",
-  "/projects/la-meule/post-3.png",
-  "/projects/oree/post-4.png",
-  "/projects/la-meule/post-2.png",
-  "/projects/oree/post-5.png",
-  "/projects/la-meule/post-6.png",
-  "/projects/la-meule/post-5.png",
-];
+/** Fil cohérent : même univers, formats variés. */
+const feed: PostKind[] = ["orbit", "quote", "reel", "stat", "glow", "carousel", "reel", "orbit", "quote"];
 
 const plan: { day: string; items: { t: string; c: string }[] }[] = [
   { day: "Lun", items: [{ t: "Coulisses", c: "bg-paper/10" }] },
@@ -86,24 +70,17 @@ export function SocialVisual() {
         <div className="rounded-[2rem] border-[5px] border-[#1b2230] bg-[#0d1118] p-3 shadow-[0_50px_100px_-30px_rgba(0,0,0,0.95)] ring-1 ring-paper/10">
           <div className="flex items-center gap-3 px-1 pt-3 pb-4">
             <span className="size-9 rounded-full bg-[conic-gradient(from_200deg,#087BFF,#00A8FF,#F7F9FC,#087BFF)] p-[2px]">
-              <span className="block size-full rounded-full bg-[#1E2B23]" />
+              <span className="block size-full rounded-full bg-ink-2" />
             </span>
             <span>
               <span className="block text-[0.8rem] font-semibold text-paper">Fil d&apos;actualité</span>
-              <span className="block font-mono text-[0.75rem] text-slate">exemples fictifs</span>
+              <span className="block font-mono text-[0.75rem] text-slate">aperçu schématique</span>
             </span>
           </div>
           <div className="grid grid-cols-3 gap-[3px] overflow-hidden rounded-[0.9rem]">
-            {feed.map((src, i) => (
-              <div key={src} className="relative aspect-square">
-                <Image
-                  src={src}
-                  alt=""
-                  fill
-                  sizes="(min-width: 1024px) 9vw, 22vw"
-                  className="object-cover"
-                  style={{ transitionDelay: `${i * 40}ms` }}
-                />
+            {feed.map((kind, i) => (
+              <div key={i} className="relative aspect-square">
+                <WirePost kind={kind} theme={i % 4 === 1 ? "paper" : "night"} />
               </div>
             ))}
           </div>
@@ -137,27 +114,11 @@ export function SocialVisual() {
   );
 }
 
-const reels = [
-  {
-    src: "/projects/formats/reel-oree.png",
-    alt: "Exemple de format vertical (entreprise fictive) : annonce de la nouvelle carte d'un restaurant",
-    t: "0:12",
-  },
-  {
-    src: "/projects/formats/reel-sylve.png",
-    alt: "Exemple de format vertical (entreprise fictive) : coulisses d'un atelier de menuiserie, sous-titré",
-    t: "0:28",
-  },
-  {
-    src: "/projects/formats/reel-nacre.png",
-    alt: "Exemple de format vertical (entreprise fictive) : rituel de soin en trois gestes",
-    t: "0:20",
-  },
-  {
-    src: "/projects/formats/reel-meule.png",
-    alt: "Exemple de format vertical (entreprise fictive) : conseil de dégustation d'une fromagerie",
-    t: "0:15",
-  },
+const reels: { theme: WireThemeName; shape: "circle" | "orbit" | "bars"; t: string; p: number }[] = [
+  { theme: "night", shape: "orbit", t: "0:12", p: 0.7 },
+  { theme: "sand", shape: "circle", t: "0:28", p: 0.3 },
+  { theme: "paper", shape: "bars", t: "0:20", p: 0.55 },
+  { theme: "sage", shape: "circle", t: "0:15", p: 0.85 },
 ];
 
 /** 03 — Contenus : formats verticaux + timeline de montage. */
@@ -167,7 +128,7 @@ export function ContentVisual() {
       <div className="grid grid-cols-4 items-start gap-2 sm:gap-4">
         {reels.map((r, i) => (
           <figure
-            key={r.src}
+            key={r.theme}
             data-reveal
             style={
               {
@@ -177,8 +138,8 @@ export function ContentVisual() {
             }
             className="relative"
           >
-            <div className="relative aspect-[9/16] overflow-hidden rounded-[10px] ring-1 ring-paper/10 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)]">
-              <Image src={r.src} alt={r.alt} fill sizes="(min-width: 1024px) 12vw, 23vw" className="object-cover" />
+            <div aria-hidden className="relative aspect-[9/16] overflow-hidden rounded-[10px] ring-1 ring-paper/10 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)]">
+              <WireReel theme={r.theme} shape={r.shape} progress={r.p} />
             </div>
             <figcaption className="mt-2 flex justify-between font-mono text-[0.75rem] text-slate">
               <span>9:16</span>

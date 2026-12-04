@@ -118,6 +118,7 @@ export const articles: Article[] = [
     ],
     related: [
       { label: "Création de sites internet dans le Doubs", href: "/creation-site-web" },
+      { label: "Site internet ou réseaux sociaux : faut-il choisir ?", href: "/blog/site-internet-ou-reseaux-sociaux" },
       { label: "Nous contacter pour un audit de votre présence en ligne", href: "/contact" },
     ],
   },
@@ -187,8 +188,10 @@ export const articles: Article[] = [
     ],
     sources: [],
     related: [
-      { label: "Création de sites internet", href: "/creation-site-web" },
-      { label: "Gestion des réseaux sociaux", href: "/gestion-reseaux-sociaux" },
+      { label: "Création de sites internet dans le Doubs", href: "/creation-site-web" },
+      { label: "Gestion des réseaux sociaux dans le Doubs", href: "/gestion-reseaux-sociaux" },
+      { label: "Tarifs : site internet et réseaux sociaux", href: "/tarifs" },
+      { label: "Visibilité locale sur Google : les bases", href: "/blog/visibilite-locale-google-entreprise-doubs" },
     ],
   },
 ];

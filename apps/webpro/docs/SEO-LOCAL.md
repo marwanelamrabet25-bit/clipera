@@ -123,18 +123,22 @@ Candidats les plus probables, dans l'ordre : **Besançon** (bassin le plus peupl
 ## 6. Optimisations réalisées
 
 - Title, description et canonical **uniques** sur chaque page (vérifiés automatiquement par `scripts/qa.mjs`).
-- Un seul H1 par page, hiérarchie H2/H3 cohérente, structure sémantique (`header`, `nav`, `main`, `section`, `article`, `footer`, fil d'Ariane).
-- URLs lisibles et stables, redirections 301 des variantes courantes (`/portfolio`, `/devis`, `/creation-site-internet`…).
-- Images optimisées automatiquement (AVIF/WebP, tailles adaptées), attributs `alt` descriptifs partout (vérifié).
-- Polices auto-hébergées, pages statiques, images AVIF/WebP : LCP 1,5–1,7 s en mobile bridé (4G lente, CPU ×4), CLS 0.
+- Un seul H1 par page, hiérarchie H2/H3 sans saut, structure sémantique (`header`, `nav`, `main`, `section`, `article`, `footer`, fil d'Ariane). Quand le surtitre fait partie du H1 (accueil, tarifs, contact), une espace le sépare du titre : le texte lu par les moteurs est « Agence web · Doubs (25) Votre entreprise… » et non « …(25)Votre… ».
+- Page Contact : titres de section (formulaire, coordonnées) présents pour la structure, masqués visuellement.
+- URLs lisibles et stables, redirections des variantes courantes (`/portfolio`, `/devis`, `/creation-site-internet`…) ; les anciennes pages d'exemples (`/apercu/...`) redirigent vers la maquette gratuite.
+- Aucun faux site ni fausse réalisation : les visuels sont des illustrations schématiques, libellées comme telles.
+- Attributs `alt` / libellés accessibles descriptifs partout (vérifié).
+- Polices auto-hébergées, pages statiques : LCP 1,7–1,9 s en mobile bridé, CLS 0.
 - Open Graph et Twitter Card avec images générées par page.
-- `sitemap.xml` (pages, réalisations, articles) et `robots.txt` ; les aperçus de démonstration sont en `noindex` ; les prévisualisations Vercel sont exclues de l'indexation.
+- `sitemap.xml` (pages et articles, date de mise à jour) et `robots.txt` ; les prévisualisations Vercel sont exclues de l'indexation.
 - Page 404 personnalisée (statut 404 réel).
-- Données structurées JSON-LD :
-  - `ProfessionalService` (nom, logo, email, téléphone, commune, code postal, région, `areaServed` = Doubs) — **sans** adresse précise, horaires, note ni avis ;
-  - `WebSite`, `BreadcrumbList` sur les pages intérieures, `Service` (avec ses offres et tarifs) sur les deux pages services, `OfferCatalog` sur l'accueil et `/tarifs`, `FAQPage` sur les FAQ, `Article` sur les articles.
-- Maillage interne : bandeau des expertises dans le hero, liens « Découvrir… » depuis chaque expertise, fiches projets → prestations mobilisées, articles → pages services, ancres variées et descriptives, pied de page complet.
-- Contenus rédigés pour les humains : ancrage local naturel, aucune répétition artificielle des noms de communes.
+- Données structurées JSON-LD (entités reliées entre elles par `@id`) :
+  - `ProfessionalService` : nom, logo, email, téléphone, `contactPoint`, commune, code postal, région, `areaServed` = le Doubs + le Haut-Doubs + des communes repères (Pierrefontaine-les-Varans, Valdahon, Pontarlier, Morteau, Besançon, Ornans, Maîche — liste dans `serviceArea.towns`, non limitative), lien vers le catalogue d'offres. **Sans** adresse précise, horaires, note ni avis. `sameAs` (réseaux) et `founder` s'ajoutent automatiquement quand ils sont renseignés ;
+  - `WebSite` ; `AboutPage` (À propos), `ContactPage` (Contact), `CollectionPage` + liste des articles (Conseils) ;
+  - `Service` sur les deux pages services : offres et tarifs, zone desservie, public visé (entreprises, artisans, commerçants, indépendants), canal de contact ;
+  - `OfferCatalog` (accueil, tarifs), `BreadcrumbList` (pages intérieures), `FAQPage` (FAQ), `Article` (articles : dates, mots-clés, rattachement à la page Conseils).
+- Maillage interne : services ↔ tarifs ↔ maquette gratuite ; page réseaux sociaux → article « Site internet ou réseaux sociaux » ; page création → article « Visibilité locale sur Google » ; chaque article renvoie vers les pages services, les tarifs et l'autre article ; maquette gratuite → page création. Ancres descriptives (« Création de sites internet dans le Doubs », « Lire : … »), jamais « cliquez ici ».
+- Ancrage local naturel, sans répétition artificielle : exemples de recherches locales sur la page création (« menuisier Pontarlier », « coiffeur Valdahon »), « Du Haut-Doubs à Besançon… » sur la page réseaux sociaux, public visé sur la maquette gratuite (Pierrefontaine-les-Varans, Haut-Doubs, tout le Doubs).
 
 ## 7. À faire après la publication
 
@@ -145,6 +149,6 @@ Candidats les plus probables, dans l'ordre : **Besançon** (bassin le plus peupl
 5. Inscription dans quelques annuaires **pertinents** : Pages Jaunes, annuaire de la CCI Saône-Doubs, annuaires des communes / communautés de communes, réseaux d'entreprises locaux. Éviter les annuaires de liens sans valeur.
 6. Liens locaux légitimes : partenaires, associations soutenues, presse locale, clients satisfaits (mention « site réalisé par » avec accord).
 7. Avis authentiques : les demander après chaque projet réussi, y répondre. Jamais de faux avis.
-8. Publier de vraies réalisations dès qu'il y en a (avec accord écrit des clients), en précisant la commune du client, et recréer alors une page réalisations.
+8. Publier de vraies réalisations dès qu'il y en a (avec accord écrit des clients), en précisant la commune du client, et créer alors une page réalisations. Prévue : une page de **vrais sites de démonstration**, publiés sur leur propre nom de domaine (pas de faux sites).
 9. Publier un article utile par mois au maximum, seulement s'il est documenté. Pistes : « Combien coûte un site vitrine ? » (en lien avec la page Tarifs), « Préparer la refonte de son site », « Les erreurs à éviter sur le site d'une entreprise », « Comment présenter son entreprise sur internet ».
 10. Suivi mensuel : requêtes et pages dans Search Console, appels et itinéraires dans la fiche Google, demandes reçues via le formulaire.
