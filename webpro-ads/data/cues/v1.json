@@ -1,0 +1,9 @@
+{
+ "ridge":   {"t": 0.12, "sfx": "whoosh", "gain": -2},
+ "laptop":  {"at": "s3:nous", "off": -0.1, "sfx": "screen"},
+ "phone":   {"at": "s3:mobile", "off": -0.12, "sfx": "whoosh", "gain": -4},
+ "social":  {"at": "s4:gerons", "off": -0.1},
+ "chips":   {"at": "s4:publications", "off": -0.06, "sfx": "snap", "gain": -2},
+ "logo":    {"at": "endcard", "off": 0.0, "sfx": "logo"},
+ "button":  {"at": "endcard", "off": 0.97, "sfx": "click", "gain": -4}
+}

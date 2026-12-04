@@ -1,0 +1,13 @@
+{
+ "wire":     {"at": "s0.0", "off": -0.05, "sfx": "whoosh", "gain": -3},
+ "identity": {"at": "s1:identite", "off": -0.04, "sfx": "snap"},
+ "photos":   {"at": "s1:photos", "off": -0.04, "sfx": "snap"},
+ "services": {"at": "s1:services", "off": -0.04, "sfx": "snap"},
+ "text":     {"at": "s2:une", "off": -0.05},
+ "desk":     {"at": "s3:ordinateur", "off": -0.1, "sfx": "screen", "gain": -4},
+ "morph":    {"at": "s3:et", "off": -0.12, "sfx": "whoosh", "gain": -2},
+ "duo":      {"at": "s4.0", "off": -0.15},
+ "fier":     {"at": "s4:fier", "off": 0.0, "sfx": "check"},
+ "logo":     {"at": "endcard", "off": 0.0, "sfx": "logo"},
+ "button":   {"at": "endcard", "off": 0.97, "sfx": "click", "gain": -4}
+}

@@ -1,0 +1,15 @@
+{
+ "phoneIn": {"t": 0.15, "sfx": "screen", "gain": -3},
+ "typing":  {"at": "s0:futurs", "off": -0.1, "sfx": "typing", "gain": -3},
+ "results": {"at": "s0:cherchent", "off": 0.5},
+ "focus":   {"at": "s2:avant", "off": -0.1},
+ "tap":     {"at": "s2:regarde", "off": -0.05, "sfx": "click"},
+ "site":    {"at": "s2:ligne", "off": -0.05, "sfx": "whoosh", "gain": -4},
+ "real":    {"at": "s3:realisations", "off": -0.08},
+ "hours":   {"at": "s3:horaires", "off": -0.08},
+ "call":    {"at": "s3:contact", "off": -0.05},
+ "clic":    {"at": "s3:clic", "off": 0.0, "sfx": "check"},
+ "ring":    {"at": "s4:soyez", "off": -0.1, "sfx": "whoosh", "gain": -5},
+ "logo":    {"at": "endcard", "off": 0.0, "sfx": "logo"},
+ "button":  {"at": "endcard", "off": 0.97, "sfx": "click", "gain": -4}
+}

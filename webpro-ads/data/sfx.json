@@ -1,0 +1,13 @@
+{
+ "whoosh": {"d":1.2,"p":"Soft airy whoosh transition, smooth and warm, low-mid frequencies, no harsh highs, subtle premium UI motion design swoosh"},
+ "click":  {"d":0.5,"p":"Soft muted UI tap click on a glass touchscreen, gentle, rounded, low-mid, quiet, no high pitch"},
+ "check":  {"d":1.0,"p":"Gentle positive confirmation sound, soft mellow two-note marimba chime, warm, rounded, not high-pitched"},
+ "screen": {"d":1.2,"p":"Soft glassy swish as a screen lights up, airy, subtle warm shimmer, smooth, premium interface, no harsh highs"},
+ "logo":   {"d":2.5,"p":"Elegant brand logo reveal, soft deep sub boom with warm airy shimmer tail, premium, subtle, cinematic"},
+ "notif":  {"d":0.6,"p":"Soft muted notification pop, warm rounded bubble sound, gentle, quiet"},
+ "pin":    {"d":0.7,"p":"Soft map pin drop, gentle rounded low thud with a tiny warm resonance, clean"},
+ "typing": {"d":2.0,"p":"Soft smartphone touch keyboard typing, a few gentle quiet taps, muted, close"},
+ "tick":   {"d":3.0,"p":"Quiet slow clock ticking in a calm room at night, soft, distant, regular"},
+ "tapestop":{"d":1.0,"p":"Soft tape stop slowdown effect, warm, gentle, smooth pitch drop, not harsh"},
+ "snap":   {"d":0.6,"p":"Soft magnetic snap of a UI card settling into place, muted, warm, short"}
+}

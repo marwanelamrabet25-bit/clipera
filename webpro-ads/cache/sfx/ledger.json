@@ -1,0 +1,60 @@
+{
+ "charged": 286,
+ "items": {
+  "whoosh": {
+   "d": 1.2,
+   "cost": 24,
+   "prompt": "Soft airy whoosh transition, smooth and warm, low-mid frequencies, no harsh highs, subtle premium UI motion design swoosh"
+  },
+  "click": {
+   "d": 0.5,
+   "cost": 10,
+   "prompt": "Soft muted UI tap click on a glass touchscreen, gentle, rounded, low-mid, quiet, no high pitch"
+  },
+  "check": {
+   "d": 1,
+   "cost": 20,
+   "prompt": "Gentle positive confirmation sound, soft mellow two-note marimba chime, warm, rounded, not high-pitched"
+  },
+  "screen": {
+   "d": 1.2,
+   "cost": 24,
+   "prompt": "Soft glassy swish as a screen lights up, airy, subtle warm shimmer, smooth, premium interface, no harsh highs"
+  },
+  "logo": {
+   "d": 2.5,
+   "cost": 50,
+   "prompt": "Elegant brand logo reveal, soft deep sub boom with warm airy shimmer tail, premium, subtle, cinematic"
+  },
+  "notif": {
+   "d": 0.6,
+   "cost": 12,
+   "prompt": "Soft muted notification pop, warm rounded bubble sound, gentle, quiet"
+  },
+  "pin": {
+   "d": 0.7,
+   "cost": 14,
+   "prompt": "Soft map pin drop, gentle rounded low thud with a tiny warm resonance, clean"
+  },
+  "typing": {
+   "d": 2,
+   "cost": 40,
+   "prompt": "Soft smartphone touch keyboard typing, a few gentle quiet taps, muted, close"
+  },
+  "tick": {
+   "d": 3,
+   "cost": 60,
+   "prompt": "Quiet slow clock ticking in a calm room at night, soft, distant, regular"
+  },
+  "tapestop": {
+   "d": 1,
+   "cost": 20,
+   "prompt": "Soft tape stop slowdown effect, warm, gentle, smooth pitch drop, not harsh"
+  },
+  "snap": {
+   "d": 0.6,
+   "cost": 12,
+   "prompt": "Soft magnetic snap of a UI card settling into place, muted, warm, short"
+  }
+ }
+}

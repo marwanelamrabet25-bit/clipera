@@ -1,0 +1,18 @@
+{
+ "france":   {"at": "s0.0", "off": -0.1, "sfx": "whoosh", "gain": -4},
+ "far":      {"at": "s0:bout", "off": -0.1},
+ "zoom":     {"at": "s0:france", "off": 0.3},
+ "pin":      {"at": "s1:ici", "off": -0.05, "sfx": "pin"},
+ "name":     {"at": "s1:pierrefontaine", "off": -0.05},
+ "trades":   {"at": "s2.0", "off": -0.05},
+ "doubs":    {"at": "s2:doubs", "off": -0.08},
+ "haut":     {"at": "s2:haut-doubs", "off": -0.08, "sfx": "snap", "gain": -3},
+ "besancon": {"at": "s2:besancon", "off": -0.08, "sfx": "pin", "gain": -3},
+ "remote":   {"at": "s3.0", "off": -0.15, "sfx": "screen", "gain": -3},
+ "distance": {"at": "s3:distance", "off": -0.05},
+ "meet":     {"at": "s4.0", "off": -0.15, "sfx": "whoosh", "gain": -5},
+ "rencontre":{"at": "s4:rencontrer", "off": -0.05, "sfx": "check", "gain": -3},
+ "agency":   {"at": "s5.0", "off": -0.1, "sfx": "logo"},
+ "endcard":  {"at": "endcard", "off": 0.0},
+ "button":   {"at": "endcard", "off": 0.97, "sfx": "click", "gain": -4}
+}

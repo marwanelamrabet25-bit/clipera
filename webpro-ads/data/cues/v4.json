@@ -1,0 +1,17 @@
+{
+ "tick":      {"t": 0.25, "sfx": "tick", "gain": -5},
+ "flip":      {"at": "s0:21", "off": -0.05},
+ "photo":     {"at": "s1:photo", "off": -0.08},
+ "texte":     {"at": "s1:texte", "off": -0.08},
+ "tags":      {"at": "s1:hashtags", "off": -0.1},
+ "musicStop": {"at": "s1.-1", "off": 0.35, "sfx": "tapestop", "gain": -4},
+ "switch":    {"at": "s2:occupait", "off": -0.02, "sfx": "whoosh", "gain": -2},
+ "musicDrop": {"at": "s2.-1", "off": 0.05},
+ "calendar":  {"at": "s3:calendrier", "off": -0.1, "sfx": "notif"},
+ "visuals":   {"at": "s3:visuels", "off": -0.1, "sfx": "snap"},
+ "reels":     {"at": "s3:reels", "off": -0.1, "sfx": "screen", "gain": -3},
+ "metier":    {"at": "s4.0", "off": -0.1},
+ "jobs":      {"at": "s4:metier", "off": -0.05, "sfx": "check", "gain": -3},
+ "logo":      {"at": "endcard", "off": 0.0, "sfx": "logo"},
+ "button":    {"at": "endcard", "off": 0.97, "sfx": "click", "gain": -4}
+}

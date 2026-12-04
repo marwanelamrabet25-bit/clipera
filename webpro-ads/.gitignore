@@ -1,0 +1,6 @@
+node_modules/
+build/
+export/
+music/*.mp3
+.env
+*.mp4
