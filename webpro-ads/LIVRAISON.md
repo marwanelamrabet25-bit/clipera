@@ -17,11 +17,11 @@ Tout est dans `export/` (régénérable avec `scripts/render.sh`).
 | 4 | `WEBPRO_04_21-heures` | 27,7 s | Piano Reflections — Ahjay Stelino → Pop Track 03 — Lily J |
 | 5 | `WEBPRO_05_une-agence-d-ici` | 29,8 s | The Journey — Ahjay Stelino |
 
-## Contrôles effectués (`scripts/verify.py`, `scripts/sync_check.py`)
+## Contrôles effectués (`scripts/verify.py`)
 - format, cadence, espace colorimétrique, durée exacte au millième près ;
 - loudness mesurée sur les fichiers encodés (ebur128) : −14 LUFS intégré, crête vraie ≤ −1 dBTP ;
 - décalage audio/image : 0 ms (intercorrélation avec le mixage source) ;
-- calage voix/texte : sur des mots tirés de chaque vidéo, le mot prononcé est bien celui surligné en bleu ;
+- pas de sous-titres incrustés (retirés à la demande) ; les titres animés restent calés sur les horodatages réels des mots ;
 - zone de sécurité (haut 250 px, bas 400 px, droite 150 px) vérifiée avec le calque `safe`.
 
 ## Droits et mentions

@@ -41,7 +41,7 @@ export const CoverOverlay: React.FC<{ title: string }> = ({ title }) => {
   );
 };
 
-export const Shell: React.FC<{ tl: Timeline; children: React.ReactNode; safe?: boolean; captions?: boolean; cover?: string }> = ({ tl, children, safe, captions = true, cover }) => {
+export const Shell: React.FC<{ tl: Timeline; children: React.ReactNode; safe?: boolean; captions?: boolean; cover?: string }> = ({ tl, children, safe, captions = false, cover }) => {
   useFonts();
   return (
     <TimelineProvider tl={tl}><OnScreenProvider>
