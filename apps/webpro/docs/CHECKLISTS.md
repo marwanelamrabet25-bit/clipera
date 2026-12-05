@@ -37,7 +37,7 @@ Aucun de ces outils n'est configuré à ce jour : ces listes décrivent ce qu'il
 ## 2. Google Search Console
 - [ ] Se connecter sur search.google.com/search-console avec le compte Google de l'agence.
 - [ ] Ajouter une propriété **Domaine** (validation par enregistrement DNS TXT chez le registrar) — recommandé, couvre http/https et www. À défaut, propriété « préfixe d'URL » validée par balise meta : renseigner `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` dans Vercel et redéployer.
-- [ ] Envoyer le sitemap : `https://domaine/sitemap.xml`.
+- [ ] Envoyer le sitemap : `https://www.webproagency.fr/sitemap.xml` (dans Search Console, saisir simplement `sitemap.xml`).
 - [ ] Inspecter l'URL de l'accueil et demander l'indexation ; idem pour les deux pages services, `/tarifs` et `/maquette-gratuite`.
 - [ ] Vérifier après quelques jours : pages indexées, ergonomie mobile, Core Web Vitals, absence d'erreurs.
 - [ ] Ajouter un second utilisateur propriétaire (sécurité d'accès).
@@ -53,6 +53,8 @@ Aucun de ces outils n'est configuré à ce jour : ces listes décrivent ce qu'il
 - [ ] Zone desservie : le Doubs et/ou les principales communes (sans limiter artificiellement).
 - [ ] Téléphone `07 68 35 50 56`, site internet, horaires réels (ou « sur rendez-vous »).
 - [ ] Description fidèle (750 caractères max.), reprenant l'ancrage Pierrefontaine-les-Varans et le Doubs.
+  Texte prêt à coller (643 caractères, sans prix ni lien, conformément aux règles des descriptions Google) :
+  > WEBPRO AGENCY est une agence digitale basée à Pierrefontaine-les-Varans, dans le Doubs. Nous accompagnons les entreprises, artisans, commerçants et indépendants dans leur présence en ligne : création de sites internet vitrines (design personnalisé, adapté au mobile, formulaire de contact, optimisation SEO de base) et gestion des réseaux sociaux (publications, visuels, montage vidéo, Reels et contenus courts). Avant de vous décider, vous pouvez découvrir gratuitement une première maquette de votre futur site. Nous travaillons avec les professionnels de tout le Doubs : Valdahon, Pontarlier, Morteau, Besançon, Ornans, Maîche et alentours.
 - [ ] Logo, photo de couverture, quelques visuels réels (pas d'exemples fictifs présentés comme des réalisations clients).
 - [ ] Valider la fiche (procédure de validation imposée par Google).
 - [ ] Demander des avis **uniquement** à de vrais clients, après une prestation ; répondre à chaque avis.
