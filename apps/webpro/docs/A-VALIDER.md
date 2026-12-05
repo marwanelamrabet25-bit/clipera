@@ -9,7 +9,7 @@ Rien de ce qui suit n'a été inventé sur le site : chaque information inconnue
 | Identité de l'exploitant, statut juridique, SIREN, SIRET, immatriculation, TVA, adresse légale | `src/config/legal.ts` | « À compléter » visible dans les mentions légales |
 | Directeur de la publication | `src/config/legal.ts` | « À compléter » visible |
 | Prestataires techniques et durée de conservation des données | `src/app/(site)/politique-confidentialite/page.tsx` | « À compléter » visible |
-| **Clé API Resend** (`RESEND_API_KEY`) | Vercel → Settings → Environment Variables (voir README) | **Aucun email n'est envoyé** : les formulaires l'indiquent et proposent la messagerie et le téléphone |
+| ~~Clé API Resend~~ (`RESEND_API_KEY`) | ✅ Ajoutée dans Vercel (Production) le 5 décembre 2026 | Envoi testé en réel sur les deux formulaires : réception confirmée dans webproagency25@gmail.com. Les prévisualisations (Preview) n'envoient pas d'email |
 | Téléphone de l'hébergeur (Vercel Inc.) | `src/config/legal.ts` → `host.phone` | « À compléter » visible (non publié sur les pages officielles de Vercel) |
 
 ## Informations manquantes (non bloquantes)

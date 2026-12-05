@@ -19,7 +19,7 @@ Aucun de ces outils n'est configuré à ce jour : ces listes décrivent ce qu'il
 
 ### Technique
 - [ ] Acheter / choisir le nom de domaine ; définir `NEXT_PUBLIC_SITE_URL`.
-- [ ] Créer le compte Resend avec webproagency25@gmail.com, ajouter `RESEND_API_KEY` dans Vercel et redéployer (procédure : README).
+- [x] Créer le compte Resend avec webproagency25@gmail.com, ajouter `RESEND_API_KEY` dans Vercel et redéployer (fait le 5 décembre 2026 ; test réel des deux formulaires : emails reçus).
 - [ ] Avec un domaine : le vérifier dans Resend, définir `CONTACT_FROM_EMAIL` et, si souhaité, `CONTACT_AUTOREPLY=true`.
 - [ ] Envoyer une demande de test réelle depuis **chaque** formulaire (contact, maquette gratuite) et vérifier la réception (et la réponse via « Répondre »).
 - [ ] Déployer, vérifier HTTPS et la redirection www / sans www vers une seule adresse.

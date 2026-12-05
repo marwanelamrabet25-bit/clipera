@@ -111,6 +111,8 @@ Emails reçus : objet explicite (`[WEBPRO] Nouvelle demande de contact — …` 
 
 Tant que `RESEND_API_KEY` n'est pas défini, rien n'est envoyé et le formulaire l'indique honnêtement au visiteur.
 
+**État actuel (5 décembre 2026)** : clé ajoutée en Production, envoi testé en réel sur les deux formulaires, emails bien reçus dans webproagency25@gmail.com (expéditeur de test `onboarding@resend.dev` : vérifier le dossier Spam au début). Les prévisualisations Vercel n'ont pas la clé et n'envoient donc rien.
+
 ## Déploiement
 Recommandé : **Vercel** (créateurs de Next.js, offre gratuite adaptée à un site vitrine). Tout hébergeur Node.js convient aussi (`pnpm build && pnpm start`).
 
