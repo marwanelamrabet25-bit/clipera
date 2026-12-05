@@ -1,4 +1,4 @@
-import React, { createContext, useContext } from 'react';
+import React, { createContext, useContext, useId, useRef } from 'react';
 import { useCurrentFrame } from 'remotion';
 
 export type Word = { t: string; s: number; e: number; i: number };
@@ -41,4 +41,26 @@ export function useT() {
   const frame = useCurrentFrame();
   const { fps } = useTL();
   return frame / fps;
+}
+
+/**
+ * Registre des textes affichés en grand à l'écran (titres cinétiques, étiquettes).
+ * Les sous-titres le consultent pour ne pas répéter ce qui est déjà écrit.
+ * Chaque entrée : mots normalisés + fenêtre [from, to] en images.
+ */
+export type OnScreenEntry = { words: string[]; from: number; to: number };
+const ScreenCtx = createContext<Map<string, OnScreenEntry> | null>(null);
+export const OnScreenProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const reg = useRef(new Map<string, OnScreenEntry>());
+  return <ScreenCtx.Provider value={reg.current}>{children}</ScreenCtx.Provider>;
+};
+export const normWords = (s: string) =>
+  norm(s).replace(/[’']/g, ' ').replace(/[^a-z0-9\s-]/g, ' ').split(/\s+/).filter((w) => w.length > 0);
+export function useOnScreen(text: string, from: number, to: number) {
+  const id = useId();
+  const reg = useContext(ScreenCtx);
+  if (reg) reg.set(id, { words: normWords(text), from, to });
+}
+export function useOnScreenRegistry() {
+  return useContext(ScreenCtx);
 }

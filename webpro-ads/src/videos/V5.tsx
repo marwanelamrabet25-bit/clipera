@@ -8,7 +8,7 @@ import { LogoReveal } from '../components/Logo';
 import { EndCard } from '../components/EndCard';
 import { FRANCE, CORSE, DOUBS, TOWNS, proj, pathOf, arcPath, TownDot, View } from '../components/DoubsMap';
 import { IPhone, IMail, IMsg, ILaptop, ICal, IUsers } from '../components/Icons';
-import { useTL, Timeline } from '../lib/timeline';
+import { useTL, Timeline, useOnScreen } from '../lib/timeline';
 import { spr, lerp, inOut, easeInOut, clamp } from '../lib/anim';
 import { C, TEXT, TITLE } from '../theme';
 
@@ -43,6 +43,8 @@ const Scene: React.FC = () => {
   ];
   const meetP = inOut(frame, cf('meet'), cf('agency') - 10, 26, 20);
   const orbit = (frame - cf('remote')) / 160;
+  useOnScreen('Artisans Commerçants Indépendants', cf('trades'), wf('s2:tout') - 10);
+  useOnScreen('Pierrefontaine-les-Varans', cf('name'), cf('remote'));
   return (
     <>
       <Background cam={{ y: -frame * 0.2, s: 1 + z * 0.06 }} glow={doubsGlow * 0.6} />

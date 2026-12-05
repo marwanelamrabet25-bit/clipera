@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AbsoluteFill, continueRender, delayRender, useCurrentFrame } from 'remotion';
-import { Timeline, TimelineProvider } from '../lib/timeline';
+import { Timeline, TimelineProvider, OnScreenProvider } from '../lib/timeline';
 import { Captions } from './Captions';
 import { Grain } from './Background';
 import { SAFE, C, TITLE, TEXT } from '../theme';
@@ -44,7 +44,7 @@ export const CoverOverlay: React.FC<{ title: string }> = ({ title }) => {
 export const Shell: React.FC<{ tl: Timeline; children: React.ReactNode; safe?: boolean; captions?: boolean; cover?: string }> = ({ tl, children, safe, captions = true, cover }) => {
   useFonts();
   return (
-    <TimelineProvider tl={tl}>
+    <TimelineProvider tl={tl}><OnScreenProvider>
       <AbsoluteFill style={{ background: '#050608', overflow: 'hidden' }}>
         {children}
         {captions && !cover && <Captions />}
@@ -52,6 +52,6 @@ export const Shell: React.FC<{ tl: Timeline; children: React.ReactNode; safe?: b
         <Grain />
         {safe && <SafeOverlay />}
       </AbsoluteFill>
-    </TimelineProvider>
+    </OnScreenProvider></TimelineProvider>
   );
 };

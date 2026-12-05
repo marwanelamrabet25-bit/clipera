@@ -10,6 +10,7 @@ import { MenuiserieDesktop, MenuiserieMobile, BistrotProfile } from '../componen
 import { EndCard } from '../components/EndCard';
 import { IPlane, IShop, IBag, IPin, IImage, IPlay, ISend } from '../components/Icons';
 import { useTL, Timeline } from '../lib/timeline';
+import { useOnScreen } from '../lib/timeline';
 import { spr, lerp, inOut, easeInOut, clamp } from '../lib/anim';
 import { C, TITLE, TEXT } from '../theme';
 
@@ -48,6 +49,9 @@ const Scene: React.FC = () => {
     { t: 'Commerçants', icon: IShop, at: wf('s1.1') },
     { t: 'Indépendants', icon: IBag, at: wf('s1.2') },
   ];
+
+  useOnScreen('Artisans Commerçants Indépendants', bIn, bOut);
+  useOnScreen('visible', wf('s2:visible'), cOut);
 
   return (
     <>

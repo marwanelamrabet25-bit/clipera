@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { useCurrentFrame } from 'remotion';
-import { useTL, Word } from '../lib/timeline';
+import { useTL, Word, useOnScreenRegistry, normWords } from '../lib/timeline';
 import { C, TEXT } from '../theme';
 import { spr, lerp, clamp } from '../lib/anim';
 
@@ -37,13 +37,26 @@ function chunkify(sentences: { words: Word[] }[]): Chunk[] {
 export const Captions: React.FC<{ y?: number; hideFrom?: number; size?: number }> = ({ y = 1395, size = 60 }) => {
   const frame = useCurrentFrame();
   const { tl, fps } = useTL();
-  const chunks = useMemo(() => chunkify(tl.sentences), [tl]);
+  const reg = useOnScreenRegistry();
+  const all = useMemo(() => chunkify(tl.sentences), [tl]);
+  // Un groupe est masqué si au moins 60 % de ses mots sont déjà écrits en grand à l'écran à ce moment-là.
+  const shown = (c: Chunk) => {
+    if (!reg) return true;
+    const mid = Math.round(((c.start + c.end) / 2) * fps);
+    const onScreen = new Set<string>();
+    reg.forEach((e) => { if (e.from - 6 <= mid && e.to >= mid) e.words.forEach((w) => onScreen.add(w)); });
+    const ws = c.toks.flatMap((t) => normWords(t.t));
+    if (!ws.length) return true;
+    return ws.filter((w) => onScreen.has(w)).length / ws.length < 0.6;
+  };
+  const chunks = all;
   const t = frame / fps;
   // groupe actif : du début de son premier mot (−0,12 s) jusqu'au début du suivant
   let idx = -1;
   for (let i = 0; i < chunks.length; i++) if (t >= chunks[i].start - 0.12) idx = i;
   if (idx < 0) return null;
   const ch = chunks[idx];
+  if (!shown(ch)) return null;
   const next = chunks[idx + 1];
   const holdEnd = next ? Math.min(next.start - 0.12, ch.end + 1.1) : ch.end + 1.2;
   if (t > holdEnd + 0.25) return null;

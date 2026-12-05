@@ -10,6 +10,7 @@ import { PostEditor, Calendar, ReelScreen, VisualGrid } from '../components/Soci
 import { EndCard } from '../components/EndCard';
 import { IPlane, IScissors, IChef, IWrench, IBread, IShop } from '../components/Icons';
 import { useTL, Timeline } from '../lib/timeline';
+import { useOnScreen } from '../lib/timeline';
 import { spr, lerp, inOut, easeInOut, clamp } from '../lib/anim';
 import { C, TITLE } from '../theme';
 
@@ -41,6 +42,10 @@ const Scene: React.FC = () => {
     { t: 'Des hashtags ?', id: 'tags', x: 110, y: 1010, rot: -2, side: -1 },
   ];
   const jobs = [IPlane, IScissors, IChef, IWrench, IBread, IShop];
+  // les cartes-questions sont déjà écrites à l'écran : pas de sous-titre en double
+  useOnScreen(questions[0].t, cf('photo') - 2, cf('musicStop'));
+  useOnScreen(questions[1].t, cf('texte') - 2, cf('musicStop'));
+  useOnScreen(questions[2].t, cf('tags') - 2, cf('musicStop'));
   return (
     <>
       <Background tint={tint} dim={tint * 0.45} glow={burst * 1.2 + (1 - tint) * 0.15} cam={{ y: -frame * 0.25, s: 1 + burst * 0.03 }} />
