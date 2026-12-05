@@ -164,6 +164,16 @@ def mix(vid):
     gain = np.interp(np.arange(n), np.arange(frames) * hop + hop / 2, gain)
     music *= gain[:, None]
 
+    # garde-fou : pendant la parole, la musique reste au moins 14 dB sous la voix (fenêtres glissantes de 300 ms)
+    from scipy.ndimage import uniform_filter1d
+    def db_frames(x):
+        p = (x[:frames * hop] ** 2).mean(axis=1).reshape(frames, hop).mean(axis=1)
+        return 10 * np.log10(uniform_filter1d(p, 30) + 1e-12)
+    vdb_s, mdb_s = db_frames(voice), db_frames(music)
+    excess = np.where(e > 0.3, mdb_s - (vdb_s - 14), 0)
+    att = env_follow(np.clip(excess, 0, 18) / 18, 0.05, 0.35, 100) * 18
+    music *= np.interp(np.arange(n), np.arange(frames) * hop + hop / 2, db(-att))[:, None]
+
     # --- master ---
     def master(stems, tag):
         m = sum(stems)
