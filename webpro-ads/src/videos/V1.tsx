@@ -112,7 +112,7 @@ const Scene: React.FC = () => {
         </div>
       )}
       {frame >= phIn - 2 && frame < phOut + 30 && (
-        <Phone x={lerp(frame, social - 8, social + 34, 760, 540, easeInOut)} y={(1 - ph) * 900 + lerp(frame, social - 8, social + 34, 860, 790, easeInOut)}
+        <Phone x={(1 - ph) * 520 + lerp(frame, social - 8, social + 34, 760, 540, easeInOut)} y={(1 - ph) * 60 + lerp(frame, social - 8, social + 34, 860, 790, easeInOut)}
           scale={(0.66 + toCenter * 0.24) * (1 - phOutP * 0.3)} ry={-16 + toCenter * 10 + Math.sin(frame / 50) * 2} rx={4} opacity={clamp(ph * 2) * (1 - phOutP)} blur={phOutP * 14}
           sweepAt={phIn + 6}>
           <div style={{ position: 'absolute', inset: 0, opacity: 1 - screenSwap }}><MenuiserieMobile scroll={lerp(frame, phIn + 20, social, 0, 120, easeInOut)} /></div>

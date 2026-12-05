@@ -50,7 +50,7 @@ export const Captions: React.FC<{ y?: number; hideFrom?: number; size?: number }
   const inF = Math.round((ch.start - 0.12) * fps);
   const outA = lerp(frame, Math.round(holdEnd * fps), Math.round((holdEnd + 0.2) * fps), 1, 0);
   return (
-    <div style={{ position: 'absolute', left: 150, width: 780, top: y - 110, height: 220, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center' }}>
+    <div style={{ position: 'absolute', zIndex: 20, left: 150, width: 780, top: y - 110, height: 220, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center' }}>
       <div style={{ fontFamily: TEXT, fontWeight: 700, fontSize: size * Math.min(1, 22 / ch.toks.map((x) => x.t).join(' ').length), lineHeight: 1.18, letterSpacing: -0.5, color: C.white, opacity: outA }}>
         {ch.toks.map((w, i) => {
           const wf = Math.round(w.s * fps);
