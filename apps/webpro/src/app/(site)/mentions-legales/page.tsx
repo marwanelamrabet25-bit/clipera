@@ -26,8 +26,8 @@ export default function Page() {
       <div className="shell pb-20 md:pb-32">
         {!legalIsComplete() && (
           <p role="note" className="mb-12 border-l-2 border-[#ffb020] bg-[#ffb020]/10 p-5 text-[#ffd58a]">
-            Certaines informations obligatoires (identité de l&apos;éditeur, immatriculation, adresse, coordonnées complètes de
-            l&apos;hébergeur) restent à compléter avant la mise en ligne publique du site.
+            Certaines informations obligatoires (statut juridique, immatriculation, adresse, téléphone de l&apos;hébergeur) restent à
+            compléter avant la mise en ligne publique du site.
           </p>
         )}
         <LegalSection id="ml-editeur" title="Éditeur du site">

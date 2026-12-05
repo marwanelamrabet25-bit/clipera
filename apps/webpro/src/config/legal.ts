@@ -1,7 +1,7 @@
 /**
  * INFORMATIONS LÉGALES — À COMPLÉTER AVANT PUBLICATION
  * ─────────────────────────────────────────────────────
- * Aucune de ces informations n'a été communiquée : elles restent `null`.
+ * Une information non communiquée reste `null`. Communiqué par l'exploitant : nom et prénom (5 décembre 2026).
  * Tant qu'une valeur est `null`, la page affiche « À compléter » de façon visible.
  *
  * Références : article 6 de la loi n° 2004-575 du 21 juin 2004 (LCEN) et RGPD.
@@ -10,7 +10,7 @@
 
 export const legal = {
   /** Nom et prénom de l'exploitant (entreprise individuelle) ou dénomination sociale. */
-  publisherName: null as string | null,
+  publisherName: "Marwane Lamrabet" as string | null,
   /** Ex. « Entreprise individuelle (micro-entreprise) », « SAS au capital de … € ». */
   legalForm: null as string | null,
   siren: null as string | null,
@@ -22,7 +22,7 @@ export const legal = {
   /** Adresse du siège / de domiciliation (obligatoire dans les mentions légales). */
   registeredAddress: null as string | null,
   /** Directeur ou directrice de la publication. */
-  publicationDirector: null as string | null,
+  publicationDirector: "Marwane Lamrabet" as string | null,
   /** Hébergeur : nom, adresse et téléphone (obligatoires). Ex. si Vercel : « Vercel Inc., … ». */
   /**
    * Hébergeur réel du site (déploiement Vercel). Adresse : politique de confidentialité officielle de Vercel.
