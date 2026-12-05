@@ -20,3 +20,5 @@ for v in "$@"; do
   cp build/covers/$v.png export/couvertures/WEBPRO_${n}_couverture.png
   ffmpeg -v error -y -i build/covers/$v.png -q:v 2 export/couvertures/WEBPRO_${n}_couverture.jpg
 done
+cp LIVRAISON.md export/LISEZMOI.md
+cp music/CREDITS.md export/CREDITS_MUSIQUE.md
