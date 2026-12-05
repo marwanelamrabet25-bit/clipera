@@ -3,7 +3,8 @@ import { AbsoluteFill, continueRender, delayRender, useCurrentFrame } from 'remo
 import { Timeline, TimelineProvider } from '../lib/timeline';
 import { Captions } from './Captions';
 import { Grain } from './Background';
-import { SAFE } from '../theme';
+import { SAFE, C, TITLE, TEXT } from '../theme';
+import { Img, staticFile } from 'remotion';
 
 /** Attend le chargement des polices avant de rendre la moindre image. */
 const useFonts = () => {
@@ -24,13 +25,30 @@ export const SafeOverlay: React.FC = () => (
   </AbsoluteFill>
 );
 
-export const Shell: React.FC<{ tl: Timeline; children: React.ReactNode; safe?: boolean; captions?: boolean }> = ({ tl, children, safe, captions = true }) => {
+/** Couverture : image clé sans sous-titres, titre d'accroche et logo. */
+export const CoverOverlay: React.FC<{ title: string }> = ({ title }) => {
+  const [a, b] = title.split('|');
+  const size = Math.min(92, 780 / (Math.max(a.length, (b || '').length) * 0.6));
+  return (
+    <AbsoluteFill style={{ pointerEvents: 'none' }}>
+      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, #050608 0%, #050608 21%, rgba(5,6,8,0) 30%, rgba(5,6,8,0) 62%, rgba(5,6,8,0.92) 80%)' }} />
+      <div style={{ position: 'absolute', left: 150, width: 780, top: 270, textAlign: 'center', fontFamily: TITLE, fontWeight: 800, fontSize: size, lineHeight: 1.02, letterSpacing: -3, color: C.white, textShadow: '0 6px 40px rgba(0,0,0,0.7)' }}>
+        {a}{b && <><br /><span style={{ color: C.blue, textShadow: '0 0 40px rgba(8,123,255,0.55)' }}>{b}</span></>}
+      </div>
+      <Img src={staticFile('logo.png')} style={{ position: 'absolute', left: 540 - 260, top: 1330, width: 520 }} />
+      <div style={{ position: 'absolute', left: 150, width: 780, top: 1470, textAlign: 'center', fontFamily: TEXT, fontWeight: 600, fontSize: 30, letterSpacing: 2, color: 'rgba(247,249,252,0.75)' }}>Sites internet · Réseaux sociaux · Doubs (25)</div>
+    </AbsoluteFill>
+  );
+};
+
+export const Shell: React.FC<{ tl: Timeline; children: React.ReactNode; safe?: boolean; captions?: boolean; cover?: string }> = ({ tl, children, safe, captions = true, cover }) => {
   useFonts();
   return (
     <TimelineProvider tl={tl}>
       <AbsoluteFill style={{ background: '#050608', overflow: 'hidden' }}>
         {children}
-        {captions && <Captions />}
+        {captions && !cover && <Captions />}
+        {cover && <CoverOverlay title={cover} />}
         <Grain />
         {safe && <SafeOverlay />}
       </AbsoluteFill>

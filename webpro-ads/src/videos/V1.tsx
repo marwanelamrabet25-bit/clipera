@@ -147,6 +147,6 @@ const Scene: React.FC = () => {
   );
 };
 
-export const V1: React.FC<{ safe?: boolean }> = ({ safe }) => (
-  <Shell tl={tlData as unknown as Timeline} safe={safe}><Scene /></Shell>
+export const V1: React.FC<{ safe?: boolean; cover?: string }> = ({ safe, cover }) => (
+  <Shell tl={tlData as unknown as Timeline} safe={safe} cover={cover}><Scene /></Shell>
 );

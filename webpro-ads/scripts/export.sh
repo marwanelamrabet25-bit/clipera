@@ -16,4 +16,7 @@ for v in "$@"; do
   done
   mkdir -p export/stems/$n
   for s in voix bruitages musique; do cp build/audio/${v}_$s.wav export/stems/$n/$s.wav; done
+  # couverture (scripts/covers.sh) : PNG + JPEG
+  cp build/covers/$v.png export/couvertures/WEBPRO_${n}_couverture.png
+  ffmpeg -v error -y -i build/covers/$v.png -q:v 2 export/couvertures/WEBPRO_${n}_couverture.jpg
 done

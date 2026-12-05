@@ -51,7 +51,7 @@ for p in sorted(glob.glob('export/*/WEBPRO_*.mp4')):
     lag = lag_ms(pcm(p), pcm(ref))
     checks = {
         'h264': v['codec_name'] == 'h264', '1080x1920': (v['width'], v['height']) == (1080, 1920), '60fps': abs(fps - 60) < 0.01,
-        'yuv420p': v['pix_fmt'] == 'yuv420p', 'aac48k': a['codec_name'] == 'aac' and a['sample_rate'] == '48000',
+        'yuv420p': v['pix_fmt'] == 'yuv420p', 'bt709': v.get('color_space') == 'bt709' and v.get('color_range') == 'tv', 'aac48k': a['codec_name'] == 'aac' and a['sample_rate'] == '48000',
         'duree': abs(dur - want) < 0.05, 'lufs': abs(I + 14) <= 0.5, 'tp': tp <= -1.0, 'cale': abs(lag) <= 1000 / 60,
     }
     ok &= all(checks.values())
