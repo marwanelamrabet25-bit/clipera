@@ -13,7 +13,7 @@ import type { QA } from "@/content/faq";
 
 export const metadata: Metadata = pageMetadata({
   title: "Tarifs : site internet et réseaux sociaux",
-  description: `Site internet à ${formatPrice(offerById("site").billing[0].amount)} en paiement unique, gestion des réseaux sociaux à ${formatPrice(offerById("social").billing[0].amount)} par mois, WEBPRO PACK : des tarifs clairs pour les entreprises du Doubs.`,
+  description: `Site internet à ${formatPrice(offerById("site").billing[0].amount)} en paiement unique, réseaux sociaux à ${formatPrice(offerById("social").billing[0].amount)} par mois, WEBPRO PACK : des tarifs clairs pour les entreprises du Doubs.`,
   path: "/tarifs",
 });
 

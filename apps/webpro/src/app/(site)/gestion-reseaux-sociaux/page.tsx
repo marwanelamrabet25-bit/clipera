@@ -18,10 +18,10 @@ import { cn } from "@/lib/cn";
 
 const PATH = "/gestion-reseaux-sociaux";
 const socialPrice = offerById("social").billing[0].amount;
-const DESCRIPTION = `Publications, visuels, montage vidéo et Reels : une présence régulière sur les réseaux sociaux pour les entreprises du Doubs, à ${formatPrice(socialPrice)} par mois.`;
+const DESCRIPTION = `Publications, visuels, montage vidéo et Reels : une présence régulière sur les réseaux sociaux pour les entreprises du Doubs. ${formatPrice(socialPrice)}/mois.`;
 
 export const metadata: Metadata = pageMetadata({
-  title: "Gestion des réseaux sociaux dans le Doubs",
+  title: "Gestion des réseaux sociaux (Doubs)",
   description: DESCRIPTION,
   path: PATH,
 });

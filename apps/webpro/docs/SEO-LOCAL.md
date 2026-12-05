@@ -19,7 +19,7 @@ Objectif : être trouvé par les professionnels qui cherchent un prestataire pou
 
 ## 2. Hiérarchie géographique
 
-1. **Ancrage : Pierrefontaine-les-Varans** — présent dans les titles de l'accueil et de la page À propos, le H1 de la page À propos, le pied de page de toutes les pages, la page contact, les données structurées (`addressLocality`) et l'image de partage.
+1. **Ancrage : Pierrefontaine-les-Varans** — présent dans le title de la page À propos et dans la description de l'accueil, le H1 de la page À propos, le pied de page de toutes les pages, la page contact, les données structurées (`addressLocality`) et l'image de partage.
 2. **Zone : le Doubs (25)** — cible commerciale centrale : H1 des deux pages services (« … du Doubs »), titles, descriptions, section « Une agence locale, ouverte à tous les projets du Doubs », carte des communes, `areaServed` dans les données structurées.
 3. **Bassins** — Haut-Doubs, Valdahon, Pontarlier, Morteau, Besançon, Ornans, Maîche (et Baume-les-Dames, Montbéliard sur la carte) : cités naturellement comme repères (FAQ, page À propos, carte), **jamais** comme limite, jamais répétés artificiellement.
 
@@ -93,16 +93,20 @@ Pertinence commerciale : forte = intention d'achat d'un prestataire ; moyenne = 
 
 | Page | Cible principale | Cibles secondaires | Title en place |
 | --- | --- | --- | --- |
-| `/` | agence web Doubs | agence digitale Doubs, agence web 25 | Agence web Doubs · WEBPRO AGENCY, Pierrefontaine-les-Varans |
-| `/creation-site-web` | création site internet Doubs | site vitrine, création site web, créateur site web | Création de site internet dans le Doubs · WebPro Agency |
-| `/gestion-reseaux-sociaux` | gestion réseaux sociaux Doubs | community manager Doubs, création vidéo / Reels entreprise, montage vidéo | Gestion des réseaux sociaux dans le Doubs · WebPro Agency |
-| `/tarifs` | prix création site internet | tarif site vitrine, tarif gestion réseaux sociaux | Tarifs : site internet et réseaux sociaux · WebPro Agency |
-| `/maquette-gratuite` | maquette site internet gratuite | maquette gratuite site web | Maquette gratuite de votre site internet · WebPro Agency |
-| `/a-propos` | agence digitale Pierrefontaine-les-Varans | agence web Haut-Doubs | Agence digitale à Pierrefontaine-les-Varans · WebPro Agency |
-| `/contact` | contact agence web Doubs | devis site internet | Contact et devis — agence web dans le Doubs · WebPro Agency |
+| `/` | agence web Doubs | agence digitale Doubs, agence web 25 | Agence web dans le Doubs (25) · WEBPRO AGENCY |
+| `/creation-site-web` | création site internet Doubs | site vitrine, création site web, créateur site web | Création de site internet dans le Doubs · WEBPRO AGENCY |
+| `/gestion-reseaux-sociaux` | gestion réseaux sociaux Doubs | community manager Doubs, création vidéo / Reels entreprise, montage vidéo | Gestion des réseaux sociaux (Doubs) · WEBPRO AGENCY |
+| `/tarifs` | prix création site internet | tarif site vitrine, tarif gestion réseaux sociaux | Tarifs : site internet et réseaux sociaux · WEBPRO AGENCY |
+| `/maquette-gratuite` | maquette site internet gratuite | maquette gratuite site web | Maquette gratuite de votre site internet · WEBPRO AGENCY |
+| `/a-propos` | agence digitale Pierrefontaine-les-Varans | agence web Haut-Doubs | Agence web à Pierrefontaine-les-Varans · WEBPRO AGENCY |
+| `/contact` | contact agence web Doubs | devis site internet | Contact et devis, agence web du Doubs · WEBPRO AGENCY |
 | `/blog/*` | questions informationnelles | — | Un title par article |
 
 Aucune page ne vise exactement la même expression principale qu'une autre.
+
+**Longueurs (aperçu Google, mesurées le 5 déc. 2026)** : chaque title tient sous ~560 px (Arial 20 px, marque comprise) et chaque description sous 155 caractères / ~900 px (Arial 14 px), pour un affichage sans « … » sur ordinateur. L'essentiel (service, Doubs, prix ou bénéfice) est placé dans les 120 premiers caractères, seuls visibles sur mobile. Contrôle : `scripts/serp.py` (Liberation Sans, métriques d'Arial ; usage en tête du fichier) ou n'importe quel simulateur de SERP. Google peut toujours réécrire un title ou une description ; ces longueurs maximisent les chances qu'il garde les nôtres.
+
+**Nom du site dans Google** : `WebSite` (accueil) déclare `name` « WEBPRO AGENCY » et `alternateName` (« WebPro Agency », « webproagency.fr »), cohérents avec `og:site_name`. Favicon : `favicon.ico` 48 px et `icon.png` 192 px (multiples de 48 px, comme le demande Google).
 
 ---
 

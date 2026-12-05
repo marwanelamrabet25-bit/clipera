@@ -144,6 +144,8 @@ export function websiteJsonLd() {
     "@id": WEBSITE_ID,
     url: SITE_URL,
     name: brand.name,
+    // Noms alternatifs que Google peut utiliser comme « nom du site » dans ses résultats.
+    alternateName: [brand.shortName, new URL(SITE_URL).hostname.replace(/^www\./, "")],
     description: brand.description,
     inLanguage: "fr-FR",
     publisher: { "@id": ORG_ID },

@@ -18,7 +18,7 @@ Aucun de ces outils n'est configuré à ce jour : ces listes décrivent ce qu'il
 - [ ] (Facultatif, recommandé) Fournir nom, rôle, photo et courte présentation de la personne derrière l'agence : renseigner `founder` dans `src/config/site.ts` pour afficher le bloc « Qui est derrière WEBPRO AGENCY ».
 
 ### Technique
-- [x] Acheter / choisir le nom de domaine : **webproagency.fr** (IONOS). Reste : définir `NEXT_PUBLIC_SITE_URL=https://www.webproagency.fr`.
+- [x] Acheter / choisir le nom de domaine : **webproagency.fr** (IONOS), branché sur Vercel (`www` principal).
 - [x] Créer le compte Resend avec webproagency25@gmail.com, ajouter `RESEND_API_KEY` dans Vercel et redéployer (fait le 5 décembre 2026 ; test réel des deux formulaires : emails reçus).
 - [ ] Avec un domaine : le vérifier dans Resend, définir `CONTACT_FROM_EMAIL` et, si souhaité, `CONTACT_AUTOREPLY=true`.
 - [ ] Envoyer une demande de test réelle depuis **chaque** formulaire (contact, maquette gratuite) et vérifier la réception (et la réponse via « Répondre »).
@@ -32,7 +32,7 @@ Aucun de ces outils n'est configuré à ce jour : ces listes décrivent ce qu'il
 ### Rendre le site public (une fois les points ci-dessus réglés)
 - [ ] Vercel → projet **webpro-agency** → **Settings** → **Deployment Protection** → *Vercel Authentication* : désactiver (ou « Only Preview Deployments ») pour que les visiteurs accèdent au site sans compte Vercel.
 - [x] Domaine : Vercel → **Settings** → **Domains** → `www.webproagency.fr` (principal) et `webproagency.fr` (redirection 308) ; DNS IONOS : A `@` → `216.198.79.1`, CNAME `www` → valeur donnée par Vercel. Vérifié le 5 décembre 2026 (HTTPS actif).
-- [ ] Définir `NEXT_PUBLIC_SITE_URL` (ex. `https://www.votre-domaine.fr`) puis redéployer : le site devient indexable (robots.txt, balise robots, sitemap au bon domaine).
+- [x] Définir `NEXT_PUBLIC_SITE_URL=https://www.webproagency.fr` (Production) puis redéployer : le site devient indexable (robots.txt, balise robots, sitemap au bon domaine).
 
 ## 2. Google Search Console
 - [ ] Se connecter sur search.google.com/search-console avec le compte Google de l'agence.

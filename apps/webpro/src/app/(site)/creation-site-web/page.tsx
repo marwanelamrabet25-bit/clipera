@@ -20,7 +20,7 @@ import { faqItems, priceSentences, type QA } from "@/content/faq";
 
 const PATH = "/creation-site-web";
 const sitePrice = offerById("site").billing[0].amount;
-const DESCRIPTION = `Création de sites vitrines pour les professionnels du Doubs : design personnalisé, adapté au mobile, SEO de base. À partir de ${formatPrice(sitePrice)} en paiement unique.`;
+const DESCRIPTION = `Création de sites vitrines pour les professionnels du Doubs : design personnalisé, adapté au mobile, SEO de base. Dès ${formatPrice(sitePrice)}, paiement unique.`;
 
 export const metadata: Metadata = pageMetadata({
   title: "Création de site internet dans le Doubs",

@@ -34,7 +34,7 @@ export const articles: Article[] = [
     title: "Visibilité locale sur Google : les bases pour une entreprise du Doubs",
     metaTitle: "Visibilité locale sur Google : les bases",
     description:
-      "Fiche d'établissement, cohérence des coordonnées, contenus, avis, vitesse : les leviers concrets pour être mieux trouvé sur Google par les clients du Doubs.",
+      "Fiche Google, coordonnées, contenus, avis, vitesse : les leviers concrets pour être mieux trouvé sur Google par les clients du Doubs.",
     excerpt:
       "Quand un client cherche « menuisier près de chez moi », Google affiche une carte et quelques entreprises. Voici ce qui compte vraiment pour y apparaître.",
     published: "2026-11-26",
@@ -127,7 +127,7 @@ export const articles: Article[] = [
     title: "Site internet ou réseaux sociaux : faut-il choisir ?",
     metaTitle: "Site internet ou réseaux sociaux ?",
     description:
-      "Une page Facebook ou Instagram suffit-elle pour une entreprise locale ? Forces, limites et complémentarité du site internet et des réseaux sociaux.",
+      "Une page Facebook ou Instagram suffit-elle à une entreprise locale ? Forces, limites et complémentarité du site et des réseaux sociaux.",
     excerpt:
       "Beaucoup d'entreprises démarrent avec une page sur les réseaux sociaux. Est-ce suffisant ? Ce que chacun fait bien, et pourquoi ils fonctionnent mieux ensemble.",
     published: "2026-11-26",

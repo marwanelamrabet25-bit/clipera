@@ -13,7 +13,7 @@ import type { QA } from "@/content/faq";
 export const metadata: Metadata = pageMetadata({
   title: "Maquette gratuite de votre site internet",
   description:
-    "Découvrez gratuitement une première maquette visuelle de votre futur site internet, adaptée à votre entreprise. WEBPRO AGENCY, agence web dans le Doubs.",
+    "Découvrez gratuitement une première maquette de votre futur site internet, adaptée à votre entreprise. Agence web du Doubs.",
   path: "/maquette-gratuite",
 });
 

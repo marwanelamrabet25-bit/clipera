@@ -9,7 +9,7 @@ import { abs, pageMetadata, webPageJsonLd } from "@/lib/seo";
 
 const TITLE = "Conseils pour votre présence en ligne";
 const DESCRIPTION =
-  "Visibilité locale sur Google, site internet, réseaux sociaux : des conseils concrets et vérifiés pour les entreprises, artisans et commerçants du Doubs.";
+  "Google, site internet, réseaux sociaux : des conseils concrets et vérifiés pour les entreprises, artisans et commerçants du Doubs.";
 
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/blog" });
 

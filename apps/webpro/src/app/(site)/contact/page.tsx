@@ -7,7 +7,7 @@ import { brand, contact, location, serviceArea } from "@/config/site";
 import { JsonLd } from "@/components/seo/json-ld";
 import { pageMetadata, webPageJsonLd } from "@/lib/seo";
 
-const TITLE = "Contact et devis — agence web dans le Doubs";
+const TITLE = "Contact et devis, agence web du Doubs";
 const DESCRIPTION =
   "Un projet de site internet, de réseaux sociaux ou de vidéo ? Contactez WEBPRO AGENCY à Pierrefontaine-les-Varans au 07 68 35 50 56.";
 

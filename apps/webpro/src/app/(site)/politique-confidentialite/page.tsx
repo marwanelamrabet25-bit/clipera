@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Politique de confidentialité",
   description:
-    "Comment WEBPRO AGENCY traite les données transmises via son formulaire de contact : finalités, durée de conservation, destinataires et droits RGPD.",
+    "Comment WEBPRO AGENCY traite les données de son formulaire de contact : finalités, durée de conservation, destinataires et droits RGPD.",
   path: "/politique-confidentialite",
   defaultImage: true,
 });

@@ -14,9 +14,9 @@ import { pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { brand, serviceArea } from "@/config/site";
 import { services } from "@/config/services";
 
-const TITLE = "Agence digitale à Pierrefontaine-les-Varans";
+const TITLE = "Agence web à Pierrefontaine-les-Varans";
 const DESCRIPTION =
-  "WEBPRO AGENCY, agence digitale à Pierrefontaine-les-Varans : notre vision, nos valeurs et notre accompagnement des professionnels dans tout le Doubs.";
+  "WEBPRO AGENCY, agence digitale à Pierrefontaine-les-Varans : notre vision, nos valeurs et notre accompagnement des pros de tout le Doubs.";
 
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/a-propos" });
 
