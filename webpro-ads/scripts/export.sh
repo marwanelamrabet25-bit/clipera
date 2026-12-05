@@ -22,3 +22,4 @@ for v in "$@"; do
 done
 cp LIVRAISON.md export/LISEZMOI.md
 cp music/CREDITS.md export/CREDITS_MUSIQUE.md
+cp DESCRIPTIONS_FACEBOOK.md export/DESCRIPTIONS_FACEBOOK.md
