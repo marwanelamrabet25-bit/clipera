@@ -5,7 +5,7 @@ Rien de ce qui suit n'a été inventé sur le site : chaque information inconnue
 ## Informations manquantes (bloquantes pour la publication)
 | Élément | Où le renseigner | Effet actuel |
 | --- | --- | --- |
-| Nom de domaine | Variable `NEXT_PUBLIC_SITE_URL` | Canonical, sitemap et Open Graph pointent vers `localhost` |
+| Indexation Google (`NEXT_PUBLIC_SITE_URL`) | Domaine ✅ `www.webproagency.fr` branché le 5 décembre 2026 (DNS IONOS : A `@` + CNAME `www`, `webproagency.fr` redirige vers `www`). Reste à définir `NEXT_PUBLIC_SITE_URL=https://www.webproagency.fr` et redéployer | Site public sur le domaine mais non indexé ; canonical, sitemap et Open Graph pointent encore vers l'adresse Vercel |
 | Statut juridique, SIREN, SIRET, immatriculation, TVA, adresse légale (identité de l'exploitant ✅ : Marwane Lamrabet) | `src/config/legal.ts` | « À compléter » visible dans les mentions légales — mis de côté, en cours de finalisation par l'exploitant |
 | ~~Directeur de la publication~~ | ✅ Marwane Lamrabet (`src/config/legal.ts`) | — |
 | Prestataires techniques et durée de conservation des données | `src/app/(site)/politique-confidentialite/page.tsx` | « À compléter » visible |
