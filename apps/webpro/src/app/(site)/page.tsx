@@ -12,10 +12,10 @@ import { homeFaq } from "@/content/faq";
 import { offerCatalogJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Agence web dans le Doubs (25) · WEBPRO AGENCY",
+  title: "WEBPRO AGENCY · Agence web dans le Doubs (25)",
   absoluteTitle: true,
   description:
-    "Agence digitale à Pierrefontaine-les-Varans : sites internet et gestion des réseaux sociaux pour les professionnels du Doubs. Maquette gratuite.",
+    "WEBPRO AGENCY, agence web à Pierrefontaine-les-Varans : sites internet, réseaux sociaux, maquette gratuite.",
   path: "/",
   defaultImage: true,
 });

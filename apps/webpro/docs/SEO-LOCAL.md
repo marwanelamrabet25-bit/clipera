@@ -93,7 +93,7 @@ Pertinence commerciale : forte = intention d'achat d'un prestataire ; moyenne = 
 
 | Page | Cible principale | Cibles secondaires | Title en place |
 | --- | --- | --- | --- |
-| `/` | agence web Doubs | agence digitale Doubs, agence web 25 | Agence web dans le Doubs (25) · WEBPRO AGENCY |
+| `/` | agence web Doubs | agence digitale Doubs, agence web 25 | WEBPRO AGENCY · Agence web dans le Doubs (25) |
 | `/creation-site-web` | création site internet Doubs | site vitrine, création site web, créateur site web | Création de site internet dans le Doubs · WEBPRO AGENCY |
 | `/gestion-reseaux-sociaux` | gestion réseaux sociaux Doubs | community manager Doubs, création vidéo / Reels entreprise, montage vidéo | Gestion des réseaux sociaux (Doubs) · WEBPRO AGENCY |
 | `/tarifs` | prix création site internet | tarif site vitrine, tarif gestion réseaux sociaux | Tarifs : site internet et réseaux sociaux · WEBPRO AGENCY |
@@ -106,7 +106,9 @@ Aucune page ne vise exactement la même expression principale qu'une autre.
 
 **Longueurs (aperçu Google, mesurées le 5 déc. 2026)** : chaque title tient sous ~560 px (Arial 20 px, marque comprise) et chaque description sous 155 caractères / ~900 px (Arial 14 px), pour un affichage sans « … » sur ordinateur. L'essentiel (service, Doubs, prix ou bénéfice) est placé dans les 120 premiers caractères, seuls visibles sur mobile. Contrôle : `scripts/serp.py` (Liberation Sans, métriques d'Arial ; usage en tête du fichier) ou n'importe quel simulateur de SERP. Google peut toujours réécrire un title ou une description ; ces longueurs maximisent les chances qu'il garde les nôtres.
 
-**Nom du site dans Google** : `WebSite` (accueil) déclare `name` « WEBPRO AGENCY » et `alternateName` (« WebPro Agency », « webproagency.fr »), cohérents avec `og:site_name`. Favicon : `favicon.ico` 48 px et `icon.png` 192 px (multiples de 48 px, comme le demande Google).
+**Nom du site dans Google** : `WebSite` (accueil) déclare `name` « WEBPRO AGENCY » et `alternateName` (« WebPro Agency », « webproagency.fr »), cohérents avec `og:site_name`. Favicon (11 déc. 2026) : `favicon.ico` 16/32/48 px, `icon.png` 192 px (multiple de 48 px, comme le demande Google), `apple-icon.png` 180 px et icônes du manifeste dans `public/icons/`, toutes générées depuis le « W » officiel par `scripts/favicons.py` (à relancer si le logo change). Google met à jour le favicon affiché à son propre rythme (souvent quelques jours à quelques semaines après son passage).
+
+**Description de l'accueil (11 déc. 2026)** : 107 caractères, commence par « WEBPRO AGENCY » pour que Google la reprenne sur les recherches du nom de l'agence (sans le nom, il préférait un extrait du texte de la page), et tient en 3 lignes même sur un petit téléphone.
 
 ---
 
