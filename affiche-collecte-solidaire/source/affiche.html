@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Affiche — Grande collecte solidaire de vêtements — Collège Louis Pergaud</title>
+<title>Affiche — Grande collecte solidaire de vêtements</title>
 <!--
   AFFICHE « DONNONS UNE SECONDE VIE À NOS VÊTEMENTS »
   Format : A4 portrait (210 × 297 mm). La version A3 (297 × 420 mm) en est l'agrandissement exact.
@@ -58,7 +58,7 @@ html.mode-fond-perdu .feuille { left: 0; top: 0; }
 .photo { left: -11mm; top: -30.18mm; width: 224mm; height: 236.14mm; display: block; }
 
 /* ---------- A. En-tête ---------- */
-.entete { left: 14mm; right: 14mm; top: 10mm; display: flex; justify-content: space-between; align-items: flex-start;
+.entete { left: 14mm; right: 14mm; top: 10mm; display: flex; justify-content: flex-end; align-items: flex-start;
   font-size: 7pt; line-height: 14px; letter-spacing: .17em; text-transform: uppercase; color: var(--bleu-nuit); }
 .entete strong { display: block; font-weight: 700; }
 .entete span { display: block; font-weight: 400; }
@@ -84,9 +84,7 @@ html.mode-fond-perdu .feuille { left: 0; top: 0; }
 .bandeau { left: -3mm; top: 154mm; width: 90.5mm; height: 47.6mm; background: var(--beige); }
 .dons { left: 14mm; top: 160.4mm; width: 62mm; }
 .rubrique { margin: 0 0 3mm; font-size: 6.8pt; line-height: 13px; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; }
-.rubrique .num { margin-right: 2mm; }
 .dons .rubrique { margin-bottom: 2.6mm; }
-.dons .rubrique .num { opacity: .55; }
 .dons .chapeau { margin: 0 0 5px; font-family: "Fraunces Text", serif; font-style: italic; font-size: 11.5pt; line-height: 20px; }
 .dons ul { list-style: none; padding: 0; margin: 0 0 2.6mm; }
 .dons li { position: relative; padding-left: 3.6mm; font-size: 8.4pt; line-height: 17px; }
@@ -97,17 +95,16 @@ html.mode-fond-perdu .feuille { left: 0; top: 0; }
 .pied { left: -3mm; right: -3mm; top: 201.5mm; bottom: -3mm; background: var(--bleu-nuit); }
 .colonne { color: var(--blanc-casse); }
 .colonne .rubrique { color: var(--bleu-doux); }
-.colonne .rubrique .num { color: var(--jaune); }
 .colonne p { margin: 0; font-size: 8.8pt; line-height: 18px; }
 
 /* ---------- F. Informations pratiques ---------- */
 .participer { left: 14mm; top: 211mm; width: 104.5mm; }
-.participer dl { margin: 3.2mm 0 0; }
-.participer dl div { display: grid; grid-template-columns: 31mm 1fr; align-items: baseline; padding: 8px 0 8px;
+.participer dl { margin: 4.5mm 0 0; }
+.participer dl div { display: grid; grid-template-columns: 31mm 1fr; align-items: baseline; padding: 10px 0 10px;
   border-top: 1px solid var(--filet-clair); }
 .participer dl div:last-child { border-bottom: 1px solid var(--filet-clair); }
 .participer dt { font-size: 6.4pt; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; color: var(--bleu-doux); }
-.participer dd { margin: 0; font-size: 11pt; line-height: 19px; font-weight: 600; letter-spacing: .01em; }
+.participer dd { margin: 0; font-size: 13pt; line-height: 23px; font-weight: 600; letter-spacing: .01em; }
 .participer dd.essentiel { color: var(--jaune); }
 
 /* ---------- G. Partenariat associatif ---------- */
@@ -118,8 +115,8 @@ html.mode-fond-perdu .feuille { left: 0; top: 0; }
 .partenaire .precision { margin-top: 1mm; font-size: 7.2pt; line-height: 14px; color: rgba(247, 245, 240, .78); }
 
 /* ---------- H. Signature ---------- */
-.signature { left: 14mm; top: 259.2mm; width: 104.5mm; color: var(--blanc-casse); }
-.signature .geste { margin: 0; font-family: "Fraunces Text", serif; font-size: 19.5pt; line-height: 29px; }
+.signature { left: 14mm; top: 257.4mm; width: 104.5mm; color: var(--blanc-casse); }
+.signature .geste { margin: 0; font-family: "Fraunces Text", serif; font-size: 21.5pt; line-height: 32px; }
 .signature .geste em { font-style: italic; color: var(--jaune); }
 .signature .ensemble { margin: 3.4mm 0 0; font-size: 7.6pt; letter-spacing: .2em; font-weight: 700; text-transform: uppercase; }
 .signature .initiative { margin: 1mm 0 0; font-size: 6.8pt; color: rgba(247, 245, 240, .7); }
@@ -190,7 +187,6 @@ html.mode-export .page { box-shadow: none; }
 
       <!-- A. En-tête -->
       <header class="entete">
-        <div><strong>Collège Louis Pergaud</strong><span>Pierrefontaine-les-Varans</span></div>
         <div class="droite"><span>Avec l’association</span><strong>Au Bonheur des Enfants</strong></div>
       </header>
 
@@ -207,7 +203,7 @@ html.mode-export .page { box-shadow: none; }
       <!-- E. Ce que nous collectons -->
       <div class="bandeau"></div>
       <section class="dons">
-        <h3 class="rubrique"><span class="num">01</span>Vos dons sont les bienvenus</h3>
+        <h3 class="rubrique">Vos dons sont les bienvenus</h3>
         <p class="chapeau">Vêtements pour enfants et adultes</p>
         <ul>
           <li>Pulls et sweats</li>
@@ -223,18 +219,17 @@ html.mode-export .page { box-shadow: none; }
 
       <!-- F. Informations pratiques -->
       <section class="colonne participer">
-        <h3 class="rubrique"><span class="num">02</span>Comment participer&#8239;?</h3>
+        <h3 class="rubrique">Comment participer&#8239;?</h3>
         <p>Déposez vos vêtements au point de collecte installé au collège.</p>
         <dl>
           <div><dt>Période</dt><dd class="essentiel" data-champ="periode" data-defaut="Du 4 au 15 janvier">Du 4 au 15 janvier</dd></div>
           <div><dt>Lieu</dt><dd class="essentiel" data-champ="lieu" data-defaut="Carton de collecte près du BVS">Carton de collecte près du BVS</dd></div>
-          <div><dt>Organisation</dt><dd data-champ="organisation" data-defaut="Collège Louis Pergaud">Collège Louis Pergaud</dd></div>
         </dl>
       </section>
 
       <!-- G. Partenariat associatif (logo officiel, non modifié) -->
       <section class="colonne partenaire">
-        <h3 class="rubrique"><span class="num">03</span>En partenariat avec</h3>
+        <h3 class="rubrique">En partenariat avec</h3>
         <div class="cartouche-logo"><img src="assets/img/logo-au-bonheur-des-enfants.png" alt="Logo de l’association Au Bonheur des Enfants"></div>
         <p class="nom">Au Bonheur des Enfants</p>
         <p class="precision">Association basée à Besançon, à laquelle les vêtements collectés seront remis directement.</p>
@@ -244,7 +239,7 @@ html.mode-export .page { box-shadow: none; }
       <footer class="signature">
         <p class="geste">Un petit geste pour vous.<br><em>Un grand geste pour eux.</em></p>
         <p class="ensemble">Ensemble, faisons la différence.</p>
-        <p class="initiative">Une initiative solidaire portée par les élèves du collège Louis Pergaud.</p>
+        <p class="initiative">Une initiative solidaire portée par les élèves.</p>
       </footer>
 
     </div>
@@ -271,16 +266,18 @@ html.mode-export .page { box-shadow: none; }
     } catch (e) {}
   }
 
-  /* Un texte trop long est légèrement réduit pour tenir sur une ligne (11 pt → 8,5 pt au minimum). */
-  var NOMS = { periode: "Période", lieu: "Lieu", organisation: "Organisation" };
+  /* Un texte trop long est légèrement réduit pour tenir sur une ligne (13 pt → 10 pt au minimum). */
+  var NOMS = { periode: "Période", lieu: "Lieu" };
   function ajuster(c) {
     c.style.fontSize = "";
-    var taille = 11;
-    while (c.scrollHeight > 26 && taille > 8.5) {
+    var style = getComputedStyle(c);
+    var taille = parseFloat(style.fontSize) * 0.75;      /* px → pt */
+    var uneLigne = parseFloat(style.lineHeight) * 1.4;   /* au-delà : le texte passe sur deux lignes */
+    while (c.scrollHeight > uneLigne && taille > 10) {
       taille -= 0.25;
       c.style.fontSize = taille + "pt";
     }
-    c.classList.toggle("trop-long", c.scrollHeight > 26);
+    c.classList.toggle("trop-long", c.scrollHeight > uneLigne);
     var alerte = document.getElementById("alerte");
     if (alerte) {
       var longs = champs.filter(function (x) { return x.classList.contains("trop-long"); })

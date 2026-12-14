@@ -23,7 +23,8 @@ Formats : **A4 (210 × 297 mm)** et **A3 (297 × 420 mm)**, pleine page, sans ma
 Pour imprimer, utiliser de préférence les **PDF** : c’est ce qui donne le meilleur rendu.
 
 Informations pratiques indiquées sur l’affiche :
-**Période** : du 4 au 15 janvier · **Lieu** : carton de collecte près du BVS · **Organisation** : collège Louis Pergaud.
+**Période** : du 4 au 15 janvier · **Lieu** : carton de collecte près du BVS.
+L’affiche étant exposée au collège, le nom de l’établissement n’y est volontairement pas répété.
 
 ## 2. Modifier la période ou le lieu
 
@@ -63,18 +64,18 @@ La photo a été dirigée pour répondre à la palette de l’affiche : gilet ja
 manteau bleu nuit, lainages beiges.
 
 **Composition éditoriale asymétrique**, comme une couverture de magazine : le titre est posé sur le mur de
-la photo, la pile de vêtements occupe la droite, les informations se lisent dans l’ordre
-01 → 02 → 03, puis la signature.
+la photo, la pile de vêtements occupe la droite, les informations se lisent de haut en bas
+(les dons, comment participer, le partenariat), puis la signature.
 
 | Zone | Contenu |
 |---|---|
-| A. En-tête | Collège Louis Pergaud · Pierrefontaine-les-Varans / Avec l’association Au Bonheur des Enfants |
+| A. En-tête | Avec l’association Au Bonheur des Enfants |
 | B. Titre | « Donnons une *seconde vie* à nos vêtements. » + « Grande collecte solidaire » |
 | C. Photographie | Nature morte éditoriale, lumière naturelle, pleine largeur |
 | D. Message | « Un vêtement peut changer une journée. » + texte de présentation |
-| E. Dons | 01 · Vos dons sont les bienvenus (bandeau beige) |
-| F. Pratique | 02 · Comment participer ? Période, Lieu, Organisation |
-| G. Partenariat | 03 · Logo officiel sur cartouche blanc dédié + nom de l’association |
+| E. Dons | Vos dons sont les bienvenus (bandeau beige) |
+| F. Pratique | Comment participer ? Période et lieu, en grand et en jaune |
+| G. Partenariat | En partenariat avec : logo officiel sur cartouche blanc dédié + nom de l’association |
 | H. Signature | « Un petit geste pour vous. Un grand geste pour eux. » · « Ensemble, faisons la différence. » |
 
 **Couleurs** : bleu nuit `#18334B` (titre, pied d’affiche : caractère et confiance) · blanc cassé `#F7F5F0`
