@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Affiche — Grande collecte solidaire de vêtements — Collège Louis Pergaud</title>
+<!--
+  AFFICHE « DONNONS UNE SECONDE VIE À NOS VÊTEMENTS »
+  Format : A4 portrait (210 × 297 mm), fonds perdus 3 mm.
+
+  Modifier l'affiche :
+  - ouvrir ce fichier dans Chrome, Edge ou Firefox ;
+  - cliquer sur les champs jaunes (Période, Lieu) et taper le texte ;
+  - bouton « Imprimer / PDF » (format A4, marges : aucune, arrière-plans activés).
+  Tous les textes sont aussi modifiables directement dans ce fichier (éditeur de texte).
+
+  Typographies (licence SIL OFL) : Fraunces (titres) et DM Sans (textes).
+  Couleurs : bleu nuit #18334B · bleu doux #8EBDD0 · blanc cassé #F7F5F0 · beige #E8DDCB · jaune #E6B95C
+-->
+<style>
+/* ---------- Typographies ---------- */
+@font-face { font-family: "Fraunces Display"; src: url("assets/fonts/FrauncesDisplay-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Fraunces Display"; src: url("assets/fonts/FrauncesDisplay-Italic.ttf") format("truetype"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Fraunces Text"; src: url("assets/fonts/FrauncesText-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Fraunces Text"; src: url("assets/fonts/FrauncesText-Italic.ttf") format("truetype"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "DM Sans"; src: url("assets/fonts/DMSans-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "DM Sans"; src: url("assets/fonts/DMSans-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; }
+@font-face { font-family: "DM Sans"; src: url("assets/fonts/DMSans-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; }
+
+/* ---------- Charte ---------- */
+:root {
+  --bleu-nuit: #18334B;
+  --bleu-doux: #8EBDD0;
+  --blanc-casse: #F7F5F0;
+  --beige: #E8DDCB;
+  --jaune: #E6B95C;
+  --filet-clair: rgba(247, 245, 240, .24);
+}
+
+@page { size: 210mm 297mm; margin: 0; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html, body { margin: 0; padding: 0; }
+body { font-family: "DM Sans", sans-serif; color: var(--bleu-nuit); }
+
+/* ---------- Fenêtre de page (format fini A4) ---------- */
+.page { position: relative; width: 210mm; height: 297mm; overflow: hidden; background: var(--blanc-casse); }
+.feuille { position: absolute; left: -3mm; top: -3mm; width: 216mm; height: 303mm; overflow: hidden; background: var(--blanc-casse); }
+.format { position: absolute; left: 3mm; top: 3mm; width: 210mm; height: 297mm; }
+.format > * { position: absolute; margin: 0; }
+
+/* Modes d'export (utilisés par outils/exporter.js) */
+html.mode-fond-perdu .page { width: 216mm; height: 303mm; }
+html.mode-fond-perdu .feuille { left: 0; top: 0; }
+html.mode-imprimeur .page { width: 236mm; height: 323mm; background: #fff; }
+html.mode-imprimeur .feuille { left: 10mm; top: 10mm; }
+.traits-de-coupe { display: none; }
+html.mode-imprimeur .traits-de-coupe { display: block; position: absolute; inset: 0; pointer-events: none; }
+.traits-de-coupe i { position: absolute; background: #000; }
+
+/* ---------- Photographie ---------- */
+.photo { left: -11mm; top: -30.18mm; width: 224mm; height: 236.14mm; display: block; }
+
+/* ---------- A. En-tête ---------- */
+.entete { left: 14mm; right: 14mm; top: 10mm; display: flex; justify-content: space-between; align-items: flex-start;
+  font-size: 7pt; line-height: 14px; letter-spacing: .17em; text-transform: uppercase; color: var(--bleu-nuit); }
+.entete strong { display: block; font-weight: 700; }
+.entete span { display: block; font-weight: 400; }
+.entete .droite { text-align: right; }
+
+/* ---------- B. Titre et sous-titre ---------- */
+.titre { left: 13.2mm; top: 19mm; font-family: "Fraunces Display", serif; font-weight: 400; font-size: 62pt;
+  line-height: 77px; letter-spacing: -.018em; color: var(--bleu-nuit); }
+.titre em { font-style: italic; }
+.titre .point { color: var(--jaune); }
+
+.sous-titre { left: 14mm; top: 87.5mm; width: 76mm; background: var(--bleu-nuit); color: var(--blanc-casse); font-weight: 700;
+  font-size: 10pt; line-height: 1; letter-spacing: .18em; text-indent: .18em; text-align: center; text-transform: uppercase;
+  padding: 2.7mm 0 2.5mm; }
+
+/* ---------- D. Message humain ---------- */
+.message { left: 14mm; top: 102mm; width: 76mm; }
+.message h2 { margin: 0 0 3.2mm; font-family: "Fraunces Text", serif; font-style: italic; font-weight: 400; font-size: 17pt;
+  line-height: 25px; letter-spacing: -.005em; }
+.message p { margin: 0; font-size: 9.4pt; line-height: 19px; }
+
+/* ---------- E. Ce que nous collectons ---------- */
+.bandeau { left: -3mm; top: 154mm; width: 90.5mm; height: 47.6mm; background: var(--beige); }
+.dons { left: 14mm; top: 160.4mm; width: 62mm; }
+.rubrique { margin: 0 0 3mm; font-size: 6.8pt; line-height: 13px; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; }
+.rubrique .num { margin-right: 2mm; }
+.dons .rubrique { margin-bottom: 2.6mm; }
+.dons .rubrique .num { opacity: .55; }
+.dons .chapeau { margin: 0 0 5px; font-family: "Fraunces Text", serif; font-style: italic; font-size: 11.5pt; line-height: 20px; }
+.dons ul { list-style: none; padding: 0; margin: 0 0 2.6mm; }
+.dons li { position: relative; padding-left: 3.6mm; font-size: 8.4pt; line-height: 17px; }
+.dons li::before { content: "–"; position: absolute; left: 0; top: 0; }
+.dons .condition { margin: 0; font-size: 7.4pt; font-weight: 700; letter-spacing: .01em; }
+
+/* ---------- Pied d'affiche (bleu nuit) ---------- */
+.pied { left: -3mm; right: -3mm; top: 201.5mm; bottom: -3mm; background: var(--bleu-nuit); }
+.colonne { color: var(--blanc-casse); }
+.colonne .rubrique { color: var(--bleu-doux); }
+.colonne .rubrique .num { color: var(--jaune); }
+.colonne p { margin: 0; font-size: 8.8pt; line-height: 18px; }
+
+/* ---------- F. Informations pratiques ---------- */
+.participer { left: 14mm; top: 211mm; width: 104.5mm; }
+.participer dl { margin: 3.2mm 0 0; }
+.participer dl div { display: grid; grid-template-columns: 31mm 1fr; align-items: baseline; padding: 8px 0 8px;
+  border-top: 1px solid var(--filet-clair); }
+.participer dl div:last-child { border-bottom: 1px solid var(--filet-clair); }
+.participer dt { font-size: 6.4pt; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; color: var(--bleu-doux); }
+.participer dd { margin: 0; font-size: 11pt; line-height: 19px; font-weight: 600; letter-spacing: .01em; }
+.participer dd.a-completer { color: var(--jaune); }
+
+/* ---------- G. Partenariat associatif ---------- */
+.partenaire { left: 138mm; top: 211mm; width: 58mm; }
+.cartouche-logo { width: 58mm; height: 52mm; background: #fff; display: flex; align-items: center; justify-content: center; }
+.cartouche-logo img { width: 49mm; height: 49mm; display: block; }
+.partenaire .nom { margin: 3mm 0 0; font-family: "Fraunces Text", serif; font-size: 12pt; line-height: 18px; }
+.partenaire .precision { margin-top: 1mm; font-size: 7.2pt; line-height: 14px; color: rgba(247, 245, 240, .78); }
+
+/* ---------- H. Signature ---------- */
+.signature { left: 14mm; top: 259.2mm; width: 104.5mm; color: var(--blanc-casse); }
+.signature .geste { margin: 0; font-family: "Fraunces Text", serif; font-size: 19.5pt; line-height: 29px; }
+.signature .geste em { font-style: italic; color: var(--jaune); }
+.signature .ensemble { margin: 3.4mm 0 0; font-size: 7.6pt; letter-spacing: .2em; font-weight: 700; text-transform: uppercase; }
+.signature .initiative { margin: 1mm 0 0; font-size: 6.8pt; color: rgba(247, 245, 240, .7); }
+
+/* ---------- Écran : barre d'outils et champs modifiables ---------- */
+@media screen {
+  body { background: #2a2e33; min-height: 100vh; padding: 76px 24px 48px; display: flex; justify-content: center; }
+  .page { box-shadow: 0 18px 50px rgba(0, 0, 0, .45); }
+  [data-champ] { outline: 1px dashed rgba(230, 185, 92, .0); outline-offset: 1.2mm; border-radius: 1px; transition: outline-color .15s; cursor: text; }
+  [data-champ]:hover, [data-champ]:focus { outline-color: rgba(230, 185, 92, .9); }
+  .outils { position: fixed; left: 0; right: 0; top: 0; z-index: 10; display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
+    padding: 12px 20px; background: #111417; color: #e9e7e2; font: 400 13px/1.4 "DM Sans", sans-serif; }
+  .outils strong { font-weight: 700; letter-spacing: .02em; }
+  .outils .aide { color: #a9b3bb; flex: 1 1 320px; }
+  .outils button, .outils label { font: 600 13px/1 "DM Sans", sans-serif; border-radius: 999px; padding: 9px 14px; cursor: pointer; }
+  .outils button { border: 0; background: var(--jaune); color: var(--bleu-nuit); }
+  .outils button.secondaire, .outils label { background: transparent; color: #e9e7e2; border: 1px solid #4a525a; }
+  .outils label input { margin: 0 6px 0 0; vertical-align: -1px; }
+  .feuille[contenteditable="true"] { cursor: text; }
+  .outils .alerte { flex-basis: 100%; order: 9; color: #ffb4a8; font-weight: 600; }
+  [data-champ].trop-long { outline: 1px dashed #ff8a75 !important; }
+}
+html.mode-export .outils { display: none; }
+html.mode-export body { padding: 0; background: none; display: block; }
+html.mode-export .page { box-shadow: none; }
+
+@media print {
+  .outils { display: none !important; }
+  body { background: none; padding: 0; }
+  .page { box-shadow: none; }
+}
+</style>
+<script>
+  /* Modes d'export : affiche.html?export=a4 | fond-perdu | imprimeur (utilisés par outils/exporter.js) */
+  (function () {
+    var mode = new URLSearchParams(location.search).get("export");
+    var formats = { "a4": "210mm 297mm", "fond-perdu": "216mm 303mm", "imprimeur": "236mm 323mm" };
+    if (!formats[mode]) return;
+    document.documentElement.classList.add("mode-export", "mode-" + mode);
+    document.write("<style>@page { size: " + formats[mode] + "; margin: 0; }</style>");
+  })();
+</script>
+</head>
+<body>
+
+<div class="outils" role="toolbar" aria-label="Outils de l’affiche">
+  <strong>Affiche — Collecte solidaire</strong>
+  <span class="aide">Cliquez sur les champs <b style="color:#E6B95C">jaunes</b> (Période, Lieu) pour les compléter, puis imprimez en A4, marges « aucune », arrière-plans activés.</span>
+  <label><input type="checkbox" id="tout-modifier">Rendre tout le texte modifiable</label>
+  <span class="alerte" id="alerte" hidden></span>
+  <button type="button" class="secondaire" id="reinitialiser">Réinitialiser</button>
+  <button type="button" id="imprimer">Imprimer / PDF</button>
+</div>
+
+<div class="page">
+  <div class="feuille">
+    <div class="format">
+
+      <!-- C. Photographie (pleine largeur, fonds perdus) -->
+      <img class="photo" src="assets/img/photo-collecte-vetements.jpg"
+           alt="Pile de vêtements pliés sur une table en bois : gilet jaune d’enfant, pulls, sweat bleu, manteau bleu nuit et jean, à côté d’un sac en papier rempli de vêtements.">
+
+      <!-- A. En-tête -->
+      <header class="entete">
+        <div><strong>Collège Louis Pergaud</strong><span>Pierrefontaine-les-Varans</span></div>
+        <div class="droite"><span>Avec l’association</span><strong>Au Bonheur des Enfants</strong></div>
+      </header>
+
+      <!-- B. Titre principal et sous-titre -->
+      <h1 class="titre">Donnons une<br><em>seconde vie</em><br>à nos vêtements<span class="point">.</span></h1>
+      <p class="sous-titre">Grande collecte solidaire</p>
+
+      <!-- D. Message humain -->
+      <div class="message">
+        <h2>Un vêtement peut changer une journée.</h2>
+        <p>Chaque vêtement compte. En participant à cette collecte, vous contribuez à soutenir les actions de l’association Au&nbsp;Bonheur&nbsp;des&nbsp;Enfants auprès des enfants malades et en situation de handicap.</p>
+      </div>
+
+      <!-- E. Ce que nous collectons -->
+      <div class="bandeau"></div>
+      <section class="dons">
+        <h3 class="rubrique"><span class="num">01</span>Vos dons sont les bienvenus</h3>
+        <p class="chapeau">Vêtements pour enfants et adultes</p>
+        <ul>
+          <li>Pulls et sweats</li>
+          <li>Pantalons et jeans</li>
+          <li>Manteaux et vestes</li>
+          <li>Autres vêtements en bon état</li>
+        </ul>
+        <p class="condition">Propres, lavés et en bon état uniquement.</p>
+      </section>
+
+      <!-- Pied d'affiche -->
+      <div class="pied"></div>
+
+      <!-- F. Informations pratiques -->
+      <section class="colonne participer">
+        <h3 class="rubrique"><span class="num">02</span>Comment participer&#8239;?</h3>
+        <p>Déposez vos vêtements au point de collecte installé au collège.</p>
+        <dl>
+          <div><dt>Période</dt><dd class="a-completer" data-champ="periode" data-defaut="[DATES À COMPLÉTER]">[DATES À COMPLÉTER]</dd></div>
+          <div><dt>Lieu</dt><dd class="a-completer" data-champ="lieu" data-defaut="[POINT DE DÉPÔT À COMPLÉTER]">[POINT DE DÉPÔT À COMPLÉTER]</dd></div>
+          <div><dt>Organisation</dt><dd data-champ="organisation" data-defaut="Collège Louis Pergaud">Collège Louis Pergaud</dd></div>
+        </dl>
+      </section>
+
+      <!-- G. Partenariat associatif (logo officiel, non modifié) -->
+      <section class="colonne partenaire">
+        <h3 class="rubrique"><span class="num">03</span>En partenariat avec</h3>
+        <div class="cartouche-logo"><img src="assets/img/logo-au-bonheur-des-enfants.png" alt="Logo de l’association Au Bonheur des Enfants"></div>
+        <p class="nom">Au Bonheur des Enfants</p>
+        <p class="precision">Association basée à Besançon, à laquelle les vêtements collectés seront remis directement.</p>
+      </section>
+
+      <!-- H. Signature -->
+      <footer class="signature">
+        <p class="geste">Un petit geste pour vous.<br><em>Un grand geste pour eux.</em></p>
+        <p class="ensemble">Ensemble, faisons la différence.</p>
+        <p class="initiative">Une initiative solidaire portée par les élèves du collège Louis Pergaud.</p>
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- Traits de coupe (version imprimeur uniquement) -->
+  <div class="traits-de-coupe" aria-hidden="true">
+    <i style="left:5mm;top:13mm;width:5mm;height:.09mm"></i><i style="left:13mm;top:5mm;width:.09mm;height:5mm"></i>
+    <i style="right:5mm;top:13mm;width:5mm;height:.09mm"></i><i style="right:13mm;top:5mm;width:.09mm;height:5mm"></i>
+    <i style="left:5mm;bottom:13mm;width:5mm;height:.09mm"></i><i style="left:13mm;bottom:5mm;width:.09mm;height:5mm"></i>
+    <i style="right:5mm;bottom:13mm;width:5mm;height:.09mm"></i><i style="right:13mm;bottom:5mm;width:.09mm;height:5mm"></i>
+  </div>
+</div>
+
+<script>
+(function () {
+  var CLE = "affiche-collecte-solidaire";
+  var champs = Array.prototype.slice.call(document.querySelectorAll("[data-champ]"));
+  var exportation = document.documentElement.classList.contains("mode-export");
+
+  function enregistrer() {
+    var donnees = {};
+    champs.forEach(function (c) { donnees[c.dataset.champ] = c.textContent.trim(); });
+    try { localStorage.setItem(CLE, JSON.stringify(donnees)); } catch (e) {}
+  }
+
+  if (!exportation) {
+    try {
+      var sauvegarde = JSON.parse(localStorage.getItem(CLE) || "{}");
+      champs.forEach(function (c) { if (sauvegarde[c.dataset.champ]) c.textContent = sauvegarde[c.dataset.champ]; });
+    } catch (e) {}
+  }
+
+  /* Un texte trop long est légèrement réduit pour tenir sur une ligne (11 pt → 8,5 pt au minimum). */
+  var NOMS = { periode: "Période", lieu: "Lieu", organisation: "Organisation" };
+  function ajuster(c) {
+    c.style.fontSize = "";
+    var taille = 11;
+    while (c.scrollHeight > 26 && taille > 8.5) {
+      taille -= 0.25;
+      c.style.fontSize = taille + "pt";
+    }
+    c.classList.toggle("trop-long", c.scrollHeight > 26);
+    var alerte = document.getElementById("alerte");
+    if (alerte) {
+      var longs = champs.filter(function (x) { return x.classList.contains("trop-long"); })
+                        .map(function (x) { return "« " + NOMS[x.dataset.champ] + " »"; });
+      alerte.hidden = !longs.length;
+      alerte.textContent = longs.length ? "Texte trop long pour tenir sur une ligne : raccourcissez le champ " + longs.join(" et ") + "." : "";
+    }
+  }
+
+  champs.forEach(function (c) {
+    c.setAttribute("contenteditable", "true");
+    c.setAttribute("spellcheck", "false");
+    ajuster(c);
+    c.addEventListener("input", function () { ajuster(c); });
+    c.addEventListener("input", enregistrer);
+    c.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); c.blur(); } });
+    c.addEventListener("paste", function (e) {
+      e.preventDefault();
+      var texte = (e.clipboardData || window.clipboardData).getData("text").replace(/\s+/g, " ");
+      document.execCommand("insertText", false, texte);
+    });
+  });
+
+  var imprimer = document.getElementById("imprimer");
+  if (imprimer) imprimer.addEventListener("click", function () { window.print(); });
+
+  var reinitialiser = document.getElementById("reinitialiser");
+  if (reinitialiser) reinitialiser.addEventListener("click", function () {
+    champs.forEach(function (c) { c.textContent = c.dataset.defaut; });
+    try { localStorage.removeItem(CLE); } catch (e) {}
+  });
+
+  /* Après le chargement des polices, on refait l'ajustement avec les vraies métriques. */
+  window.ajusterChamps = function () { champs.forEach(ajuster); };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(window.ajusterChamps);
+
+  var toutModifier = document.getElementById("tout-modifier");
+  if (toutModifier) toutModifier.addEventListener("change", function () {
+    document.querySelector(".feuille").setAttribute("contenteditable", toutModifier.checked ? "true" : "false");
+  });
+})();
+</script>
+</body>
+</html>
