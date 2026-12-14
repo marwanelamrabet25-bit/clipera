@@ -3,7 +3,7 @@
 Grande collecte solidaire de vêtements du **collège Louis Pergaud** (Pierrefontaine-les-Varans),
 en partenariat avec l’association **Au Bonheur des Enfants** (Besançon).
 
-Format : **A4 portrait, 210 × 297 mm**, fonds perdus 3 mm, 300 dpi.
+Formats : **A4 (210 × 297 mm)** et **A3 (297 × 420 mm)**, pleine page, sans marge ni trait de coupe.
 
 ![Aperçu de l’affiche](exports/affiche-collecte-solidaire_apercu.jpg)
 
@@ -13,29 +13,30 @@ Format : **A4 portrait, 210 × 297 mm**, fonds perdus 3 mm, 300 dpi.
 
 | Fichier | Usage |
 |---|---|
-| `exports/affiche-collecte-solidaire_A4.pdf` | **Impression au collège** (imprimante de bureau) et diffusion numérique. Vectoriel, textes réels et sélectionnables. |
-| `exports/affiche-collecte-solidaire_A4_imprimeur_fonds-perdus.pdf` | **Pour un imprimeur professionnel** : fonds perdus 3 mm, traits de coupe, boîtes TrimBox / BleedBox renseignées. |
-| `exports/affiche-collecte-solidaire_A4_300dpi.png` | Image haute résolution, 2480 × 3508 px à 300 dpi. |
-| `exports/affiche-collecte-solidaire_apercu.jpg` | Aperçu léger (ENT, messagerie, écran d’accueil). |
-| `source/affiche.html` | **Fichier source modifiable** : tous les textes, la mise en page et les champs à compléter. |
+| `exports/affiche-collecte-solidaire_A4.pdf` | **Affiche A4** : impression au collège, envoi par messagerie ou ENT. Textes nets à toutes les tailles. |
+| `exports/affiche-collecte-solidaire_A3.pdf` | **Affiche A3** : même affiche, agrandie à l’identique (format A3, pour les couloirs et le hall). |
+| `exports/affiche-collecte-solidaire_A4.png` | Image A4, 2480 × 3508 px à 300 dpi. |
+| `exports/affiche-collecte-solidaire_A3.png` | Image A3, 3508 × 4961 px à 300 dpi. |
+| `exports/affiche-collecte-solidaire_apercu.jpg` | Aperçu léger (écran, messagerie). |
+| `source/affiche.html` | **Fichier source modifiable** : tous les textes et la mise en page. |
 
-Les exports contiennent volontairement les champs `[DATES À COMPLÉTER]` et `[POINT DE DÉPÔT À COMPLÉTER]` :
-aucune date ni aucun lieu n’a été inventé. Il faut les compléter **avant d’imprimer** (voir ci-dessous).
+Pour imprimer, utiliser de préférence les **PDF** : c’est ce qui donne le meilleur rendu.
 
-## 2. Compléter la période et le lieu (2 minutes)
+Informations pratiques indiquées sur l’affiche :
+**Période** : du 4 au 15 janvier · **Lieu** : carton de collecte près du BVS · **Organisation** : collège Louis Pergaud.
+
+## 2. Modifier la période ou le lieu
 
 1. Ouvrir `source/affiche.html` dans **Google Chrome** ou **Microsoft Edge** (navigateurs recommandés).
    Garder le dossier `source` complet : le fichier a besoin du dossier `assets`.
-2. Cliquer sur **[DATES À COMPLÉTER]**, puis sur **[POINT DE DÉPÔT À COMPLÉTER]**, et taper le texte
-   (touche Entrée pour valider). La saisie est conservée sur l’ordinateur.
-   Un texte un peu long est automatiquement réduit pour tenir sur une ligne ; s’il est vraiment trop long,
-   un message demande de le raccourcir.
-3. Cliquer sur **« Imprimer / PDF »** :
+2. Cliquer sur le texte jaune de **Période** ou de **Lieu** et le modifier (touche Entrée pour valider).
+   La saisie est conservée sur l’ordinateur. Un texte un peu long est automatiquement réduit pour tenir
+   sur une ligne ; s’il est vraiment trop long, un message demande de le raccourcir.
+   Le bouton **« Réinitialiser »** remet les textes d’origine.
+3. Cliquer sur **« Imprimer A4 »** ou **« Imprimer A3 »** :
    - Destination : l’imprimante, ou « Enregistrer au format PDF » ;
-   - Format du papier : **A4** · Marges : **Aucune** (ou « Par défaut ») · Échelle : **100 %** ;
+   - Marges : **Aucune** · Échelle : **100 %** (par défaut) ;
    - Cocher **« Graphiques d’arrière-plan »**.
-
-Le PDF obtenu est identique à l’export fourni, avec vos informations.
 
 Autres modifications : la case **« Rendre tout le texte modifiable »** permet de corriger n’importe quel texte
 avant d’imprimer (ces corrections-là ne sont pas mémorisées). Pour une modification durable, ouvrir
@@ -43,14 +44,14 @@ avant d’imprimer (ces corrections-là ne sont pas mémorisées). Pour une modi
 
 ## 3. Conseils d’impression
 
-- **Au collège** : imprimer le PDF A4 en « Taille réelle / 100 % ». Un liseré blanc de quelques millimètres
-  peut apparaître sur les bords (marges techniques des imprimantes de bureau) : tous les textes sont placés
-  à plus de 10 mm du bord, rien ne sera coupé.
-- **Chez un imprimeur** : envoyer le PDF « imprimeur ». Papier conseillé : couché mat ou satiné 170 à 250 g/m².
-  Couleurs en RVB (sRGB) : la conversion en CMJN est faite par l’imprimeur.
-- **En A3** : le PDF s’agrandit sans perte pour les textes. Pour un grand format, demander à l’association
-  une version haute définition (ou vectorielle) de son logo : le fichier fourni (427 × 427 px) donne environ
-  220 dpi en A4, mais seulement 155 dpi en A3.
+- **Réglage** : imprimer en « Taille réelle / 100 % », sur du papier du même format que le PDF (A4 ou A3).
+- **Imprimante de bureau ou photocopieur** : ces appareils n’impriment pas jusqu’au bord ; un liseré blanc
+  de quelques millimètres peut donc apparaître autour de l’affiche. C’est normal : tous les textes sont placés
+  à plus de 10 mm du bord, rien d’important n’est coupé.
+- **Chez un reprographe** : envoyer le PDF du format voulu. Papier conseillé : couché mat ou satiné, 170 à 250 g/m².
+- **En A3** : la photo et le logo restent nets à distance de lecture d’une affiche. Pour un tirage encore plus
+  fin (ou plus grand que l’A3), demander à l’association une version haute définition (ou vectorielle) de son logo :
+  le fichier fourni (427 × 427 px) donne environ 220 dpi en A4 et 155 dpi en A3.
 
 ## 4. Direction artistique
 
@@ -104,9 +105,12 @@ Prérequis : Node.js + Playwright (Chromium), Python 3 avec `pikepdf` et `Pillow
 
 ```bash
 cd affiche-collecte-solidaire
-node outils/exporter.js      # PDF A4 et PDF imprimeur
-python3 outils/finaliser.py  # métadonnées, boîtes PDF, PNG 300 dpi, aperçu JPEG
+node outils/exporter.js      # planche vectorielle (A4 + 3 mm de marge technique, fichier provisoire)
+python3 outils/finaliser.py  # PDF A4 et A3 aux dimensions exactes, PNG 300 dpi, aperçu JPEG
 ```
+
+L’A3 est un agrandissement exact de l’A4 (× 297/210) : les formats A ont tous le même rapport √2,
+rien n’est recadré ni déformé et les textes restent vectoriels.
 
 Les scripts `outils/preparer_photo.py` (retouche de la photo) et `outils/construire_polices.py`
 (polices statiques) documentent les autres étapes de fabrication.

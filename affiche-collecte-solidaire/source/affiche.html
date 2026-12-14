@@ -6,12 +6,12 @@
 <title>Affiche — Grande collecte solidaire de vêtements — Collège Louis Pergaud</title>
 <!--
   AFFICHE « DONNONS UNE SECONDE VIE À NOS VÊTEMENTS »
-  Format : A4 portrait (210 × 297 mm), fonds perdus 3 mm.
+  Format : A4 portrait (210 × 297 mm). La version A3 (297 × 420 mm) en est l'agrandissement exact.
 
   Modifier l'affiche :
-  - ouvrir ce fichier dans Chrome, Edge ou Firefox ;
-  - cliquer sur les champs jaunes (Période, Lieu) et taper le texte ;
-  - bouton « Imprimer / PDF » (format A4, marges : aucune, arrière-plans activés).
+  - ouvrir ce fichier dans Google Chrome ou Microsoft Edge ;
+  - cliquer sur les champs jaunes (Période, Lieu) pour modifier le texte ;
+  - bouton « Imprimer A4 » ou « Imprimer A3 » (marges : aucune, graphiques d'arrière-plan activés).
   Tous les textes sont aussi modifiables directement dans ce fichier (éditeur de texte).
 
   Typographies (licence SIL OFL) : Fraunces (titres) et DM Sans (textes).
@@ -49,14 +49,10 @@ body { font-family: "DM Sans", sans-serif; color: var(--bleu-nuit); }
 .format { position: absolute; left: 3mm; top: 3mm; width: 210mm; height: 297mm; }
 .format > * { position: absolute; margin: 0; }
 
-/* Modes d'export (utilisés par outils/exporter.js) */
+/* Mode d'export (utilisé par outils/exporter.js) : la planche avec 3 mm de marge technique autour du format,
+   d'où outils/finaliser.py tire les PDF A4 et A3 aux dimensions exactes (sans marge ni trait de coupe). */
 html.mode-fond-perdu .page { width: 216mm; height: 303mm; }
 html.mode-fond-perdu .feuille { left: 0; top: 0; }
-html.mode-imprimeur .page { width: 236mm; height: 323mm; background: #fff; }
-html.mode-imprimeur .feuille { left: 10mm; top: 10mm; }
-.traits-de-coupe { display: none; }
-html.mode-imprimeur .traits-de-coupe { display: block; position: absolute; inset: 0; pointer-events: none; }
-.traits-de-coupe i { position: absolute; background: #000; }
 
 /* ---------- Photographie ---------- */
 .photo { left: -11mm; top: -30.18mm; width: 224mm; height: 236.14mm; display: block; }
@@ -112,7 +108,7 @@ html.mode-imprimeur .traits-de-coupe { display: block; position: absolute; inset
 .participer dl div:last-child { border-bottom: 1px solid var(--filet-clair); }
 .participer dt { font-size: 6.4pt; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; color: var(--bleu-doux); }
 .participer dd { margin: 0; font-size: 11pt; line-height: 19px; font-weight: 600; letter-spacing: .01em; }
-.participer dd.a-completer { color: var(--jaune); }
+.participer dd.essentiel { color: var(--jaune); }
 
 /* ---------- G. Partenariat associatif ---------- */
 .partenaire { left: 138mm; top: 211mm; width: 58mm; }
@@ -153,14 +149,19 @@ html.mode-export .page { box-shadow: none; }
 @media print {
   .outils { display: none !important; }
   body { background: none; padding: 0; }
-  .page { box-shadow: none; }
+  /* La page est posée en position fixe, avec ses 3 mm de marge technique : le navigateur coupe au format exact,
+     sans liseré blanc même s'il arrondit les dimensions de la page. */
+  .page { position: fixed; left: 0; top: 0; overflow: visible; box-shadow: none; }
+  /* Bouton « Imprimer A3 » : agrandissement de l'A4 (les formats A ont le même rapport √2).
+     Page de 1123 × 1588 px (297,1 × 420,2 mm) : des pixels entiers, pour que le navigateur remplisse toute la page. */
+  html.impression-a3 .page { transform: scale(1.414891); transform-origin: 0 0; }
 }
 </style>
 <script>
-  /* Modes d'export : affiche.html?export=a4 | fond-perdu | imprimeur (utilisés par outils/exporter.js) */
+  /* Modes d'export : affiche.html?export=a4 | fond-perdu (outils/exporter.js utilise fond-perdu) */
   (function () {
     var mode = new URLSearchParams(location.search).get("export");
-    var formats = { "a4": "210mm 297mm", "fond-perdu": "216mm 303mm", "imprimeur": "236mm 323mm" };
+    var formats = { "a4": "210mm 297mm", "fond-perdu": "216mm 303mm" };
     if (!formats[mode]) return;
     document.documentElement.classList.add("mode-export", "mode-" + mode);
     document.write("<style>@page { size: " + formats[mode] + "; margin: 0; }</style>");
@@ -171,18 +172,19 @@ html.mode-export .page { box-shadow: none; }
 
 <div class="outils" role="toolbar" aria-label="Outils de l’affiche">
   <strong>Affiche — Collecte solidaire</strong>
-  <span class="aide">Cliquez sur les champs <b style="color:#E6B95C">jaunes</b> (Période, Lieu) pour les compléter, puis imprimez en A4, marges « aucune », arrière-plans activés.</span>
+  <span class="aide">Cliquez sur les champs <b style="color:#E6B95C">jaunes</b> (Période, Lieu) pour les modifier. À l’impression : marges « aucune », graphiques d’arrière-plan activés.</span>
   <label><input type="checkbox" id="tout-modifier">Rendre tout le texte modifiable</label>
   <span class="alerte" id="alerte" hidden></span>
   <button type="button" class="secondaire" id="reinitialiser">Réinitialiser</button>
-  <button type="button" id="imprimer">Imprimer / PDF</button>
+  <button type="button" data-format="a4">Imprimer A4</button>
+  <button type="button" data-format="a3">Imprimer A3</button>
 </div>
 
 <div class="page">
   <div class="feuille">
     <div class="format">
 
-      <!-- C. Photographie (pleine largeur, fonds perdus) -->
+      <!-- C. Photographie (pleine largeur, jusqu’au bord de la page) -->
       <img class="photo" src="assets/img/photo-collecte-vetements.jpg"
            alt="Pile de vêtements pliés sur une table en bois : gilet jaune d’enfant, pulls, sweat bleu, manteau bleu nuit et jean, à côté d’un sac en papier rempli de vêtements.">
 
@@ -224,8 +226,8 @@ html.mode-export .page { box-shadow: none; }
         <h3 class="rubrique"><span class="num">02</span>Comment participer&#8239;?</h3>
         <p>Déposez vos vêtements au point de collecte installé au collège.</p>
         <dl>
-          <div><dt>Période</dt><dd class="a-completer" data-champ="periode" data-defaut="[DATES À COMPLÉTER]">[DATES À COMPLÉTER]</dd></div>
-          <div><dt>Lieu</dt><dd class="a-completer" data-champ="lieu" data-defaut="[POINT DE DÉPÔT À COMPLÉTER]">[POINT DE DÉPÔT À COMPLÉTER]</dd></div>
+          <div><dt>Période</dt><dd class="essentiel" data-champ="periode" data-defaut="Du 4 au 15 janvier">Du 4 au 15 janvier</dd></div>
+          <div><dt>Lieu</dt><dd class="essentiel" data-champ="lieu" data-defaut="Carton de collecte près du BVS">Carton de collecte près du BVS</dd></div>
           <div><dt>Organisation</dt><dd data-champ="organisation" data-defaut="Collège Louis Pergaud">Collège Louis Pergaud</dd></div>
         </dl>
       </section>
@@ -248,13 +250,6 @@ html.mode-export .page { box-shadow: none; }
     </div>
   </div>
 
-  <!-- Traits de coupe (version imprimeur uniquement) -->
-  <div class="traits-de-coupe" aria-hidden="true">
-    <i style="left:5mm;top:13mm;width:5mm;height:.09mm"></i><i style="left:13mm;top:5mm;width:.09mm;height:5mm"></i>
-    <i style="right:5mm;top:13mm;width:5mm;height:.09mm"></i><i style="right:13mm;top:5mm;width:.09mm;height:5mm"></i>
-    <i style="left:5mm;bottom:13mm;width:5mm;height:.09mm"></i><i style="left:13mm;bottom:5mm;width:.09mm;height:5mm"></i>
-    <i style="right:5mm;bottom:13mm;width:5mm;height:.09mm"></i><i style="right:13mm;bottom:5mm;width:.09mm;height:5mm"></i>
-  </div>
 </div>
 
 <script>
@@ -309,8 +304,21 @@ html.mode-export .page { box-shadow: none; }
     });
   });
 
-  var imprimer = document.getElementById("imprimer");
-  if (imprimer) imprimer.addEventListener("click", function () { window.print(); });
+  /* Impression A4 ou A3 : l'A3 est l'agrandissement exact de l'A4. Après l'impression, retour à l'A4. */
+  var styleImpression = document.createElement("style");
+  document.head.appendChild(styleImpression);
+  window.preparerImpression = function (format) {
+    var a3 = format === "a3";
+    document.documentElement.classList.toggle("impression-a3", a3);
+    styleImpression.textContent = a3 ? "@page { size: 1123px 1588px; margin: 0; }" : "";
+  };
+  Array.prototype.forEach.call(document.querySelectorAll("[data-format]"), function (bouton) {
+    bouton.addEventListener("click", function () {
+      window.preparerImpression(bouton.dataset.format);
+      window.print();
+    });
+  });
+  window.addEventListener("afterprint", function () { window.preparerImpression("a4"); });
 
   var reinitialiser = document.getElementById("reinitialiser");
   if (reinitialiser) reinitialiser.addEventListener("click", function () {
