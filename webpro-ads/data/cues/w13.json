@@ -1,0 +1,67 @@
+{
+ "t1": {
+  "at": "s0.0",
+  "off": -0.1,
+  "sfx": "snap",
+  "gain": -3
+ },
+ "t2": {
+  "at": "s0:estheticiennes",
+  "off": -0.1,
+  "sfx": "snap",
+  "gain": -3
+ },
+ "t3": {
+  "at": "s0:coachs",
+  "off": -0.1,
+  "sfx": "snap",
+  "gain": -3
+ },
+ "t4": {
+  "at": "s0:photographes",
+  "off": -0.1,
+  "sfx": "snap",
+  "gain": -3
+ },
+ "compte": {
+  "at": "s0:presence",
+  "off": -0.1,
+  "sfx": "whoosh",
+  "gain": -4
+ },
+ "profil": {
+  "at": "s1:profil",
+  "off": -0.15,
+  "sfx": "screen",
+  "gain": -3
+ },
+ "site": {
+  "at": "s1:site",
+  "off": -0.1,
+  "sfx": "whoosh",
+  "gain": -5
+ },
+ "contact": {
+  "at": "s1:contact",
+  "off": -0.1,
+  "sfx": "snap",
+  "gain": -3
+ },
+ "ok": {
+  "at": "s1:simple",
+  "off": -0.05,
+  "sfx": "check",
+  "gain": -4
+ },
+ "logo": {
+  "at": "endcard",
+  "off": 0.0,
+  "sfx": "logo"
+ },
+ "button": {
+  "at": "endcard",
+  "off": 0.97,
+  "sfx": "click",
+  "gain": -4
+ }
+}

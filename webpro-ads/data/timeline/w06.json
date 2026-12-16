@@ -1,0 +1,237 @@
+{
+ "id": "w06",
+ "fps": 60,
+ "duration": 14.15,
+ "durationInFrames": 849,
+ "endcard": 10.54,
+ "sentences": [
+  {
+   "text": "Vos plus belles réalisations dorment dans votre téléphone ?",
+   "start": 0.6,
+   "end": 3.0,
+   "words": [
+    {
+     "t": "Vos",
+     "s": 0.6,
+     "e": 0.76,
+     "i": 0
+    },
+    {
+     "t": "plus",
+     "s": 0.84,
+     "e": 0.92,
+     "i": 1
+    },
+    {
+     "t": "belles",
+     "s": 1.0,
+     "e": 1.16,
+     "i": 2
+    },
+    {
+     "t": "réalisations",
+     "s": 1.24,
+     "e": 1.88,
+     "i": 3
+    },
+    {
+     "t": "dorment",
+     "s": 1.96,
+     "e": 2.2,
+     "i": 4
+    },
+    {
+     "t": "dans",
+     "s": 2.24,
+     "e": 2.32,
+     "i": 5
+    },
+    {
+     "t": "votre",
+     "s": 2.36,
+     "e": 2.52,
+     "i": 6
+    },
+    {
+     "t": "téléphone",
+     "s": 2.6,
+     "e": 3.0,
+     "i": 7
+    },
+    {
+     "t": "?",
+     "s": 3.4,
+     "e": 3.99,
+     "i": 8
+    }
+   ]
+  },
+  {
+   "text": "Mettez-les en valeur.",
+   "start": 4.03,
+   "end": 5.07,
+   "words": [
+    {
+     "t": "Mettez-les",
+     "s": 4.03,
+     "e": 4.43,
+     "i": 9
+    },
+    {
+     "t": "en",
+     "s": 4.47,
+     "e": 4.51,
+     "i": 10
+    },
+    {
+     "t": "valeur.",
+     "s": 4.55,
+     "e": 5.07,
+     "i": 11
+    }
+   ]
+  },
+  {
+   "text": "Une galerie claire sur votre site, des publications soignées sur vos réseaux.",
+   "start": 5.73,
+   "end": 10.05,
+   "words": [
+    {
+     "t": "Une",
+     "s": 5.73,
+     "e": 5.89,
+     "i": 12
+    },
+    {
+     "t": "galerie",
+     "s": 5.97,
+     "e": 6.29,
+     "i": 13
+    },
+    {
+     "t": "claire",
+     "s": 6.33,
+     "e": 6.61,
+     "i": 14
+    },
+    {
+     "t": "sur",
+     "s": 6.69,
+     "e": 6.77,
+     "i": 15
+    },
+    {
+     "t": "votre",
+     "s": 6.85,
+     "e": 7.01,
+     "i": 16
+    },
+    {
+     "t": "site,",
+     "s": 7.09,
+     "e": 7.57,
+     "i": 17
+    },
+    {
+     "t": "des",
+     "s": 8.05,
+     "e": 8.13,
+     "i": 18
+    },
+    {
+     "t": "publications",
+     "s": 8.21,
+     "e": 8.77,
+     "i": 19
+    },
+    {
+     "t": "soignées",
+     "s": 8.85,
+     "e": 9.17,
+     "i": 20
+    },
+    {
+     "t": "sur",
+     "s": 9.25,
+     "e": 9.33,
+     "i": 21
+    },
+    {
+     "t": "vos",
+     "s": 9.41,
+     "e": 9.49,
+     "i": 22
+    },
+    {
+     "t": "réseaux.",
+     "s": 9.57,
+     "e": 10.05,
+     "i": 23
+    }
+   ]
+  },
+  {
+   "text": "WebPro Agency.",
+   "start": 10.89,
+   "end": 12.25,
+   "words": [
+    {
+     "t": "WebPro",
+     "s": 10.89,
+     "e": 11.37,
+     "i": 24
+    },
+    {
+     "t": "Agency.",
+     "s": 11.45,
+     "e": 12.25,
+     "i": 25
+    }
+   ]
+  }
+ ],
+ "cues": {
+  "phoneIn": {
+   "t": 0.1,
+   "sfx": "whoosh",
+   "gain": -4
+  },
+  "dorment": {
+   "t": 1.91
+  },
+  "lift": {
+   "t": 3.93,
+   "sfx": "whoosh",
+   "gain": -3
+  },
+  "site": {
+   "t": 5.82,
+   "sfx": "screen",
+   "gain": -3
+  },
+  "land": {
+   "t": 7.04,
+   "sfx": "snap",
+   "gain": -3
+  },
+  "posts": {
+   "t": 8.06,
+   "sfx": "whoosh",
+   "gain": -4
+  },
+  "grid": {
+   "t": 8.8,
+   "sfx": "snap",
+   "gain": -4
+  },
+  "logo": {
+   "t": 10.54,
+   "sfx": "logo"
+  },
+  "button": {
+   "t": 11.51,
+   "sfx": "click",
+   "gain": -4
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "label": {
+  "t": 0.15,
+  "sfx": "whoosh",
+  "gain": -4
+ },
+ "map": {
+  "at": "s0:reseaux",
+  "off": 0.0
+ },
+ "meet": {
+  "at": "s0:rencontrer",
+  "off": -0.1,
+  "sfx": "pin",
+  "gain": -2
+ },
+ "rdv": {
+  "at": "s0:besoins",
+  "off": -0.15,
+  "sfx": "snap",
+  "gain": -3
+ },
+ "act": {
+  "at": "s1:activite",
+  "off": -0.15,
+  "sfx": "snap",
+  "gain": -3
+ },
+ "facon": {
+  "at": "s1:facon",
+  "off": -0.15,
+  "sfx": "snap",
+  "gain": -3
+ },
+ "build": {
+  "at": "s1:construit",
+  "off": -0.1,
+  "sfx": "whoosh",
+  "gain": -4
+ },
+ "done": {
+  "at": "s1:ensemble",
+  "off": -0.05,
+  "sfx": "check",
+  "gain": -4
+ },
+ "logo": {
+  "at": "endcard",
+  "off": 0.0,
+  "sfx": "logo"
+ },
+ "button": {
+  "at": "endcard",
+  "off": 0.97,
+  "sfx": "click",
+  "gain": -4
+ }
+}

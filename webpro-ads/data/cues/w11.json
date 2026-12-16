@@ -1,0 +1,61 @@
+{
+ "t1": {
+  "at": "s0.0",
+  "off": -0.1,
+  "sfx": "snap",
+  "gain": -3
+ },
+ "t2": {
+  "at": "s0:electriciens",
+  "off": -0.1,
+  "sfx": "snap",
+  "gain": -3
+ },
+ "t3": {
+  "at": "s0:plombiers",
+  "off": -0.1,
+  "sfx": "snap",
+  "gain": -3
+ },
+ "t4": {
+  "at": "s0:macons",
+  "off": -0.1,
+  "sfx": "snap",
+  "gain": -3
+ },
+ "flip": {
+  "at": "s0:chantiers",
+  "off": -0.1,
+  "sfx": "whoosh",
+  "gain": -4
+ },
+ "site": {
+  "at": "s1:site",
+  "off": -0.15,
+  "sfx": "screen",
+  "gain": -3
+ },
+ "share": {
+  "at": "s1:reseaux",
+  "off": -0.15,
+  "sfx": "whoosh",
+  "gain": -4
+ },
+ "shareOk": {
+  "at": "s1:partager",
+  "off": -0.05,
+  "sfx": "notif",
+  "gain": -5
+ },
+ "agency": {
+  "at": "s2.0",
+  "off": -0.35,
+  "sfx": "logo"
+ },
+ "button": {
+  "at": "endcard",
+  "off": 0.97,
+  "sfx": "click",
+  "gain": -4
+ }
+}

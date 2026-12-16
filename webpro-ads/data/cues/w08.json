@@ -1,0 +1,60 @@
+{
+ "frame": {
+  "t": 0.1,
+  "sfx": "screen",
+  "gain": -4
+ },
+ "editor": {
+  "at": "s1.0",
+  "off": -0.15,
+  "sfx": "whoosh",
+  "gain": -4
+ },
+ "rythme": {
+  "at": "s1:rythme",
+  "off": -0.05,
+  "sfx": "snap",
+  "gain": -5
+ },
+ "images": {
+  "at": "s1:images",
+  "off": -0.05,
+  "sfx": "snap",
+  "gain": -4
+ },
+ "message": {
+  "at": "s1:message",
+  "off": -0.05,
+  "sfx": "snap",
+  "gain": -4
+ },
+ "imagine": {
+  "at": "s2:imagine",
+  "off": -0.1,
+  "sfx": "notif",
+  "gain": -5
+ },
+ "monte": {
+  "at": "s2:monte",
+  "off": -0.1,
+  "sfx": "snap",
+  "gain": -3
+ },
+ "publie": {
+  "at": "s2:publie",
+  "off": -0.1,
+  "sfx": "whoosh",
+  "gain": -3
+ },
+ "logo": {
+  "at": "endcard",
+  "off": 0.0,
+  "sfx": "logo"
+ },
+ "button": {
+  "at": "endcard",
+  "off": 0.97,
+  "sfx": "click",
+  "gain": -4
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "laptop": {
+  "t": 0.15,
+  "sfx": "screen",
+  "gain": -5
+ },
+ "phone": {
+  "at": "s0:d'abord",
+  "off": -0.1,
+  "sfx": "whoosh",
+  "gain": -3
+ },
+ "impec": {
+  "at": "s1:impeccable",
+  "off": -0.1,
+  "sfx": "check",
+  "gain": -4
+ },
+ "lisible": {
+  "at": "s1:lisible",
+  "off": -0.08,
+  "sfx": "snap",
+  "gain": -4
+ },
+ "pouce": {
+  "at": "s1:facile",
+  "off": -0.08,
+  "sfx": "snap",
+  "gain": -4
+ },
+ "swipe": {
+  "at": "s1:parcourir",
+  "off": 0.0,
+  "sfx": "whoosh",
+  "gain": -8
+ },
+ "logo": {
+  "at": "endcard",
+  "off": 0.0,
+  "sfx": "logo"
+ },
+ "button": {
+  "at": "endcard",
+  "off": 0.97,
+  "sfx": "click",
+  "gain": -4
+ }
+}

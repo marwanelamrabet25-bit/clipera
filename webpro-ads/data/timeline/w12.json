@@ -1,0 +1,211 @@
+{
+ "id": "w12",
+ "fps": 60,
+ "duration": 14.416666666666666,
+ "durationInFrames": 865,
+ "endcard": 10.81,
+ "sentences": [
+  {
+   "text": "Commerçants : nouveautés, arrivages, événements…",
+   "start": 0.6,
+   "end": 5.4,
+   "words": [
+    {
+     "t": "Commerçants",
+     "s": 0.6,
+     "e": 1.16,
+     "i": 0
+    },
+    {
+     "t": ":",
+     "s": 1.76,
+     "e": 1.8,
+     "i": 1
+    },
+    {
+     "t": "nouveautés,",
+     "s": 1.84,
+     "e": 2.56,
+     "i": 2
+    },
+    {
+     "t": "arrivages,",
+     "s": 2.89,
+     "e": 3.94,
+     "i": 3
+    },
+    {
+     "t": "événements…",
+     "s": 4.06,
+     "e": 5.4,
+     "i": 4
+    }
+   ]
+  },
+  {
+   "text": "Faites vivre votre boutique en ligne, et vos clients suivent votre actualité où qu'ils soient.",
+   "start": 5.44,
+   "end": 11.0,
+   "words": [
+    {
+     "t": "Faites",
+     "s": 5.44,
+     "e": 5.72,
+     "i": 5
+    },
+    {
+     "t": "vivre",
+     "s": 5.76,
+     "e": 6.04,
+     "i": 6
+    },
+    {
+     "t": "votre",
+     "s": 6.08,
+     "e": 6.28,
+     "i": 7
+    },
+    {
+     "t": "boutique",
+     "s": 6.36,
+     "e": 6.68,
+     "i": 8
+    },
+    {
+     "t": "en",
+     "s": 6.72,
+     "e": 6.76,
+     "i": 9
+    },
+    {
+     "t": "ligne,",
+     "s": 6.84,
+     "e": 7.24,
+     "i": 10
+    },
+    {
+     "t": "et",
+     "s": 7.58,
+     "e": 7.62,
+     "i": 11
+    },
+    {
+     "t": "vos",
+     "s": 7.7,
+     "e": 7.78,
+     "i": 12
+    },
+    {
+     "t": "clients",
+     "s": 7.86,
+     "e": 8.18,
+     "i": 13
+    },
+    {
+     "t": "suivent",
+     "s": 8.26,
+     "e": 8.5,
+     "i": 14
+    },
+    {
+     "t": "votre",
+     "s": 8.553,
+     "e": 8.66,
+     "i": 15
+    },
+    {
+     "t": "actualité",
+     "s": 8.74,
+     "e": 9.3,
+     "i": 16
+    },
+    {
+     "t": "où",
+     "s": 9.46,
+     "e": 9.54,
+     "i": 17
+    },
+    {
+     "t": "qu'ils",
+     "s": 9.58,
+     "e": 9.78,
+     "i": 18
+    },
+    {
+     "t": "soient.",
+     "s": 9.86,
+     "e": 11.0,
+     "i": 19
+    }
+   ]
+  },
+  {
+   "text": "WebPro Agency.",
+   "start": 11.16,
+   "end": 12.36,
+   "words": [
+    {
+     "t": "WebPro",
+     "s": 11.16,
+     "e": 11.48,
+     "i": 20
+    },
+    {
+     "t": "Agency.",
+     "s": 11.56,
+     "e": 12.36,
+     "i": 21
+    }
+   ]
+  }
+ ],
+ "cues": {
+  "shop": {
+   "t": 0.1,
+   "sfx": "whoosh",
+   "gain": -4
+  },
+  "tag1": {
+   "t": 1.74,
+   "sfx": "snap",
+   "gain": -3
+  },
+  "tag2": {
+   "t": 2.79,
+   "sfx": "snap",
+   "gain": -3
+  },
+  "tag3": {
+   "t": 3.96,
+   "sfx": "snap",
+   "gain": -3
+  },
+  "online": {
+   "t": 6.16,
+   "sfx": "screen",
+   "gain": -3
+  },
+  "stories": {
+   "t": 6.74
+  },
+  "follow": {
+   "t": 8.16,
+   "sfx": "whoosh",
+   "gain": -5
+  },
+  "partout": {
+   "t": 9.41,
+   "sfx": "notif",
+   "gain": -5
+  },
+  "logo": {
+   "t": 10.81,
+   "sfx": "logo"
+  },
+  "button": {
+   "t": 11.78,
+   "sfx": "click",
+   "gain": -4
+  }
+ }
+}

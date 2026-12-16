@@ -1,0 +1,66 @@
+{
+ "tick": {
+  "t": 0.1,
+  "sfx": "tick",
+  "gain": -5
+ },
+ "flip": {
+  "at": "s0:minuit",
+  "off": -0.05,
+  "sfx": "snap",
+  "gain": -6
+ },
+ "shutter": {
+  "at": "s1:boutique",
+  "off": 0.0,
+  "sfx": "whoosh",
+  "gain": -6
+ },
+ "shutterEnd": {
+  "at": "s1:fermee",
+  "off": 0.55,
+  "sfx": "snap",
+  "gain": -3
+ },
+ "site": {
+  "at": "s1:site",
+  "off": -0.15,
+  "sfx": "screen",
+  "gain": -2
+ },
+ "services": {
+  "at": "s2:services",
+  "off": -0.08,
+  "sfx": "snap",
+  "gain": -4
+ },
+ "hours": {
+  "at": "s2:horaires",
+  "off": -0.08,
+  "sfx": "snap",
+  "gain": -4
+ },
+ "contact": {
+  "at": "s2:contact",
+  "off": -0.08,
+  "sfx": "snap",
+  "gain": -4
+ },
+ "tout": {
+  "at": "s2:tout",
+  "off": -0.05,
+  "sfx": "check",
+  "gain": -3
+ },
+ "logo": {
+  "at": "endcard",
+  "off": 0.0,
+  "sfx": "logo"
+ },
+ "button": {
+  "at": "endcard",
+  "off": 0.97,
+  "sfx": "click",
+  "gain": -4
+ }
+}

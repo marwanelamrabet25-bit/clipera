@@ -7,19 +7,21 @@ import { spr, lerp, clamp } from '../lib/anim';
 import { IPhone, IMail } from './Icons';
 
 /** Écran de fin commun : logo, slogan, services, bouton téléphone, e-mail. `at` = frame de début. */
-export const EndCard: React.FC<{ at: number; logo?: boolean }> = ({ at, logo = true }) => {
+/** `slogan` : frames d'apparition des 6 mots du slogan (pour les caler sur la voix), sinon cadence par défaut. */
+export const EndCard: React.FC<{ at: number; logo?: boolean; slogan?: number[] }> = ({ at, logo = true, slogan }) => {
   const frame = useCurrentFrame();
   if (frame < at) return null;
   const r = (d: number) => spr(frame, at + d, { damping: 17, stiffness: 130 });
   const pulse = 0.5 + 0.5 * Math.sin((frame - at) / 9);
   const btn = r(58);
   const ring = lerp(frame, at + 75, at + 115, 0, 1);
+  const sl = slogan ?? [30, 33, 36, 39, 44, 47].map((d) => at + d);
   return (
     <>
       {logo && <LogoReveal at={at} cy={545} width={760} />}
       <Kinetic top={735} size={60} letter={-1.5} lineHeight={1.12} words={[
-        { t: 'Votre', at: at + 30 }, { t: 'présence', at: at + 33 }, { t: 'en', at: at + 36 }, { t: 'ligne,', at: at + 39 },
-        { t: 'notre', at: at + 44, br: true, color: C.blue }, { t: 'métier.', at: at + 47, color: C.blue },
+        { t: 'Votre', at: sl[0] }, { t: 'présence', at: sl[1] }, { t: 'en', at: sl[2] }, { t: 'ligne,', at: sl[3] },
+        { t: 'notre', at: sl[4], br: true, color: C.blue }, { t: 'métier.', at: sl[5], color: C.blue },
       ]} />
       <div style={{ position: 'absolute', left: 150, width: 780, top: 905, textAlign: 'center', fontFamily: TEXT, fontWeight: 600, fontSize: 31, letterSpacing: 0.3, color: C.grey, opacity: r(50), transform: `translateY(${(1 - r(50)) * 20}px)` }}>
         Sites internet <span style={{ color: C.blue }}>·</span> Réseaux sociaux <span style={{ color: C.blue }}>·</span> Doubs (25)

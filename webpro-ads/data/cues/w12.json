@@ -1,0 +1,58 @@
+{
+ "shop": {
+  "t": 0.1,
+  "sfx": "whoosh",
+  "gain": -4
+ },
+ "tag1": {
+  "at": "s0:nouveautes",
+  "off": -0.1,
+  "sfx": "snap",
+  "gain": -3
+ },
+ "tag2": {
+  "at": "s0:arrivages",
+  "off": -0.1,
+  "sfx": "snap",
+  "gain": -3
+ },
+ "tag3": {
+  "at": "s0:evenements",
+  "off": -0.1,
+  "sfx": "snap",
+  "gain": -3
+ },
+ "online": {
+  "at": "s1:boutique",
+  "off": -0.2,
+  "sfx": "screen",
+  "gain": -3
+ },
+ "stories": {
+  "at": "s1:ligne",
+  "off": -0.1
+ },
+ "follow": {
+  "at": "s1:suivent",
+  "off": -0.1,
+  "sfx": "whoosh",
+  "gain": -5
+ },
+ "partout": {
+  "at": "s1:ou",
+  "off": -0.05,
+  "sfx": "notif",
+  "gain": -5
+ },
+ "logo": {
+  "at": "endcard",
+  "off": 0.0,
+  "sfx": "logo"
+ },
+ "button": {
+  "at": "endcard",
+  "off": 0.97,
+  "sfx": "click",
+  "gain": -4
+ }
+}

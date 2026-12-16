@@ -1,0 +1,243 @@
+{
+ "id": "w11",
+ "fps": 60,
+ "duration": 17.833333333333332,
+ "durationInFrames": 1070,
+ "endcard": 14.23,
+ "sentences": [
+  {
+   "text": "Menuisiers, électriciens, plombiers, maçons… vos chantiers parlent pour vous.",
+   "start": 0.6,
+   "end": 6.55,
+   "words": [
+    {
+     "t": "Menuisiers,",
+     "s": 0.6,
+     "e": 1.63,
+     "i": 0
+    },
+    {
+     "t": "électriciens,",
+     "s": 1.67,
+     "e": 2.59,
+     "i": 1
+    },
+    {
+     "t": "plombiers,",
+     "s": 2.78,
+     "e": 3.46,
+     "i": 2
+    },
+    {
+     "t": "maçons…",
+     "s": 3.73,
+     "e": 4.79,
+     "i": 3
+    },
+    {
+     "t": "vos",
+     "s": 4.87,
+     "e": 4.95,
+     "i": 4
+    },
+    {
+     "t": "chantiers",
+     "s": 5.03,
+     "e": 5.43,
+     "i": 5
+    },
+    {
+     "t": "parlent",
+     "s": 5.51,
+     "e": 5.83,
+     "i": 6
+    },
+    {
+     "t": "pour",
+     "s": 5.91,
+     "e": 5.99,
+     "i": 7
+    },
+    {
+     "t": "vous.",
+     "s": 6.07,
+     "e": 6.55,
+     "i": 8
+    }
+   ]
+  },
+  {
+   "text": "Un site pour les montrer, des réseaux pour les partager.",
+   "start": 7.13,
+   "end": 10.97,
+   "words": [
+    {
+     "t": "Un",
+     "s": 7.13,
+     "e": 7.21,
+     "i": 9
+    },
+    {
+     "t": "site",
+     "s": 7.29,
+     "e": 7.53,
+     "i": 10
+    },
+    {
+     "t": "pour",
+     "s": 7.61,
+     "e": 7.69,
+     "i": 11
+    },
+    {
+     "t": "les",
+     "s": 7.73,
+     "e": 7.77,
+     "i": 12
+    },
+    {
+     "t": "montrer,",
+     "s": 7.85,
+     "e": 8.79,
+     "i": 13
+    },
+    {
+     "t": "des",
+     "s": 8.87,
+     "e": 8.95,
+     "i": 14
+    },
+    {
+     "t": "réseaux",
+     "s": 9.03,
+     "e": 9.35,
+     "i": 15
+    },
+    {
+     "t": "pour",
+     "s": 9.39,
+     "e": 9.43,
+     "i": 16
+    },
+    {
+     "t": "les",
+     "s": 9.51,
+     "e": 9.59,
+     "i": 17
+    },
+    {
+     "t": "partager.",
+     "s": 9.71,
+     "e": 10.97,
+     "i": 18
+    }
+   ]
+  },
+  {
+   "text": "WebPro Agency, aux côtés des artisans du Doubs.",
+   "start": 11.13,
+   "end": 13.93,
+   "words": [
+    {
+     "t": "WebPro",
+     "s": 11.13,
+     "e": 11.45,
+     "i": 19
+    },
+    {
+     "t": "Agency,",
+     "s": 11.73,
+     "e": 12.25,
+     "i": 20
+    },
+    {
+     "t": "aux",
+     "s": 12.33,
+     "e": 12.41,
+     "i": 21
+    },
+    {
+     "t": "côtés",
+     "s": 12.45,
+     "e": 12.65,
+     "i": 22
+    },
+    {
+     "t": "des",
+     "s": 12.73,
+     "e": 12.81,
+     "i": 23
+    },
+    {
+     "t": "artisans",
+     "s": 12.89,
+     "e": 13.29,
+     "i": 24
+    },
+    {
+     "t": "du",
+     "s": 13.37,
+     "e": 13.45,
+     "i": 25
+    },
+    {
+     "t": "Doubs.",
+     "s": 13.49,
+     "e": 13.93,
+     "i": 26
+    }
+   ]
+  }
+ ],
+ "cues": {
+  "t1": {
+   "t": 0.5,
+   "sfx": "snap",
+   "gain": -3
+  },
+  "t2": {
+   "t": 1.57,
+   "sfx": "snap",
+   "gain": -3
+  },
+  "t3": {
+   "t": 2.68,
+   "sfx": "snap",
+   "gain": -3
+  },
+  "t4": {
+   "t": 3.63,
+   "sfx": "snap",
+   "gain": -3
+  },
+  "flip": {
+   "t": 4.93,
+   "sfx": "whoosh",
+   "gain": -4
+  },
+  "site": {
+   "t": 7.14,
+   "sfx": "screen",
+   "gain": -3
+  },
+  "share": {
+   "t": 8.88,
+   "sfx": "whoosh",
+   "gain": -4
+  },
+  "shareOk": {
+   "t": 9.66,
+   "sfx": "notif",
+   "gain": -5
+  },
+  "agency": {
+   "t": 10.78,
+   "sfx": "logo"
+  },
+  "button": {
+   "t": 15.2,
+   "sfx": "click",
+   "gain": -4
+  }
+ }
+}

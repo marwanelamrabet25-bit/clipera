@@ -99,6 +99,10 @@ def onset(x):
     return int(np.argmax(m >= thr))
 
 
+# Série 2 : morceaux de la série 1 réutilisés (les autres : music/<id>.mp3)
+MUSIC = {'w09': 'v3.mp3', 'w12': 'v4b.mp3', 'w13': 'v2.mp3', 'w14': 'v1.mp3', 'w15': 'v5.mp3'}
+
+
 def mix(vid):
     tl = json.load(open(os.path.join(ROOT, 'data', 'timeline', f'{vid}.json')))
     n = int(round(tl['durationInFrames'] / tl['fps'] * SR))
@@ -148,7 +152,7 @@ def mix(vid):
         fl = int(0.03 * SR); b[:fl] *= np.linspace(0, 1, fl)[:, None]
         music[drop:] += b * db(gb)
     else:
-        music = track(f'{vid}.mp3', n)
+        music = track(MUSIC.get(vid, f'{vid}.mp3'), n)
         music *= db(Lv + MUSIC_BED - loud(music))
     fade(music, 0, int(0.4 * SR), 0, 1)
     fade(music, n - int(2.2 * SR), n, 1, 0)

@@ -1,0 +1,52 @@
+{
+ "phoneIn": {
+  "t": 0.1,
+  "sfx": "whoosh",
+  "gain": -4
+ },
+ "dorment": {
+  "at": "s0:dorment",
+  "off": -0.05
+ },
+ "lift": {
+  "at": "s1.0",
+  "off": -0.1,
+  "sfx": "whoosh",
+  "gain": -3
+ },
+ "site": {
+  "at": "s2:galerie",
+  "off": -0.15,
+  "sfx": "screen",
+  "gain": -3
+ },
+ "land": {
+  "at": "s2:site",
+  "off": -0.05,
+  "sfx": "snap",
+  "gain": -3
+ },
+ "posts": {
+  "at": "s2:publications",
+  "off": -0.15,
+  "sfx": "whoosh",
+  "gain": -4
+ },
+ "grid": {
+  "at": "s2:soignees",
+  "off": -0.05,
+  "sfx": "snap",
+  "gain": -4
+ },
+ "logo": {
+  "at": "endcard",
+  "off": 0.0,
+  "sfx": "logo"
+ },
+ "button": {
+  "at": "endcard",
+  "off": 0.97,
+  "sfx": "click",
+  "gain": -4
+ }
+}

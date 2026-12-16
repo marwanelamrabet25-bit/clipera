@@ -1,0 +1,206 @@
+{
+ "id": "w13",
+ "fps": 60,
+ "duration": 14.9,
+ "durationInFrames": 894,
+ "endcard": 11.3,
+ "sentences": [
+  {
+   "text": "Coiffeurs, esthéticiennes, coachs, photographes… votre présence en ligne compte.",
+   "start": 0.6,
+   "end": 6.89,
+   "words": [
+    {
+     "t": "Coiffeurs,",
+     "s": 0.6,
+     "e": 1.32,
+     "i": 0
+    },
+    {
+     "t": "esthéticiennes,",
+     "s": 1.55,
+     "e": 2.43,
+     "i": 1
+    },
+    {
+     "t": "coachs,",
+     "s": 2.66,
+     "e": 3.06,
+     "i": 2
+    },
+    {
+     "t": "photographes…",
+     "s": 3.29,
+     "e": 4.47,
+     "i": 3
+    },
+    {
+     "t": "votre",
+     "s": 4.51,
+     "e": 4.79,
+     "i": 4
+    },
+    {
+     "t": "présence",
+     "s": 4.91,
+     "e": 5.19,
+     "i": 5
+    },
+    {
+     "t": "en",
+     "s": 5.23,
+     "e": 5.27,
+     "i": 6
+    },
+    {
+     "t": "ligne",
+     "s": 5.35,
+     "e": 5.59,
+     "i": 7
+    },
+    {
+     "t": "compte.",
+     "s": 5.67,
+     "e": 6.89,
+     "i": 8
+    }
+   ]
+  },
+  {
+   "text": "Un profil soigné, un site clair, un contact simple.",
+   "start": 6.93,
+   "end": 11.49,
+   "words": [
+    {
+     "t": "Un",
+     "s": 6.93,
+     "e": 6.97,
+     "i": 9
+    },
+    {
+     "t": "profil",
+     "s": 7.05,
+     "e": 7.37,
+     "i": 10
+    },
+    {
+     "t": "soigné,",
+     "s": 7.45,
+     "e": 8.01,
+     "i": 11
+    },
+    {
+     "t": "un",
+     "s": 8.3,
+     "e": 8.34,
+     "i": 12
+    },
+    {
+     "t": "site",
+     "s": 8.42,
+     "e": 8.66,
+     "i": 13
+    },
+    {
+     "t": "clair,",
+     "s": 8.86,
+     "e": 9.22,
+     "i": 14
+    },
+    {
+     "t": "un",
+     "s": 9.55,
+     "e": 9.63,
+     "i": 15
+    },
+    {
+     "t": "contact",
+     "s": 9.87,
+     "e": 10.11,
+     "i": 16
+    },
+    {
+     "t": "simple.",
+     "s": 10.19,
+     "e": 11.49,
+     "i": 17
+    }
+   ]
+  },
+  {
+   "text": "WebPro Agency.",
+   "start": 11.65,
+   "end": 12.93,
+   "words": [
+    {
+     "t": "WebPro",
+     "s": 11.65,
+     "e": 11.97,
+     "i": 18
+    },
+    {
+     "t": "Agency.",
+     "s": 12.05,
+     "e": 12.93,
+     "i": 19
+    }
+   ]
+  }
+ ],
+ "cues": {
+  "t1": {
+   "t": 0.5,
+   "sfx": "snap",
+   "gain": -3
+  },
+  "t2": {
+   "t": 1.45,
+   "sfx": "snap",
+   "gain": -3
+  },
+  "t3": {
+   "t": 2.56,
+   "sfx": "snap",
+   "gain": -3
+  },
+  "t4": {
+   "t": 3.19,
+   "sfx": "snap",
+   "gain": -3
+  },
+  "compte": {
+   "t": 4.81,
+   "sfx": "whoosh",
+   "gain": -4
+  },
+  "profil": {
+   "t": 6.9,
+   "sfx": "screen",
+   "gain": -3
+  },
+  "site": {
+   "t": 8.32,
+   "sfx": "whoosh",
+   "gain": -5
+  },
+  "contact": {
+   "t": 9.77,
+   "sfx": "snap",
+   "gain": -3
+  },
+  "ok": {
+   "t": 10.14,
+   "sfx": "check",
+   "gain": -4
+  },
+  "logo": {
+   "t": 11.3,
+   "sfx": "logo"
+  },
+  "button": {
+   "t": 12.27,
+   "sfx": "click",
+   "gain": -4
+  }
+ }
+}

@@ -74,8 +74,9 @@ def build(v):
         ws = [words[i] for i in s['idx']]
         real = [w for w in ws if not is_punct(w['t'])]
         sentences.append(dict(text=s['text'], start=real[0]['s'], end=real[-1]['e'], words=[dict(t=w['t'], s=w['s'], e=w['e'], i=i) for i, w in zip(s['idx'], ws)]))
-    ec_word = words[ref(cfg['endcard'])]['s']
-    endcard = round(ec_word - 0.35, 3)
+    ecw = words[ref(cfg['endcard'])]
+    ec_word = ecw['e'] if cfg.get('endcard_edge') == 'end' else ecw['s']
+    endcard = round(ec_word + cfg.get('endcard_off', -0.35), 3)
     last = sentences[-1]['end']
     duration = max(endcard + 3.6, last + 1.4)
     nframes = int(np.ceil(duration*FPS))

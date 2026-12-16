@@ -1,0 +1,55 @@
+{
+ "swatch": {
+  "at": "s0:couleurs",
+  "off": -0.15,
+  "sfx": "snap",
+  "gain": -3
+ },
+ "type": {
+  "at": "s1:style",
+  "off": -0.15,
+  "sfx": "snap",
+  "gain": -3
+ },
+ "chaos": {
+  "at": "s2.0",
+  "off": -0.1,
+  "sfx": "whoosh",
+  "gain": -5
+ },
+ "order": {
+  "at": "s2:reconnaissent",
+  "off": -0.05,
+  "sfx": "snap",
+  "gain": -2
+ },
+ "devices": {
+  "at": "s3:visuels",
+  "off": -0.1,
+  "sfx": "screen",
+  "gain": -4
+ },
+ "reseaux": {
+  "at": "s3:reseaux",
+  "off": -0.1,
+  "sfx": "whoosh",
+  "gain": -6
+ },
+ "pro": {
+  "at": "s3:professionnelle",
+  "off": -0.05,
+  "sfx": "check",
+  "gain": -4
+ },
+ "logo": {
+  "at": "endcard",
+  "off": 0.0,
+  "sfx": "logo"
+ },
+ "button": {
+  "at": "endcard",
+  "off": 0.97,
+  "sfx": "click",
+  "gain": -4
+ }
+}

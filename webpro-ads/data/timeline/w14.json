@@ -1,0 +1,241 @@
+{
+ "id": "w14",
+ "fps": 60,
+ "duration": 15.4,
+ "durationInFrames": 924,
+ "endcard": 11.8,
+ "sentences": [
+  {
+   "text": "Pour vos réseaux sociaux, on peut se rencontrer, selon vos besoins.",
+   "start": 0.6,
+   "end": 4.17,
+   "words": [
+    {
+     "t": "Pour",
+     "s": 0.6,
+     "e": 0.76,
+     "i": 0
+    },
+    {
+     "t": "vos",
+     "s": 0.84,
+     "e": 0.92,
+     "i": 1
+    },
+    {
+     "t": "réseaux",
+     "s": 0.96,
+     "e": 1.16,
+     "i": 2
+    },
+    {
+     "t": "sociaux,",
+     "s": 1.28,
+     "e": 1.8,
+     "i": 3
+    },
+    {
+     "t": "on",
+     "s": 2.08,
+     "e": 2.16,
+     "i": 4
+    },
+    {
+     "t": "peut",
+     "s": 2.2,
+     "e": 2.28,
+     "i": 5
+    },
+    {
+     "t": "se",
+     "s": 2.32,
+     "e": 2.36,
+     "i": 6
+    },
+    {
+     "t": "rencontrer,",
+     "s": 2.4,
+     "e": 3.04,
+     "i": 7
+    },
+    {
+     "t": "selon",
+     "s": 3.37,
+     "e": 3.57,
+     "i": 8
+    },
+    {
+     "t": "vos",
+     "s": 3.61,
+     "e": 3.69,
+     "i": 9
+    },
+    {
+     "t": "besoins.",
+     "s": 3.77,
+     "e": 4.17,
+     "i": 10
+    }
+   ]
+  },
+  {
+   "text": "On découvre votre activité, votre façon de travailler… et on construit votre communication ensemble.",
+   "start": 5.09,
+   "end": 11.35,
+   "words": [
+    {
+     "t": "On",
+     "s": 5.09,
+     "e": 5.17,
+     "i": 11
+    },
+    {
+     "t": "découvre",
+     "s": 5.25,
+     "e": 5.65,
+     "i": 12
+    },
+    {
+     "t": "votre",
+     "s": 5.69,
+     "e": 5.89,
+     "i": 13
+    },
+    {
+     "t": "activité,",
+     "s": 6.21,
+     "e": 6.77,
+     "i": 14
+    },
+    {
+     "t": "votre",
+     "s": 7.01,
+     "e": 7.21,
+     "i": 15
+    },
+    {
+     "t": "façon",
+     "s": 7.29,
+     "e": 7.53,
+     "i": 16
+    },
+    {
+     "t": "de",
+     "s": 7.57,
+     "e": 7.61,
+     "i": 17
+    },
+    {
+     "t": "travailler…",
+     "s": 7.65,
+     "e": 8.65,
+     "i": 18
+    },
+    {
+     "t": "et",
+     "s": 8.99,
+     "e": 9.03,
+     "i": 19
+    },
+    {
+     "t": "on",
+     "s": 9.11,
+     "e": 9.19,
+     "i": 20
+    },
+    {
+     "t": "construit",
+     "s": 9.27,
+     "e": 9.67,
+     "i": 21
+    },
+    {
+     "t": "votre",
+     "s": 9.75,
+     "e": 9.91,
+     "i": 22
+    },
+    {
+     "t": "communication",
+     "s": 9.99,
+     "e": 10.63,
+     "i": 23
+    },
+    {
+     "t": "ensemble.",
+     "s": 10.79,
+     "e": 11.35,
+     "i": 24
+    }
+   ]
+  },
+  {
+   "text": "WebPro Agency.",
+   "start": 12.15,
+   "end": 13.59,
+   "words": [
+    {
+     "t": "WebPro",
+     "s": 12.15,
+     "e": 12.63,
+     "i": 25
+    },
+    {
+     "t": "Agency.",
+     "s": 12.71,
+     "e": 13.59,
+     "i": 26
+    }
+   ]
+  }
+ ],
+ "cues": {
+  "label": {
+   "t": 0.15,
+   "sfx": "whoosh",
+   "gain": -4
+  },
+  "map": {
+   "t": 0.96
+  },
+  "meet": {
+   "t": 2.3,
+   "sfx": "pin",
+   "gain": -2
+  },
+  "rdv": {
+   "t": 3.62,
+   "sfx": "snap",
+   "gain": -3
+  },
+  "act": {
+   "t": 6.06,
+   "sfx": "snap",
+   "gain": -3
+  },
+  "facon": {
+   "t": 7.14,
+   "sfx": "snap",
+   "gain": -3
+  },
+  "build": {
+   "t": 9.17,
+   "sfx": "whoosh",
+   "gain": -4
+  },
+  "done": {
+   "t": 10.74,
+   "sfx": "check",
+   "gain": -4
+  },
+  "logo": {
+   "t": 11.8,
+   "sfx": "logo"
+  },
+  "button": {
+   "t": 12.77,
+   "sfx": "click",
+   "gain": -4
+  }
+ }
+}

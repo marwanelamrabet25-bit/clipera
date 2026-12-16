@@ -1,0 +1,49 @@
+{
+ "chef": {
+  "at": "s0.0",
+  "off": -0.1,
+  "sfx": "whoosh",
+  "gain": -4
+ },
+ "plat": {
+  "at": "s0:plat",
+  "off": -0.1,
+  "sfx": "snap",
+  "gain": -3
+ },
+ "heures": {
+  "at": "s0:horaires",
+  "off": -0.1,
+  "sfx": "snap",
+  "gain": -3
+ },
+ "resa": {
+  "at": "s0:numero",
+  "off": -0.1,
+  "sfx": "snap",
+  "gain": -3
+ },
+ "site": {
+  "at": "s1:trouvent",
+  "off": -0.15,
+  "sfx": "screen",
+  "gain": -3
+ },
+ "social": {
+  "at": "s1:comme",
+  "off": -0.05,
+  "sfx": "whoosh",
+  "gain": -4
+ },
+ "logo": {
+  "at": "endcard",
+  "off": 0.0,
+  "sfx": "logo"
+ },
+ "button": {
+  "at": "endcard",
+  "off": 0.97,
+  "sfx": "click",
+  "gain": -4
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "card": {
+  "t": 0.1,
+  "sfx": "whoosh",
+  "gain": -4
+ },
+ "mon": {
+  "at": "s0.0",
+  "off": -0.1,
+  "sfx": "snap",
+  "gain": -3
+ },
+ "wed": {
+  "at": "s1.0",
+  "off": -0.1,
+  "sfx": "snap",
+  "gain": -3
+ },
+ "fri": {
+  "at": "s2.0",
+  "off": -0.1,
+  "sfx": "snap",
+  "gain": -3
+ },
+ "live": {
+  "at": "s3:vivent",
+  "off": -0.1,
+  "sfx": "whoosh",
+  "gain": -6
+ },
+ "busy": {
+  "at": "s3:deborde",
+  "off": -0.1
+ },
+ "prep": {
+  "at": "s4:prepare",
+  "off": -0.1,
+  "sfx": "notif",
+  "gain": -4
+ },
+ "valid": {
+  "at": "s4:validez",
+  "off": -0.05,
+  "sfx": "click"
+ },
+ "validOk": {
+  "at": "s4:validez",
+  "off": 0.25,
+  "sfx": "check",
+  "gain": -4
+ },
+ "pub": {
+  "at": "s4:publie",
+  "off": -0.05,
+  "sfx": "whoosh",
+  "gain": -4
+ },
+ "logo": {
+  "at": "endcard",
+  "off": 0.0,
+  "sfx": "logo"
+ },
+ "button": {
+  "at": "endcard",
+  "off": 0.97,
+  "sfx": "click",
+  "gain": -4
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "house": {
+  "t": 0.2,
+  "sfx": "whoosh",
+  "gain": -4
+ },
+ "possible": {
+  "at": "s1:possible",
+  "off": -0.1,
+  "sfx": "check",
+  "gain": -3
+ },
+ "step1": {
+  "at": "s2:echange",
+  "off": -0.1,
+  "sfx": "snap",
+  "gain": -3
+ },
+ "step2": {
+  "at": "s2:photos",
+  "off": -0.1,
+  "sfx": "snap",
+  "gain": -3
+ },
+ "step3": {
+  "at": "s2:textes",
+  "off": -0.1,
+  "sfx": "snap",
+  "gain": -3
+ },
+ "step4": {
+  "at": "s2:reste",
+  "off": -0.1,
+  "sfx": "snap",
+  "gain": -3
+ },
+ "distance": {
+  "at": "s3:distance",
+  "off": -0.1,
+  "sfx": "whoosh",
+  "gain": -6
+ },
+ "etape": {
+  "at": "s3:etape",
+  "off": -0.05,
+  "sfx": "check",
+  "gain": -4
+ },
+ "logo": {
+  "at": "endcard",
+  "off": 0.0,
+  "sfx": "logo"
+ },
+ "button": {
+  "at": "endcard",
+  "off": 0.97,
+  "sfx": "click",
+  "gain": -4
+ }
+}
