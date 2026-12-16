@@ -7,7 +7,7 @@ import { Kinetic } from '../components/Kinetic';
 import { Phone, Laptop, DemoTag, LightSweep } from '../components/Devices';
 import { EndCard } from '../components/EndCard';
 import { TraceLine } from '../components/TraceLine';
-import { glass, Ripple, Touch } from '../components/Kit2';
+import { glass, Ripple, Touch, Pill } from '../components/Kit2';
 import { JardinsSite, JD, J, ILeaf, Tablet } from '../components/Jardins';
 import { ISearch, IPhone, ICamera, IPen, ICheck, ISparkle, IMail } from '../components/Icons';
 import { useTL, Timeline } from '../lib/timeline';
@@ -44,18 +44,29 @@ const BizCard: React.FC = () => (
   </div>
 );
 
-/** Étape du parcours « tout à distance ». */
-const Step: React.FC<{ y: number; at: number; icon: React.ReactNode; title: string; sub: string; badge?: React.ReactNode; hl?: number }> = ({ y, at, icon, title, sub, badge, hl = 0 }) => {
+/** Étape du parcours « tout à distance » : la carte apparaît d'abord vide (numéro seul) à `ghost`, puis se remplit à `at`. */
+const Step: React.FC<{ y: number; at: number; ghost: number; n: string; icon: React.ReactNode; title: string; sub: string; badge?: React.ReactNode; hl?: number }> = ({ y, at, ghost, n, icon, title, sub, badge, hl = 0 }) => {
   const frame = useCurrentFrame();
-  if (frame < at - 2) return null;
-  const p = spr(frame, at, { damping: 16, stiffness: 130 });
+  if (frame < ghost - 2) return null;
+  const g = spr(frame, ghost, { damping: 18, stiffness: 120 });
+  const p = frame < at - 2 ? 0 : spr(frame, at, { damping: 16, stiffness: 130 });
+  const on = clamp(p * 1.6);
   return (
-    <div style={{ position: 'absolute', left: WIN.x, width: WIN.w, top: y, height: 136, borderRadius: 34, ...glass(0.45 + hl * 0.45), display: 'flex', alignItems: 'center', gap: 26, padding: '0 30px', boxSizing: 'border-box',
-      opacity: clamp(p * 1.6), transform: `translateX(${(1 - p) * -70}px) scale(${0.94 + 0.06 * p + hl * 0.02})`, boxShadow: `0 20px 50px rgba(0,0,0,0.55), 0 0 ${30 + hl * 40}px rgba(8,123,255,${0.2 + hl * 0.35})` }}>
-      <div style={{ width: 72, height: 72, borderRadius: 36, flex: 'none', background: `linear-gradient(135deg, ${C.blue}, ${C.light})`, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 8px 24px rgba(8,123,255,0.45)' }}>{icon}</div>
-      <div style={{ flex: 1 }}>
-        <div style={{ fontFamily: TITLE, fontWeight: 800, fontSize: 37, color: C.white, letterSpacing: -0.8 }}>{title}</div>
-        <div style={{ fontFamily: TEXT, fontWeight: 500, fontSize: 26, color: C.grey, marginTop: 6 }}>{sub}</div>
+    <div style={{ position: 'absolute', left: WIN.x, width: WIN.w, top: y, height: 150, borderRadius: 36, ...glass(0.25 + on * 0.2 + hl * 0.45), display: 'flex', alignItems: 'center', gap: 28, padding: '0 32px', boxSizing: 'border-box',
+      opacity: clamp(g * 1.4) * (0.42 + 0.58 * on), transform: `translateY(${(1 - g) * 40}px) scale(${0.95 + 0.05 * g + hl * 0.02})`, boxShadow: `0 20px 50px rgba(0,0,0,0.55), 0 0 ${30 + hl * 40}px rgba(8,123,255,${(0.2 + hl * 0.35) * on})` }}>
+      <div style={{ position: 'relative', width: 78, height: 78, borderRadius: 39, flex: 'none', background: on > 0 ? `linear-gradient(135deg, ${C.blue}, ${C.light})` : 'rgba(247,249,252,0.08)', border: on > 0 ? 'none' : '2px solid rgba(247,249,252,0.25)', boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: `0 8px 24px rgba(8,123,255,${0.45 * on})` }}>
+        <div style={{ position: 'absolute', fontFamily: TITLE, fontWeight: 800, fontSize: 28, color: C.white, opacity: 1 - on }}>{n}</div>
+        <div style={{ opacity: on, transform: `scale(${0.6 + 0.4 * on})`, display: 'flex' }}>{icon}</div>
+      </div>
+      <div style={{ flex: 1, position: 'relative', height: 90 }}>
+        <div style={{ position: 'absolute', left: 0, top: 18, display: 'flex', flexDirection: 'column', gap: 16, opacity: 1 - on }}>
+          <div style={{ height: 18, width: 300, borderRadius: 9, background: 'rgba(247,249,252,0.16)' }} />
+          <div style={{ height: 12, width: 210, borderRadius: 6, background: 'rgba(247,249,252,0.10)' }} />
+        </div>
+        <div style={{ position: 'absolute', left: 0, top: 4, opacity: on, transform: `translateX(${(1 - p) * -40}px)` }}>
+          <div style={{ fontFamily: TITLE, fontWeight: 800, fontSize: 39, color: C.white, letterSpacing: -0.8, whiteSpace: 'nowrap' }}>{title}</div>
+          <div style={{ fontFamily: TEXT, fontWeight: 500, fontSize: 27, color: C.grey, marginTop: 6, whiteSpace: 'nowrap' }}>{sub}</div>
+        </div>
       </div>
       {badge}
     </div>
@@ -82,8 +93,8 @@ const Scene: React.FC = () => {
   const { wf, cf, f, tl } = useTL();
   const ec = f(tl.endcard);
   const K = {
-    search: cf('search'), load: cf('load'), impression: cf('impression'), contact: cf('contact'), act: cf('act'), services: cf('services'), real: cf('real'), hours: cf('hours'), map: cf('map'),
-    call: cf('call'), form: cf('form'), devices: cf('devices'), lap: cf('d_lap'), tab: cf('d_tab'), ph: cf('d_ph'), dist: cf('dist'), talk: cf('talk'), visio: cf('visio'),
+    search: cf('search'), load: cf('load'), impression: cf('impression'), contact: cf('contact'), surmesure: cf('surmesure'), act: cf('act'), services: cf('services'), real: cf('real'), hours: cf('hours'), map: cf('map'),
+    call: cf('call'), tap: cf('tap'), form: cf('form'), devices: cf('devices'), lap: cf('d_lap'), tab: cf('d_tab'), ph: cf('d_ph'), dist: cf('dist'), talk: cf('talk'), visio: cf('visio'),
     maquette: cf('maquette'), free: cf('free'), valid: cf('valid'), online: cf('online'),
   };
 
@@ -104,8 +115,9 @@ const Scene: React.FC = () => {
   /* ---- caméra de la visite ---- */
   const keys: [number, Cam][] = [
     [0, { fx: 640, fy: HVIEW / 2, z: 1 }],
-    [K.contact, { fx: 640, fy: HVIEW / 2 + 40, z: 1.04 }],
-    [K.act, { fx: 0, fy: 362, z: 1.3 }],
+    [K.surmesure, { fx: 640, fy: HVIEW / 2 + 30, z: 1.03 }],
+    [K.contact, { fx: 1280, fy: 0, z: 1.22 }],
+    [K.act, { fx: 640, fy: 362, z: 1.06 }],
     [K.services, { fx: 640, fy: 846, z: 1.08 }],
     [K.real, { fx: 640, fy: 1262, z: 1.08 }],
     [K.hours, { fx: 640, fy: 1686, z: 1.06 }],
@@ -121,8 +133,8 @@ const Scene: React.FC = () => {
   }
   // projecteur : rectangle de la section commentée (px de page), le reste de la page s'assombrit
   const rects: [number, number[]][] = [
-    [K.act, [40, 96, 1240, 628]], [K.services, [40, 664, 1240, 1036]], [K.real, [40, 1068, 1240, 1462]],
-    [K.hours, [40, 1484, 1240, 1888]], [K.call, [40, 1912, 590, 2210]], [K.form, [600, 1912, 1240, 2366]],
+    [K.act, [52, 92, 1228, 632]], [K.services, [52, 664, 1228, 1036]], [K.real, [52, 1068, 1228, 1462]],
+    [K.hours, [52, 1484, 1228, 1888]], [K.call, [52, 1912, 590, 2210]], [K.form, [600, 1912, 1228, 2366]],
   ];
   let rc = rects[0][1];
   for (let i = 1; i < rects.length; i++) {
@@ -135,10 +147,11 @@ const Scene: React.FC = () => {
   const fy = Math.min(Math.max(cam.fy, HVIEW / cam.z / 2), JD.H - HVIEW / cam.z / 2);
   const tx = WIN.w / 2 - fx * sc, ty = VH / 2 - fy * sc;
   const hl = {
+    head: inOut(frame, K.contact + 10, K.act - 4, 10, 8),
     map: inOut(frame, K.map, K.call - 6, 10, 10),
     call: inOut(frame, K.call, K.form - 2, 8, 10),
   };
-  const press = inOut(frame, K.call + 10, K.call + 20, 4, 8);
+  const press = inOut(frame, K.tap, K.tap + 10, 4, 8); // la caméra est posée à K.call + 26 ≈ K.tap + 3
   const formFill = lerp(frame, K.form + 8, K.form + 78, 0, 1);
   const sent = lerp(frame, K.form + 88, K.form + 90, 0, 1);
   const callPt = [tx + 182 * sc, ty + 2092 * sc];
@@ -159,6 +172,7 @@ const Scene: React.FC = () => {
   const winO = (frame >= K.load - 2 ? 1 : 0) * (1 - toDev);
   const demoO = inOut(frame, K.load + 30, K.dist - 6, 16, 12);
 
+  const G = K.dist + 14; // cartes d'étapes vides
   const T = 262, Z = 68;
   return (
     <>
@@ -185,8 +199,8 @@ const Scene: React.FC = () => {
               <div style={{ position: 'absolute', left: tx + rc[0] * sc, top: ty + rc[1] * sc, width: (rc[2] - rc[0]) * sc, height: (rc[3] - rc[1]) * sc, borderRadius: 26 * sc,
                 boxShadow: `0 0 0 3000px rgba(5,8,14,${0.62 * spotO}), 0 0 0 ${3 * spotO}px rgba(0,168,255,${0.9 * spotO}), 0 0 40px rgba(0,168,255,${0.45 * spotO})`, pointerEvents: 'none' }} />
             )}
-            <Ripple at={K.call + 12} x={callPt[0]} y={callPt[1]} r={60} color="#fff" />
-            <Touch x={callPt[0]} y={callPt[1]} o={inOut(frame, K.call - 4, K.call + 30, 10, 10)} press={press} />
+            <Ripple at={K.tap + 2} x={callPt[0]} y={callPt[1]} r={60} color="#fff" />
+            <Touch x={callPt[0]} y={callPt[1]} o={inOut(frame, K.tap - 18, K.tap + 24, 10, 10)} press={press} />
             {/* repère de section */}
             {si >= 0 && (
               <div style={{ position: 'absolute', left: 22, top: 20, height: 58, borderRadius: 29, padding: '0 24px 0 8px', display: 'flex', alignItems: 'center', gap: 14, background: 'rgba(10,14,20,0.88)', boxShadow: '0 10px 30px rgba(0,0,0,0.35)', opacity: badgeO, transform: `scaleY(${0.3 + 0.7 * flip})`, transformOrigin: 'left center' }}>
@@ -229,20 +243,22 @@ const Scene: React.FC = () => {
       )}
 
       {/* tout à distance : les étapes */}
-      {frame >= K.talk - 6 && frame < ec + 10 && (
+      {frame >= G - 4 && frame < ec + 10 && (
         <div style={{ position: 'absolute', inset: 0, opacity: 1 - lerp(frame, ec - 14, ec + 6, 0, 1) }}>
-          <TraceLine d="M 216 628 L 216 1114" start={K.talk + 6} dur={K.online - K.talk} width={5} />
-          <Step y={560} at={K.talk} title="On en parle" sub="Par téléphone ou en visio" hl={inOut(frame, K.talk, K.maquette - 4, 10, 10)}
-            icon={frame < K.visio ? <IPhone size={36} color="#fff" stroke={2.2} /> : <ICamera size={36} color="#fff" stroke={2.2} />} />
-          <Step y={722} at={K.maquette} title="Première maquette" sub="Préparée pour vous" hl={inOut(frame, K.maquette, K.valid - 4, 10, 10)}
-            icon={<IPen size={34} color="#fff" stroke={2.2} />} badge={<Badge at={K.free}>Gratuite</Badge>} />
-          <Step y={884} at={K.valid} title="Vous validez" sub="Rien n'est publié sans votre accord" hl={inOut(frame, K.valid, K.online - 4, 10, 10)}
-            icon={<ICheck size={38} color="#fff" stroke={2.8} />} />
-          <Step y={1046} at={K.online} title="Votre site est en ligne" sub="Sur ordinateur, tablette et téléphone" hl={inOut(frame, K.online, ec - 10, 10, 10)}
-            icon={<ISparkle size={36} color="#fff" stroke={2.2} />} />
+          <TraceLine d="M 221 650 L 221 1220" start={K.talk + 6} dur={K.online - K.talk} width={5} />
+          <Step y={575} ghost={G} n="01" at={K.talk} title="On en parle" sub="Par téléphone ou en visio" hl={inOut(frame, K.talk, K.maquette - 4, 10, 10)}
+            icon={frame < K.visio ? <IPhone size={38} color="#fff" stroke={2.2} /> : <ICamera size={38} color="#fff" stroke={2.2} />} />
+          <Step y={765} ghost={G + 7} n="02" at={K.maquette} title="Première maquette" sub="Préparée pour vous" hl={inOut(frame, K.maquette, K.valid - 4, 10, 10)}
+            icon={<IPen size={36} color="#fff" stroke={2.2} />} badge={<Badge at={K.free}>Gratuite</Badge>} />
+          <Step y={955} ghost={G + 14} n="03" at={K.valid} title="Vous validez" sub="Rien n'est publié sans votre accord" hl={inOut(frame, K.valid, K.online - 4, 10, 10)}
+            icon={<ICheck size={40} color="#fff" stroke={2.8} />} />
+          <Step y={1145} ghost={G + 21} n="04" at={K.online} title="Votre site est en ligne" sub="Sur ordinateur, tablette et téléphone" hl={inOut(frame, K.online, ec - 10, 10, 10)}
+            icon={<ISparkle size={38} color="#fff" stroke={2.2} />} />
         </div>
       )}
 
+      <Pill x={186} y={1240} size={34} at={K.surmesure} out={K.act - 10} icon={ISparkle} label="Sur mesure" side={-1} float={1} />
+      <Pill x={186} y={1335} size={34} at={K.contact} out={K.act - 8} icon={IPhone} label="Facile à contacter" side={-1} float={2} />
       <DemoTag y={toDev > 0.5 ? 1462 : 1478} opacity={demoO} />
 
       {/* titres */}
@@ -253,7 +269,7 @@ const Scene: React.FC = () => {
       <Kinetic top={T} size={Z} out={K.services - 8} glow words={[{ t: 'Votre activité,', at: wf('s4.0') }, { t: "en un coup d'œil.", at: wf('s4:en'), color: C.blue, br: true }]} />
       <Kinetic top={T} size={Z} out={K.hours - 8} glow words={[{ t: 'Vos services,', at: wf('s5:services') }, { t: 'vos réalisations.', at: K.real, color: C.blue, br: true }]} />
       <Kinetic top={T} size={Z} out={K.call - 8} glow words={[{ t: 'Horaires, adresse,', at: wf('s6.0') }, { t: "plan d'accès.", at: K.map, color: C.blue, br: true }]} />
-      <Kinetic top={T} size={Z} out={K.devices - 8} glow words={[{ t: "Un bouton d'appel,", at: K.call }, { t: 'un formulaire.', at: K.form, color: C.blue, br: true }]} />
+      <Kinetic top={T} size={Z} out={K.devices - 8} glow words={[{ t: "Un bouton d'appel,", at: wf('s7:bouton') }, { t: 'un formulaire.', at: K.form, color: C.blue, br: true }]} />
       <Kinetic top={T} size={Z} out={K.dist - 8} glow words={[{ t: 'Sur chaque', at: wf("s8:s'adapte") }, { t: 'écran.', at: wf('s8:ecran'), color: C.blue }]} />
       <Kinetic top={T} size={Z} out={K.valid - 8} glow words={[{ t: 'Tout se fait', at: wf('s9.0') }, { t: 'à distance.', at: wf('s9:distance'), color: C.blue, br: true }]} />
       <Kinetic top={T} size={Z} out={ec - 12} glow words={[{ t: 'Vous validez,', at: K.valid }, { t: "c'est en ligne.", at: K.online, color: C.blue, br: true }]} />

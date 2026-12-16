@@ -64,7 +64,11 @@
  },
  "call": {
   "at": "s7:bouton",
-  "off": -0.15,
+  "off": -0.5
+ },
+ "tap": {
+  "at": "s7:bouton",
+  "off": -0.12,
   "sfx": "click",
   "gain": -3
  },

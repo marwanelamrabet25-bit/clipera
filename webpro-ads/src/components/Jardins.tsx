@@ -40,7 +40,7 @@ export const GardenArt: React.FC<{ w: number; h: number; v?: number; r?: number 
   );
 };
 
-export type JHl = { hero?: number; services?: number; real?: number; hours?: number; map?: number; call?: number; form?: number };
+export type JHl = { head?: number; hero?: number; services?: number; real?: number; hours?: number; map?: number; call?: number; form?: number };
 const ring = (v = 0) => ({ boxShadow: v > 0.01 ? `0 0 0 ${v * 5}px rgba(8,123,255,${v * 0.9}), 0 ${14 * v}px ${40 * v}px rgba(8,123,255,${v * 0.3})` : undefined });
 
 /** Positions des sections dans la mise en page ordinateur (px de page, largeur 1280). */
@@ -71,11 +71,11 @@ export const JardinsSite: React.FC<{ w: number; hl?: JHl; call?: number; form?: 
         </div>
         <div style={{ flex: 1 }} />
         {d && ['Services', 'Réalisations', 'Horaires', 'Contact'].map((s) => <div key={s} style={{ fontSize: 18, fontWeight: 500, opacity: 0.75 }}>{s}</div>)}
-        {!m && <div style={{ display: 'flex', alignItems: 'center', gap: 9, background: J.deep, color: '#fff', padding: '12px 22px', borderRadius: 30, fontWeight: 600, fontSize: 17 }}><IPhone size={18} color="#fff" /> Appeler</div>}
+        {!m && <div style={{ display: 'flex', alignItems: 'center', gap: 9, background: J.deep, color: '#fff', padding: '12px 22px', borderRadius: 30, fontWeight: 600, fontSize: 17, ...ring(hl.head) }}><IPhone size={18} color="#fff" /> Appeler</div>}
         {m && <div style={{ width: 26, height: 2, background: J.ink, boxShadow: `0 7px 0 ${J.ink}, 0 -7px 0 ${J.ink}` }} />}
       </div>
       {/* héros */}
-      <div style={{ display: 'flex', flexDirection: d ? 'row' : 'column-reverse', height: d ? 560 : undefined, alignItems: d ? 'center' : 'stretch', gap: d ? 56 : 24, padding: `${d ? 0 : 24}px ${pad}px ${d ? 0 : 30}px` }}>
+      <div style={{ display: 'flex', flexDirection: d ? 'row' : 'column-reverse', height: d ? 560 : undefined, boxSizing: 'border-box', alignItems: d ? 'center' : 'stretch', gap: d ? 56 : 24, padding: `${d ? 0 : 24}px ${pad}px ${d ? 0 : 30}px` }}>
         <div style={{ width: d ? 600 : undefined, flex: 'none', borderRadius: 24, padding: 12, margin: -12, ...ring(hl.hero) }}>
           <div style={{ fontSize: d ? 16 : 13, fontWeight: 700, letterSpacing: 3, color: J.leaf, textTransform: 'uppercase' }}>Paysagiste · Doubs</div>
           <div style={{ fontFamily: TITLE, fontWeight: 800, fontSize: h1, lineHeight: 1.02, letterSpacing: -2, margin: `${d ? 18 : 12}px 0 ${d ? 22 : 14}px`, color: J.deep }}>Votre jardin,<br />pensé avec soin.</div>
@@ -88,7 +88,7 @@ export const JardinsSite: React.FC<{ w: number; hl?: JHl; call?: number; form?: 
         <div style={{ flex: d ? 1 : undefined }}><GardenArt w={d ? w - pad * 2 - 656 : w - pad * 2} h={d ? 460 : t ? 360 : 230} v={0} r={26} /></div>
       </div>
       {/* services */}
-      <div style={{ padding: `${d ? 36 : 22}px ${pad}px ${d ? 40 : 26}px`, height: d ? 410 - 76 : undefined }}>
+      <div style={{ padding: `${d ? 36 : 22}px ${pad}px ${d ? 40 : 26}px`, height: d ? 410 : undefined, boxSizing: 'border-box' }}>
         <div style={{ fontFamily: TITLE, fontWeight: 800, fontSize: d ? 40 : 28, letterSpacing: -1, marginBottom: d ? 26 : 16, color: J.deep }}>Nos services</div>
         <div style={{ display: 'flex', flexDirection: m ? 'column' : 'row', gap: d ? 24 : 14, borderRadius: 26, padding: 10, margin: -10, ...ring(hl.services) }}>
           {services.map(({ i: I, t: tt, s }, k) => (
@@ -103,7 +103,7 @@ export const JardinsSite: React.FC<{ w: number; hl?: JHl; call?: number; form?: 
         </div>
       </div>
       {/* réalisations */}
-      <div style={{ padding: `${d ? 26 : 10}px ${pad}px ${d ? 40 : 26}px`, height: d ? 420 - 66 : undefined }}>
+      <div style={{ padding: `${d ? 26 : 10}px ${pad}px ${d ? 40 : 26}px`, height: d ? 420 : undefined, boxSizing: 'border-box' }}>
         <div style={{ fontFamily: TITLE, fontWeight: 800, fontSize: d ? 40 : 28, letterSpacing: -1, marginBottom: d ? 26 : 16, color: J.deep }}>Nos réalisations</div>
         <div style={{ display: 'flex', gap: d ? 24 : 12, flexWrap: m ? 'wrap' : 'nowrap', borderRadius: 26, padding: 10, margin: -10, ...ring(hl.real) }}>
           {['Jardin paysager', 'Terrasse bois', 'Massif fleuri'].map((s, k) => (
@@ -115,7 +115,7 @@ export const JardinsSite: React.FC<{ w: number; hl?: JHl; call?: number; form?: 
         </div>
       </div>
       {/* horaires + plan */}
-      <div style={{ display: 'flex', flexDirection: d ? 'row' : 'column', gap: d ? 24 : 14, padding: `${d ? 20 : 8}px ${pad}px ${d ? 36 : 24}px`, height: d ? 430 - 56 : undefined }}>
+      <div style={{ display: 'flex', flexDirection: d ? 'row' : 'column', gap: d ? 24 : 14, padding: `${d ? 20 : 8}px ${pad}px ${d ? 36 : 24}px`, height: d ? 430 : undefined, boxSizing: 'border-box' }}>
         <div style={{ flex: d ? '0 0 480px' : undefined, background: '#fff', borderRadius: 24, padding: d ? '30px 32px' : '20px 22px', boxShadow: '0 6px 20px rgba(30,59,47,0.06)', ...ring(hl.hours) }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, fontWeight: 700, fontSize: d ? 26 : 19, color: J.deep }}><IClock size={d ? 28 : 22} color={J.leaf} /> Horaires</div>
           {[['Lundi – vendredi', '8 h – 18 h'], ['Samedi', 'sur rendez-vous'], ['Dimanche', 'fermé']].map(([a, b]) => (
@@ -138,7 +138,7 @@ export const JardinsSite: React.FC<{ w: number; hl?: JHl; call?: number; form?: 
         </div>
       </div>
       {/* contact */}
-      <div style={{ display: 'flex', flexDirection: d ? 'row' : 'column', gap: d ? 40 : 18, padding: `${d ? 30 : 12}px ${pad}px ${d ? 40 : 30}px`, height: d ? 470 - 70 : undefined, background: d ? undefined : undefined }}>
+      <div style={{ display: 'flex', flexDirection: d ? 'row' : 'column', gap: d ? 40 : 18, padding: `${d ? 30 : 12}px ${pad}px ${d ? 40 : 30}px`, height: d ? 470 : undefined, boxSizing: 'border-box' }}>
         <div style={{ flex: d ? '0 0 470px' : undefined }}>
           <div style={{ fontFamily: TITLE, fontWeight: 800, fontSize: d ? 44 : 28, lineHeight: 1.05, letterSpacing: -1.2, color: J.deep }}>Parlons de<br />votre projet.</div>
           <div style={{ marginTop: d ? 26 : 16, display: 'inline-flex', alignItems: 'center', gap: 14, background: J.deep, color: '#fff', height: d ? 84 : 62, padding: d ? '0 40px' : '0 28px', borderRadius: 44, fontWeight: 700, fontSize: d ? 26 : 19, transform: `scale(${1 - call * 0.06})`, ...ring(hl.call) }}>
