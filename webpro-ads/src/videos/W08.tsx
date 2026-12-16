@@ -18,7 +18,7 @@ const SHOTS: [number, number, number][] = [[26, 44, 90], [32, 58, 0], [20, 34, 4
 
 /** Contenu du Reel : plan illustré + titre incrusté. */
 const ReelContent: React.FC<{ w: number; h: number; shot: number; t: number; title: number; ui?: boolean }> = ({ w, h, shot, t, title, ui }) => {
-  const [hu, li, an] = SHOTS[shot % SHOTS.length];
+  const [hu, li, an] = SHOTS[((shot % SHOTS.length) + SHOTS.length) % SHOTS.length];
   const z = 1.08 + (t % 1) * 0.1;
   return (
     <div style={{ width: w, height: h, position: 'relative', overflow: 'hidden', background: '#120D0A' }}>
@@ -159,7 +159,7 @@ const Scene: React.FC = () => {
       {frame >= cf('publie') - 2 && frame < ec + 10 && (
         <>
           <Phone x={540} y={(1 - phone) * 1100 + 900} scale={0.9 * (1 - out * 0.15)} ry={-8 + phone * 5 + Math.sin(frame / 70) * 2} rx={4} opacity={clamp(phone * 2) * (1 - out)} blur={out * 12} sweepAt={cf('publie') + 20}>
-            <ReelContent w={390} h={844} shot={Math.floor((frame - cf('publie')) / 40) % 4} t={((frame - cf('publie')) % 40) / 40} title={1} ui />
+            <ReelContent w={390} h={844} shot={Math.max(0, Math.floor((frame - cf('publie')) / 40)) % 4} t={((frame - cf('publie')) % 40) / 40} title={1} ui />
           </Phone>
           <Pill x={590} y={1180} at={cf('publie') + 16} out={ec - 14} icon={ISend} label="Publié" done={lerp(frame, cf('publie') + 34, cf('publie') + 40, 0, 1)} size={36} side={1} />
         </>
