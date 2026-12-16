@@ -78,7 +78,7 @@ def build(v):
     ec_word = ecw['e'] if cfg.get('endcard_edge') == 'end' else ecw['s']
     endcard = round(ec_word + cfg.get('endcard_off', -0.35), 3)
     last = sentences[-1]['end']
-    duration = max(endcard + 3.6, last + 1.4)
+    duration = max(endcard + cfg.get('hold', 3.6), last + 1.4)
     nframes = int(np.ceil(duration*FPS))
     duration = nframes/FPS
     out = np.concatenate([out, np.zeros(max(0, int(duration*SR) - len(out)), np.float32)])[:int(duration*SR)]

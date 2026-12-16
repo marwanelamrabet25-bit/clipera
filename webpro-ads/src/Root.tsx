@@ -21,6 +21,8 @@ import { W12 } from './videos/W12';
 import { W13 } from './videos/W13';
 import { W14 } from './videos/W14';
 import { W15 } from './videos/W15';
+import { X1 } from './videos/X1';
+import { X3 } from './videos/X3';
 import t_v1 from '../data/timeline/v1.json';
 import t_v2 from '../data/timeline/v2.json';
 import t_v3 from '../data/timeline/v3.json';
@@ -41,6 +43,8 @@ import t_w12 from '../data/timeline/w12.json';
 import t_w13 from '../data/timeline/w13.json';
 import t_w14 from '../data/timeline/w14.json';
 import t_w15 from '../data/timeline/w15.json';
+import t_x1 from '../data/timeline/x1.json';
+import t_x3 from '../data/timeline/x3.json';
 
 const P = { fps: 60, width: 1080, height: 1920, defaultProps: { safe: false } };
 export const Root: React.FC = () => (
@@ -65,5 +69,7 @@ export const Root: React.FC = () => (
     <Composition id="w13" component={W13} durationInFrames={t_w13.durationInFrames} {...P} />
     <Composition id="w14" component={W14} durationInFrames={t_w14.durationInFrames} {...P} />
     <Composition id="w15" component={W15} durationInFrames={t_w15.durationInFrames} {...P} />
+    <Composition id="x1" component={X1} durationInFrames={t_x1.durationInFrames} {...P} />
+    <Composition id="x3" component={X3} durationInFrames={t_x3.durationInFrames} {...P} />
   </>
 );

@@ -1,0 +1,160 @@
+{
+ "typing": {
+  "t": 0.3,
+  "sfx": "typing",
+  "gain": -9
+ },
+ "results": {
+  "at": "s0:futurs",
+  "off": -0.05,
+  "sfx": "tick",
+  "gain": -7
+ },
+ "nosite": {
+  "at": "s1.0",
+  "off": -0.12,
+  "sfx": "snap",
+  "gain": -4
+ },
+ "page": {
+  "at": "s2.0",
+  "off": -0.18,
+  "sfx": "screen",
+  "gain": -5
+ },
+ "since": {
+  "at": "s2:depuis",
+  "off": -0.1
+ },
+ "dark": {
+  "at": "s3:photos",
+  "off": -0.15
+ },
+ "info": {
+  "at": "s3:information",
+  "off": -0.2,
+  "sfx": "tick",
+  "gain": -6
+ },
+ "hesite": {
+  "at": "s4:client",
+  "off": -0.1
+ },
+ "back": {
+  "at": "s4:souvent",
+  "off": -0.1,
+  "sfx": "whoosh",
+  "gain": -11
+ },
+ "call": {
+  "at": "s4:appelle",
+  "off": -0.2,
+  "sfx": "click",
+  "gain": -3
+ },
+ "after": {
+  "at": "s5.0",
+  "off": -0.75,
+  "sfx": "whoosh",
+  "gain": -1
+ },
+ "same": {
+  "at": "s5:entreprise",
+  "off": -0.1
+ },
+ "agency": {
+  "at": "s5:webpro",
+  "off": -0.08,
+  "sfx": "pin",
+  "gain": -6
+ },
+ "site": {
+  "at": "s6:site",
+  "off": -0.25,
+  "sfx": "screen",
+  "gain": -5
+ },
+ "services": {
+  "at": "s6:services",
+  "off": -0.1,
+  "sfx": "snap",
+  "gain": -4
+ },
+ "horaires": {
+  "at": "s6:horaires",
+  "off": -0.1,
+  "sfx": "snap",
+  "gain": -4
+ },
+ "bouton": {
+  "at": "s6:bouton",
+  "off": -0.1,
+  "sfx": "snap",
+  "gain": -4
+ },
+ "page2": {
+  "at": "s7.0",
+  "off": -0.2,
+  "sfx": "whoosh",
+  "gain": -7
+ },
+ "visuels": {
+  "at": "s7:visuels",
+  "off": -0.1,
+  "sfx": "notif",
+  "gain": -5
+ },
+ "reels": {
+  "at": "s7:reels",
+  "off": -0.1,
+  "sfx": "notif",
+  "gain": -7
+ },
+ "coherent": {
+  "at": "s8.0",
+  "off": -0.18,
+  "sfx": "whoosh",
+  "gain": -8
+ },
+ "reseaux": {
+  "at": "s8:reseaux",
+  "off": -0.1,
+  "sfx": "pin",
+  "gain": -5
+ },
+ "compare": {
+  "at": "s9.0",
+  "off": -0.25,
+  "sfx": "whoosh",
+  "gain": -5
+ },
+ "change": {
+  "at": "s10:presentation",
+  "off": -0.1,
+  "sfx": "snap",
+  "gain": -3
+ },
+ "offer": {
+  "at": "s11.0",
+  "off": -0.25,
+  "sfx": "screen",
+  "gain": -4
+ },
+ "free": {
+  "at": "s11:gratuite",
+  "off": -0.05,
+  "sfx": "check",
+  "gain": -2
+ },
+ "logo": {
+  "at": "endcard",
+  "off": 0.0,
+  "sfx": "logo"
+ },
+ "button": {
+  "at": "endcard",
+  "off": 0.97,
+  "sfx": "click",
+  "gain": -4
+ }
+}

@@ -22,8 +22,15 @@ musical seul, dépôt sur un service de gestion de droits (Content ID). En cas d
 | w08.mp3 | Talent in the Air       | Diego Nava               | https://assets.mixkit.co/music/473/473.mp3 |
 | w10.mp3 | Groovy Jazz             | Francisco Alvear         | https://assets.mixkit.co/music/646/646.mp3 |
 | w11.mp3 | Wind Leaves             | Eugenio Mininni          | https://assets.mixkit.co/music/617/617.mp3 |
+| x1.mp3  | Raising Me Higher       | Ahjay Stelino            | https://assets.mixkit.co/music/34/34.mp3 |
+| x2.mp3  | What About Action?      | Diego Nava               | https://assets.mixkit.co/music/474/474.mp3 |
+| x3.mp3  | Curiosity               | Diego Nava               | https://assets.mixkit.co/music/480/480.mp3 |
+| x4.mp3  | Uplifting Bass          | Lily J                   | https://assets.mixkit.co/music/726/726.mp3 |
+| x5.mp3  | Driving Ambition        | Ahjay Stelino            | https://assets.mixkit.co/music/32/32.mp3 |
 
 Série 2 — morceaux de la série 1 réutilisés : w09 → v3 (House 02), w12 → v4b (Pop Track 03), w13 → v2 (Close Up),
 w14 → v1 (Possible Dreams), w15 → v5 (The Journey). Chaque vidéo de la série 2 a une musique différente des 14 autres.
+
+Série 3 — cinq morceaux nouveaux (x1 à x5), aucun n'a servi dans les séries 1 et 2.
 
 Les fichiers MP3 ne sont pas versionnés : `bash scripts/fetch-music.sh` les retélécharge.

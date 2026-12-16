@@ -1,7 +1,7 @@
-"""Régénère src/Root.tsx : série 1 (v1–v5) + toutes les scènes W01…W15 présentes."""
+"""Régénère src/Root.tsx : série 1 (v1–v5), série 2 (W01…W15) et série 3 (X1…X5) présentes."""
 import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ws = sorted(f[:-4] for f in os.listdir(f'{ROOT}/src/videos') if f.startswith('W') and f.endswith('.tsx'))
+ws = sorted(f[:-4] for f in os.listdir(f'{ROOT}/src/videos') if f[0] in 'WX' and f.endswith('.tsx'))
 vs = [f'V{i}' for i in range(1, 6)]
 lines = ["import React from 'react';", "import { Composition } from 'remotion';", "import './theme';"]
 for c in vs + ws: lines.append(f"import {{ {c} }} from './videos/{c}';")

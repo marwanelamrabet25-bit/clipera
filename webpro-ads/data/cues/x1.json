@@ -1,0 +1,152 @@
+{
+ "card": {
+  "t": 0.25,
+  "sfx": "whoosh",
+  "gain": -8
+ },
+ "search": {
+  "at": "s1:cherche",
+  "off": -0.2,
+  "sfx": "typing",
+  "gain": -9
+ },
+ "load": {
+  "at": "s2:trouve",
+  "off": -0.1,
+  "sfx": "screen",
+  "gain": -5
+ },
+ "impression": {
+  "at": "s2:impression",
+  "off": -0.1
+ },
+ "agency": {
+  "at": "s3:webpro",
+  "off": -0.05
+ },
+ "surmesure": {
+  "at": "s3:sur",
+  "off": -0.1
+ },
+ "contact": {
+  "at": "s3:contacter",
+  "off": -0.1
+ },
+ "act": {
+  "at": "s4.0",
+  "off": -0.15,
+  "sfx": "snap",
+  "gain": -4
+ },
+ "services": {
+  "at": "s5.0",
+  "off": -0.15,
+  "sfx": "snap",
+  "gain": -4
+ },
+ "real": {
+  "at": "s5:realisations",
+  "off": -0.15,
+  "sfx": "snap",
+  "gain": -5
+ },
+ "hours": {
+  "at": "s6.0",
+  "off": -0.15,
+  "sfx": "snap",
+  "gain": -4
+ },
+ "map": {
+  "at": "s6:plan",
+  "off": -0.1,
+  "sfx": "pin",
+  "gain": -4
+ },
+ "call": {
+  "at": "s7:bouton",
+  "off": -0.15,
+  "sfx": "click",
+  "gain": -3
+ },
+ "form": {
+  "at": "s7:formulaire",
+  "off": -0.15,
+  "sfx": "typing",
+  "gain": -10
+ },
+ "devices": {
+  "at": "s8:s'adapte",
+  "off": -0.25,
+  "sfx": "whoosh",
+  "gain": -6
+ },
+ "d_lap": {
+  "at": "s8:ordinateur",
+  "off": -0.1,
+  "sfx": "tick",
+  "gain": -8
+ },
+ "d_tab": {
+  "at": "s8:tablette",
+  "off": -0.1,
+  "sfx": "tick",
+  "gain": -8
+ },
+ "d_ph": {
+  "at": "s8:telephone",
+  "off": -0.1,
+  "sfx": "tick",
+  "gain": -8
+ },
+ "dist": {
+  "at": "s9.0",
+  "off": -0.2,
+  "sfx": "whoosh",
+  "gain": -7
+ },
+ "talk": {
+  "at": "s9:parle",
+  "off": -0.1,
+  "sfx": "snap",
+  "gain": -4
+ },
+ "visio": {
+  "at": "s9:visio",
+  "off": -0.1
+ },
+ "maquette": {
+  "at": "s9:maquette",
+  "off": -0.1,
+  "sfx": "snap",
+  "gain": -4
+ },
+ "free": {
+  "at": "s9:gratuitement",
+  "off": -0.05,
+  "sfx": "check",
+  "gain": -3
+ },
+ "valid": {
+  "at": "s10:validez",
+  "off": -0.1,
+  "sfx": "click",
+  "gain": -4
+ },
+ "online": {
+  "at": "s10:ligne",
+  "off": -0.1,
+  "sfx": "check",
+  "gain": -2
+ },
+ "logo": {
+  "at": "endcard",
+  "off": 0.0,
+  "sfx": "logo"
+ },
+ "button": {
+  "at": "endcard",
+  "off": 0.97,
+  "sfx": "click",
+  "gain": -4
+ }
+}

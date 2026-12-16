@@ -40,9 +40,9 @@ def lag_ms(a, b, sr=8000, maxlag=0.2):
 
 
 ok = True
-for p in sorted(glob.glob('export/*/WEBPRO_*.mp4') + glob.glob('export/serie2/*/WEBPRO_*.mp4')):
-    m = re.match(r'WEBPRO_(S2_)?(\d\d)_', os.path.basename(p))
-    vid = ('w' + m.group(2)) if m.group(1) else VID[m.group(2)]
+for p in sorted(glob.glob('export/*/WEBPRO_*.mp4') + glob.glob('export/serie2/*/WEBPRO_*.mp4') + glob.glob('export/serie3/*/WEBPRO_*.mp4')):
+    m = re.match(r'WEBPRO_(S[23]_)?(\d\d)_', os.path.basename(p))
+    vid = ('w' + m.group(2)) if m.group(1) == 'S2_' else ('x' + str(int(m.group(2)))) if m.group(1) == 'S3_' else VID[m.group(2)]
     tl = json.load(open(f'data/timeline/{vid}.json'))
     v, a, f = probe(p)
     fps = eval(v['r_frame_rate'])

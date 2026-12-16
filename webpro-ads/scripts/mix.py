@@ -101,6 +101,8 @@ def onset(x):
 
 # Série 2 : morceaux de la série 1 réutilisés (les autres : music/<id>.mp3)
 MUSIC = {'w09': 'v3.mp3', 'w12': 'v4b.mp3', 'w13': 'v2.mp3', 'w14': 'v1.mp3', 'w15': 'v5.mp3'}
+# Série 3 : musique étouffée (passe-bas) jusqu'au repère indiqué, puis elle s'ouvre (bascule « avant → après »)
+MUFFLE = {'x3': 'after'}
 
 
 def mix(vid):
@@ -154,6 +156,12 @@ def mix(vid):
     else:
         music = track(MUSIC.get(vid, f'{vid}.mp3'), n)
         music *= db(Lv + MUSIC_BED - loud(music))
+    if vid in MUFFLE:
+        from scipy.signal import butter, sosfilt
+        t0 = int(tl['cues'][MUFFLE[vid]]['t'] * SR)
+        lp = sosfilt(butter(4, 650, 'low', fs=SR, output='sos'), music, axis=0) * db(-2)
+        w = np.clip((np.arange(n) - t0) / (0.9 * SR), 0, 1)[:, None]
+        music = lp * (1 - w) + music * w
     fade(music, 0, int(0.4 * SR), 0, 1)
     fade(music, n - int(2.2 * SR), n, 1, 0)
 

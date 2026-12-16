@@ -1,0 +1,483 @@
+{
+ "video": "x3",
+ "source": "ElevenLabs connector (creative_generate_speech)",
+ "voice_id": "DbbNuBL7lf62XwY7arQb",
+ "model_id": "eleven_v4",
+ "flow_id": "ZipIAAneOzTBZQUSk8T9",
+ "session_id": "TKdZzBi5rfRrmGAqufbY",
+ "generation_id": "vIFVJIkQT77aI07LTt2h",
+ "credits": 602,
+ "duration_secs": 34.96,
+ "words": [
+  {
+   "text": "Voici",
+   "start": 0,
+   "end": 0.32
+  },
+  {
+   "text": "ce",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "text": "que",
+   "start": 0.52,
+   "end": 0.56
+  },
+  {
+   "text": "trouvent",
+   "start": 0.64,
+   "end": 0.88
+  },
+  {
+   "text": "parfois",
+   "start": 1,
+   "end": 1.28
+  },
+  {
+   "text": "vos",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "text": "futurs",
+   "start": 1.48,
+   "end": 1.76
+  },
+  {
+   "text": "clients.",
+   "start": 1.84,
+   "end": 2.36
+  },
+  {
+   "text": "Pas",
+   "start": 2.56,
+   "end": 2.72
+  },
+  {
+   "text": "de",
+   "start": 2.8,
+   "end": 2.88
+  },
+  {
+   "text": "site.",
+   "start": 3.04,
+   "end": 3.28
+  },
+  {
+   "text": "Une",
+   "start": 3.6,
+   "end": 3.76
+  },
+  {
+   "text": "page",
+   "start": 3.84,
+   "end": 4
+  },
+  {
+   "text": "oubliée,",
+   "start": 4.08,
+   "end": 4.8
+  },
+  {
+   "text": "sans",
+   "start": 4.88,
+   "end": 4.96
+  },
+  {
+   "text": "nouvelle",
+   "start": 5,
+   "end": 5.28
+  },
+  {
+   "text": "publication",
+   "start": 5.56,
+   "end": 5.84
+  },
+  {
+   "text": "depuis",
+   "start": 5.92,
+   "end": 6.16
+  },
+  {
+   "text": "longtemps.",
+   "start": 6.24,
+   "end": 6.96
+  },
+  {
+   "text": "Des",
+   "start": 7.04,
+   "end": 7.12
+  },
+  {
+   "text": "photos",
+   "start": 7.32,
+   "end": 7.52
+  },
+  {
+   "text": "sombres,",
+   "start": 7.56,
+   "end": 8.16
+  },
+  {
+   "text": "et",
+   "start": 8.28,
+   "end": 8.4
+  },
+  {
+   "text": "aucune",
+   "start": 8.52,
+   "end": 8.8
+  },
+  {
+   "text": "information",
+   "start": 9.08,
+   "end": 9.36
+  },
+  {
+   "text": "claire.",
+   "start": 9.44,
+   "end": 10.08
+  },
+  {
+   "text": "Et",
+   "start": 10.12,
+   "end": 10.16
+  },
+  {
+   "text": "un",
+   "start": 10.24,
+   "end": 10.32
+  },
+  {
+   "text": "client",
+   "start": 10.4,
+   "end": 10.64
+  },
+  {
+   "text": "qui",
+   "start": 10.72,
+   "end": 10.8
+  },
+  {
+   "text": "hésite,",
+   "start": 10.84,
+   "end": 11.44
+  },
+  {
+   "text": "c'est",
+   "start": 11.52,
+   "end": 11.68
+  },
+  {
+   "text": "souvent",
+   "start": 11.72,
+   "end": 12
+  },
+  {
+   "text": "un",
+   "start": 12.08,
+   "end": 12.16
+  },
+  {
+   "text": "client",
+   "start": 12.32,
+   "end": 12.48
+  },
+  {
+   "text": "qui",
+   "start": 12.52,
+   "end": 12.56
+  },
+  {
+   "text": "appelle",
+   "start": 12.64,
+   "end": 12.88
+  },
+  {
+   "text": "ailleurs.",
+   "start": 13,
+   "end": 13.76
+  },
+  {
+   "text": "Maintenant,",
+   "start": 13.84,
+   "end": 14.4
+  },
+  {
+   "text": "la",
+   "start": 14.52,
+   "end": 14.64
+  },
+  {
+   "text": "même",
+   "start": 14.72,
+   "end": 14.8
+  },
+  {
+   "text": "entreprise,",
+   "start": 15.12,
+   "end": 15.6
+  },
+  {
+   "text": "avec",
+   "start": 15.72,
+   "end": 15.84
+  },
+  {
+   "text": "WebPro",
+   "start": 15.92,
+   "end": 16.32
+  },
+  {
+   "text": "Agency.",
+   "start": 16.56,
+   "end": 17.2
+  },
+  {
+   "text": "Un",
+   "start": 17.24,
+   "end": 17.28
+  },
+  {
+   "text": "site",
+   "start": 17.36,
+   "end": 17.6
+  },
+  {
+   "text": "moderne,",
+   "start": 17.68,
+   "end": 18.32
+  },
+  {
+   "text": "avec",
+   "start": 18.44,
+   "end": 18.56
+  },
+  {
+   "text": "vos",
+   "start": 18.64,
+   "end": 18.72
+  },
+  {
+   "text": "services,",
+   "start": 18.8,
+   "end": 19.44
+  },
+  {
+   "text": "vos",
+   "start": 19.52,
+   "end": 19.6
+  },
+  {
+   "text": "horaires",
+   "start": 19.68,
+   "end": 20.08
+  },
+  {
+   "text": "et",
+   "start": 20.12,
+   "end": 20.16
+  },
+  {
+   "text": "un",
+   "start": 20.24,
+   "end": 20.32
+  },
+  {
+   "text": "bouton",
+   "start": 20.4,
+   "end": 20.56
+  },
+  {
+   "text": "d'appel.",
+   "start": 20.6,
+   "end": 21.36
+  },
+  {
+   "text": "Une",
+   "start": 21.48,
+   "end": 21.6
+  },
+  {
+   "text": "page",
+   "start": 21.72,
+   "end": 21.84
+  },
+  {
+   "text": "qui",
+   "start": 21.92,
+   "end": 22
+  },
+  {
+   "text": "vit,",
+   "start": 22.16,
+   "end": 22.64
+  },
+  {
+   "text": "avec",
+   "start": 22.72,
+   "end": 22.8
+  },
+  {
+   "text": "des",
+   "start": 22.84,
+   "end": 22.88
+  },
+  {
+   "text": "visuels",
+   "start": 22.96,
+   "end": 23.36
+  },
+  {
+   "text": "soignés",
+   "start": 23.44,
+   "end": 23.92
+  },
+  {
+   "text": "et",
+   "start": 23.96,
+   "end": 24
+  },
+  {
+   "text": "des",
+   "start": 24.08,
+   "end": 24.16
+  },
+  {
+   "text": "Reels.",
+   "start": 24.2,
+   "end": 24.96
+  },
+  {
+   "text": "Une",
+   "start": 25,
+   "end": 25.04
+  },
+  {
+   "text": "image",
+   "start": 25.12,
+   "end": 25.44
+  },
+  {
+   "text": "cohérente,",
+   "start": 25.52,
+   "end": 26.24
+  },
+  {
+   "text": "du",
+   "start": 26.28,
+   "end": 26.32
+  },
+  {
+   "text": "site",
+   "start": 26.48,
+   "end": 26.88
+  },
+  {
+   "text": "jusqu'aux",
+   "start": 26.92,
+   "end": 27.2
+  },
+  {
+   "text": "réseaux.",
+   "start": 27.28,
+   "end": 27.92
+  },
+  {
+   "text": "Votre",
+   "start": 28.04,
+   "end": 28.16
+  },
+  {
+   "text": "métier",
+   "start": 28.24,
+   "end": 28.48
+  },
+  {
+   "text": "n'a",
+   "start": 28.56,
+   "end": 28.72
+  },
+  {
+   "text": "pas",
+   "start": 28.76,
+   "end": 28.8
+  },
+  {
+   "text": "changé.",
+   "start": 28.88,
+   "end": 29.52
+  },
+  {
+   "text": "C'est",
+   "start": 29.547,
+   "end": 29.6
+  },
+  {
+   "text": "sa",
+   "start": 29.68,
+   "end": 29.84
+  },
+  {
+   "text": "présentation",
+   "start": 30.04,
+   "end": 30.48
+  },
+  {
+   "text": "qui",
+   "start": 30.56,
+   "end": 30.64
+  },
+  {
+   "text": "change",
+   "start": 30.72,
+   "end": 30.96
+  },
+  {
+   "text": "tout.",
+   "start": 31.04,
+   "end": 31.44
+  },
+  {
+   "text": "Votre",
+   "start": 31.6,
+   "end": 31.76
+  },
+  {
+   "text": "première",
+   "start": 31.84,
+   "end": 32.08
+  },
+  {
+   "text": "maquette",
+   "start": 32.16,
+   "end": 32.56
+  },
+  {
+   "text": "est",
+   "start": 32.6,
+   "end": 32.64
+  },
+  {
+   "text": "gratuite.",
+   "start": 32.72,
+   "end": 33.44
+  },
+  {
+   "text": "Appelez",
+   "start": 33.56,
+   "end": 33.84
+  },
+  {
+   "text": "WebPro",
+   "start": 33.92,
+   "end": 34.24
+  },
+  {
+   "text": "Agency.",
+   "start": 34.32,
+   "end": 35.04
+  }
+ ]
+}
