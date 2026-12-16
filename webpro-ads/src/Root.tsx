@@ -11,6 +11,11 @@ import { W02 } from './videos/W02';
 import { W03 } from './videos/W03';
 import { W04 } from './videos/W04';
 import { W05 } from './videos/W05';
+import { W06 } from './videos/W06';
+import { W07 } from './videos/W07';
+import { W08 } from './videos/W08';
+import { W09 } from './videos/W09';
+import { W10 } from './videos/W10';
 import t_v1 from '../data/timeline/v1.json';
 import t_v2 from '../data/timeline/v2.json';
 import t_v3 from '../data/timeline/v3.json';
@@ -21,6 +26,11 @@ import t_w02 from '../data/timeline/w02.json';
 import t_w03 from '../data/timeline/w03.json';
 import t_w04 from '../data/timeline/w04.json';
 import t_w05 from '../data/timeline/w05.json';
+import t_w06 from '../data/timeline/w06.json';
+import t_w07 from '../data/timeline/w07.json';
+import t_w08 from '../data/timeline/w08.json';
+import t_w09 from '../data/timeline/w09.json';
+import t_w10 from '../data/timeline/w10.json';
 
 const P = { fps: 60, width: 1080, height: 1920, defaultProps: { safe: false } };
 export const Root: React.FC = () => (
@@ -35,5 +45,10 @@ export const Root: React.FC = () => (
     <Composition id="w03" component={W03} durationInFrames={t_w03.durationInFrames} {...P} />
     <Composition id="w04" component={W04} durationInFrames={t_w04.durationInFrames} {...P} />
     <Composition id="w05" component={W05} durationInFrames={t_w05.durationInFrames} {...P} />
+    <Composition id="w06" component={W06} durationInFrames={t_w06.durationInFrames} {...P} />
+    <Composition id="w07" component={W07} durationInFrames={t_w07.durationInFrames} {...P} />
+    <Composition id="w08" component={W08} durationInFrames={t_w08.durationInFrames} {...P} />
+    <Composition id="w09" component={W09} durationInFrames={t_w09.durationInFrames} {...P} />
+    <Composition id="w10" component={W10} durationInFrames={t_w10.durationInFrames} {...P} />
   </>
 );
