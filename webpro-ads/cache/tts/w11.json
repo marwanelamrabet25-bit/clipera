@@ -1,0 +1,148 @@
+{
+ "video": "w11",
+ "source": "ElevenLabs connector (creative_generate_speech)",
+ "voice_id": "DbbNuBL7lf62XwY7arQb",
+ "model_id": "eleven_v4",
+ "flow_id": "ZipIAAneOzTBZQUSk8T9",
+ "session_id": "ZnealB08HUMdmVsOw8fQ",
+ "generation_id": "A50aYxexeAJGDBay8ALa",
+ "credits": 182,
+ "duration_secs": 11.2,
+ "words": [
+  {
+   "text": "Menuisiers,",
+   "start": 0,
+   "end": 0.88
+  },
+  {
+   "text": "électriciens,",
+   "start": 0.92,
+   "end": 1.84
+  },
+  {
+   "text": "plombiers,",
+   "start": 1.88,
+   "end": 2.56
+  },
+  {
+   "text": "maçons…",
+   "start": 2.68,
+   "end": 3.44
+  },
+  {
+   "text": "vos",
+   "start": 3.52,
+   "end": 3.6
+  },
+  {
+   "text": "chantiers",
+   "start": 3.68,
+   "end": 4.08
+  },
+  {
+   "text": "parlent",
+   "start": 4.16,
+   "end": 4.48
+  },
+  {
+   "text": "pour",
+   "start": 4.56,
+   "end": 4.64
+  },
+  {
+   "text": "vous.",
+   "start": 4.72,
+   "end": 5.2
+  },
+  {
+   "text": "Un",
+   "start": 5.28,
+   "end": 5.36
+  },
+  {
+   "text": "site",
+   "start": 5.44,
+   "end": 5.68
+  },
+  {
+   "text": "pour",
+   "start": 5.76,
+   "end": 5.84
+  },
+  {
+   "text": "les",
+   "start": 5.88,
+   "end": 5.92
+  },
+  {
+   "text": "montrer,",
+   "start": 6,
+   "end": 6.64
+  },
+  {
+   "text": "des",
+   "start": 6.72,
+   "end": 6.8
+  },
+  {
+   "text": "réseaux",
+   "start": 6.88,
+   "end": 7.2
+  },
+  {
+   "text": "pour",
+   "start": 7.24,
+   "end": 7.28
+  },
+  {
+   "text": "les",
+   "start": 7.36,
+   "end": 7.44
+  },
+  {
+   "text": "partager.",
+   "start": 7.56,
+   "end": 8.32
+  },
+  {
+   "text": "WebPro",
+   "start": 8.48,
+   "end": 8.8
+  },
+  {
+   "text": "Agency,",
+   "start": 9.08,
+   "end": 9.6
+  },
+  {
+   "text": "aux",
+   "start": 9.68,
+   "end": 9.76
+  },
+  {
+   "text": "côtés",
+   "start": 9.8,
+   "end": 10
+  },
+  {
+   "text": "des",
+   "start": 10.08,
+   "end": 10.16
+  },
+  {
+   "text": "artisans",
+   "start": 10.24,
+   "end": 10.64
+  },
+  {
+   "text": "du",
+   "start": 10.72,
+   "end": 10.8
+  },
+  {
+   "text": "Doubs.",
+   "start": 10.84,
+   "end": 11.28
+  }
+ ]
+}

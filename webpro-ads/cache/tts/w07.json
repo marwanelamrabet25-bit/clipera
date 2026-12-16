@@ -1,0 +1,153 @@
+{
+ "video": "w07",
+ "source": "ElevenLabs connector (creative_generate_speech)",
+ "voice_id": "DbbNuBL7lf62XwY7arQb",
+ "model_id": "eleven_v4",
+ "flow_id": "ZipIAAneOzTBZQUSk8T9",
+ "session_id": "6Zbe2DKtu5SaAqucJyuN",
+ "generation_id": "LrRgZscSzmUDTzN65IIu",
+ "credits": 175,
+ "duration_secs": 11.92,
+ "words": [
+  {
+   "text": "Lundi,",
+   "start": 0,
+   "end": 0.48
+  },
+  {
+   "text": "une",
+   "start": 0.64,
+   "end": 0.773
+  },
+  {
+   "text": "photo.",
+   "start": 0.8,
+   "end": 1.52
+  },
+  {
+   "text": "Mercredi,",
+   "start": 1.6,
+   "end": 2.24
+  },
+  {
+   "text": "un",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "text": "Reel.",
+   "start": 2.44,
+   "end": 3.04
+  },
+  {
+   "text": "Vendredi,",
+   "start": 3.093,
+   "end": 3.76
+  },
+  {
+   "text": "une",
+   "start": 3.8,
+   "end": 3.84
+  },
+  {
+   "text": "actu.",
+   "start": 3.92,
+   "end": 4.72
+  },
+  {
+   "text": "Vos",
+   "start": 4.747,
+   "end": 4.8
+  },
+  {
+   "text": "réseaux",
+   "start": 4.88,
+   "end": 5.2
+  },
+  {
+   "text": "vivent",
+   "start": 5.307,
+   "end": 5.52
+  },
+  {
+   "text": "toute",
+   "start": 5.573,
+   "end": 5.68
+  },
+  {
+   "text": "la",
+   "start": 5.76,
+   "end": 5.84
+  },
+  {
+   "text": "semaine,",
+   "start": 5.92,
+   "end": 6.48
+  },
+  {
+   "text": "même",
+   "start": 6.6,
+   "end": 6.72
+  },
+  {
+   "text": "quand",
+   "start": 6.76,
+   "end": 6.88
+  },
+  {
+   "text": "vous",
+   "start": 6.96,
+   "end": 7.04
+  },
+  {
+   "text": "êtes",
+   "start": 7.12,
+   "end": 7.2
+  },
+  {
+   "text": "débordé.",
+   "start": 7.28,
+   "end": 8
+  },
+  {
+   "text": "On",
+   "start": 8.04,
+   "end": 8.08
+  },
+  {
+   "text": "prépare,",
+   "start": 8.16,
+   "end": 8.8
+  },
+  {
+   "text": "vous",
+   "start": 8.88,
+   "end": 8.96
+  },
+  {
+   "text": "validez,",
+   "start": 9.04,
+   "end": 9.68
+  },
+  {
+   "text": "on",
+   "start": 9.76,
+   "end": 9.84
+  },
+  {
+   "text": "publie.",
+   "start": 9.92,
+   "end": 10.56
+  },
+  {
+   "text": "WebPro",
+   "start": 10.72,
+   "end": 11.04
+  },
+  {
+   "text": "Agency.",
+   "start": 11.12,
+   "end": 12
+  }
+ ]
+}

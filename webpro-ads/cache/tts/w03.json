@@ -1,0 +1,178 @@
+{
+ "video": "w03",
+ "source": "ElevenLabs connector (creative_generate_speech)",
+ "voice_id": "DbbNuBL7lf62XwY7arQb",
+ "model_id": "eleven_v4",
+ "flow_id": "ZipIAAneOzTBZQUSk8T9",
+ "session_id": "H9S1elhorHlq13Gfj1Y7",
+ "generation_id": "5mMYJrAXFpldIvdWdu2r",
+ "credits": 171,
+ "duration_secs": 10.32,
+ "words": [
+  {
+   "text": "Votre",
+   "start": 0,
+   "end": 0.24
+  },
+  {
+   "text": "site",
+   "start": 0.32,
+   "end": 0.48
+  },
+  {
+   "text": "a",
+   "start": 0.52,
+   "end": 0.56
+  },
+  {
+   "text": "pris",
+   "start": 0.6,
+   "end": 0.72
+  },
+  {
+   "text": "un",
+   "start": 0.76,
+   "end": 0.8
+  },
+  {
+   "text": "coup",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "text": "de",
+   "start": 1,
+   "end": 1.04
+  },
+  {
+   "text": "vieux",
+   "start": 1.12,
+   "end": 1.28
+  },
+  {
+   "text": "?",
+   "start": 1.6,
+   "end": 1.627
+  },
+  {
+   "text": "On",
+   "start": 1.653,
+   "end": 1.68
+  },
+  {
+   "text": "le",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "text": "remet",
+   "start": 1.92,
+   "end": 2.08
+  },
+  {
+   "text": "à",
+   "start": 2.12,
+   "end": 2.16
+  },
+  {
+   "text": "neuf",
+   "start": 2.2,
+   "end": 2.48
+  },
+  {
+   "text": ":",
+   "start": 2.72,
+   "end": 2.76
+  },
+  {
+   "text": "un",
+   "start": 2.8,
+   "end": 2.88
+  },
+  {
+   "text": "design",
+   "start": 3.08,
+   "end": 3.28
+  },
+  {
+   "text": "clair,",
+   "start": 3.48,
+   "end": 3.84
+  },
+  {
+   "text": "des",
+   "start": 3.88,
+   "end": 3.92
+  },
+  {
+   "text": "textes",
+   "start": 4,
+   "end": 4.32
+  },
+  {
+   "text": "lisibles,",
+   "start": 4.4,
+   "end": 5.04
+  },
+  {
+   "text": "une",
+   "start": 5.12,
+   "end": 5.2
+  },
+  {
+   "text": "navigation",
+   "start": 5.28,
+   "end": 5.84
+  },
+  {
+   "text": "pensée",
+   "start": 5.92,
+   "end": 6.32
+  },
+  {
+   "text": "pour",
+   "start": 6.36,
+   "end": 6.4
+  },
+  {
+   "text": "le",
+   "start": 6.44,
+   "end": 6.48
+  },
+  {
+   "text": "mobile.",
+   "start": 6.56,
+   "end": 7.28
+  },
+  {
+   "text": "Votre",
+   "start": 7.4,
+   "end": 7.52
+  },
+  {
+   "text": "image,",
+   "start": 7.6,
+   "end": 8.16
+  },
+  {
+   "text": "en",
+   "start": 8.24,
+   "end": 8.32
+  },
+  {
+   "text": "mieux.",
+   "start": 8.4,
+   "end": 9.04
+  },
+  {
+   "text": "WebPro",
+   "start": 9.16,
+   "end": 9.52
+  },
+  {
+   "text": "Agency.",
+   "start": 9.6,
+   "end": 10.4
+  }
+ ]
+}

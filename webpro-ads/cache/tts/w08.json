@@ -1,0 +1,163 @@
+{
+ "video": "w08",
+ "source": "ElevenLabs connector (creative_generate_speech)",
+ "voice_id": "DbbNuBL7lf62XwY7arQb",
+ "model_id": "eleven_v4",
+ "flow_id": "ZipIAAneOzTBZQUSk8T9",
+ "session_id": "RblWkH2IY11qMEqg3znu",
+ "generation_id": "S2zzRGmMylOyGVN5llu8",
+ "credits": 172,
+ "duration_secs": 10.32,
+ "words": [
+  {
+   "text": "Quelques",
+   "start": 0,
+   "end": 0.32
+  },
+  {
+   "text": "secondes",
+   "start": 0.48,
+   "end": 0.8
+  },
+  {
+   "text": "pour",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "text": "donner",
+   "start": 1.04,
+   "end": 1.28
+  },
+  {
+   "text": "envie.",
+   "start": 1.36,
+   "end": 1.68
+  },
+  {
+   "text": "Un",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "text": "bon",
+   "start": 2.24,
+   "end": 2.32
+  },
+  {
+   "text": "Reel,",
+   "start": 2.4,
+   "end": 2.8
+  },
+  {
+   "text": "c'est",
+   "start": 2.853,
+   "end": 2.96
+  },
+  {
+   "text": "un",
+   "start": 3.04,
+   "end": 3.08
+  },
+  {
+   "text": "rythme,",
+   "start": 3.12,
+   "end": 3.68
+  },
+  {
+   "text": "des",
+   "start": 3.76,
+   "end": 3.84
+  },
+  {
+   "text": "images,",
+   "start": 3.92,
+   "end": 4.48
+  },
+  {
+   "text": "un",
+   "start": 4.52,
+   "end": 4.56
+  },
+  {
+   "text": "message.",
+   "start": 4.64,
+   "end": 5.28
+  },
+  {
+   "text": "On",
+   "start": 5.44,
+   "end": 5.52
+  },
+  {
+   "text": "les",
+   "start": 5.6,
+   "end": 5.68
+  },
+  {
+   "text": "imagine,",
+   "start": 5.76,
+   "end": 6.4
+  },
+  {
+   "text": "on",
+   "start": 6.44,
+   "end": 6.48
+  },
+  {
+   "text": "les",
+   "start": 6.56,
+   "end": 6.64
+  },
+  {
+   "text": "monte,",
+   "start": 6.76,
+   "end": 7.12
+  },
+  {
+   "text": "on",
+   "start": 7.16,
+   "end": 7.2
+  },
+  {
+   "text": "les",
+   "start": 7.28,
+   "end": 7.36
+  },
+  {
+   "text": "publie",
+   "start": 7.44,
+   "end": 7.76
+  },
+  {
+   "text": "pour",
+   "start": 8,
+   "end": 8.16
+  },
+  {
+   "text": "vous.",
+   "start": 8.24,
+   "end": 8.8
+  },
+  {
+   "text": "Vous,",
+   "start": 8.88,
+   "end": 9.28
+  },
+  {
+   "text": "faites",
+   "start": 9.36,
+   "end": 9.52
+  },
+  {
+   "text": "votre",
+   "start": 9.6,
+   "end": 9.76
+  },
+  {
+   "text": "métier.",
+   "start": 9.8,
+   "end": 10.4
+  }
+ ]
+}

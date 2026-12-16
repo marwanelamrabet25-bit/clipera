@@ -1,0 +1,173 @@
+{
+ "video": "w01",
+ "source": "ElevenLabs connector (creative_generate_speech)",
+ "voice_id": "DbbNuBL7lf62XwY7arQb",
+ "model_id": "eleven_v4",
+ "flow_id": "ZipIAAneOzTBZQUSk8T9",
+ "session_id": "55pVTP6LngpdobP3nOL7",
+ "generation_id": "I5bKtaaxaJ2oL9SZdCPk",
+ "credits": 187,
+ "duration_secs": 12.8,
+ "words": [
+  {
+   "text": "Il",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "text": "est",
+   "start": 0.2,
+   "end": 0.24
+  },
+  {
+   "text": "minuit.",
+   "start": 0.36,
+   "end": 0.8
+  },
+  {
+   "text": "Votre",
+   "start": 1.2,
+   "end": 1.44
+  },
+  {
+   "text": "boutique",
+   "start": 1.52,
+   "end": 1.76
+  },
+  {
+   "text": "est",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "text": "fermée…",
+   "start": 2,
+   "end": 2.72
+  },
+  {
+   "text": "mais",
+   "start": 2.76,
+   "end": 2.88
+  },
+  {
+   "text": "votre",
+   "start": 2.96,
+   "end": 3.2
+  },
+  {
+   "text": "site,",
+   "start": 3.28,
+   "end": 3.76
+  },
+  {
+   "text": "lui,",
+   "start": 3.8,
+   "end": 4.24
+  },
+  {
+   "text": "reste",
+   "start": 4.32,
+   "end": 4.56
+  },
+  {
+   "text": "ouvert.",
+   "start": 4.6,
+   "end": 5.16
+  },
+  {
+   "text": "Vos",
+   "start": 5.36,
+   "end": 5.52
+  },
+  {
+   "text": "services,",
+   "start": 5.84,
+   "end": 6.32
+  },
+  {
+   "text": "vos",
+   "start": 6.4,
+   "end": 6.48
+  },
+  {
+   "text": "horaires,",
+   "start": 6.56,
+   "end": 7.12
+  },
+  {
+   "text": "votre",
+   "start": 7.16,
+   "end": 7.36
+  },
+  {
+   "text": "contact",
+   "start": 7.44,
+   "end": 7.92
+  },
+  {
+   "text": ":",
+   "start": 8.24,
+   "end": 8.293
+  },
+  {
+   "text": "tout",
+   "start": 8.347,
+   "end": 8.4
+  },
+  {
+   "text": "est",
+   "start": 8.48,
+   "end": 8.56
+  },
+  {
+   "text": "là,",
+   "start": 8.64,
+   "end": 8.96
+  },
+  {
+   "text": "à",
+   "start": 9,
+   "end": 9.04
+  },
+  {
+   "text": "toute",
+   "start": 9.12,
+   "end": 9.36
+  },
+  {
+   "text": "heure.",
+   "start": 9.48,
+   "end": 9.84
+  },
+  {
+   "text": "WebPro",
+   "start": 10.08,
+   "end": 10.48
+  },
+  {
+   "text": "Agency.",
+   "start": 10.56,
+   "end": 11.32
+  },
+  {
+   "text": "Parlons",
+   "start": 11.52,
+   "end": 11.84
+  },
+  {
+   "text": "de",
+   "start": 11.88,
+   "end": 11.92
+  },
+  {
+   "text": "votre",
+   "start": 11.96,
+   "end": 12.16
+  },
+  {
+   "text": "site.",
+   "start": 12.24,
+   "end": 12.88
+  }
+ ]
+}

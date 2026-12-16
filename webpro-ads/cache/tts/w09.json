@@ -1,0 +1,138 @@
+{
+ "video": "w09",
+ "source": "ElevenLabs connector (creative_generate_speech)",
+ "voice_id": "DbbNuBL7lf62XwY7arQb",
+ "model_id": "eleven_v4",
+ "flow_id": "ZipIAAneOzTBZQUSk8T9",
+ "session_id": "WxFSUF0IeOKkTEuZXiQZ",
+ "generation_id": "pJy0dpd0ag5lM86FsXPd",
+ "credits": 174,
+ "duration_secs": 10.4,
+ "words": [
+  {
+   "text": "Vos",
+   "start": 0,
+   "end": 0.12
+  },
+  {
+   "text": "couleurs.",
+   "start": 0.16,
+   "end": 0.72
+  },
+  {
+   "text": "Votre",
+   "start": 0.88,
+   "end": 1.232
+  },
+  {
+   "text": "style.",
+   "start": 1.28,
+   "end": 1.76
+  },
+  {
+   "text": "Vos",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "text": "publications",
+   "start": 2.32,
+   "end": 2.88
+  },
+  {
+   "text": "se",
+   "start": 2.96,
+   "end": 3.04
+  },
+  {
+   "text": "reconnaissent",
+   "start": 3.12,
+   "end": 3.52
+  },
+  {
+   "text": "au",
+   "start": 3.56,
+   "end": 3.6
+  },
+  {
+   "text": "premier",
+   "start": 3.68,
+   "end": 4.08
+  },
+  {
+   "text": "coup",
+   "start": 4.133,
+   "end": 4.24
+  },
+  {
+   "text": "d'œil.",
+   "start": 4.267,
+   "end": 4.56
+  },
+  {
+   "text": "Des",
+   "start": 4.88,
+   "end": 5.04
+  },
+  {
+   "text": "visuels",
+   "start": 5.12,
+   "end": 5.44
+  },
+  {
+   "text": "cohérents,",
+   "start": 5.52,
+   "end": 6.16
+  },
+  {
+   "text": "du",
+   "start": 6.24,
+   "end": 6.32
+  },
+  {
+   "text": "site",
+   "start": 6.4,
+   "end": 6.56
+  },
+  {
+   "text": "aux",
+   "start": 6.6,
+   "end": 6.64
+  },
+  {
+   "text": "réseaux,",
+   "start": 6.72,
+   "end": 7.28
+  },
+  {
+   "text": "pour",
+   "start": 7.36,
+   "end": 7.44
+  },
+  {
+   "text": "une",
+   "start": 7.48,
+   "end": 7.52
+  },
+  {
+   "text": "image",
+   "start": 7.6,
+   "end": 7.92
+  },
+  {
+   "text": "professionnelle.",
+   "start": 8,
+   "end": 8.92
+  },
+  {
+   "text": "WebPro",
+   "start": 9.12,
+   "end": 9.6
+  },
+  {
+   "text": "Agency.",
+   "start": 9.92,
+   "end": 10.4
+  }
+ ]
+}

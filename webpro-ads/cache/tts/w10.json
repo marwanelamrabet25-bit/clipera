@@ -1,0 +1,153 @@
+{
+ "video": "w10",
+ "source": "ElevenLabs connector (creative_generate_speech)",
+ "voice_id": "DbbNuBL7lf62XwY7arQb",
+ "model_id": "eleven_v4",
+ "flow_id": "ZipIAAneOzTBZQUSk8T9",
+ "session_id": "5o7bcjHQ4CjlrtZHlzQ4",
+ "generation_id": "NsdIPsmHknLKShf5HMLh",
+ "credits": 165,
+ "duration_secs": 10.16,
+ "words": [
+  {
+   "text": "Restaurateurs",
+   "start": 0,
+   "end": 0.8
+  },
+  {
+   "text": ":",
+   "start": 1.12,
+   "end": 1.173
+  },
+  {
+   "text": "le",
+   "start": 1.227,
+   "end": 1.28
+  },
+  {
+   "text": "plat",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "text": "du",
+   "start": 1.48,
+   "end": 1.52
+  },
+  {
+   "text": "jour,",
+   "start": 1.68,
+   "end": 2.08
+  },
+  {
+   "text": "vos",
+   "start": 2.2,
+   "end": 2.32
+  },
+  {
+   "text": "horaires,",
+   "start": 2.4,
+   "end": 2.88
+  },
+  {
+   "text": "le",
+   "start": 2.92,
+   "end": 2.96
+  },
+  {
+   "text": "numéro",
+   "start": 3.04,
+   "end": 3.36
+  },
+  {
+   "text": "pour",
+   "start": 3.44,
+   "end": 3.52
+  },
+  {
+   "text": "réserver…",
+   "start": 3.6,
+   "end": 4.56
+  },
+  {
+   "text": "Vos",
+   "start": 4.6,
+   "end": 4.72
+  },
+  {
+   "text": "clients",
+   "start": 4.8,
+   "end": 5.04
+  },
+  {
+   "text": "trouvent",
+   "start": 5.08,
+   "end": 5.36
+  },
+  {
+   "text": "tout",
+   "start": 5.48,
+   "end": 5.6
+  },
+  {
+   "text": "en",
+   "start": 5.68,
+   "end": 5.84
+  },
+  {
+   "text": "un",
+   "start": 5.92,
+   "end": 6
+  },
+  {
+   "text": "instant,",
+   "start": 6.2,
+   "end": 6.64
+  },
+  {
+   "text": "sur",
+   "start": 6.72,
+   "end": 6.8
+  },
+  {
+   "text": "votre",
+   "start": 6.88,
+   "end": 7.12
+  },
+  {
+   "text": "site",
+   "start": 7.2,
+   "end": 7.44
+  },
+  {
+   "text": "comme",
+   "start": 7.6,
+   "end": 7.76
+  },
+  {
+   "text": "sur",
+   "start": 7.84,
+   "end": 7.92
+  },
+  {
+   "text": "vos",
+   "start": 7.96,
+   "end": 8
+  },
+  {
+   "text": "réseaux.",
+   "start": 8.08,
+   "end": 8.8
+  },
+  {
+   "text": "WebPro",
+   "start": 8.96,
+   "end": 9.28
+  },
+  {
+   "text": "Agency.",
+   "start": 9.36,
+   "end": 10.24
+  }
+ ]
+}

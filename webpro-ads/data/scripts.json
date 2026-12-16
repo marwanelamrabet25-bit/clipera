@@ -1,7 +1,138 @@
 {
-  "v1": ["Ici, on a du savoir-faire.","Artisans, commerçants, indépendants… encore faut-il qu'on le voie.","Dans le Doubs, votre entreprise mérite d'être visible sur Internet.","Nous créons des sites internet professionnels, sur ordinateur comme sur mobile.","Et nous gérons vos réseaux sociaux : publications, visuels et Reels.","WebPro Agency, votre agence digitale dans le Doubs.","Parlons de votre projet."],
-  "v2": ["Vos futurs clients vous cherchent…","mais est-ce qu'ils vous trouvent ?","Avant d'appeler, on regarde en ligne.","Un site clair, des infos à jour : vos réalisations, vos horaires, et un contact en un clic.","Soyez facile à trouver.","Votre présence en ligne vous ressemble ? On en parle."],
-  "v3": ["Un site à votre image.","Votre identité… vos photos… vos services.","Une présentation claire de ce que vous faites.","Sur ordinateur, et sur mobile.","Un site dont vous êtes fier.","WebPro Agency. Parlons de votre site."],
-  "v4": ["Il est 21 heures… et vous n'avez toujours rien posté.","Une photo ? Un texte ? Des hashtags ?","Et si on s'en occupait ?","Un calendrier de publication pensé pour votre activité, des visuels soignés, et des Reels montés pour vous.","Vous, faites votre métier.","WebPro Agency gère vos réseaux sociaux. On en parle ?"],
-  "v5": ["Pas besoin d'aller chercher une agence à l'autre bout de la France.","WebPro Agency, c'est ici, à Pierrefontaine-les-Varans.","Artisans, commerçants, indépendants : nous accompagnons tout le Doubs, du Haut-Doubs jusqu'à Besançon.","Votre site internet ? Tout se fait simplement à distance.","Vos réseaux sociaux ? On peut aussi se rencontrer.","WebPro Agency accompagne les professionnels du Doubs dans leur développement digital.","Vous avez un projet ? Appelez-nous."]
+ "v1": [
+  "Ici, on a du savoir-faire.",
+  "Artisans, commerçants, indépendants… encore faut-il qu'on le voie.",
+  "Dans le Doubs, votre entreprise mérite d'être visible sur Internet.",
+  "Nous créons des sites internet professionnels, sur ordinateur comme sur mobile.",
+  "Et nous gérons vos réseaux sociaux : publications, visuels et Reels.",
+  "WebPro Agency, votre agence digitale dans le Doubs.",
+  "Parlons de votre projet."
+ ],
+ "v2": [
+  "Vos futurs clients vous cherchent…",
+  "mais est-ce qu'ils vous trouvent ?",
+  "Avant d'appeler, on regarde en ligne.",
+  "Un site clair, des infos à jour : vos réalisations, vos horaires, et un contact en un clic.",
+  "Soyez facile à trouver.",
+  "Votre présence en ligne vous ressemble ? On en parle."
+ ],
+ "v3": [
+  "Un site à votre image.",
+  "Votre identité… vos photos… vos services.",
+  "Une présentation claire de ce que vous faites.",
+  "Sur ordinateur, et sur mobile.",
+  "Un site dont vous êtes fier.",
+  "WebPro Agency. Parlons de votre site."
+ ],
+ "v4": [
+  "Il est 21 heures… et vous n'avez toujours rien posté.",
+  "Une photo ? Un texte ? Des hashtags ?",
+  "Et si on s'en occupait ?",
+  "Un calendrier de publication pensé pour votre activité, des visuels soignés, et des Reels montés pour vous.",
+  "Vous, faites votre métier.",
+  "WebPro Agency gère vos réseaux sociaux. On en parle ?"
+ ],
+ "v5": [
+  "Pas besoin d'aller chercher une agence à l'autre bout de la France.",
+  "WebPro Agency, c'est ici, à Pierrefontaine-les-Varans.",
+  "Artisans, commerçants, indépendants : nous accompagnons tout le Doubs, du Haut-Doubs jusqu'à Besançon.",
+  "Votre site internet ? Tout se fait simplement à distance.",
+  "Vos réseaux sociaux ? On peut aussi se rencontrer.",
+  "WebPro Agency accompagne les professionnels du Doubs dans leur développement digital.",
+  "Vous avez un projet ? Appelez-nous."
+ ],
+ "w01": [
+  "Il est minuit.",
+  "Votre boutique est fermée… mais votre site, lui, reste ouvert.",
+  "Vos services, vos horaires, votre contact : tout est là, à toute heure.",
+  "WebPro Agency.",
+  "Parlons de votre site."
+ ],
+ "w02": [
+  "Un client vous trouve.",
+  "Il veut vous appeler.",
+  "Sur votre site, un seul bouton suffit.",
+  "Un clic, et il est en ligne avec vous.",
+  "Simple et clair.",
+  "WebPro Agency.",
+  "On en parle ?"
+ ],
+ "w03": [
+  "Votre site a pris un coup de vieux ?",
+  "On le remet à neuf : un design clair, des textes lisibles, une navigation pensée pour le mobile.",
+  "Votre image, en mieux.",
+  "WebPro Agency."
+ ],
+ "w04": [
+  "Souvent, on vous découvre d'abord sur un téléphone.",
+  "Votre site doit y être impeccable : lisible au premier coup d'œil, facile à parcourir du bout du pouce.",
+  "WebPro Agency."
+ ],
+ "w05": [
+  "Créer votre site sans bouger de chez vous ?",
+  "C'est possible.",
+  "Un échange, vos photos, vos textes… et on s'occupe du reste.",
+  "Tout se fait à distance, étape par étape.",
+  "WebPro Agency."
+ ],
+ "w06": [
+  "Vos plus belles réalisations dorment dans votre téléphone ?",
+  "Mettez-les en valeur.",
+  "Une galerie claire sur votre site, des publications soignées sur vos réseaux.",
+  "WebPro Agency."
+ ],
+ "w07": [
+  "Lundi, une photo.",
+  "Mercredi, un Reel.",
+  "Vendredi, une actu.",
+  "Vos réseaux vivent toute la semaine, même quand vous êtes débordé.",
+  "On prépare, vous validez, on publie.",
+  "WebPro Agency."
+ ],
+ "w08": [
+  "Quelques secondes pour donner envie.",
+  "Un bon Reel, c'est un rythme, des images, un message.",
+  "On les imagine, on les monte, on les publie pour vous.",
+  "Vous, faites votre métier."
+ ],
+ "w09": [
+  "Vos couleurs.",
+  "Votre style.",
+  "Vos publications se reconnaissent au premier coup d'œil.",
+  "Des visuels cohérents, du site aux réseaux, pour une image professionnelle.",
+  "WebPro Agency."
+ ],
+ "w10": [
+  "Restaurateurs : le plat du jour, vos horaires, le numéro pour réserver…",
+  "Vos clients trouvent tout en un instant, sur votre site comme sur vos réseaux.",
+  "WebPro Agency."
+ ],
+ "w11": [
+  "Menuisiers, électriciens, plombiers, maçons… vos chantiers parlent pour vous.",
+  "Un site pour les montrer, des réseaux pour les partager.",
+  "WebPro Agency, aux côtés des artisans du Doubs."
+ ],
+ "w12": [
+  "Commerçants : nouveautés, arrivages, événements…",
+  "Faites vivre votre boutique en ligne, et vos clients suivent votre actualité où qu'ils soient.",
+  "WebPro Agency."
+ ],
+ "w13": [
+  "Coiffeurs, esthéticiennes, coachs, photographes… votre présence en ligne compte.",
+  "Un profil soigné, un site clair, un contact simple.",
+  "WebPro Agency."
+ ],
+ "w14": [
+  "Pour vos réseaux sociaux, on peut se rencontrer, selon vos besoins.",
+  "On découvre votre activité, votre façon de travailler… et on construit votre communication ensemble.",
+  "WebPro Agency."
+ ],
+ "w15": [
+  "Un site internet.",
+  "Des réseaux sociaux.",
+  "Des visuels.",
+  "Des Reels.",
+  "Un seul interlocuteur, ici, dans le Doubs.",
+  "WebPro Agency : votre présence en ligne, notre métier."
+ ]
 }

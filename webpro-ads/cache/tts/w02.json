@@ -1,0 +1,178 @@
+{
+ "video": "w02",
+ "source": "ElevenLabs connector (creative_generate_speech)",
+ "voice_id": "DbbNuBL7lf62XwY7arQb",
+ "model_id": "eleven_v4",
+ "flow_id": "ZipIAAneOzTBZQUSk8T9",
+ "session_id": "XOqtVYVZAl9jLFkFPlAR",
+ "generation_id": "8SWJd7DhuiSxhiKcX5Wb",
+ "credits": 168,
+ "duration_secs": 10.4,
+ "words": [
+  {
+   "text": "Un",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "text": "client",
+   "start": 0.16,
+   "end": 0.4
+  },
+  {
+   "text": "vous",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "text": "trouve.",
+   "start": 0.6,
+   "end": 1.12
+  },
+  {
+   "text": "Il",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "text": "veut",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "text": "vous",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "text": "appeler.",
+   "start": 1.76,
+   "end": 2.4
+  },
+  {
+   "text": "Sur",
+   "start": 2.48,
+   "end": 2.56
+  },
+  {
+   "text": "votre",
+   "start": 2.64,
+   "end": 2.8
+  },
+  {
+   "text": "site,",
+   "start": 2.88,
+   "end": 3.36
+  },
+  {
+   "text": "un",
+   "start": 3.48,
+   "end": 3.6
+  },
+  {
+   "text": "seul",
+   "start": 3.64,
+   "end": 3.76
+  },
+  {
+   "text": "bouton",
+   "start": 3.84,
+   "end": 4.16
+  },
+  {
+   "text": "suffit.",
+   "start": 4.2,
+   "end": 4.88
+  },
+  {
+   "text": "Un",
+   "start": 4.92,
+   "end": 4.96
+  },
+  {
+   "text": "clic,",
+   "start": 5.04,
+   "end": 5.52
+  },
+  {
+   "text": "et",
+   "start": 5.56,
+   "end": 5.6
+  },
+  {
+   "text": "il",
+   "start": 5.68,
+   "end": 5.76
+  },
+  {
+   "text": "est",
+   "start": 5.84,
+   "end": 5.92
+  },
+  {
+   "text": "en",
+   "start": 5.96,
+   "end": 6
+  },
+  {
+   "text": "ligne",
+   "start": 6.08,
+   "end": 6.16
+  },
+  {
+   "text": "avec",
+   "start": 6.28,
+   "end": 6.4
+  },
+  {
+   "text": "vous.",
+   "start": 6.48,
+   "end": 6.96
+  },
+  {
+   "text": "Simple",
+   "start": 7.16,
+   "end": 7.36
+  },
+  {
+   "text": "et",
+   "start": 7.52,
+   "end": 7.6
+  },
+  {
+   "text": "clair.",
+   "start": 7.68,
+   "end": 8.32
+  },
+  {
+   "text": "WebPro",
+   "start": 8.4,
+   "end": 8.8
+  },
+  {
+   "text": "Agency.",
+   "start": 8.88,
+   "end": 9.52
+  },
+  {
+   "text": "On",
+   "start": 9.68,
+   "end": 9.76
+  },
+  {
+   "text": "en",
+   "start": 9.84,
+   "end": 9.92
+  },
+  {
+   "text": "parle",
+   "start": 10,
+   "end": 10.16
+  },
+  {
+   "text": "?",
+   "start": 10.28,
+   "end": 10.4
+  }
+ ]
+}

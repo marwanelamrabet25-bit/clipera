@@ -1,0 +1,158 @@
+{
+ "video": "w04",
+ "source": "ElevenLabs connector (creative_generate_speech)",
+ "voice_id": "DbbNuBL7lf62XwY7arQb",
+ "model_id": "eleven_v4",
+ "flow_id": "ZipIAAneOzTBZQUSk8T9",
+ "session_id": "05aVIAlgjnUs8lyD2BTk",
+ "generation_id": "T8XWxgdWQi9vs5NYyfdO",
+ "credits": 170,
+ "duration_secs": 10.24,
+ "words": [
+  {
+   "text": "Souvent,",
+   "start": 0,
+   "end": 0.64
+  },
+  {
+   "text": "on",
+   "start": 0.68,
+   "end": 0.72
+  },
+  {
+   "text": "vous",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "text": "découvre",
+   "start": 0.933,
+   "end": 1.36
+  },
+  {
+   "text": "d'abord",
+   "start": 1.387,
+   "end": 1.76
+  },
+  {
+   "text": "sur",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "text": "un",
+   "start": 1.96,
+   "end": 2
+  },
+  {
+   "text": "téléphone.",
+   "start": 2.04,
+   "end": 2.88
+  },
+  {
+   "text": "Votre",
+   "start": 3.04,
+   "end": 3.2
+  },
+  {
+   "text": "site",
+   "start": 3.36,
+   "end": 3.52
+  },
+  {
+   "text": "doit",
+   "start": 3.56,
+   "end": 3.68
+  },
+  {
+   "text": "y",
+   "start": 3.76,
+   "end": 3.84
+  },
+  {
+   "text": "être",
+   "start": 4,
+   "end": 4.16
+  },
+  {
+   "text": "impeccable",
+   "start": 4.24,
+   "end": 4.8
+  },
+  {
+   "text": ":",
+   "start": 5.12,
+   "end": 5.147
+  },
+  {
+   "text": "lisible",
+   "start": 5.173,
+   "end": 5.52
+  },
+  {
+   "text": "au",
+   "start": 5.6,
+   "end": 5.68
+  },
+  {
+   "text": "premier",
+   "start": 5.76,
+   "end": 5.92
+  },
+  {
+   "text": "coup",
+   "start": 6,
+   "end": 6.08
+  },
+  {
+   "text": "d'œil,",
+   "start": 6.12,
+   "end": 6.64
+  },
+  {
+   "text": "facile",
+   "start": 6.76,
+   "end": 6.96
+  },
+  {
+   "text": "à",
+   "start": 7.04,
+   "end": 7.08
+  },
+  {
+   "text": "parcourir",
+   "start": 7.12,
+   "end": 7.6
+  },
+  {
+   "text": "du",
+   "start": 7.68,
+   "end": 7.76
+  },
+  {
+   "text": "bout",
+   "start": 7.84,
+   "end": 7.92
+  },
+  {
+   "text": "du",
+   "start": 8,
+   "end": 8.08
+  },
+  {
+   "text": "pouce.",
+   "start": 8.12,
+   "end": 8.88
+  },
+  {
+   "text": "WebPro",
+   "start": 9.04,
+   "end": 9.44
+  },
+  {
+   "text": "Agency.",
+   "start": 9.52,
+   "end": 10.32
+  }
+ ]
+}

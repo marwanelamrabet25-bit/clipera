@@ -1,0 +1,148 @@
+{
+ "video": "w14",
+ "source": "ElevenLabs connector (creative_generate_speech)",
+ "voice_id": "DbbNuBL7lf62XwY7arQb",
+ "model_id": "eleven_v4",
+ "flow_id": "ZipIAAneOzTBZQUSk8T9",
+ "session_id": "j7DRL9AEumSLxJhOP5s6",
+ "generation_id": "MO57iOuDxdEY2OTtvpCP",
+ "credits": 183,
+ "duration_secs": 10.96,
+ "words": [
+  {
+   "text": "Pour",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "text": "vos",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "text": "réseaux",
+   "start": 0.36,
+   "end": 0.56
+  },
+  {
+   "text": "sociaux,",
+   "start": 0.68,
+   "end": 1.2
+  },
+  {
+   "text": "on",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "text": "peut",
+   "start": 1.4,
+   "end": 1.48
+  },
+  {
+   "text": "se",
+   "start": 1.52,
+   "end": 1.56
+  },
+  {
+   "text": "rencontrer,",
+   "start": 1.6,
+   "end": 2.24
+  },
+  {
+   "text": "selon",
+   "start": 2.32,
+   "end": 2.52
+  },
+  {
+   "text": "vos",
+   "start": 2.56,
+   "end": 2.64
+  },
+  {
+   "text": "besoins.",
+   "start": 2.72,
+   "end": 3.12
+  },
+  {
+   "text": "On",
+   "start": 3.44,
+   "end": 3.52
+  },
+  {
+   "text": "découvre",
+   "start": 3.6,
+   "end": 4
+  },
+  {
+   "text": "votre",
+   "start": 4.04,
+   "end": 4.24
+  },
+  {
+   "text": "activité,",
+   "start": 4.56,
+   "end": 5.12
+  },
+  {
+   "text": "votre",
+   "start": 5.16,
+   "end": 5.36
+  },
+  {
+   "text": "façon",
+   "start": 5.44,
+   "end": 5.68
+  },
+  {
+   "text": "de",
+   "start": 5.72,
+   "end": 5.76
+  },
+  {
+   "text": "travailler…",
+   "start": 5.8,
+   "end": 6.8
+  },
+  {
+   "text": "et",
+   "start": 6.84,
+   "end": 6.88
+  },
+  {
+   "text": "on",
+   "start": 6.96,
+   "end": 7.04
+  },
+  {
+   "text": "construit",
+   "start": 7.12,
+   "end": 7.52
+  },
+  {
+   "text": "votre",
+   "start": 7.6,
+   "end": 7.76
+  },
+  {
+   "text": "communication",
+   "start": 7.84,
+   "end": 8.48
+  },
+  {
+   "text": "ensemble.",
+   "start": 8.64,
+   "end": 9.2
+  },
+  {
+   "text": "WebPro",
+   "start": 9.6,
+   "end": 10.08
+  },
+  {
+   "text": "Agency.",
+   "start": 10.16,
+   "end": 11.04
+  }
+ ]
+}

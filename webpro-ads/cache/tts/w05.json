@@ -1,0 +1,173 @@
+{
+ "video": "w05",
+ "source": "ElevenLabs connector (creative_generate_speech)",
+ "voice_id": "DbbNuBL7lf62XwY7arQb",
+ "model_id": "eleven_v4",
+ "flow_id": "ZipIAAneOzTBZQUSk8T9",
+ "session_id": "kkfGHMseANm9nf34dnmY",
+ "generation_id": "GyyNtC8KiHdra7pMbkqm",
+ "credits": 177,
+ "duration_secs": 10.56,
+ "words": [
+  {
+   "text": "Créer",
+   "start": 0,
+   "end": 0.24
+  },
+  {
+   "text": "votre",
+   "start": 0.28,
+   "end": 0.48
+  },
+  {
+   "text": "site",
+   "start": 0.56,
+   "end": 0.8
+  },
+  {
+   "text": "sans",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "text": "bouger",
+   "start": 1.04,
+   "end": 1.2
+  },
+  {
+   "text": "de",
+   "start": 1.24,
+   "end": 1.28
+  },
+  {
+   "text": "chez",
+   "start": 1.32,
+   "end": 1.36
+  },
+  {
+   "text": "vous",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "text": "?",
+   "start": 1.6,
+   "end": 1.8
+  },
+  {
+   "text": "C'est",
+   "start": 2,
+   "end": 2.16
+  },
+  {
+   "text": "possible.",
+   "start": 2.4,
+   "end": 2.84
+  },
+  {
+   "text": "Un",
+   "start": 3.04,
+   "end": 3.12
+  },
+  {
+   "text": "échange,",
+   "start": 3.2,
+   "end": 3.84
+  },
+  {
+   "text": "vos",
+   "start": 3.92,
+   "end": 4
+  },
+  {
+   "text": "photos,",
+   "start": 4.2,
+   "end": 4.56
+  },
+  {
+   "text": "vos",
+   "start": 4.64,
+   "end": 4.72
+  },
+  {
+   "text": "textes…",
+   "start": 4.8,
+   "end": 5.44
+  },
+  {
+   "text": "et",
+   "start": 5.48,
+   "end": 5.52
+  },
+  {
+   "text": "on",
+   "start": 5.56,
+   "end": 5.6
+  },
+  {
+   "text": "s'occupe",
+   "start": 5.68,
+   "end": 5.92
+  },
+  {
+   "text": "du",
+   "start": 6,
+   "end": 6.08
+  },
+  {
+   "text": "reste.",
+   "start": 6.24,
+   "end": 6.72
+  },
+  {
+   "text": "Tout",
+   "start": 6.76,
+   "end": 6.88
+  },
+  {
+   "text": "se",
+   "start": 6.96,
+   "end": 7.04
+  },
+  {
+   "text": "fait",
+   "start": 7.12,
+   "end": 7.2
+  },
+  {
+   "text": "à",
+   "start": 7.24,
+   "end": 7.28
+  },
+  {
+   "text": "distance,",
+   "start": 7.56,
+   "end": 8
+  },
+  {
+   "text": "étape",
+   "start": 8.12,
+   "end": 8.32
+  },
+  {
+   "text": "par",
+   "start": 8.4,
+   "end": 8.48
+  },
+  {
+   "text": "étape.",
+   "start": 8.56,
+   "end": 9.28
+  },
+  {
+   "text": "WebPro",
+   "start": 9.44,
+   "end": 9.76
+  },
+  {
+   "text": "Agency.",
+   "start": 9.84,
+   "end": 10.64
+  }
+ ]
+}

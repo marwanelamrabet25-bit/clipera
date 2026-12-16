@@ -1,0 +1,123 @@
+{
+ "video": "w12",
+ "source": "ElevenLabs connector (creative_generate_speech)",
+ "voice_id": "DbbNuBL7lf62XwY7arQb",
+ "model_id": "eleven_v4",
+ "flow_id": "ZipIAAneOzTBZQUSk8T9",
+ "session_id": "hHoUerOJyw3egDS4UrpN",
+ "generation_id": "OqoNVXAwEH5JSLKWVquC",
+ "credits": 158,
+ "duration_secs": 9.68,
+ "words": [
+  {
+   "text": "Commerçants",
+   "start": 0,
+   "end": 0.56
+  },
+  {
+   "text": ":",
+   "start": 0.96,
+   "end": 1
+  },
+  {
+   "text": "nouveautés,",
+   "start": 1.04,
+   "end": 1.76
+  },
+  {
+   "text": "arrivages,",
+   "start": 1.84,
+   "end": 2.64
+  },
+  {
+   "text": "événements…",
+   "start": 2.76,
+   "end": 3.6
+  },
+  {
+   "text": "Faites",
+   "start": 3.64,
+   "end": 3.92
+  },
+  {
+   "text": "vivre",
+   "start": 3.96,
+   "end": 4.24
+  },
+  {
+   "text": "votre",
+   "start": 4.28,
+   "end": 4.48
+  },
+  {
+   "text": "boutique",
+   "start": 4.56,
+   "end": 4.88
+  },
+  {
+   "text": "en",
+   "start": 4.92,
+   "end": 4.96
+  },
+  {
+   "text": "ligne,",
+   "start": 5.04,
+   "end": 5.44
+  },
+  {
+   "text": "et",
+   "start": 5.48,
+   "end": 5.52
+  },
+  {
+   "text": "vos",
+   "start": 5.6,
+   "end": 5.68
+  },
+  {
+   "text": "clients",
+   "start": 5.76,
+   "end": 6.08
+  },
+  {
+   "text": "suivent",
+   "start": 6.16,
+   "end": 6.4
+  },
+  {
+   "text": "votre",
+   "start": 6.453,
+   "end": 6.56
+  },
+  {
+   "text": "actualité",
+   "start": 6.64,
+   "end": 7.2
+  },
+  {
+   "text": "où",
+   "start": 7.36,
+   "end": 7.44
+  },
+  {
+   "text": "qu'ils",
+   "start": 7.48,
+   "end": 7.68
+  },
+  {
+   "text": "soient.",
+   "start": 7.76,
+   "end": 8.4
+  },
+  {
+   "text": "WebPro",
+   "start": 8.56,
+   "end": 8.88
+  },
+  {
+   "text": "Agency.",
+   "start": 8.96,
+   "end": 9.76
+  }
+ ]
+}

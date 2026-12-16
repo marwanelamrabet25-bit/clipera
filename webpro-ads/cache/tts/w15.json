@@ -1,0 +1,143 @@
+{
+ "video": "w15",
+ "source": "ElevenLabs connector (creative_generate_speech)",
+ "voice_id": "DbbNuBL7lf62XwY7arQb",
+ "model_id": "eleven_v4",
+ "flow_id": "ZipIAAneOzTBZQUSk8T9",
+ "session_id": "s2e7EiLWneoLm3MOMjBr",
+ "generation_id": "AtxO4bomWDM8CpB6VbCe",
+ "credits": 160,
+ "duration_secs": 10.88,
+ "words": [
+  {
+   "text": "Un",
+   "start": 0,
+   "end": 0.12
+  },
+  {
+   "text": "site",
+   "start": 0.16,
+   "end": 0.37
+  },
+  {
+   "text": "internet.",
+   "start": 0.4,
+   "end": 0.96
+  },
+  {
+   "text": "Des",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "text": "réseaux",
+   "start": 1.44,
+   "end": 1.68
+  },
+  {
+   "text": "sociaux.",
+   "start": 1.8,
+   "end": 2.4
+  },
+  {
+   "text": "Des",
+   "start": 2.48,
+   "end": 2.56
+  },
+  {
+   "text": "visuels.",
+   "start": 2.64,
+   "end": 3.44
+  },
+  {
+   "text": "Des",
+   "start": 3.48,
+   "end": 3.52
+  },
+  {
+   "text": "Reels.",
+   "start": 3.6,
+   "end": 4.48
+  },
+  {
+   "text": "Un",
+   "start": 4.52,
+   "end": 4.56
+  },
+  {
+   "text": "seul",
+   "start": 4.72,
+   "end": 4.88
+  },
+  {
+   "text": "interlocuteur,",
+   "start": 5,
+   "end": 5.84
+  },
+  {
+   "text": "ici,",
+   "start": 6.04,
+   "end": 6.4
+  },
+  {
+   "text": "dans",
+   "start": 6.427,
+   "end": 6.48
+  },
+  {
+   "text": "le",
+   "start": 6.56,
+   "end": 6.6
+  },
+  {
+   "text": "Doubs.",
+   "start": 6.64,
+   "end": 7.2
+  },
+  {
+   "text": "WebPro",
+   "start": 7.28,
+   "end": 7.68
+  },
+  {
+   "text": "Agency",
+   "start": 7.76,
+   "end": 8.32
+  },
+  {
+   "text": ":",
+   "start": 8.64,
+   "end": 8.667
+  },
+  {
+   "text": "votre",
+   "start": 8.693,
+   "end": 8.96
+  },
+  {
+   "text": "présence",
+   "start": 9.04,
+   "end": 9.28
+  },
+  {
+   "text": "en",
+   "start": 9.36,
+   "end": 9.4
+  },
+  {
+   "text": "ligne,",
+   "start": 9.44,
+   "end": 10
+  },
+  {
+   "text": "notre",
+   "start": 10.08,
+   "end": 10.24
+  },
+  {
+   "text": "métier.",
+   "start": 10.32,
+   "end": 10.96
+  }
+ ]
+}
