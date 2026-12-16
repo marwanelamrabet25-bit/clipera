@@ -2,6 +2,7 @@ import React from 'react';
 import { useCurrentFrame } from 'remotion';
 import { lerp, easeInOut } from '../lib/anim';
 import { TEXT } from '../theme';
+import { CoverCtx } from '../lib/timeline';
 
 /** Balayage lumineux diagonal sur un écran, déclenché à `at` (frame). */
 export const LightSweep: React.FC<{ at: number; dur?: number; strength?: number }> = ({ at, dur = 50, strength = 0.22 }) => {
@@ -71,7 +72,7 @@ export const Laptop: React.FC<DevProps & { screenW?: number }> = ({ x, y, scale 
 };
 
 /** Mention discrète sous les maquettes */
-export const DemoTag: React.FC<{ x?: number; y: number; opacity?: number }> = ({ x = 540, y, opacity = 1 }) => (
+export const DemoTag: React.FC<{ x?: number; y: number; opacity?: number }> = ({ x = 540, y, opacity = 1 }) => (React.useContext(CoverCtx) ? null :
   <div style={{ position: 'absolute', left: x - 300, width: 600, top: y, textAlign: 'center', fontFamily: TEXT, fontWeight: 500, fontSize: 24, letterSpacing: 1.5, color: 'rgba(247,249,252,0.5)', opacity }}>
     Maquette de démonstration
   </div>

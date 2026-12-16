@@ -64,3 +64,6 @@ export function useOnScreen(text: string, from: number, to: number) {
 export function useOnScreenRegistry() {
   return useContext(ScreenCtx);
 }
+
+/** Vrai pendant le rendu d'une couverture : les titres animés et mentions de la scène s'effacent au profit de la couverture. */
+export const CoverCtx = React.createContext(false);

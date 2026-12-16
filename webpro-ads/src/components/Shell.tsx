@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AbsoluteFill, continueRender, delayRender, useCurrentFrame } from 'remotion';
-import { Timeline, TimelineProvider, OnScreenProvider } from '../lib/timeline';
+import { Timeline, TimelineProvider, OnScreenProvider, CoverCtx } from '../lib/timeline';
 import { Captions } from './Captions';
 import { Grain } from './Background';
 import { SAFE, C, TITLE, TEXT } from '../theme';
@@ -27,7 +27,8 @@ export const SafeOverlay: React.FC = () => (
 
 /** Couverture : image clé sans sous-titres, titre d'accroche et logo. */
 export const CoverOverlay: React.FC<{ title: string }> = ({ title }) => {
-  const [a, b] = title.split('|');
+  const [a, b, flags = ''] = title.split('|');
+  const flag = flags.split(',').includes('demo') ? 'demo' : '';
   const size = Math.min(92, 780 / (Math.max(a.length, (b || '').length) * 0.6));
   return (
     <AbsoluteFill style={{ pointerEvents: 'none' }}>
@@ -35,6 +36,7 @@ export const CoverOverlay: React.FC<{ title: string }> = ({ title }) => {
       <div style={{ position: 'absolute', left: 150, width: 780, top: 270, textAlign: 'center', fontFamily: TITLE, fontWeight: 800, fontSize: size, lineHeight: 1.02, letterSpacing: -3, color: C.white, textShadow: '0 6px 40px rgba(0,0,0,0.7)' }}>
         {a}{b && <><br /><span style={{ color: C.blue, textShadow: '0 0 40px rgba(8,123,255,0.55)' }}>{b}</span></>}
       </div>
+      {flag === 'demo' && <div style={{ position: 'absolute', left: 150, width: 780, top: 1298, textAlign: 'center', fontFamily: TEXT, fontWeight: 500, fontSize: 24, letterSpacing: 1.5, color: 'rgba(247,249,252,0.6)' }}>Maquette de démonstration</div>}
       <Img src={staticFile('logo.png')} style={{ position: 'absolute', left: 540 - 260, top: 1330, width: 520 }} />
       <div style={{ position: 'absolute', left: 150, width: 780, top: 1470, textAlign: 'center', fontFamily: TEXT, fontWeight: 600, fontSize: 30, letterSpacing: 2, color: 'rgba(247,249,252,0.75)' }}>Sites internet · Réseaux sociaux · Doubs (25)</div>
     </AbsoluteFill>
@@ -46,7 +48,11 @@ export const Shell: React.FC<{ tl: Timeline; children: React.ReactNode; safe?: b
   return (
     <TimelineProvider tl={tl}><OnScreenProvider>
       <AbsoluteFill style={{ background: '#050608', overflow: 'hidden' }}>
-        {children}
+        <CoverCtx.Provider value={!!cover}>
+          {cover && cover.split('|')[2]?.split(',').includes('fit')
+            ? <AbsoluteFill style={{ transform: 'scale(0.78)', transformOrigin: '540px 740px' }}>{children}</AbsoluteFill>
+            : children}
+        </CoverCtx.Provider>
         {captions && !cover && <Captions />}
         {cover && <CoverOverlay title={cover} />}
         <Grain />

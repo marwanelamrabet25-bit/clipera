@@ -2,7 +2,7 @@ import React from 'react';
 import { useCurrentFrame } from 'remotion';
 import { C, TITLE } from '../theme';
 import { spr, sprVel, lerp, easeInOut, clamp } from '../lib/anim';
-import { useOnScreen } from '../lib/timeline';
+import { useOnScreen, CoverCtx } from '../lib/timeline';
 
 export type KWord = { t: string; at: number; color?: string; br?: boolean };
 
@@ -17,6 +17,8 @@ export const Kinetic: React.FC<{
   const frame = useCurrentFrame();
   useOnScreen(words.map((w) => w.t).join(' '), Math.min(...words.map((w) => w.at)), out);
   const o = lerp(frame, out, out + 16, 0, 1, easeInOut);
+  const inCover = React.useContext(CoverCtx);
+  if (inCover && top < 700) return null;
   if (frame < Math.min(...words.map((w) => w.at)) - 2) return null;
   if (o >= 1) return null;
   const lines: KWord[][] = [[]];
