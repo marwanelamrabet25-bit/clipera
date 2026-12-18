@@ -1,0 +1,196 @@
+{
+ "open": {
+  "t": 0.25,
+  "sfx": "whoosh",
+  "gain": -8
+ },
+ "publier": {
+  "at": "s0:publier",
+  "off": -0.1,
+  "sfx": "notif",
+  "gain": -6
+ },
+ "clients": {
+  "at": "s1:clients",
+  "off": -0.12,
+  "sfx": "snap",
+  "gain": -4
+ },
+ "devis": {
+  "at": "s1:devis",
+  "off": -0.12,
+  "sfx": "snap",
+  "gain": -4
+ },
+ "reste": {
+  "at": "s1:reste",
+  "off": -0.12,
+  "sfx": "snap",
+  "gain": -4
+ },
+ "reseaux": {
+  "at": "s1:reseaux",
+  "off": -0.1
+ },
+ "apres": {
+  "at": "s1:apres",
+  "off": -0.15,
+  "sfx": "whoosh",
+  "gain": -10
+ },
+ "take": {
+  "at": "s2:prend",
+  "off": -0.15,
+  "sfx": "check",
+  "gain": -3
+ },
+ "step1": {
+  "at": "s3.0",
+  "off": -0.25,
+  "sfx": "whoosh",
+  "gain": -6
+ },
+ "activite": {
+  "at": "s3:activite",
+  "off": -0.1,
+  "sfx": "tick",
+  "gain": -6
+ },
+ "style": {
+  "at": "s3:style",
+  "off": -0.1,
+  "sfx": "tick",
+  "gain": -6
+ },
+ "montrer": {
+  "at": "s3:montrer",
+  "off": -0.1,
+  "sfx": "tick",
+  "gain": -6
+ },
+ "step2": {
+  "at": "s4.0",
+  "off": -0.25,
+  "sfx": "whoosh",
+  "gain": -6
+ },
+ "planning": {
+  "at": "s4:planning",
+  "off": -0.1,
+  "sfx": "screen",
+  "gain": -6
+ },
+ "step3": {
+  "at": "s5.0",
+  "off": -0.25,
+  "sfx": "whoosh",
+  "gain": -7
+ },
+ "visuels": {
+  "at": "s5:visuels",
+  "off": -0.1,
+  "sfx": "snap",
+  "gain": -5
+ },
+ "couleurs": {
+  "at": "s5:couleurs",
+  "off": -0.1,
+  "sfx": "tick",
+  "gain": -6
+ },
+ "step4": {
+  "at": "s6.0",
+  "off": -0.25,
+  "sfx": "whoosh",
+  "gain": -7
+ },
+ "idee": {
+  "at": "s6:l'idee",
+  "off": -0.1,
+  "sfx": "tick",
+  "gain": -6
+ },
+ "montage": {
+  "at": "s6:montage",
+  "off": -0.1,
+  "sfx": "snap",
+  "gain": -5
+ },
+ "musique": {
+  "at": "s6:musique",
+  "off": -0.1,
+  "sfx": "tick",
+  "gain": -6
+ },
+ "step5": {
+  "at": "s7.0",
+  "off": -0.25,
+  "sfx": "whoosh",
+  "gain": -7
+ },
+ "valid": {
+  "at": "s7:validez",
+  "off": -0.1,
+  "sfx": "click",
+  "gain": -3
+ },
+ "publie": {
+  "at": "s7:publie",
+  "off": -0.1,
+  "sfx": "check",
+  "gain": -3
+ },
+ "meet": {
+  "at": "s8.0",
+  "off": -0.25,
+  "sfx": "whoosh",
+  "gain": -6
+ },
+ "voix": {
+  "at": "s8:vive",
+  "off": -0.1
+ },
+ "rencontrer": {
+  "at": "s8:rencontrer",
+  "off": -0.1,
+  "sfx": "pin",
+  "gain": -4
+ },
+ "besoins": {
+  "at": "s8:besoins",
+  "off": -0.1
+ },
+ "split": {
+  "at": "s9.0",
+  "off": -0.25,
+  "sfx": "whoosh",
+  "gain": -6
+ },
+ "metier": {
+  "at": "s9:metier",
+  "off": -0.1
+ },
+ "nous": {
+  "at": "s10.0",
+  "off": -0.15,
+  "sfx": "snap",
+  "gain": -5
+ },
+ "vivre": {
+  "at": "s10:vivre",
+  "off": -0.1,
+  "sfx": "notif",
+  "gain": -8
+ },
+ "logo": {
+  "at": "endcard",
+  "off": 0.0,
+  "sfx": "logo"
+ },
+ "button": {
+  "at": "endcard",
+  "off": 0.97,
+  "sfx": "click",
+  "gain": -4
+ }
+}
