@@ -6,13 +6,23 @@ Les résultats d'une recherche **ne sont jamais présentés comme exhaustifs** :
 ou dont une source a échoué est affichée « Partielle » avec la cause.
 
 > **État de vérification (20 décembre 2026, depuis la production Vercel, région Paris).** Fonctionnent en réel :
-> **SIRENE** (recherches de bout en bout), **API Géo** (autocomplétion de communes : Montbrison, Ambert), **géocodeur IGN**
-> (test de connexion) et **tuiles OpenStreetMap**. **Overpass (OpenStreetMap) indisponible ce jour-là** : l'instance
-> `overpass.private.coffee` renvoyait une page d'erreur serveur (« OSM3S Response », base absente sur ses serveurs) et
-> `overpass-api.de` des erreurs 502 et des délais dépassés. Les recherches ont donc été marquées *Partielles*, avec
-> la cause affichée, et les résultats SIRENE ont été conservés. Aucune requête Overpass réussie n'a donc encore été
-> observée en production. Tous les connecteurs sont testés hors ligne (`pnpm test`). Le panneau *Paramètres › Intégrations*
-> affiche l'état réel de chaque source (dernier succès, dernière erreur, appels du jour) et propose un bouton « Tester ».
+> **SIRENE**, **OpenStreetMap via Overpass** (instance `ovp.dresel.systems`, données du jour), **API Géo**,
+> **géocodeur IGN** et **tuiles OpenStreetMap**. Recherche « Tous les commerces & artisans locaux » dans un rayon de
+> 10 km autour de Pierrefontaine-les-Varans (Doubs) : **terminée**, 401 commerces et artisans (117 via OpenStreetMap,
+> 299 via SIRENE, doublons fusionnés), **36 avec téléphone**, aucune école, mairie, association ni SCI. Le même jour,
+> `overpass.private.coffee` renvoyait par intermittence une page d'erreur (« OSM3S Response ») et `maps.vk.com` a
+> répondu (données du jour) puis renvoyé une fois une erreur 504 : la bascule entre instances couvre ces pannes.
+> Une première version de la requête (filtre `around` répété par sélecteur) dépassait le délai : elle passe désormais
+> par un rectangle englobant (≈ 9 s sur ce secteur). Tous les connecteurs sont testés hors ligne (`pnpm test`). Le panneau
+> *Paramètres › Intégrations* affiche l'état réel de chaque source (dernier succès, dernière erreur, appels du jour) et
+> propose un bouton « Tester ».
+>
+> **Téléphones : couverture réelle.** SIRENE ne publie aucun téléphone. OpenStreetMap en donne pour une partie des
+> commerces cartographiés (39 sur 143 dans le secteur testé) ; l'analyse des sites officiels en ajoute quand un site
+> existe. Pour le reste, la fiche propose « Trouver le numéro » : liens de recherche manuelle (Google Maps, PagesJaunes,
+> Google) et, si `ANTHROPIC_API_KEY` est configurée, une recherche web par l'IA qui n'enregistre un numéro que s'il figure
+> dans l'extrait cité d'une page consultée (« non vérifié », page source conservée). Cette recherche IA est couverte par
+> des tests avec réponses simulées ; **elle n'a pas encore été exécutée avec une vraie clé**.
 
 | Source | Rôle | Clé | Conditions principales | Variables |
 |---|---|---|---|---|

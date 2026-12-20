@@ -149,9 +149,12 @@ pnpm e2e         # scénarios de bout en bout (Playwright) — voir e2e/README.m
   l'API Géo (28 résultats SIRENE réels), fiche, liste, statut, appel, message, relance, persistance après reconnexion.
   L'inscription publique est refusée par la base. Le scénario 12 (source en échec simulée) demande un serveur local : il
   a été réussi en local.
-- **Sources réelles depuis la production** : SIRENE, API Géo et géocodeur IGN fonctionnent. **Overpass/OpenStreetMap
-  était indisponible** chez les deux instances publiques (voir [docs/SOURCES.md](docs/SOURCES.md)). Les recherches ont
-  été marquées *Partielles* avec la cause et retentées automatiquement. Aucune requête Overpass réussie n'a encore été
-  observée en production.
+- **Sources réelles depuis la production** : SIRENE, OpenStreetMap (Overpass, instance `ovp.dresel.systems`), API Géo
+  et géocodeur IGN fonctionnent. Recherche « Tous les commerces & artisans locaux », 10 km autour de
+  Pierrefontaine-les-Varans : **terminée**, 401 commerces et artisans, **36 avec téléphone** affichés en tête, aucune
+  école ni administration (voir [docs/SOURCES.md](docs/SOURCES.md)).
+- **Téléphones** : SIRENE n'en publie pas ; OpenStreetMap et les sites officiels en apportent une partie. Pour les autres,
+  « Trouver le numéro » sur la fiche (liens Google Maps / PagesJaunes / Google, et recherche web IA avec source citée si
+  `ANTHROPIC_API_KEY` est configurée ; non exécutée avec une vraie clé à ce jour).
 - **Assistant IA** : le code est complet mais n'a pas été exercé, faute de clé. Le mode « modèles » a été vérifié.
 - **Non inclus** : envoi d'e-mails ou de messages (volontairement), multi-utilisateurs, facturation.
