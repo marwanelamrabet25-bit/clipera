@@ -241,7 +241,7 @@ export function JobPanel({ jobId }: { jobId: string }) {
   const providerStats = Object.entries(job.provider_stats ?? {}).filter(([k]) => k in PROVIDER);
 
   return (
-    <div className="grid gap-4">
+    <div className="grid grid-cols-1 gap-4">
       <Card>
         <div className="flex flex-wrap items-start gap-3 p-4">
           <div className="min-w-0 flex-1">
@@ -280,14 +280,14 @@ export function JobPanel({ jobId }: { jobId: string }) {
         </div>
         <div className="px-4 pb-4">
           <Progress value={progress} tone={job.status === "error" ? "red" : job.status === "partial" || job.status === "interrupted" ? "orange" : job.status === "completed" ? "green" : "blue"} />
-          <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-lg border border-line px-3 py-2">
+          <div className="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-4">
+            <div className="col-span-2 rounded-lg border border-line px-3 py-2 sm:col-span-1">
               <p className="text-xs text-muted">Entreprises trouvées</p>
               <p className="tabular text-lg font-semibold">{formatNumber(job.results_count)}</p>
               <p className="text-[11px] text-subtle">après fusion des doublons{job.capped ? " · plafond atteint" : ""}</p>
             </div>
             {providerStats.map(([k, s]) => (
-              <div key={k} className="rounded-lg border border-line px-3 py-2">
+              <div key={k} className="min-w-0 rounded-lg border border-line px-3 py-2">
                 <p className="text-xs text-muted">{PROVIDER[k]}</p>
                 <p className="tabular text-[13px]">
                   {formatNumber(s.results ?? 0)} {k === "website" ? "site(s) analysé(s)" : "résultat(s)"}

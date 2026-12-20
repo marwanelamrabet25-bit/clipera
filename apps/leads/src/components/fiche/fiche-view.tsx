@@ -13,6 +13,7 @@ import {
   Loader2,
   MessageSquarePlus,
   MoreHorizontal,
+  Phone,
   RefreshCw,
   ScanSearch,
   Sparkles,
@@ -31,6 +32,7 @@ import { useCrmMeta } from "@/components/companies/use-crm-meta";
 import { FollowUpDialog, InteractionDialog } from "@/components/crm/crm-dialogs";
 import { ScoreBadge, StatusBadge, WebsiteBadge } from "@/components/data/badges";
 import { Button } from "@/components/ui/button";
+import { formatPhone, phoneHref } from "@/domain/normalize/contact";
 import { Field, Input } from "@/components/ui/input";
 import { Badge, STATUS_DOT } from "@/components/ui/misc";
 import {
@@ -102,7 +104,7 @@ export function FicheView({ data, tab, aiConfigured }: { data: FicheData; tab: s
   const location = [c.address_line, [c.postal_code, c.city].filter(Boolean).join(" ")].filter(Boolean).join(", ");
 
   return (
-    <div className="mx-auto grid w-full max-w-[1400px] gap-4 p-4 sm:p-6">
+    <div className="mx-auto grid w-full grid-cols-1 max-w-[1400px] gap-4 p-4 sm:p-6">
       <div className="grid gap-3">
         <Link href="/prospects" className="inline-flex w-fit items-center gap-1 text-xs text-subtle hover:text-fg">
           <ChevronLeft className="size-3.5" />
@@ -138,7 +140,15 @@ export function FicheView({ data, tab, aiConfigured }: { data: FicheData; tab: s
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex w-full flex-wrap items-center gap-1.5 sm:w-auto">
+            {c.phone && !blocked && (
+              <Button asChild className="h-10 w-full border-success/30 bg-success-wash text-[14px] text-success-soft hover:bg-success/20 sm:h-8 sm:w-auto sm:text-[13px]">
+                <a href={phoneHref(c.phone)}>
+                  <Phone />
+                  <span className="tabular">Appeler · {formatPhone(c.phone)}</span>
+                </a>
+              </Button>
+            )}
             {!p ? (
               <Button variant="primary" onClick={() => void ensureTracked()} disabled={busy !== null}>
                 {busy === "track" ? <Loader2 className="size-4 animate-spin" /> : <UserPlus />}

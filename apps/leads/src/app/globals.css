@@ -66,6 +66,11 @@
 }
 
 @layer base {
+  /* Une grille sans colonnes explicites garde la largeur de son conteneur (sinon un tableau ou une rangée d'onglets
+     l'élargit et fait déborder la page sur téléphone). Les classes grid-cols-* (couche utilities) l'emportent. */
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
   html {
     color-scheme: dark;
     background: var(--color-canvas);

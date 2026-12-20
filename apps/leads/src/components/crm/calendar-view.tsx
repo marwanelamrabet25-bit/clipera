@@ -46,7 +46,7 @@ export function CalendarView({ year, month, followUps, meetings, todayKey }: { y
   const nowMs = useMemo(() => new Date(`${todayKey}T00:00:00`).getTime(), [todayKey]);
 
   return (
-    <div className="mx-auto grid w-full max-w-[1400px] gap-4 p-4 sm:p-6 xl:grid-cols-[minmax(0,1fr)_340px]">
+    <div className="mx-auto grid w-full grid-cols-1 max-w-[1400px] gap-4 p-4 sm:p-6 xl:grid-cols-[minmax(0,1fr)_340px]">
       <Card>
         <div className="flex items-center justify-between gap-2 border-b border-line px-4 py-3">
           <h2 className="text-sm font-semibold capitalize text-fg">{monthFmt.format(new Date(year, month - 1, 1))}</h2>

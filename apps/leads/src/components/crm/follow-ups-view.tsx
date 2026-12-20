@@ -53,7 +53,7 @@ export function FollowUpsView({ items, now, initialTab, maxCount }: { items: Fol
   ];
 
   return (
-    <div className="mx-auto grid w-full max-w-[1200px] gap-4 p-4 sm:p-6">
+    <div className="mx-auto grid w-full grid-cols-1 max-w-[1200px] gap-4 p-4 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-[13px] text-muted">
           Limite : {maxCount} relances par prospect (modifiable dans les paramètres). Les contacts opposés à la prospection ne peuvent pas être relancés.

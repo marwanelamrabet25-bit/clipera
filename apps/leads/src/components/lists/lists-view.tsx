@@ -32,7 +32,7 @@ export function ListsView({ lists }: { lists: ListCard[] }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="mx-auto grid w-full max-w-[1400px] gap-4 p-4 sm:p-6">
+    <div className="mx-auto grid w-full grid-cols-1 max-w-[1400px] gap-4 p-4 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-[13px] text-muted">
           {lists.length} liste(s). Une entreprise peut appartenir à plusieurs listes ; supprimer une liste ne supprime aucun prospect.

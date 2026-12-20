@@ -34,7 +34,7 @@ export function AiAssistantView({
   const blocked = Boolean(data?.prospect?.do_not_contact || c?.commercial_opposition);
 
   return (
-    <div className="mx-auto grid w-full max-w-[1400px] gap-4 p-4 sm:p-6">
+    <div className="mx-auto grid w-full grid-cols-1 max-w-[1400px] gap-4 p-4 sm:p-6">
       <Card>
         <div className="flex flex-wrap items-center gap-3 px-4 py-3">
           <div className="flex size-8 items-center justify-center rounded-lg bg-primary-wash text-primary-soft">

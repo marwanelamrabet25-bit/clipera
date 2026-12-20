@@ -59,7 +59,7 @@ export default async function AnalyticsPage({ searchParams }: PageProps<"/analyt
   const empty = s.base_total === 0 && s.tracked_total === 0;
 
   return (
-    <div className="mx-auto grid w-full max-w-[1400px] gap-4 p-4 sm:p-6">
+    <div className="mx-auto grid w-full grid-cols-1 max-w-[1400px] gap-4 p-4 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-[13px] text-muted">Calculé en direct sur vos recherches, prospects et interactions. Aucune donnée simulée.</p>
         <div className="flex items-center gap-1 rounded-lg border border-line bg-surface p-0.5">

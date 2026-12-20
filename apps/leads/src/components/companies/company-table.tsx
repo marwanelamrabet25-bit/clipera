@@ -81,9 +81,82 @@ export function CompanyTable(p: CompanyTableProps) {
     }
   }
 
+  const sortOptions: { k: Sort; label: string }[] = [
+    { k: "score", label: "Score" },
+    { k: "name", label: "Nom" },
+    ...(p.showDistance ? [{ k: "distance_km" as Sort, label: "Distance" }] : []),
+    { k: dateCol, label: DATE_LABEL[dateCol] },
+  ];
+
   return (
     <div className="overflow-hidden rounded-xl border border-line bg-surface">
-      <div className="overflow-x-auto">
+      {/* Téléphone : une carte par entreprise, numéro en gros bouton d'appel. */}
+      <div className="md:hidden">
+        <div className="flex items-center gap-2 border-b border-line bg-elevated/60 px-3 py-2 text-xs text-muted">
+          <Checkbox checked={allOnPage ? true : someOnPage ? "indeterminate" : false} onCheckedChange={togglePage} aria-label="Sélectionner la page" />
+          <span className="mr-auto">Tout</span>
+          <NativeSelect className="h-8 w-auto text-xs" value={p.sort} onChange={(e) => p.onSort(e.target.value as Sort, e.target.value === "name" || e.target.value === "distance_km" ? "asc" : "desc")} aria-label="Trier par">
+            {sortOptions.map((o) => (
+              <option key={o.k} value={o.k}>
+                Tri : {o.label}
+              </option>
+            ))}
+          </NativeSelect>
+          <Button variant="ghost" size="icon-sm" onClick={() => p.onSort(p.sort, p.dir === "asc" ? "desc" : "asc")} aria-label={p.dir === "asc" ? "Ordre croissant" : "Ordre décroissant"}>
+            {p.dir === "asc" ? <ArrowUp className="size-4" /> : <ArrowDown className="size-4" />}
+          </Button>
+        </div>
+        <ul className="divide-y divide-line">
+          {p.loading && !p.rows.length
+            ? Array.from({ length: 6 }).map((_, i) => (
+                <li key={i} className="grid gap-2 px-3 py-3">
+                  <Skeleton className="h-4 w-2/3" />
+                  <Skeleton className="h-3 w-1/2" />
+                  <Skeleton className="h-9 w-40" />
+                </li>
+              ))
+            : p.rows.map((r) => (
+                <li key={r.id} className={cn("flex gap-3 px-3 py-3", p.selected.has(r.id) && "bg-primary-wash/40", p.loading && "opacity-60")}>
+                  <Checkbox className="mt-0.5" checked={p.selected.has(r.id)} onCheckedChange={() => toggle(r.id)} aria-label={`Sélectionner ${r.name}`} />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-start justify-between gap-2">
+                      <Link href={`/prospects/${r.id}`} className="min-w-0 text-[14px] font-medium leading-snug text-fg">
+                        {r.name}
+                        {r.is_favorite && <Star className="ml-1 inline size-3 fill-warning text-warning" aria-label="Favori" />}
+                      </Link>
+                      <ScoreBadge score={r.score} className="shrink-0" />
+                    </div>
+                    <p className="mt-0.5 truncate text-xs text-subtle">
+                      {[r.category_label ?? r.naf_label, [r.postal_code, r.city].filter(Boolean).join(" ")].filter(Boolean).join(" · ") || "—"}
+                      {p.showDistance && r.distance_km != null ? ` · ${r.distance_km.toLocaleString("fr-FR", { maximumFractionDigits: 1 })} km` : ""}
+                    </p>
+                    <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                      {r.phone ? (
+                        <a href={phoneHref(r.phone)} className="tabular inline-flex h-9 items-center gap-1.5 rounded-lg border border-success/30 bg-success-wash px-3 text-[13px] font-medium text-success-soft active:opacity-80">
+                          <Phone className="size-4" />
+                          {formatPhone(r.phone)}
+                        </a>
+                      ) : (
+                        <a
+                          href={contactLookupLinks({ name: r.name, postalCode: r.postal_code, city: r.city })[0]!.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-line px-3 text-xs text-muted active:bg-hover"
+                        >
+                          <MapPin className="size-4" />
+                          Chercher le n°
+                        </a>
+                      )}
+                      <WebsiteBadge status={r.website_status} />
+                      {r.do_not_contact ? <span className="text-xs text-danger-soft">Ne plus contacter</span> : r.prospect_id ? <StatusBadge label={r.status_label} color={r.status_color} /> : null}
+                      {r.admin_status === "closed" && <span className="rounded bg-danger-wash px-1 text-[10px] text-danger-soft">Fermé</span>}
+                    </div>
+                  </div>
+                </li>
+              ))}
+        </ul>
+      </div>
+      <div className="hidden overflow-x-auto md:block">
         <table className="w-full min-w-[860px] text-[13px]">
           <thead className="border-b border-line bg-elevated/60 text-left text-xs text-muted">
             <tr>
@@ -215,27 +288,27 @@ export function CompanyTable(p: CompanyTableProps) {
                 ))}
           </tbody>
         </table>
-        {!p.loading && !p.rows.length && (p.empty ?? <EmptyState title="Aucune entreprise" description="Aucun résultat ne correspond à ces filtres." />)}
       </div>
+      {!p.loading && !p.rows.length && (p.empty ?? <EmptyState title="Aucune entreprise" description="Aucun résultat ne correspond à ces filtres." />)}
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line px-3 py-2 text-xs text-muted">
         <span className="tabular">
           {formatNumber(from)}–{formatNumber(to)} sur {formatNumber(p.total)}
         </span>
         <div className="flex items-center gap-2">
-          <NativeSelect className="h-7 w-24 text-xs" value={p.size} onChange={(e) => p.onPage(1, Number(e.target.value))} aria-label="Lignes par page">
+          <NativeSelect className="hidden h-7 w-24 text-xs sm:block" value={p.size} onChange={(e) => p.onPage(1, Number(e.target.value))} aria-label="Lignes par page">
             {[25, 50, 100, 200].map((n) => (
               <option key={n} value={n}>
                 {n} / page
               </option>
             ))}
           </NativeSelect>
-          <Button variant="ghost" size="icon-sm" disabled={p.page <= 1} onClick={() => p.onPage(p.page - 1)} aria-label="Page précédente">
+          <Button variant="ghost" size="icon" className="sm:size-7" disabled={p.page <= 1} onClick={() => p.onPage(p.page - 1)} aria-label="Page précédente">
             <ChevronLeft className="size-4" />
           </Button>
           <span className="tabular">
             {p.page} / {formatNumber(pages)}
           </span>
-          <Button variant="ghost" size="icon-sm" disabled={p.page >= pages} onClick={() => p.onPage(p.page + 1)} aria-label="Page suivante">
+          <Button variant="ghost" size="icon" className="sm:size-7" disabled={p.page >= pages} onClick={() => p.onPage(p.page + 1)} aria-label="Page suivante">
             <ChevronRight className="size-4" />
           </Button>
         </div>

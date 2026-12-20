@@ -140,6 +140,7 @@ export function DigitalTab({ data }: { data: FicheData }) {
         {data.audits.length > 1 && (
           <Card>
             <CardHeader title="Historique des analyses" />
+            <div className="overflow-x-auto">
             <table className="w-full text-[13px]">
               <thead>
                 <tr className="border-b border-line text-left text-xs text-subtle">
@@ -162,6 +163,7 @@ export function DigitalTab({ data }: { data: FicheData }) {
                 ))}
               </tbody>
             </table>
+            </div>
           </Card>
         )}
       </div>

@@ -129,7 +129,7 @@ export function CompanyBrowser({
     (q.website !== "any" ? 1 : 0) + (q.social !== "any" ? 1 : 0) + [q.phone, q.joignable, q.email, q.notMobile, q.limited, q.actives, q.showBlocked].filter(Boolean).length + q.potential.length + (q.minScore > 0 ? 1 : 0) + (q.statut ? 1 : 0) + (q.secteur ? 1 : 0) + (q.dep ? 1 : 0);
 
   return (
-    <div className="grid gap-3">
+    <div className="grid grid-cols-1 gap-3">
       <div className="flex flex-wrap items-center gap-2">
         {showTabs && (
           <div className="flex items-center gap-0.5 rounded-lg border border-line bg-surface p-0.5">

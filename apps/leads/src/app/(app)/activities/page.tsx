@@ -57,7 +57,7 @@ export default async function ActivitiesPage({ searchParams }: PageProps<"/activ
   };
 
   return (
-    <div className="mx-auto grid w-full max-w-[1100px] gap-4 p-4 sm:p-6">
+    <div className="mx-auto grid w-full grid-cols-1 max-w-[1100px] gap-4 p-4 sm:p-6">
       <div className="flex flex-wrap items-center gap-2">
         <div className="flex items-center gap-1 rounded-lg border border-line bg-surface p-0.5">
           {PERIODS.map((p) => (

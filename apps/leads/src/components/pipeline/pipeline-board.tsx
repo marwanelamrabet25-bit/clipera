@@ -83,7 +83,7 @@ export function PipelineBoard({ statuses, cards: initialCards, truncated, tableQ
   const setView = (v: "kanban" | "tableau") => router.replace(v === "kanban" ? "/pipeline" : "/pipeline?vue_pipeline=tableau", { scroll: false });
 
   return (
-    <div className="mx-auto grid w-full max-w-[1600px] gap-4 p-4 sm:p-6">
+    <div className="mx-auto grid w-full grid-cols-1 max-w-[1600px] gap-4 p-4 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-1 rounded-lg border border-line bg-surface p-0.5">
           <Button size="sm" variant={view === "kanban" ? "secondary" : "ghost"} onClick={() => setView("kanban")}>

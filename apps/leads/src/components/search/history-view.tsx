@@ -24,7 +24,7 @@ export function HistoryView({ jobs, saved, page, pages, total }: { jobs: History
   const [name, setName] = useState("");
 
   return (
-    <div className="mx-auto grid w-full max-w-[1200px] gap-4 p-4 sm:p-6">
+    <div className="mx-auto grid w-full grid-cols-1 max-w-[1200px] gap-4 p-4 sm:p-6">
       <Tabs defaultValue="jobs">
         <TabsList>
           <TabsTrigger value="jobs">

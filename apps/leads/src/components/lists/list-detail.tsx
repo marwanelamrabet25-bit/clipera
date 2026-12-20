@@ -31,7 +31,7 @@ export function ListDetail({
   const others = lists.filter((l) => l.id !== list.id);
 
   return (
-    <div className="mx-auto grid w-full max-w-[1400px] gap-4 p-4 sm:p-6">
+    <div className="mx-auto grid w-full grid-cols-1 max-w-[1400px] gap-4 p-4 sm:p-6">
       <div className="grid gap-2">
         <Link href="/lists" className="inline-flex w-fit items-center gap-1 text-xs text-subtle hover:text-fg">
           <ChevronLeft className="size-3.5" />
