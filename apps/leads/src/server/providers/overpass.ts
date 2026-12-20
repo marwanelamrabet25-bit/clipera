@@ -2,8 +2,10 @@ import "server-only";
 
 /**
  * Connecteur OpenStreetMap via l'API Overpass.
- * Instance par défaut : https://overpass-api.de/api/interpreter (configurable : OVERPASS_URL,
- * plusieurs URL séparées par des virgules pour basculer en cas d'indisponibilité).
+ * Instance par défaut : https://overpass.private.coffee/api/interpreter (ex-overpass.kumi.systems), ouverte à tout
+ * projet selon le wiki OSM. L'instance principale overpass-api.de réserve son usage à la communauté OSM et renvoie
+ * les usages commerciaux vers une instance auto-hébergée ou payante : elle n'est donc pas utilisée par défaut.
+ * Configurable : OVERPASS_URL (plusieurs URL séparées par des virgules pour basculer en cas d'indisponibilité).
  * L'instance publique est partagée : requêtes espacées, délai serveur borné, 429/504 gérés,
  * jamais de requêtes parallèles. Données © contributeurs OpenStreetMap (ODbL).
  */
@@ -13,7 +15,7 @@ import { ProviderError, requestJson } from "./http";
 
 export function overpassEndpoints(): string[] {
   const env = process.env.OVERPASS_URL?.split(",").map((s) => s.trim()).filter((s) => /^https:\/\//.test(s));
-  return env?.length ? env : ["https://overpass-api.de/api/interpreter"];
+  return env?.length ? env : ["https://overpass.private.coffee/api/interpreter"];
 }
 
 type OverpassResponse = { elements?: OsmElement[]; remark?: string };
