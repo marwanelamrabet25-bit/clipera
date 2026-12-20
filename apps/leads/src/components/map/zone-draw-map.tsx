@@ -12,8 +12,13 @@ export function ZoneDrawMap({ value, onChange, circle }: { value: [number, numbe
   const el = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
   const shape = useRef<L.Layer | null>(null);
+  // Valeurs courantes lues par le gestionnaire de clic Leaflet (installé une seule fois).
   const valueRef = useRef(value);
-  valueRef.current = value;
+  const onChangeRef = useRef(onChange);
+  useEffect(() => {
+    valueRef.current = value;
+    onChangeRef.current = onChange;
+  });
 
   useEffect(() => {
     if (!el.current || map.current) return;
@@ -29,8 +34,6 @@ export function ZoneDrawMap({ value, onChange, circle }: { value: [number, numbe
       map.current = null;
     };
   }, []);
-  const onChangeRef = useRef(onChange);
-  onChangeRef.current = onChange;
 
   useEffect(() => {
     const m = map.current;

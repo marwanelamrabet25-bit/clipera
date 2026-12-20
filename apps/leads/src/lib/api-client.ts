@@ -20,7 +20,8 @@ export async function api<T = unknown>(url: string, init: { method?: string; bod
     cache: "no-store",
   });
   if (res.status === 401) {
-    window.location.href = `/login?suite=${encodeURIComponent(window.location.pathname)}`;
+    // Rechargement complet volontaire : l'état client d'une session expirée est abandonné.
+    window.location.assign(new URL(`/login?suite=${encodeURIComponent(window.location.pathname)}`, window.location.origin).href);
     throw new ClientApiError(401, "signed_out", "Session expirée.");
   }
   const data = (await res.json().catch(() => null)) as { error?: { code?: string; message?: string } } | null;

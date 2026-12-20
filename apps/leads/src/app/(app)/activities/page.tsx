@@ -5,6 +5,7 @@ import { Badge, Card, EmptyState } from "@/components/ui/misc";
 import { INTERACTION_TYPES, labelOf, OUTCOMES } from "@/domain/crm/labels";
 import { cn, formatNumber, formatTime, sp } from "@/lib/utils";
 import { requireMember } from "@/server/auth";
+import { requestTime } from "@/server/time";
 
 const PAGE = 50;
 const PERIODS = [
@@ -23,7 +24,7 @@ export default async function ActivitiesPage({ searchParams }: PageProps<"/activ
   const type = INTERACTION_TYPES.some((t) => t.id === sp(params.type)) ? sp(params.type)! : null;
   const period = PERIODS.find((p) => p.id === sp(params.periode))?.id ?? "30";
   const page = Math.max(1, Number(sp(params.page)) || 1);
-  const since = period === "tout" ? null : new Date(Date.now() - Number(period) * 86400000).toISOString();
+  const since = period === "tout" ? null : new Date(requestTime() - Number(period) * 86400000).toISOString();
 
   let q = supabase
     .from("prospect_interactions")

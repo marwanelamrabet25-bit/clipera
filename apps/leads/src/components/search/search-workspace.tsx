@@ -20,7 +20,7 @@ export function SearchWorkspace({ jobId, initial, aside }: { jobId: string | nul
             <Plus className="size-3.5" /> Nouvelle recherche
           </Button>
         </div>
-        <JobPanel jobId={jobId} />
+        <JobPanel key={jobId} jobId={jobId} />
       </div>
     );
   }

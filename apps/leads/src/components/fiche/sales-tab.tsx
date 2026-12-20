@@ -2,13 +2,14 @@
 
 import { BellPlus, Check, Clock, History, ListPlus, Loader2, MessageSquarePlus, MoreHorizontal, Trash2, UserPlus, X } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import type { StatusOption } from "@/components/companies/use-crm-meta";
 import { Button } from "@/components/ui/button";
 import { Field, NativeSelect, Textarea } from "@/components/ui/input";
 import { Badge, Card, CardHeader, EmptyState } from "@/components/ui/misc";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger, Switch } from "@/components/ui/overlays";
 import type { FicheData } from "@/domain/companies/fiche";
+import { useNow } from "@/lib/use-now";
 import { FOLLOW_UP_TYPES, INTERACTION_TYPES, labelOf, OUTCOMES } from "@/domain/crm/labels";
 import { SERVICES } from "@/domain/messages/options";
 import { api } from "@/lib/api-client";
@@ -40,7 +41,12 @@ export function SalesTab({
   const { busy, run } = useAction();
   const p = data.prospect;
   const [notes, setNotes] = useState(p?.notes ?? "");
-  useEffect(() => setNotes(p?.notes ?? ""), [p?.notes]);
+  const [prevNotes, setPrevNotes] = useState(p?.notes ?? "");
+  if (prevNotes !== (p?.notes ?? "")) {
+    setPrevNotes(p?.notes ?? "");
+    setNotes(p?.notes ?? "");
+  }
+  const now = useNow();
 
   if (!p) {
     return (
@@ -61,7 +67,6 @@ export function SalesTab({
   }
 
   const patch = (body: Record<string, unknown>, msg: string) => run("patch", () => api(`/api/prospects/${p.id}`, { method: "PATCH", body }), msg);
-  const now = Date.now();
   const open = data.followUps.filter((f) => f.status === "open");
   const closed = data.followUps.filter((f) => f.status !== "open").reverse();
   const blocked = p.do_not_contact || data.company.commercial_opposition;
@@ -138,7 +143,7 @@ export function SalesTab({
           {data.followUps.length ? (
             <ul className="divide-y divide-line">
               {[...open, ...closed].map((f) => {
-                const overdue = f.status === "open" && new Date(f.due_at).getTime() < now;
+                const overdue = now !== null && f.status === "open" && new Date(f.due_at).getTime() < now;
                 return (
                   <li key={f.id} className="flex items-center gap-3 px-4 py-2.5">
                     <Clock className={cn("size-4 shrink-0", overdue ? "text-danger-soft" : f.status === "open" ? "text-primary-soft" : "text-subtle")} />

@@ -93,6 +93,10 @@ export function JobPanel({ jobId }: { jobId: string }) {
   const [exportOpen, setExportOpen] = useState(false);
   const [qInput, setQInput] = useState("");
   const loop = useRef(0);
+  // Incrémenter le compteur arrête la boucle de traitement en cours (elle compare son numéro à chaque tour).
+  const cancelLoop = useCallback(() => {
+    loop.current++;
+  }, []);
 
   const load = useCallback(async () => {
     try {
@@ -130,17 +134,27 @@ export function JobPanel({ jobId }: { jobId: string }) {
     }
   }, [jobId, load]);
 
+  // Le composant est remonté à chaque changement de recherche (key = jobId) : pas d'état à réinitialiser ici.
   useEffect(() => {
-    setJob(null);
-    setVf(null);
-    setSelected(new Set());
-    void load().then((j) => {
-      if (j && (ACTIVE.includes(j.status) || j.status === "interrupted")) void runLoop();
-    });
+    let cancelled = false;
+    api<{ job: Job; tasks: Task[] }>(`/api/search/jobs/${jobId}`)
+      .then((r) => {
+        if (cancelled) return;
+        setJob(r.job);
+        setTasks(r.tasks);
+        setVf(filtersFromParams(r.job.params));
+        if (ACTIVE.includes(r.job.status) || r.job.status === "interrupted") void runLoop();
+      })
+      .catch((e) => {
+        if (cancelled) return;
+        if ((e as { status?: number }).status === 404) setNotFound(true);
+        else toast.error((e as Error).message);
+      });
     return () => {
-      loop.current++;
+      cancelled = true;
+      cancelLoop();
     };
-  }, [jobId, load, runLoop]);
+  }, [jobId, runLoop, cancelLoop]);
 
   const qs = useMemo(() => (vf ? toQueryString({ ...vf, potential: vf.potential }) : ""), [vf]);
   const resultsKey = `${qs}|${job?.results_count ?? 0}|${job?.status ?? ""}`;
@@ -174,7 +188,7 @@ export function JobPanel({ jobId }: { jobId: string }) {
     const t = setTimeout(async () => {
       setLoadingPoints(true);
       try {
-        const { page: _p, size: _s, sort: _o, dir: _d, ...mapFilters } = vf;
+        const { page: _page, size: _size, sort: _sort, dir: _dir, ...mapFilters } = vf;
         const r = await api<{ points: MapPoint[]; truncated: boolean }>(`/api/companies/map${toQueryString({ ...mapFilters, job: jobId })}`, { signal: ctrl.signal });
         setPoints(r.points);
         setPointsTruncated(r.truncated);
@@ -200,7 +214,7 @@ export function JobPanel({ jobId }: { jobId: string }) {
     try {
       const r = await api<{ retried?: number }>(`/api/search/jobs/${jobId}/${path}`, { method: "POST" });
       if (path === "stop") {
-        loop.current++;
+        cancelLoop();
         setRunning(false);
         toast.message("Recherche arrêtée : les résultats obtenus sont conservés (recherche partielle).");
         void load();

@@ -3,13 +3,14 @@
 import { Ban, CalendarClock, Columns3, Search, Star, Table2 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { CompanyBrowser } from "@/components/companies/company-browser";
 import { ScoreBadge, WebsiteBadge } from "@/components/data/badges";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, EmptyState, STATUS_DOT } from "@/components/ui/misc";
+import { useNow } from "@/lib/use-now";
 import type { CompanyListQuery } from "@/domain/search/list-query";
 import { api } from "@/lib/api-client";
 import { cn, formatNumber, relativeTime } from "@/lib/utils";
@@ -40,7 +41,13 @@ export function PipelineBoard({ statuses, cards: initialCards, truncated, tableQ
   const [q, setQ] = useState("");
   const [dragId, setDragId] = useState<string | null>(null);
   const [over, setOver] = useState<string | null>(null);
-  useEffect(() => setCards(initialCards), [initialCards]);
+  // Données serveur rafraîchies (router.refresh) : on repart des cartes reçues.
+  const [prevInitial, setPrevInitial] = useState(initialCards);
+  if (prevInitial !== initialCards) {
+    setPrevInitial(initialCards);
+    setCards(initialCards);
+  }
+  const now = useNow();
 
   const columns = useMemo(() => [{ id: NONE, label: "Sans statut", color: "zinc", kind: "open" }, ...statuses], [statuses]);
   const filtered = useMemo(() => {
@@ -162,7 +169,7 @@ export function PipelineBoard({ statuses, cards: initialCards, truncated, tableQ
                           {c.doNotContact && <Ban className="size-3.5 text-danger-soft" aria-label="Ne plus contacter" />}
                         </div>
                         {(c.nextFollowUpAt || c.lastContactAt) && (
-                          <p className={cn("mt-2 flex items-center gap-1 text-[11px]", c.nextFollowUpAt && new Date(c.nextFollowUpAt).getTime() < Date.now() ? "text-danger-soft" : "text-subtle")}>
+                          <p className={cn("mt-2 flex items-center gap-1 text-[11px]", now !== null && c.nextFollowUpAt && new Date(c.nextFollowUpAt).getTime() < now ? "text-danger-soft" : "text-subtle")}>
                             <CalendarClock className="size-3" />
                             {c.nextFollowUpAt ? `Relance ${relativeTime(c.nextFollowUpAt)}` : `Contacté ${relativeTime(c.lastContactAt)}`}
                           </p>

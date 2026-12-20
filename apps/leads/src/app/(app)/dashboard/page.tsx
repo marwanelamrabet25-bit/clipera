@@ -109,7 +109,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
             </div>
             <div className="flex-1">
               <p className="text-[15px] font-semibold">Votre espace est prêt</p>
-              <p className="mt-0.5 text-[13px] text-muted">Aucune entreprise n'a encore été découverte. Lancez une première recherche : les entreprises trouvées dans les sources officielles et ouvertes apparaîtront ici.</p>
+              <p className="mt-0.5 text-[13px] text-muted">Aucune entreprise n&apos;a encore été découverte. Lancez une première recherche : les entreprises trouvées dans les sources officielles et ouvertes apparaîtront ici.</p>
             </div>
             <Button asChild>
               <Link href="/search">

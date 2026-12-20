@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowDown, ArrowUp, Check, Loader2, Plus, Trash2 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { LIST_COLORS } from "@/components/lists/list-editor";
 import { Button } from "@/components/ui/button";
 import { Input, NativeSelect } from "@/components/ui/input";
@@ -26,7 +26,11 @@ export function StatusesEditor({ statuses }: { statuses: StatusRow[] }) {
   const [rows, setRows] = useState(statuses);
   const [label, setLabel] = useState("");
   const [kind, setKind] = useState<string>("open");
-  useEffect(() => setRows(statuses), [statuses]);
+  const [prevStatuses, setPrevStatuses] = useState(statuses);
+  if (prevStatuses !== statuses) {
+    setPrevStatuses(statuses);
+    setRows(statuses);
+  }
 
   async function move(i: number, d: -1 | 1) {
     const j = i + d;
@@ -87,7 +91,11 @@ function StatusLine({
   run: ReturnType<typeof useAction>["run"];
 }) {
   const [label, setLabel] = useState(s.label);
-  useEffect(() => setLabel(s.label), [s.label]);
+  const [prevLabel, setPrevLabel] = useState(s.label);
+  if (prevLabel !== s.label) {
+    setPrevLabel(s.label);
+    setLabel(s.label);
+  }
   const patch = (body: Record<string, unknown>, msg: string) => run(`p-${s.id}`, () => api(`/api/statuses/${s.id}`, { method: "PATCH", body }), msg);
   return (
     <li className="flex flex-wrap items-center gap-2 px-4 py-2">

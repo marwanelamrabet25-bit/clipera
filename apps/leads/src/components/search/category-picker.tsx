@@ -1,13 +1,53 @@
 "use client";
 
 import { Ban, ChevronDown, Search, Star, X } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/overlays";
 import { CATEGORIES, CATEGORY_GROUPS, getCategory, searchCategories } from "@/domain/categories/catalog";
 import { cn } from "@/lib/utils";
 
 const FAV_KEY = "wl_fav_categories";
+const EMPTY: string[] = [];
+
+// Favoris stockés dans le navigateur, lus via un store externe (pas d'effet de synchronisation).
+const favListeners = new Set<() => void>();
+let favCache: { raw: string | null; value: string[] } = { raw: null, value: EMPTY };
+function readFavs(): string[] {
+  let raw: string | null = null;
+  try {
+    raw = localStorage.getItem(FAV_KEY);
+  } catch {
+    return EMPTY;
+  }
+  if (raw === favCache.raw) return favCache.value;
+  let value = EMPTY;
+  try {
+    const parsed: unknown = JSON.parse(raw ?? "[]");
+    if (Array.isArray(parsed)) value = parsed.filter((s): s is string => typeof s === "string" && Boolean(getCategory(s)));
+  } catch {
+    value = EMPTY;
+  }
+  favCache = { raw, value };
+  return value;
+}
+function writeFavs(next: string[]) {
+  try {
+    localStorage.setItem(FAV_KEY, JSON.stringify(next));
+  } catch {
+    // Stockage indisponible (navigation privée stricte) : les favoris ne sont pas conservés.
+  }
+  for (const l of favListeners) l();
+}
+function subscribeFavs(cb: () => void) {
+  favListeners.add(cb);
+  const onStorage = (e: StorageEvent) => e.key === FAV_KEY && cb();
+  window.addEventListener("storage", onStorage);
+  return () => {
+    favListeners.delete(cb);
+    window.removeEventListener("storage", onStorage);
+  };
+}
 
 export function CategoryPicker({
   included,
@@ -22,21 +62,10 @@ export function CategoryPicker({
 }) {
   const [q, setQ] = useState("");
   const [mode, setMode] = useState<"include" | "exclude">("include");
-  const [favs, setFavs] = useState<string[]>([]);
+  const favs = useSyncExternalStore(subscribeFavs, readFavs, () => EMPTY);
   const [openGroups, setOpenGroups] = useState<string[]>(["Restauration", "Beauté & bien-être", "Bâtiment & artisans"]);
 
-  useEffect(() => {
-    try {
-      setFavs(JSON.parse(localStorage.getItem(FAV_KEY) ?? "[]").filter((s: unknown) => typeof s === "string" && getCategory(s as string)));
-    } catch {
-      setFavs([]);
-    }
-  }, []);
-  const toggleFav = (slug: string) => {
-    const next = favs.includes(slug) ? favs.filter((f) => f !== slug) : [...favs, slug];
-    setFavs(next);
-    localStorage.setItem(FAV_KEY, JSON.stringify(next));
-  };
+  const toggleFav = (slug: string) => writeFavs(favs.includes(slug) ? favs.filter((f) => f !== slug) : [...favs, slug]);
 
   const results = useMemo(() => (q.trim() ? searchCategories(q) : null), [q]);
 

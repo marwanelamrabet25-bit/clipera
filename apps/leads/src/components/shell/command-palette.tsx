@@ -11,17 +11,15 @@ type Hit = { id: string; name: string; city: string | null; category: string | n
 export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
   const router = useRouter();
   const [q, setQ] = useState("");
-  const [hits, setHits] = useState<Hit[]>([]);
+  const [rawHits, setHits] = useState<Hit[]>([]);
   const [loading, setLoading] = useState(false);
   const ctrl = useRef<AbortController | null>(null);
+  const hits = q.trim().length < 2 ? [] : rawHits;
 
   useEffect(() => {
     if (!open) return;
     const term = q.trim();
-    if (term.length < 2) {
-      setHits([]);
-      return;
-    }
+    if (term.length < 2) return;
     const t = setTimeout(async () => {
       ctrl.current?.abort();
       ctrl.current = new AbortController();

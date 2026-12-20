@@ -2,7 +2,7 @@ import "server-only";
 import { z } from "zod";
 import { CATEGORIES } from "@/domain/categories/catalog";
 import { factsToPrompt, type CompanyFacts } from "@/domain/messages/facts";
-import { CHANNELS, label, LENGTHS, OBJECTIVES, SERVICES, TONES, type MessageRequest, type Sender } from "@/domain/messages/options";
+import { CHANNELS, label, OBJECTIVES, SERVICES, TONES, type MessageRequest, type Sender } from "@/domain/messages/options";
 
 export const ANALYSIS_KINDS = ["analysis", "needs", "angle", "meeting_prep", "summary"] as const;
 export type AnalysisKind = (typeof ANALYSIS_KINDS)[number];

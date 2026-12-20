@@ -55,14 +55,8 @@ export function CompanyBrowser({
   const { statuses } = useCrmMeta();
   const [q, setQ] = useState<Q>(initial);
   const [qInput, setQInput] = useState(initial.q ?? "");
-  const [rows, setRows] = useState<CompanyListRow[]>([]);
-  const [total, setTotal] = useState(0);
-  const [loading, setLoading] = useState(true);
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [view, setView] = useState<"table" | "map">("table");
-  const [points, setPoints] = useState<MapPoint[]>([]);
-  const [truncated, setTruncated] = useState(false);
-  const [loadingPoints, setLoadingPoints] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
   const [version, setVersion] = useState(0);
   const defaults = useMemo(() => CompanyListQuery.parse({}), []);
@@ -86,35 +80,43 @@ export function CompanyBrowser({
     if (qs !== window.location.search.slice(1)) window.history.replaceState(null, "", `${pathname}${qs ? `?${qs}` : ""}`);
   }, [urlQs, pathname, defaults]);
 
+  // Chaque réponse est rangée avec la clé de la requête qui l'a produite : « en chargement » = clé différente.
+  const listKey = `${apiQs}#${version}`;
+  const [list, setList] = useState<{ key: string; rows: CompanyListRow[]; total: number } | null>(null);
+  const loading = list?.key !== listKey;
+  const rows = list?.rows ?? [];
+  const total = list?.total ?? 0;
   useEffect(() => {
     const ctrl = new AbortController();
-    setLoading(true);
     api<{ rows: CompanyListRow[]; total: number }>(`/api/companies/list${apiQs}`, { signal: ctrl.signal })
-      .then((r) => {
-        setRows(r.rows);
-        setTotal(r.total);
-      })
-      .catch((e) => (e as Error).name !== "AbortError" && toast.error((e as Error).message))
-      .finally(() => setLoading(false));
+      .then((r) => setList({ key: listKey, rows: r.rows, total: r.total }))
+      .catch((e) => {
+        if ((e as Error).name === "AbortError") return;
+        toast.error((e as Error).message);
+        setList((prev) => ({ key: listKey, rows: prev?.rows ?? [], total: prev?.total ?? 0 }));
+      });
     return () => ctrl.abort();
-  }, [apiQs, version]);
+  }, [apiQs, listKey]);
 
+  const mapKey = view === "map" ? listKey : null;
+  const [map, setMap] = useState<{ key: string; points: MapPoint[]; truncated: boolean } | null>(null);
+  const loadingPoints = mapKey !== null && map?.key !== mapKey;
+  const points = map?.points ?? [];
+  const truncated = map?.truncated ?? false;
   useEffect(() => {
-    if (view !== "map") return;
+    if (mapKey === null) return;
     const ctrl = new AbortController();
-    setLoadingPoints(true);
     const params = new URLSearchParams(apiQs.slice(1));
     ["page", "size", "sort", "dir"].forEach((k) => params.delete(k));
-    const go = () => api<{ points: MapPoint[]; truncated: boolean }>(`/api/companies/map?${params.toString()}`, { signal: ctrl.signal });
-    go()
-      .then((r) => {
-        setPoints(r.points);
-        setTruncated(r.truncated);
-      })
-      .catch((e) => (e as Error).name !== "AbortError" && toast.error((e as Error).message))
-      .finally(() => setLoadingPoints(false));
+    api<{ points: MapPoint[]; truncated: boolean }>(`/api/companies/map?${params.toString()}`, { signal: ctrl.signal })
+      .then((r) => setMap({ key: mapKey, points: r.points, truncated: r.truncated }))
+      .catch((e) => {
+        if ((e as Error).name === "AbortError") return;
+        toast.error((e as Error).message);
+        setMap((prev) => ({ key: mapKey, points: prev?.points ?? [], truncated: prev?.truncated ?? false }));
+      });
     return () => ctrl.abort();
-  }, [view, apiQs, version]);
+  }, [apiQs, mapKey]);
 
   useEffect(() => {
     const t = setTimeout(() => setQ((s) => ((s.q ?? "") === qInput.trim() ? s : { ...s, q: qInput.trim() || undefined, page: 1 })), 300);

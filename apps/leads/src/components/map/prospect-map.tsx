@@ -199,7 +199,7 @@ export function ProspectMap({
           )}
         </ul>
         <p className="border-t border-line px-3 py-1.5 text-[10px] text-subtle">
-          Les entreprises sans coordonnées n'apparaissent pas sur la carte.
+          Les entreprises sans coordonnées n&apos;apparaissent pas sur la carte.
         </p>
       </aside>
     </div>

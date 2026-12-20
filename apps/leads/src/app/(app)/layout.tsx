@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { AppShell, type ShellNotification } from "@/components/shell/app-shell";
 import { requireMember } from "@/server/auth";
+import { requestTime } from "@/server/time";
 
 /** Toutes les pages de l'application : appartenance vérifiée côté serveur avant tout rendu. */
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
@@ -14,7 +15,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     .lte("due_at", endOfDay.toISOString())
     .order("due_at", { ascending: true })
     .limit(30);
-  const now = Date.now();
+  const now = requestTime();
   const notifications: ShellNotification[] = (due ?? []).map((t) => ({
     id: t.id,
     title: t.title,

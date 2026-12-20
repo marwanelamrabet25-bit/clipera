@@ -19,19 +19,19 @@ export function PlaceSearch<T extends CommuneHit | AddressHit>({
   onPick: (hit: T) => void;
 }) {
   const [q, setQ] = useState("");
-  const [hits, setHits] = useState<T[]>([]);
+  const [rawHits, setHits] = useState<T[]>([]);
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [active, setActive] = useState(0);
   const ctrl = useRef<AbortController | null>(null);
+  const minLength = kind === "address" ? 4 : 2;
+  // Terme trop court : aucune suggestion affichée (dérivé, sans remise à zéro dans un effet).
+  const hits = q.trim().length < minLength ? [] : rawHits;
 
   useEffect(() => {
     const term = q.trim();
-    if (term.length < (kind === "address" ? 4 : 2)) {
-      setHits([]);
-      return;
-    }
+    if (term.length < minLength) return;
     const t = setTimeout(async () => {
       ctrl.current?.abort();
       ctrl.current = new AbortController();
@@ -52,7 +52,7 @@ export function PlaceSearch<T extends CommuneHit | AddressHit>({
       }
     }, 250);
     return () => clearTimeout(t);
-  }, [q, kind]);
+  }, [q, kind, minLength]);
 
   const pick = (h: T) => {
     onPick(h);
@@ -114,7 +114,7 @@ export function PlaceSearch<T extends CommuneHit | AddressHit>({
           })}
         </ul>
       )}
-      {open && !loading && q.trim().length >= 2 && hits.length === 0 && !error && <p className="mt-1 text-xs text-subtle">Aucun résultat.</p>}
+      {open && !loading && q.trim().length >= minLength && hits.length === 0 && !error && <p className="mt-1 text-xs text-subtle">Aucun résultat.</p>}
     </div>
   );
 }
