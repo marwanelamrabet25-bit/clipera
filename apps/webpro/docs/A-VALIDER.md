@@ -50,7 +50,7 @@ Rien de ce qui suit n'a été inventé sur le site : chaque information inconnue
 - Aucune page géographique par ville au lancement (analyse dans `SEO-LOCAL.md`).
 - Champ « budget » (facultatif) rétabli dans le formulaire de contact, à la demande ; tranches modifiables dans `src/config/offers.ts`.
 - Suppression du webhook optionnel de copie des demandes (service non nécessaire) : les demandes ne transitent que par Resend.
-- Pas d'outil de mesure d'audience (donc pas de bandeau cookies). Si un outil est souhaité, préférer une solution sans cookie (ex. Vercel Web Analytics, Plausible) et mettre à jour la politique de confidentialité.
+- Statistiques de visite : **Vercel Web Analytics** activé le 20 décembre 2026 (sans cookie, donc pas de bandeau ; offre Hobby gratuite, 50 000 événements/mois inclus, collecte mise en pause au-delà, rien n'est facturé). Le comptage démarre à cette date : aucun chiffre n'existe pour la période précédente. Politique de confidentialité mise à jour en conséquence. Tableau de bord : Vercel → projet webpro-agency → Analytics.
 - Hébergement recommandé : Vercel ; envoi d'emails : Resend. Alternatives possibles.
 
 ## Choix de la refonte de décembre 2026 (modifiables)

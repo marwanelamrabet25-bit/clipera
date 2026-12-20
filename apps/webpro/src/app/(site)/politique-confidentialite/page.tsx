@@ -28,7 +28,8 @@ export default function Page() {
         wide
         lead={
           <p>
-            Ce site collecte le minimum de données : uniquement ce que vous choisissez de nous transmettre pour être recontacté.
+            Ce site collecte le minimum de données : ce que vous choisissez de nous transmettre pour être recontacté, et des
+            statistiques de visite anonymes, sans cookie.
           </p>
         }
       />
@@ -41,7 +42,7 @@ export default function Page() {
           </p>
         </LegalSection>
         <LegalSection id="pc-donnees" title="Données collectées">
-          <p>Uniquement les informations que vous saisissez dans nos formulaires :</p>
+          <p>Les informations que vous saisissez dans nos formulaires :</p>
           <ul className="list-disc space-y-1 pl-5">
             <li>
               formulaire de contact : prénom, nom, entreprise (facultatif), adresse email, téléphone (facultatif), prestation
@@ -53,6 +54,13 @@ export default function Page() {
               (facultatif).
             </li>
           </ul>
+          <p>
+            <strong>Statistiques de visite</strong> : le site utilise Vercel Web Analytics pour compter les visites de façon
+            anonyme. Sont enregistrés la page consultée, le site d&apos;où vous venez, le pays, le type d&apos;appareil, le
+            système et le navigateur. Aucun cookie n&apos;est déposé : un visiteur est reconnu par une empreinte calculée à
+            partir de la requête, valable une seule journée puis effacée, ce qui empêche de le suivre d&apos;un jour à
+            l&apos;autre ou d&apos;un site à l&apos;autre.
+          </p>
           <p>
             Aucune donnée n&apos;est collectée à votre insu. Le site ne dépose pas de cookie de mesure d&apos;audience ni de
             cookie publicitaire.
@@ -70,6 +78,11 @@ export default function Page() {
             Si l&apos;accusé de réception automatique est activé, un email de confirmation vous est envoyé à l&apos;adresse
             saisie, sans autre usage.
           </p>
+          <p>
+            Les statistiques de visite servent uniquement à savoir combien de personnes consultent le site et quelles pages
+            les intéressent. Elles reposent sur l&apos;intérêt légitime de {brand.name} à mesurer la fréquentation de son site
+            (article 6.1 f du RGPD).
+          </p>
         </LegalSection>
         <LegalSection id="pc-destinataires" title="Destinataires et prestataires">
           <p>
@@ -78,7 +91,7 @@ export default function Page() {
           </p>
           <ul className="list-disc space-y-1 pl-5">
             <li>
-              <strong>Vercel Inc.</strong> (États-Unis) : hébergement du site ;
+              <strong>Vercel Inc.</strong> (États-Unis) : hébergement du site et statistiques de visite (Vercel Web Analytics) ;
             </li>
             <li>
               <strong>Resend</strong> (États-Unis) : acheminement des emails envoyés depuis les formulaires ;
@@ -106,6 +119,11 @@ export default function Page() {
             />
             .
           </p>
+          <p>
+            Les statistiques de visite ne sont conservées que sous forme agrégée (nombre de visites, pages, provenance)
+            dans le tableau de bord de Vercel. L&apos;empreinte qui permet de compter un visiteur est effacée au bout de
+            24 heures.
+          </p>
         </LegalSection>
         <LegalSection id="pc-droits" title="Vos droits">
           <p>
@@ -123,9 +141,10 @@ export default function Page() {
         </LegalSection>
         <LegalSection id="pc-cookies" title="Cookies">
           <p>
-            Ce site n&apos;utilise ni outil de mesure d&apos;audience, ni traceur publicitaire, ni contenu tiers déposant des
-            cookies. Aucun bandeau de consentement n&apos;est donc nécessaire. Si un outil de ce type était ajouté, cette page
-            serait mise à jour et votre consentement recueilli au préalable lorsque la loi l&apos;exige.
+            Ce site ne dépose aucun cookie et n&apos;utilise ni traceur publicitaire, ni contenu tiers déposant des cookies.
+            Les statistiques de visite (Vercel Web Analytics) fonctionnent sans cookie. Aucun bandeau de consentement
+            n&apos;est donc nécessaire. Si un outil déposant des cookies était ajouté, cette page serait mise à jour et votre
+            consentement recueilli au préalable lorsque la loi l&apos;exige.
           </p>
         </LegalSection>
         <LegalSection id="pc-maj" title="Mise à jour">

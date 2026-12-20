@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { Analytics } from "@vercel/analytics/next";
 import { INDEXABLE, SITE_URL, brand } from "@/config/site";
 import "./globals.css";
 
@@ -62,7 +63,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: jsFlag }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* Statistiques de visite Vercel Web Analytics : sans cookie, actives seulement sur le site déployé. */}
+        <Analytics />
+      </body>
     </html>
   );
 }

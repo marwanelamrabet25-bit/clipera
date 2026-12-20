@@ -38,7 +38,7 @@ Vérifications : `pnpm typecheck`, `pnpm lint`, `pnpm build` (ou `pnpm check` po
 - **Lucide** pour les icônes
 - Animations : CSS + un seul observateur `IntersectionObserver` + View Transitions natives. Aucune bibliothèque d'animation : c'est plus léger qu'un Framer Motion ou un GSAP pour le même rendu (voir `docs/DESIGN-SYSTEM.md`).
 - Polices auto-hébergées (aucune requête vers Google Fonts) : Manrope + Geist Mono.
-- Aucun cookie, aucun traceur : pas de bandeau de consentement nécessaire.
+- Aucun cookie, aucun traceur publicitaire : pas de bandeau de consentement nécessaire. Les statistiques de visite passent par Vercel Web Analytics (`<Analytics />` dans `src/app/layout.tsx`), qui fonctionne sans cookie ; à activer dans Vercel → Analytics pour un nouveau projet.
 
 ## Pages
 | URL | Rôle |
