@@ -8,7 +8,7 @@ import { z } from "zod";
 import { AiError, aiStatus, generateStructured } from "@/server/ai/provider";
 import { ProviderError, requestJson } from "@/server/providers/http";
 import { geocodeAddress, searchCommunes } from "@/server/providers/geo";
-import { overpassEndpoints } from "@/server/providers/overpass";
+import { overpassEndpoints, runOverpass } from "@/server/providers/overpass";
 import { SIRENE_BASE } from "@/server/providers/sirene";
 import type { IntegrationId, IntegrationInfo, IntegrationState, IntegrationStatus } from "@/domain/integrations";
 import type { Db } from "@/server/supabase/server";
@@ -120,15 +120,7 @@ export async function testIntegration(db: Db, id: IntegrationId): Promise<{ ok: 
         await requestJson(`${SIRENE_BASE}/search?q=mairie&page=1&per_page=1`, { provider: "sirene", timeoutMs: 10000, retries: 0 });
         break;
       case "osm": {
-        const endpoint = overpassEndpoints()[0]!;
-        await requestJson(endpoint, {
-          provider: "osm",
-          method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8" },
-          body: `data=${encodeURIComponent("[out:json][timeout:10];node(1);out ids;")}`,
-          timeoutMs: 15000,
-          retries: 0,
-        });
+        await runOverpass("[out:json][timeout:10];node(1);out ids;", { timeoutMs: 15000, budgetMs: 8000 });
         break;
       }
       case "geo": {
