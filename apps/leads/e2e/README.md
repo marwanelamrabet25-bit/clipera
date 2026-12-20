@@ -32,10 +32,20 @@ node e2e/run.mjs
 - `E2E_COMPANY_ID` : fiche à utiliser si aucune recherche ne renvoie de résultat (environnement sans accès aux sources).
 - Captures et rapport : `e2e/artifacts/` (ignoré par git).
 
+Contre un déploiement : `E2E_BASE_URL=https://… node e2e/run.mjs` (aucun serveur local ; le scénario 12, qui demande
+un serveur configuré avec une source invalide, n'est jouable qu'en local).
+
 Les scénarios écrivent de vraies données (entreprises, listes, interactions…). Utilisez des comptes de test et nettoyez
 ensuite, ou un projet Supabase dédié.
 
-## Dernière exécution (20 décembre 2026)
+## Production (20 décembre 2026)
+
+**11/11 réussis** contre https://web-leads-clipera1.vercel.app (scénarios 1 à 11), avec des comptes de test
+temporaires supprimés ensuite (base remise à zéro). La commune Montbrison a été résolue par l'API Géo depuis Vercel et
+la recherche a donné 28 restaurants SIRENE. OpenStreetMap a été correctement signalé en échec (Overpass répondait
+502 ou dépassait le délai) et la recherche a été marquée **Partielle**.
+
+## Exécution locale (20 décembre 2026)
 
 **12/12 réussis** contre le projet Supabase `web-leads`, avec des comptes de test temporaires supprimés ensuite (base
 remise à zéro). Contraintes de l'environnement d'exécution, sans effet sur la production :

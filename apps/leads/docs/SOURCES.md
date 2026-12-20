@@ -5,11 +5,13 @@ Une information introuvable est affichée « Non trouvé » : l'outil n'invente 
 Les résultats d'une recherche **ne sont jamais présentés comme exhaustifs** : une recherche interrompue, plafonnée
 ou dont une source a échoué est affichée « Partielle » avec la cause.
 
-> **État de vérification (20 décembre 2026).** Vérifiés par appels réels lors des tests de bout en bout : **SIRENE**
-> (API Recherche d'entreprises) et **tuiles OpenStreetMap** ; **géocodeur IGN** joignable (requête de test, recherche par
-> adresse non jouée de bout en bout). Non vérifiés en réel, car injoignables depuis
-> l'environnement de développement : **API Géo** et **Overpass**. Tous les connecteurs sont testés hors ligne (analyse des
-> réponses, normalisation, déduplication, gestion d'erreurs : `pnpm test`). Le panneau *Paramètres › Intégrations*
+> **État de vérification (20 décembre 2026, depuis la production Vercel, région Paris).** Fonctionnent en réel :
+> **SIRENE** (recherches de bout en bout), **API Géo** (autocomplétion de communes : Montbrison, Ambert), **géocodeur IGN**
+> (test de connexion) et **tuiles OpenStreetMap**. **Overpass (OpenStreetMap) indisponible ce jour-là** : l'instance
+> `overpass.private.coffee` renvoyait une page d'erreur serveur (« OSM3S Response », base absente sur ses serveurs) et
+> `overpass-api.de` des erreurs 502 et des délais dépassés. Les recherches ont donc été marquées *Partielles*, avec
+> la cause affichée, et les résultats SIRENE ont été conservés. Aucune requête Overpass réussie n'a donc encore été
+> observée en production. Tous les connecteurs sont testés hors ligne (`pnpm test`). Le panneau *Paramètres › Intégrations*
 > affiche l'état réel de chaque source (dernier succès, dernière erreur, appels du jour) et propose un bouton « Tester ».
 
 | Source | Rôle | Clé | Conditions principales | Variables |

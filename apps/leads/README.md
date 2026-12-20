@@ -6,6 +6,9 @@ relances, calendrier), listes, assistant IA et exports.
 
 **Pas de page vitrine** : l'URL ouvre directement `/dashboard` si vous êtes connecté, sinon `/login`.
 
+**Production** : https://web-leads-clipera1.vercel.app (projet Vercel `web-leads`, équipe Clipera, fonctions en région
+Paris `cdg1`, base Supabase `web-leads` en `eu-west-3` Paris).
+
 ---
 
 ## Pages
@@ -37,34 +40,37 @@ pnpm dev                        # http://localhost:3000
 
 ## Mise en service (à faire une fois)
 
-### 1. Base de données Supabase
+### 1. Base de données Supabase — fait
 
-Le projet Supabase `web-leads` a été créé et les 5 migrations de `supabase/migrations/` y sont appliquées
-(schéma, sécurité/RLS, logique CRM, moteur de recherche, statistiques). Pour un autre projet, appliquez-les dans l'ordre
-(SQL Editor ou `supabase db push`).
+Le projet Supabase `web-leads` existe et les 6 migrations de `supabase/migrations/` y sont appliquées (schéma,
+sécurité/RLS, logique CRM, moteur de recherche, statistiques, fermeture des inscriptions). Pour un autre projet,
+appliquez-les dans l'ordre (SQL Editor ou `supabase db push`).
 
-### 2. Autoriser votre e-mail (administrateur unique)
+### 2. Compte administrateur — fait
 
-L'accès est refusé à tout compte absent de la liste autorisée, même s'il parvient à se connecter. Dans
-*Supabase › SQL Editor* :
+Le compte administrateur unique est créé et confirmé, et son adresse figure dans `private.allowed_emails`. Changez le
+mot de passe provisoire dans **Paramètres › Sécurité** (12 caractères minimum).
+
+**Les inscriptions sont fermées dans la base** (migration 0600) : la création d'un compte échoue pour toute adresse
+absente de `private.allowed_emails`, y compris par l'API d'inscription publique (vérifié en production). Tout compte
+qui ne figure pas sur cette liste est aussi refusé à l'accès (API 403). Pour autoriser une autre personne plus tard,
+ajoutez d'abord son adresse (*Supabase › SQL Editor*), puis créez son compte (*Authentication › Users › Add user*) :
 
 ```sql
-insert into private.allowed_emails (email) values ('vous@votre-agence.fr');
+insert into private.allowed_emails (email) values ('collegue@votre-agence.fr');
 ```
 
-Puis créez votre compte dans *Authentication › Users › Add user › Create new user* (même e-mail, mot de passe fort,
-« Auto Confirm User » coché).
+### 3. Réglages d'authentification Supabase — à faire dans le tableau de bord
 
-### 3. Réglages d'authentification Supabase
+Ces réglages ne sont pas accessibles par API depuis l'outil de déploiement utilisé. Rendez-vous dans
+*Authentication › Sign In / Providers* et *URL Configuration* :
 
-Dans *Authentication › Sign In / Providers* et *URL Configuration* :
-
-- **Désactivez les inscriptions** (*Allow new users to sign up* = off). L'application n'appelle jamais l'inscription et la
-  liste autorisée bloque tout compte inconnu, mais fermer l'inscription évite les comptes parasites.
-- **Site URL** : l'URL de production (ex. `https://leads.votre-agence.fr`).
-- **Redirect URLs** : `https://leads.votre-agence.fr/auth/callback` (et `http://localhost:3000/auth/callback` en local)
-  — nécessaire pour le lien magique.
-- Recommandé : activer la protection contre les mots de passe compromis et une longueur minimale de 12 caractères.
+- **Site URL** : `https://web-leads-clipera1.vercel.app` (ou votre domaine).
+- **Redirect URLs** : `https://web-leads-clipera1.vercel.app/auth/callback` (et `http://localhost:3000/auth/callback`
+  en local). Ce réglage est nécessaire **uniquement pour le lien magique** ; la connexion par mot de passe fonctionne
+  sans lui.
+- Facultatif : désactivez *Allow new users to sign up*. La base refuse déjà toute adresse non autorisée.
+- Recommandé : activez *Leaked password protection*, signalée par l'outil de conseil Supabase.
 
 ### 4. Assistant IA (facultatif)
 
@@ -81,12 +87,19 @@ automatique** d'Anthropic est activé : si le modèle décline une requête, l'A
 l'outil l'indique. Autres fournisseurs : `AI_PROVIDER=openai` ou `openai-compatible` (+ `AI_API_KEY`, `AI_MODEL`,
 `AI_BASE_URL`).
 
-### 5. Déploiement Vercel
+### 5. Déploiement Vercel — fait
 
-- *Add New › Project* › dépôt `clipera`, **Root Directory = `apps/leads`** (framework Next.js détecté).
-- Variables : `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, puis facultativement
-  `ANTHROPIC_API_KEY`, `ADMIN_EMAILS`, `LEADS_USER_AGENT` (voir `.env.example`).
-- Ajoutez l'URL de production dans les *Redirect URLs* Supabase (étape 3).
+- Le projet `web-leads` (équipe Clipera) utilise `apps/leads` comme répertoire racine, le framework Next.js et la région
+  `cdg1` (`vercel.json`).
+- Variables configurées : `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, toutes deux publiques par
+  conception. Les clés serveur facultatives sont `ANTHROPIC_API_KEY`, `ADMIN_EMAILS`, `LEADS_USER_AGENT` et
+  `OVERPASS_URL` (voir `.env.example`). Les ajouter demande ensuite un redéploiement.
+- Le projet n'est **pas relié au dépôt Git**. Les mises en production se lancent depuis la branche
+  `claude/focused-thompson-mtlvtm` : bouton *Redeploy* sur Vercel, ou un nouveau déploiement de cette branche. Ce choix
+  évite qu'un push sur `main`, qui déploie Clipera, ne déclenche des builds de ce projet. Pour des déploiements
+  automatiques, reliez le dépôt dans *Settings › Git* et choisissez la branche de production.
+- Protection Vercel : les URL propres à chaque déploiement et les prévisualisations exigent un compte Vercel de l'équipe.
+  Le domaine de production est accessible et protégé par la connexion de l'application.
 
 ## Sources de données
 
@@ -128,15 +141,17 @@ pnpm e2e         # scénarios de bout en bout (Playwright) — voir e2e/README.m
 
 ## État de cette version (honnête)
 
-- **Vérifié** : lint, typage, build de production ; 102 tests unitaires ; 33 tests SQL (schéma, RLS, logique CRM) ;
-  **12/12 scénarios de bout en bout** contre le vrai projet Supabase avec de vraies données SIRENE (voir
-  [e2e/README.md](e2e/README.md)).
-- **Vérifié en réel** : API Recherche d'entreprises (SIRENE), tuiles OpenStreetMap, authentification et RLS Supabase.
-  Le géocodeur IGN répond (requête de test), mais la recherche par adresse n'a pas été jouée de bout en bout.
-- **Pas encore vérifié en réel** (injoignables depuis l'environnement de développement, pas depuis Vercel a priori) :
-  **API Géo** (autocomplétion des communes, résolution des codes postaux) et **Overpass/OpenStreetMap**. Leurs
-  connecteurs suivent la documentation publique et sont testés hors ligne ; à la première recherche en production,
-  *Paramètres › Intégrations* indiquera leur état réel. En cas d'échec, la recherche est marquée *Partielle* avec la cause
-  et les résultats SIRENE restent affichés (vérifié, scénario 12).
-- **Assistant IA** : code complet, non exercé faute de clé (le mode « modèles » a été vérifié).
-- **Non inclus** : envoi d'e-mails/messages (volontairement), multi-utilisateurs, facturation.
+- **Vérifié** : lint, typage, build de production, 105 tests unitaires, 35 tests SQL (schéma, RLS, logique CRM,
+  inscriptions fermées).
+- **Vérifié en production** (20 décembre 2026, comptes de test temporaires supprimés ensuite) : **11/11 scénarios de
+  bout en bout** contre https://web-leads-clipera1.vercel.app (voir [e2e/README.md](e2e/README.md)). Concrètement :
+  connexion, accès refusé (redirection, API 401, compte hors liste en 403), recherche « Restaurants » à Montbrison via
+  l'API Géo (28 résultats SIRENE réels), fiche, liste, statut, appel, message, relance, persistance après reconnexion.
+  L'inscription publique est refusée par la base. Le scénario 12 (source en échec simulée) demande un serveur local : il
+  a été réussi en local.
+- **Sources réelles depuis la production** : SIRENE, API Géo et géocodeur IGN fonctionnent. **Overpass/OpenStreetMap
+  était indisponible** chez les deux instances publiques (voir [docs/SOURCES.md](docs/SOURCES.md)). Les recherches ont
+  été marquées *Partielles* avec la cause et retentées automatiquement. Aucune requête Overpass réussie n'a encore été
+  observée en production.
+- **Assistant IA** : le code est complet mais n'a pas été exercé, faute de clé. Le mode « modèles » a été vérifié.
+- **Non inclus** : envoi d'e-mails ou de messages (volontairement), multi-utilisateurs, facturation.
