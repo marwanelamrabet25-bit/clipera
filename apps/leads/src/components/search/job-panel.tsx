@@ -45,7 +45,7 @@ type Task = { id: string; provider: string; label: string; status: string; attem
 const PROVIDER = { sirene: "SIRENE", osm: "OpenStreetMap", website: "Analyse des sites" } as Record<string, string>;
 const ACTIVE = ["pending", "running"];
 
-type ViewFilters = Pick<CompanyListQuery, "q" | "website" | "phone" | "email" | "social" | "notMobile" | "limited" | "potential" | "minScore" | "showBlocked" | "sort" | "dir" | "page" | "size">;
+type ViewFilters = Pick<CompanyListQuery, "q" | "website" | "phone" | "email" | "joignable" | "contact" | "social" | "notMobile" | "limited" | "potential" | "minScore" | "showBlocked" | "sort" | "dir" | "page" | "size">;
 
 function filtersFromParams(p: SearchParams): ViewFilters {
   const f = p.filters;
@@ -54,6 +54,8 @@ function filtersFromParams(p: SearchParams): ViewFilters {
     website: f.website,
     phone: f.phone,
     email: f.email,
+    joignable: false,
+    contact: "premier",
     social: f.social,
     notMobile: f.notMobileFriendly,
     limited: f.limitedPresence,
@@ -85,6 +87,7 @@ export function JobPanel({ jobId }: { jobId: string }) {
   const [rows, setRows] = useState<CompanyListRow[]>([]);
   const [total, setTotal] = useState(0);
   const [unfiltered, setUnfiltered] = useState(0);
+  const [withPhone, setWithPhone] = useState(0);
   const [loadingRows, setLoadingRows] = useState(true);
   const [points, setPoints] = useState<MapPoint[]>([]);
   const [pointsTruncated, setPointsTruncated] = useState(false);
@@ -165,10 +168,11 @@ export function JobPanel({ jobId }: { jobId: string }) {
     const t = setTimeout(async () => {
       setLoadingRows(true);
       try {
-        const r = await api<{ rows: CompanyListRow[]; total: number; unfiltered: number }>(`/api/search/jobs/${jobId}/results${qs}`, { signal: ctrl.signal });
+        const r = await api<{ rows: CompanyListRow[]; total: number; unfiltered: number; withPhone: number }>(`/api/search/jobs/${jobId}/results${qs}`, { signal: ctrl.signal });
         setRows(r.rows);
         setTotal(r.total);
         setUnfiltered(r.unfiltered);
+        setWithPhone(r.withPhone);
       } catch (e) {
         if ((e as Error).name !== "AbortError") toast.error((e as Error).message);
       } finally {
@@ -336,7 +340,8 @@ export function JobPanel({ jobId }: { jobId: string }) {
         </NativeSelect>
         {(
           [
-            ["phone", "Téléphone"],
+            ["phone", "Avec téléphone"],
+            ["joignable", "Joignable (tél., e-mail ou réseau)"],
             ["email", "E-mail"],
             ["notMobile", "Non mobile"],
             ["limited", "Présence limitée"],
@@ -373,6 +378,13 @@ export function JobPanel({ jobId }: { jobId: string }) {
       <p className="-mt-2 text-xs text-subtle">
         <span className="tabular text-fg">{formatNumber(total)}</span> affichée(s) sur {formatNumber(unfiltered)} trouvée(s)
         {total < unfiltered ? " — filtres actifs" : ""}
+        {unfiltered > 0 && (
+          <>
+            {" · "}
+            <span className="tabular text-fg">{formatNumber(withPhone)}</span> avec téléphone
+            {withPhone < unfiltered ? " (les autres : bouton « Trouver le numéro » sur la fiche)" : ""}
+          </>
+        )}
       </p>
 
       <BulkActions ids={[...selected]} onClear={() => setSelected(new Set())} onDone={() => setVf((v) => (v ? { ...v } : v))} exportScope={{ scope: "selection", label: job.name }} />

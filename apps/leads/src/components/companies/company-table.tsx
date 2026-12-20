@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, Copy, ExternalLink, Globe, Mail, Phone, Share2, Star, UserPlus } from "lucide-react";
+import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, Copy, ExternalLink, Globe, Mail, MapPin, Phone, Share2, Star, UserPlus } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
@@ -9,6 +9,8 @@ import { Button } from "@/components/ui/button";
 import { NativeSelect } from "@/components/ui/input";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { Checkbox, ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuTrigger, Tooltip } from "@/components/ui/overlays";
+import { contactLookupLinks } from "@/domain/contact/lookup-links";
+import { formatPhone, phoneHref } from "@/domain/normalize/contact";
 import type { CompanyListQuery, CompanyListRow } from "@/domain/search/list-query";
 import { api } from "@/lib/api-client";
 import { cn, formatDate, formatNumber } from "@/lib/utils";
@@ -136,11 +138,25 @@ export function CompanyTable(p: CompanyTableProps) {
                           <WebsiteBadge status={r.website_status} />
                         </td>
                         <td className="px-3 py-2">
-                          <div className="flex items-center gap-2 text-subtle [&_svg]:size-3.5">
-                            <Tooltip content={r.phone ? "Téléphone trouvé" : "Téléphone non trouvé"}>
-                              <Phone className={r.phone ? "text-fg" : "opacity-35"} />
-                            </Tooltip>
-                            <Tooltip content={r.email ? "E-mail trouvé" : "E-mail non trouvé"}>
+                          {r.phone ? (
+                            <a href={phoneHref(r.phone)} className="tabular inline-flex items-center gap-1 whitespace-nowrap font-medium text-fg hover:underline" title="Appeler">
+                              <Phone className="size-3.5 text-success" />
+                              {formatPhone(r.phone)}
+                            </a>
+                          ) : (
+                            <a
+                              href={contactLookupLinks({ name: r.name, postalCode: r.postal_code, city: r.city })[0]!.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 whitespace-nowrap text-xs text-subtle hover:text-fg hover:underline"
+                              title="Aucun téléphone dans les sources : chercher la fiche sur Google Maps"
+                            >
+                              <MapPin className="size-3.5" />
+                              Chercher le n°
+                            </a>
+                          )}
+                          <div className="mt-0.5 flex items-center gap-2 text-subtle [&_svg]:size-3">
+                            <Tooltip content={r.email ? r.email : "E-mail non trouvé"}>
                               <Mail className={r.email ? "text-fg" : "opacity-35"} />
                             </Tooltip>
                             <Tooltip content={`${r.social_count ?? 0} réseau(x) social(aux) trouvé(s)`}>
@@ -182,6 +198,11 @@ export function CompanyTable(p: CompanyTableProps) {
                           }}
                         >
                           <Copy className="size-4" /> Copier le téléphone
+                        </ContextMenuItem>
+                      )}
+                      {!r.phone && (
+                        <ContextMenuItem onSelect={() => window.open(contactLookupLinks({ name: r.name, postalCode: r.postal_code, city: r.city })[0]!.href, "_blank", "noopener,noreferrer")}>
+                          <MapPin className="size-4" /> Chercher le numéro (Google Maps)
                         </ContextMenuItem>
                       )}
                       {r.website_url && (

@@ -66,5 +66,5 @@ export function VerifiedMark({ verified }: { verified: boolean }) {
   return verified ? <CircleCheck className="size-3.5 text-success-soft" aria-label="Vérifié" /> : null;
 }
 
-export const PROVIDER_LABEL: Record<string, string> = { sirene: "SIRENE", osm: "OpenStreetMap", website: "Site officiel", manual: "Saisie manuelle", insee: "INSEE" };
+export const PROVIDER_LABEL: Record<string, string> = { sirene: "SIRENE", osm: "OpenStreetMap", website: "Site officiel", manual: "Saisie manuelle", insee: "INSEE", web_search: "Recherche web (IA)" };
 export const CONFIDENCE_LABEL: Record<string, string> = { high: "Confiance élevée", medium: "Confiance moyenne", low: "Confiance faible" };

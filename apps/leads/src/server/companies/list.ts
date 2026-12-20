@@ -45,6 +45,7 @@ export function applyListFilters<T>(query: T, f: CompanyListQuery): T {
   }
   if (f.phone) q = q.eq("has_phone", true);
   if (f.email) q = q.eq("has_email", true);
+  if (f.joignable) q = q.or("has_phone.eq.true,has_email.eq.true,social_count.gte.1");
   if (f.social === "with") q = q.gte("social_count", 1);
   if (f.social === "without") q = q.eq("social_count", 0);
   if (f.notMobile) q = q.eq("mobile_friendly", false);
@@ -65,6 +66,14 @@ export function applyListFilters<T>(query: T, f: CompanyListQuery): T {
   return q as unknown as T;
 }
 
+/** Téléphone d'abord (sauf tri alphabétique), puis le tri choisi, puis l'identifiant pour une pagination stable. */
+type Orderable<Q> = { order(col: string, opts: { ascending: boolean; nullsFirst?: boolean }): Q };
+function ordered<Q extends Orderable<Q>>(q: Q, f: CompanyListQuery, sort: string): Q {
+  let out = q;
+  if (f.contact === "premier" && sort !== "name") out = out.order("has_phone", { ascending: false });
+  return out.order(sort, { ascending: f.dir === "asc", nullsFirst: false }).order("id", { ascending: true });
+}
+
 /** Liste paginée (pagination serveur, total exact) depuis company_overview ou les résultats d'une recherche. */
 export async function listCompanies(db: Db, f: CompanyListQuery, opts: { jobId?: string; companyIds?: string[]; listId?: string } = {}): Promise<{ rows: CompanyListRow[]; total: number }> {
   const from = (f.page - 1) * f.size;
@@ -73,7 +82,7 @@ export async function listCompanies(db: Db, f: CompanyListQuery, opts: { jobId?:
   if (opts.jobId) {
     let q = db.from("search_result_overview").select(`${LIST_COLUMNS}, distance_km, providers`, { count: "exact" }).eq("job_id", opts.jobId);
     q = applyListFilters(q, f);
-    const { data, count, error } = await q.order(sort, { ascending: f.dir === "asc", nullsFirst: false }).order("id").range(from, from + f.size - 1);
+    const { data, count, error } = await ordered(q, f, sort).range(from, from + f.size - 1);
     if (error) throw new Error(error.message);
     return { rows: (data ?? []) as unknown as CompanyListRow[], total: count ?? 0 };
   }
@@ -82,14 +91,14 @@ export async function listCompanies(db: Db, f: CompanyListQuery, opts: { jobId?:
     let lq = db.from("list_item_overview").select(LIST_COLUMNS, { count: "exact" }).eq("list_id", opts.listId);
     lq = applyListFilters(lq, f);
     const lsort = sort === "saved_at" ? "added_at" : sort;
-    const { data, count, error } = await lq.order(lsort, { ascending: f.dir === "asc", nullsFirst: false }).order("id").range(from, from + f.size - 1);
+    const { data, count, error } = await ordered(lq, f, lsort).range(from, from + f.size - 1);
     if (error) throw new Error(error.message);
     return { rows: (data ?? []) as unknown as CompanyListRow[], total: count ?? 0 };
   }
   let q = db.from("company_overview").select(LIST_COLUMNS, { count: "exact" });
   if (opts.companyIds) q = q.in("id", opts.companyIds.length ? opts.companyIds : ["00000000-0000-0000-0000-000000000000"]);
   q = applyListFilters(q, f);
-  const { data, count, error } = await q.order(sort, { ascending: f.dir === "asc", nullsFirst: false }).order("id").range(from, from + f.size - 1);
+  const { data, count, error } = await ordered(q, f, sort).range(from, from + f.size - 1);
   if (error) throw new Error(error.message);
   return { rows: (data ?? []) as unknown as CompanyListRow[], total: count ?? 0 };
 }

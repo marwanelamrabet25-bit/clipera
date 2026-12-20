@@ -126,7 +126,7 @@ export function CompanyBrowser({
   const set = (patch: Partial<Q>) => setQ((s) => ({ ...s, ...patch, page: patch.page ?? 1 }));
   const refresh = () => setVersion((v) => v + 1);
   const activeFilters =
-    (q.website !== "any" ? 1 : 0) + (q.social !== "any" ? 1 : 0) + [q.phone, q.email, q.notMobile, q.limited, q.actives, q.showBlocked].filter(Boolean).length + q.potential.length + (q.minScore > 0 ? 1 : 0) + (q.statut ? 1 : 0) + (q.secteur ? 1 : 0) + (q.dep ? 1 : 0);
+    (q.website !== "any" ? 1 : 0) + (q.social !== "any" ? 1 : 0) + [q.phone, q.joignable, q.email, q.notMobile, q.limited, q.actives, q.showBlocked].filter(Boolean).length + q.potential.length + (q.minScore > 0 ? 1 : 0) + (q.statut ? 1 : 0) + (q.secteur ? 1 : 0) + (q.dep ? 1 : 0);
 
   return (
     <div className="grid gap-3">
@@ -195,7 +195,8 @@ export function CompanyBrowser({
               <div className="grid grid-cols-2 gap-1.5">
                 {(
                   [
-                    ["phone", "Téléphone"],
+                    ["phone", "Avec téléphone"],
+                    ["joignable", "Joignable"],
                     ["email", "E-mail"],
                     ["notMobile", "Non adapté mobile"],
                     ["limited", "Présence limitée"],
@@ -208,6 +209,10 @@ export function CompanyBrowser({
                     {label}
                   </label>
                 ))}
+                <label className="col-span-2 flex items-center gap-2">
+                  <Checkbox checked={q.contact === "premier"} onCheckedChange={(v) => set({ contact: v === true ? "premier" : "indifferent" })} />
+                  Entreprises avec téléphone en tête de liste
+                </label>
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {(["site_creation", "redesign", "social"] as const).map((k) => {

@@ -20,6 +20,10 @@ export const CompanyListQuery = z.object({
   website: z.enum(["any", "with", "without", "reachable", "unreachable", "unknown"]).default("any"),
   phone: bool,
   email: bool,
+  /** Au moins un moyen de contact trouvé : téléphone, e-mail ou réseau social. */
+  joignable: bool,
+  /** Entreprises avec téléphone en tête de liste (par défaut), puis le tri choisi. */
+  contact: z.enum(["premier", "indifferent"]).default("premier"),
   social: z.enum(["any", "with", "without"]).default("any"),
   notMobile: bool,
   limited: bool,

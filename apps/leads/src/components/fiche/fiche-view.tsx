@@ -262,7 +262,7 @@ export function FicheView({ data, tab, aiConfigured }: { data: FicheData; tab: s
             <OverviewTab data={data} />
           </TabsContent>
           <TabsContent value="contact">
-            <ContactTab data={data} />
+            <ContactTab data={data} aiConfigured={aiConfigured} />
           </TabsContent>
           <TabsContent value="digital">
             <DigitalTab data={data} />

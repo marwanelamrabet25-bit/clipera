@@ -1,6 +1,6 @@
 "use client";
 
-import { Ban, Download, Flag, ListPlus, Loader2, Star, UserPlus, X } from "lucide-react";
+import { Ban, Download, Flag, ListPlus, Loader2, Sparkles, Star, UserPlus, X } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -19,6 +19,38 @@ export function BulkActions({ ids, onDone, onClear, exportScope }: { ids: string
   const [listOpen, setListOpen] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
   const [confirmBlock, setConfirmBlock] = useState(false);
+  const [confirmFind, setConfirmFind] = useState(false);
+  const FIND_MAX = 20;
+
+  /** Recherche IA des numéros manquants, une entreprise à la fois (jamais en parallèle). */
+  async function findPhones() {
+    const batch = ids.slice(0, FIND_MAX);
+    const t = toast.loading(`Recherche des numéros… 0/${batch.length}`);
+    let found = 0;
+    let skipped = 0;
+    setBusy(true);
+    try {
+      for (let i = 0; i < batch.length; i++) {
+        try {
+          const r = await api<{ skipped?: string; phones?: unknown[] }>(`/api/companies/${batch[i]}/find-contact`, { body: { skipIfPhone: true } });
+          if (r.skipped) skipped++;
+          else if (r.phones?.length) found++;
+        } catch (e) {
+          const err = e as Error & { code?: string; status?: number };
+          // IA non configurée, clé refusée ou quota : inutile de continuer.
+          if (err.status === 503 || err.status === 502 || err.status === 429) {
+            toast.error(err.message, { id: t });
+            return;
+          }
+        }
+        toast.loading(`Recherche des numéros… ${i + 1}/${batch.length} (${found} trouvé(s))`, { id: t });
+      }
+      toast.success(`${found} numéro(s) trouvé(s) avec source sur ${batch.length - skipped} recherche(s)${skipped ? ` · ${skipped} avaient déjà un téléphone` : ""}`, { id: t });
+      onDone();
+    } finally {
+      setBusy(false);
+    }
+  }
 
   async function run(label: string, body: Record<string, unknown>, url = "/api/prospects/bulk") {
     setBusy(true);
@@ -64,6 +96,10 @@ export function BulkActions({ ids, onDone, onClear, exportScope }: { ids: string
           ))}
         </DropdownMenuContent>
       </DropdownMenu>
+      <Button size="sm" variant="secondary" disabled={busy} onClick={() => setConfirmFind(true)}>
+        <Sparkles className="size-3.5" />
+        Trouver les numéros (IA)
+      </Button>
       <Button size="sm" variant="ghost" disabled={busy} onClick={() => run("Ajoutées aux favoris", { action: "favorite", value: true })}>
         <Star className="size-3.5" />
         Favori
@@ -84,6 +120,27 @@ export function BulkActions({ ids, onDone, onClear, exportScope }: { ids: string
 
       <AddToListDialog open={listOpen} onOpenChange={setListOpen} lists={lists} onCreated={reloadLists} ids={ids} onDone={onDone} />
       {exportScope && <ExportDialog open={exportOpen} onOpenChange={setExportOpen} scope={{ ...exportScope, ids }} />}
+      <Dialog open={confirmFind} onOpenChange={setConfirmFind}>
+        <DialogContent
+          title="Chercher les numéros manquants avec l'IA ?"
+          description={`Recherche web pour ${Math.min(ids.length, FIND_MAX)} entreprise(s)${ids.length > FIND_MAX ? ` (les ${FIND_MAX} premières de la sélection)` : ""}, une à la fois (environ 30 s chacune). Celles qui ont déjà un téléphone ou qui sont opposées à la prospection sont ignorées. Un numéro n'est enregistré que s'il figure sur une page citée, avec la mention « non vérifié ». Coût : quelques centimes par entreprise, facturés sur votre compte Anthropic.`}
+          footer={
+            <>
+              <Button variant="ghost" onClick={() => setConfirmFind(false)}>
+                Annuler
+              </Button>
+              <Button
+                onClick={() => {
+                  setConfirmFind(false);
+                  void findPhones();
+                }}
+              >
+                Lancer la recherche
+              </Button>
+            </>
+          }
+        />
+      </Dialog>
       <Dialog open={confirmBlock} onOpenChange={setConfirmBlock}>
         <DialogContent
           title="Marquer « Ne plus contacter » ?"

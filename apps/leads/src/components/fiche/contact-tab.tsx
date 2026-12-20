@@ -1,6 +1,6 @@
 "use client";
 
-import { Copy, ExternalLink, Globe, Loader2, Mail, MoreHorizontal, Pencil, Phone, Plus, Share2 } from "lucide-react";
+import { Copy, ExternalLink, Globe, Loader2, Mail, MapPin, MoreHorizontal, Pencil, Phone, Plus, Search, Share2, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { CONFIDENCE_LABEL, DataValue, PROVIDER_LABEL } from "@/components/data/badges";
@@ -9,6 +9,8 @@ import { Field, Input, NativeSelect } from "@/components/ui/input";
 import { Badge, Card, CardHeader } from "@/components/ui/misc";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from "@/components/ui/overlays";
 import type { FicheData } from "@/domain/companies/fiche";
+import { contactLookupLinks } from "@/domain/contact/lookup-links";
+import { formatPhone } from "@/domain/normalize/contact";
 import { NETWORK_LABEL } from "@/domain/messages/facts";
 import { api } from "@/lib/api-client";
 import { useAction } from "@/lib/use-action";
@@ -23,7 +25,7 @@ const STATUS: Record<string, { label: string; tone: "green" | "neutral" | "red" 
 
 type Row = { id: string; table: "contact" | "social"; kind: string; value: string; href: string; label: string | null; source: string; sourceUrl: string | null; confidence: string; status: string; verifiedAt: string; firstSeen: string };
 
-export function ContactTab({ data }: { data: FicheData }) {
+export function ContactTab({ data, aiConfigured }: { data: FicheData; aiConfigured: boolean }) {
   const { busy, run } = useAction();
   const c = data.company;
   const rows: Row[] = [
@@ -140,10 +142,117 @@ export function ContactTab({ data }: { data: FicheData }) {
       </Card>
 
       <div className="grid content-start gap-4">
+        <FindPhone
+          company={{ id: c.id, name: c.name, address: c.address_line, postalCode: c.postal_code, city: c.city }}
+          hasPhone={groups[0]!.rows.some((r) => r.status !== "invalid" && r.status !== "outdated")}
+          blocked={Boolean(c.commercial_opposition || data.prospect?.do_not_contact)}
+          aiConfigured={aiConfigured}
+        />
         <WebsiteEditor companyId={c.id} current={c.website_url} />
         <AddContact companyId={c.id} />
       </div>
     </div>
+  );
+}
+
+type FinderResult = {
+  phones: { value: string; sourceUrl: string; sourceTitle: string | null }[];
+  emails: { value: string; sourceUrl: string }[];
+  website: { url: string; sourceUrl: string } | null;
+  sources: { url: string; title: string | null }[];
+  answer: string;
+  saved: { phones: number; emails: number };
+  searches: number;
+};
+
+/** Trouver un numéro : recherche IA avec sources citées, ou liens de recherche manuelle (Google Maps, PagesJaunes…). */
+function FindPhone({ company, hasPhone, blocked, aiConfigured }: { company: { id: string; name: string; address: string | null; postalCode: string | null; city: string | null }; hasPhone: boolean; blocked: boolean; aiConfigured: boolean }) {
+  const { busy, run } = useAction();
+  const [result, setResult] = useState<FinderResult | null>(null);
+  const links = contactLookupLinks(company);
+  if (blocked) return null;
+  return (
+    <Card className={hasPhone ? undefined : "border-warning/40"}>
+      <CardHeader
+        title={hasPhone ? "Chercher d'autres coordonnées" : "Trouver le numéro"}
+        description={hasPhone ? undefined : "Aucun téléphone dans les sources publiques consultées (SIRENE n'en publie pas, OpenStreetMap rarement)."}
+      />
+      <div className="grid gap-3 p-4">
+        {aiConfigured ? (
+          <div className="grid gap-1.5">
+            <Button
+              size="sm"
+              variant={hasPhone ? "secondary" : "primary"}
+              disabled={busy !== null}
+              onClick={async () => {
+                const r = await run("ai", () => api<FinderResult>(`/api/companies/${company.id}/find-contact`, { method: "POST", body: {} }), (x) =>
+                  x.phones.length ? `${x.phones.length} numéro(s) trouvé(s) avec source` : "Aucun numéro fiable trouvé",
+                );
+                if (r) setResult(r);
+              }}
+            >
+              {busy === "ai" ? <Loader2 className="size-4 animate-spin" /> : <Sparkles />}
+              {busy === "ai" ? "Recherche sur le web… (jusqu'à 1 min)" : "Chercher avec l'IA (recherche web)"}
+            </Button>
+            <p className="text-xs text-subtle">Un numéro n&apos;est retenu que s&apos;il figure sur une page citée ; il est enregistré « non vérifié » avec sa source. Quelques centimes par recherche.</p>
+          </div>
+        ) : (
+          <p className="text-xs text-subtle">
+            Recherche automatique par IA indisponible : ajoutez <code className="text-fg">ANTHROPIC_API_KEY</code> dans les variables d&apos;environnement Vercel du projet, puis redéployez.
+          </p>
+        )}
+        {result && (
+          <div className="grid gap-1.5 rounded-lg border border-line bg-elevated/50 p-3 text-xs">
+            {result.phones.length ? (
+              result.phones.map((p) => (
+                <div key={p.value} className="flex flex-wrap items-center gap-x-2">
+                  <a href={`tel:${p.value}`} className="tabular font-medium text-fg hover:underline">
+                    {formatPhone(p.value)}
+                  </a>
+                  <a href={p.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-primary-soft hover:underline">
+                    source <ExternalLink className="inline size-3" />
+                  </a>
+                </div>
+              ))
+            ) : (
+              <p className="text-muted">Aucun numéro confirmé par une page citée{result.searches ? ` (${result.searches} recherche(s))` : ""}. Essayez les liens ci-dessous.</p>
+            )}
+            {result.emails.map((e) => (
+              <p key={e.value} className="text-muted">
+                E-mail : <span className="text-fg">{e.value}</span>{" "}
+                <a href={e.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-primary-soft hover:underline">
+                  source
+                </a>
+              </p>
+            ))}
+            {result.website && (
+              <p className="text-muted">
+                Site possible :{" "}
+                <a href={result.website.url} target="_blank" rel="noopener noreferrer" className="break-all text-primary-soft hover:underline">
+                  {result.website.url}
+                </a>{" "}
+                (non enregistré : ajoutez-le dans « Site officiel » s&apos;il est correct)
+              </p>
+            )}
+          </div>
+        )}
+        <div className="grid gap-1.5">
+          <p className="flex items-center gap-1 text-xs text-muted">
+            <Search className="size-3.5" /> Recherche manuelle (puis « Ajouter une coordonnée ») :
+          </p>
+          <div className="flex flex-wrap gap-1.5">
+            {links.map((l) => (
+              <Button key={l.id} asChild size="sm" variant="secondary">
+                <a href={l.href} target="_blank" rel="noopener noreferrer">
+                  {l.id === "maps" ? <MapPin /> : <ExternalLink />}
+                  {l.label}
+                </a>
+              </Button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </Card>
   );
 }
 

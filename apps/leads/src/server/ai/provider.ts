@@ -52,7 +52,7 @@ export function aiStatus(): AiStatus {
 
 export type AiResult<T> = { output: T; provider: AiProvider; model: string; inputTokens: number | null; outputTokens: number | null };
 
-function mapAnthropicError(e: unknown): never {
+export function mapAnthropicError(e: unknown): never {
   if (e instanceof Anthropic.RateLimitError) throw new AiError("rate_limited", "Limite de requêtes du fournisseur d'IA atteinte. Réessayez dans un instant.");
   if (e instanceof Anthropic.AuthenticationError || e instanceof Anthropic.PermissionDeniedError) throw new AiError("auth", "Clé d'IA refusée par le fournisseur : vérifiez ANTHROPIC_API_KEY.");
   if (e instanceof Anthropic.APIConnectionError || e instanceof Anthropic.InternalServerError) throw new AiError("unavailable", "Fournisseur d'IA indisponible. Réessayez plus tard.");
