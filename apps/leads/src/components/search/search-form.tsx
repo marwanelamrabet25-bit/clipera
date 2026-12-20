@@ -18,7 +18,7 @@ export const DEFAULT_PARAMS: SearchParams = {
   area: emptyArea("city"),
   categories: [],
   excludedCategories: [],
-  allActivities: false,
+  allActivities: true,
   keyword: undefined,
   providers: ["sirene", "osm"],
   onlyActive: true,
@@ -86,7 +86,7 @@ export function SearchForm({ initial, onLaunched }: { initial?: SearchParams | n
       categories: d.categories.length ? d.categories : s.categories,
       excludedCategories: d.excludedCategories,
       keyword: d.keyword ?? undefined,
-      allActivities: false,
+      allActivities: d.categories.length === 0 && !d.keyword,
       area: d.area ?? s.area,
       filters: { ...s.filters, ...(ResultFilters.partial().safeParse(d.filters).data ?? {}) },
     }));

@@ -4,6 +4,7 @@
  * départementales, traitées progressivement, reprises en cas d'interruption.
  */
 import { getCategory, nafCodesFor, osmSelectorsFor } from "@/domain/categories/catalog";
+import { LOCAL_CATEGORY_SLUGS } from "@/domain/categories/target";
 import { DEPARTMENTS, departmentsOfRegion, expandCityCodesForSirene, getDepartment } from "@/domain/geo/france";
 import { boundingCircle, coverCircle, type LatLon } from "@/domain/geo/geometry";
 import type { SearchParams } from "./params";
@@ -34,6 +35,8 @@ export type OsmTaskParams = {
   keyword?: string;
   filter: ResultFilterSpec;
   categories: string[];
+  /** Secteurs exclus, appliqués aux lieux trouvés par les sélecteurs génériques. */
+  excludedCategories?: string[];
 };
 
 export type TaskSpec =
@@ -47,15 +50,19 @@ const OSM_MAX_RADIUS_KM = 40;
 const NAF_CHUNK = 15;
 const CODE_CHUNK = 10;
 
-/** Sélecteurs génériques pour « Toutes les activités » (commerces, artisans, bureaux, restauration…). */
+/**
+ * Sélecteurs génériques pour « Toutes les activités » et la recherche par mot-clé : commerces, artisans, restauration,
+ * hébergement, santé libérale, loisirs marchands et bureaux de professions libérales. Les bureaux administratifs,
+ * associatifs ou religieux, les écoles et les équipements publics ne sont pas demandés.
+ */
 export const ALL_ACTIVITY_SELECTORS = [
   '["shop"]',
   '["craft"]',
-  '["office"]',
-  '["amenity"~"^(restaurant|fast_food|cafe|bar|pub|dentist|doctors|veterinary|pharmacy|driving_school|car_wash|car_rental|vehicle_inspection|childcare)$"]',
-  '["tourism"~"^(hotel|motel|guest_house|chalet|camp_site|caravan_site)$"]',
-  '["healthcare"]',
-  '["leisure"~"^(fitness_centre|sports_centre|dance|escape_game|bowling_alley|sauna)$"]',
+  '["office"~"^(estate_agent|lawyer|notary|accountant|tax_advisor|architect|insurance|financial_advisor|surveyor|photographer|travel_agent|cleaning|it|consulting|employment_agency)$"]',
+  '["amenity"~"^(restaurant|fast_food|cafe|bar|pub|ice_cream|dentist|doctors|veterinary|pharmacy|driving_school|car_wash|car_rental|vehicle_inspection|spa|music_school|taxi)$"]',
+  '["tourism"~"^(hotel|motel|guest_house|chalet|apartment|camp_site|caravan_site)$"]',
+  '["healthcare"~"^(dentist|physiotherapist|podiatrist|osteopath|psychotherapist|alternative|optometrist|audiologist|speech_therapist|occupational_therapist|nutrition_counselling)$"]',
+  '["leisure"~"^(fitness_centre|sports_centre|dance|escape_game|bowling_alley|sauna|miniature_golf|amusement_arcade)$"]',
 ];
 
 function chunk<T>(arr: readonly T[], size: number): T[][] {
@@ -71,9 +78,11 @@ export function planSearch(p: SearchParams): SearchPlan {
   const cats = p.allActivities ? [] : p.categories;
 
   // ─── Codes NAF et sélecteurs OSM ───────────────────────────────────────────
-  const naf = p.allActivities ? [] : nafCodesFor(cats, p.excludedCategories);
-  const nafChunks: Array<string[] | null> = p.allActivities || (cats.length === 0 && p.keyword) ? [null] : chunk(naf, NAF_CHUNK);
-  let selectors = p.allActivities || (cats.length === 0 && p.keyword) ? ALL_ACTIVITY_SELECTORS : osmSelectorsFor(cats, p.excludedCategories);
+  // « Toutes les activités » = univers des commerces, artisans et indépendants locaux (jamais tout le registre).
+  const naf = p.allActivities ? nafCodesFor(LOCAL_CATEGORY_SLUGS, p.excludedCategories) : nafCodesFor(cats, p.excludedCategories);
+  const keywordOnly = !p.allActivities && cats.length === 0 && Boolean(p.keyword);
+  const nafChunks: Array<string[] | null> = keywordOnly ? [null] : chunk(naf, NAF_CHUNK);
+  let selectors = p.allActivities || keywordOnly ? ALL_ACTIVITY_SELECTORS : osmSelectorsFor(cats, p.excludedCategories);
 
   const withoutOsm = cats.filter((s) => (getCategory(s)?.osm.length ?? 0) === 0);
   if (p.providers.includes("osm") && withoutOsm.length) {
@@ -84,11 +93,11 @@ export function planSearch(p: SearchParams): SearchPlan {
   if (p.providers.includes("sirene") && cats.length > 0 && naf.length === 0) {
     limits.push("Aucun code NAF ne correspond aux secteurs choisis : le registre SIRENE n'est pas interrogé.");
   }
-  if (p.excludedCategories.length && p.allActivities) {
-    limits.push("Les exclusions de secteurs sont appliquées après récupération des résultats.");
+  if (p.allActivities) {
+    limits.push("« Tous les commerces & artisans locaux » couvre les commerces, artisans et indépendants locaux ; administrations, écoles, associations, SCI, exploitations agricoles et holdings sont écartées.");
   }
 
-  const useSirene = p.providers.includes("sirene") && (naf.length > 0 || p.allActivities || Boolean(p.keyword));
+  const useSirene = p.providers.includes("sirene") && (naf.length > 0 || keywordOnly);
   const useOsm = p.providers.includes("osm") && selectors.length > 0;
   if (!useOsm) selectors = [];
 
@@ -127,7 +136,7 @@ export function planSearch(p: SearchParams): SearchPlan {
 
   const addOsm = (label: string, area: OsmArea, filter: ResultFilterSpec = {}) => {
     if (!useOsm) return;
-    osmTasks.push({ provider: "osm", label, params: { area, selectors, keyword: p.keyword, filter, categories: cats } });
+    osmTasks.push({ provider: "osm", label, params: { area, selectors, keyword: p.keyword, filter, categories: cats, excludedCategories: p.excludedCategories } });
   };
 
   const area = p.area;
@@ -210,11 +219,13 @@ export function planSearch(p: SearchParams): SearchPlan {
   }
 
   // Alterner les fournisseurs pour que chacun progresse, même si l'autre est lent ou indisponible.
+  // OpenStreetMap passe en premier : c'est la source qui apporte téléphones et sites, et le plafond de résultats
+  // ne doit pas être atteint avant qu'elle ait été interrogée.
   const tasks: TaskSpec[] = [];
   const n = Math.max(sireneTasks.length, osmTasks.length);
   for (let i = 0; i < n; i++) {
-    if (sireneTasks[i]) tasks.push(sireneTasks[i]!);
     if (osmTasks[i]) tasks.push(osmTasks[i]!);
+    if (sireneTasks[i]) tasks.push(sireneTasks[i]!);
   }
   return { tasks, limits };
 }

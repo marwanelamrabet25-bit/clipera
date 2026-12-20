@@ -73,6 +73,8 @@ export type RequestOptions = {
   /** Nouvelles tentatives sur erreurs transitoires (0 = aucune). */
   retries?: number;
   minIntervalMs?: number;
+  /** Clé d'espacement (par défaut le fournisseur) : une clé par serveur quand un fournisseur en a plusieurs. */
+  spacingKey?: string;
   /** Attente maximale acceptée pour un Retry-After avant d'abandonner (la tâche sera reprise plus tard). */
   maxRetryAfterMs?: number;
 };
@@ -92,7 +94,7 @@ export async function request(url: string, opts: RequestOptions): Promise<Respon
   let lastError: ProviderError | null = null;
 
   for (let attempt = 0; attempt <= retries; attempt++) {
-    if (opts.minIntervalMs) await respectSpacing(opts.provider, opts.minIntervalMs);
+    if (opts.minIntervalMs) await respectSpacing(opts.spacingKey ?? opts.provider, opts.minIntervalMs);
     let res: Response;
     try {
       res = await fetch(url, {

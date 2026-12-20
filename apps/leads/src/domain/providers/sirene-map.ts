@@ -3,6 +3,7 @@
  * Pur et testable : aucun appel réseau ici.
  */
 import { categoryForNaf, nafLabel } from "@/domain/categories/catalog";
+import { offTargetReason } from "@/domain/categories/target";
 import type { NormalizedRecord } from "@/domain/companies/types";
 import { departmentFromCityCode, regionOfDepartment } from "@/domain/geo/france";
 import { smartTitleCase } from "@/domain/normalize/text";
@@ -48,7 +49,7 @@ export type SireneResult = {
 export type SireneMapOutcome = {
   records: NormalizedRecord[];
   /** Établissements écartés, par motif (affichés dans le détail de la recherche). */
-  excluded: { opposition: number; restricted: number; closed: number; outside: number; keyword: number; invalid: number };
+  excluded: { opposition: number; restricted: number; closed: number; outside: number; keyword: number; invalid: number; offTarget: number };
 };
 
 const num = (v: string | number | null | undefined): number | undefined => {
@@ -94,7 +95,7 @@ function siegeInQueryArea(e: SireneEtablissement, params: SireneTaskParams): boo
 }
 
 export function mapSireneResult(results: readonly SireneResult[], params: SireneTaskParams, fetchedAt: string): SireneMapOutcome {
-  const excluded = { opposition: 0, restricted: 0, closed: 0, outside: 0, keyword: 0, invalid: 0 };
+  const excluded = { opposition: 0, restricted: 0, closed: 0, outside: 0, keyword: 0, invalid: 0, offTarget: 0 };
   const records: NormalizedRecord[] = [];
   const seen = new Set<string>();
 
@@ -111,6 +112,11 @@ export function mapSireneResult(results: readonly SireneResult[], params: Sirene
     }
     if (r.statut_diffusion && r.statut_diffusion !== "O") {
       excluded.restricted += Math.max(1, etabs.length);
+      continue;
+    }
+    // Administrations, associations, SCI… ne sont jamais des prospects, quels que soient les secteurs demandés.
+    if (offTargetReason(null, r.nature_juridique, params.categories)) {
+      excluded.offTarget += Math.max(1, etabs.length);
       continue;
     }
     for (const e of etabs) {
@@ -132,6 +138,10 @@ export function mapSireneResult(results: readonly SireneResult[], params: Sirene
 
       const naf = e.activite_principale || r.activite_principale || undefined;
       const nafCode = naf && /^\d{2}\.\d{2}[A-Z]$/.test(naf) ? naf : undefined;
+      if (offTargetReason(nafCode, null, params.categories)) {
+        excluded.offTarget++;
+        continue;
+      }
       const cat = categoryForNaf(nafCode, params.categories);
       const cityCode = e.commune && /^[0-9][0-9AB][0-9]{3}$/.test(e.commune) ? e.commune : undefined;
       const dept = e.departement || departmentFromCityCode(cityCode) || undefined;

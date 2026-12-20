@@ -38,7 +38,7 @@ export function integrationCatalog(): IntegrationInfo[] {
       keyRequired: false,
       envVars: ["OVERPASS_URL (facultatif)"],
       endpoint: overpassEndpoints().join(", "),
-      terms: "Données © contributeurs OpenStreetMap, licence ODbL (attribution obligatoire). Instance publique partagée : requêtes espacées, jamais en parallèle.",
+      terms: "Données © contributeurs OpenStreetMap, licence ODbL (attribution obligatoire). Instances publiques partagées ouvertes à tout projet (overpass-api.de exclue : usage commercial contraire à sa politique) : requêtes espacées, jamais en parallèle, bascule automatique si une instance est en panne.",
       setup: "Aucune clé nécessaire. Pour un usage intensif, utilisez votre propre instance Overpass via OVERPASS_URL.",
     },
     {
@@ -114,13 +114,15 @@ export async function integrationStates(db: Db): Promise<IntegrationState[]> {
 /** Test de connexion minimal (une seule petite requête, déclenché par l'utilisateur). */
 export async function testIntegration(db: Db, id: IntegrationId): Promise<{ ok: boolean; message: string; latencyMs: number }> {
   const started = Date.now();
+  let detail = "";
   try {
     switch (id) {
       case "sirene":
         await requestJson(`${SIRENE_BASE}/search?q=mairie&page=1&per_page=1`, { provider: "sirene", timeoutMs: 10000, retries: 0 });
         break;
       case "osm": {
-        await runOverpass("[out:json][timeout:10];node(1);out ids;", { timeoutMs: 15000, budgetMs: 8000 });
+        const { endpoint } = await runOverpass("[out:json][timeout:10];node(1);out ids;", { timeoutMs: 15000, budgetMs: 20000 });
+        detail = ` via ${new URL(endpoint).host}`;
         break;
       }
       case "geo": {
@@ -143,7 +145,7 @@ export async function testIntegration(db: Db, id: IntegrationId): Promise<{ ok: 
     }
     const latencyMs = Date.now() - started;
     await db.rpc("record_provider_call", { p_provider: id, p_ok: true });
-    return { ok: true, message: `Connexion réussie (${latencyMs} ms).`, latencyMs };
+    return { ok: true, message: `Connexion réussie${detail} (${latencyMs} ms).`, latencyMs };
   } catch (e) {
     const message = e instanceof AiError || e instanceof ProviderError ? e.message : "Réponse inattendue du service.";
     const code = e instanceof AiError ? `ai_${e.code}` : e instanceof ProviderError ? e.code : "unexpected";

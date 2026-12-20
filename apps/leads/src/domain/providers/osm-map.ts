@@ -68,11 +68,12 @@ const splitValues = (v: string | undefined) => (v ? v.split(/\s*;\s*/).filter(Bo
 
 export type OsmMapOutcome = {
   records: NormalizedRecord[];
-  excluded: { unnamed: number; closed: number; outside: number; keyword: number };
+  excluded: { unnamed: number; closed: number; outside: number; keyword: number; offTarget: number };
 };
 
 export function mapOsmElements(elements: readonly OsmElement[], params: OsmTaskParams, fetchedAt: string): OsmMapOutcome {
-  const excluded = { unnamed: 0, closed: 0, outside: 0, keyword: 0 };
+  const excluded = { unnamed: 0, closed: 0, outside: 0, keyword: 0, offTarget: 0 };
+  const excludedSlugs = new Set(params.excludedCategories ?? []);
   const records: NormalizedRecord[] = [];
   const singleCommune = params.area.kind === "communes" && params.area.codes.length === 1 ? params.area.codes[0] : undefined;
 
@@ -94,6 +95,10 @@ export function mapOsmElements(elements: readonly OsmElement[], params: OsmTaskP
     const postal = t["addr:postcode"] && /^\d{5}$/.test(t["addr:postcode"]) ? t["addr:postcode"] : undefined;
     const dept = params.area.kind === "department" ? params.area.code : departmentFromPostalCode(postal) ?? undefined;
     const cat = categoryForOsmTags(t, params.categories);
+    if (cat && excludedSlugs.has(cat.slug)) {
+      excluded.offTarget++;
+      continue;
+    }
 
     const phones = [...new Set(PHONE_KEYS.flatMap((k) => splitValues(t[k])).map((p) => normalizePhone(p)).filter((p): p is string => Boolean(p)))];
     const emails = [...new Set(EMAIL_KEYS.flatMap((k) => splitValues(t[k])).map((e) => normalizeEmail(e)).filter((e): e is string => Boolean(e)))];

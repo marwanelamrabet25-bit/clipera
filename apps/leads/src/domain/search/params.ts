@@ -97,14 +97,14 @@ export const SearchParams = z
       ctx.addIssue({ code: "custom", message: "Pour un SIREN ou un SIRET, utilisez la recherche par identifiant.", path: ["keyword"] });
     }
     if (!p.allActivities && p.categories.length === 0 && !p.keyword) {
-      ctx.addIssue({ code: "custom", message: "Choisissez au moins un secteur, un mot-clé ou « Toutes les activités ».", path: ["categories"] });
+      ctx.addIssue({ code: "custom", message: "Choisissez au moins un secteur, un mot-clé ou « Tous les commerces & artisans locaux ».", path: ["categories"] });
     }
     // « Toutes les activités » sur un territoire étendu produirait des centaines de milliers de résultats.
     const wide = ["department", "region", "france"].includes(p.area.mode) || (p.area.mode === "radius" && p.area.radiusKm > 15);
     if (p.allActivities && wide && !p.keyword) {
       ctx.addIssue({
         code: "custom",
-        message: "« Toutes les activités » est limité aux villes, codes postaux et rayons de 15 km maximum. Choisissez des secteurs pour un territoire plus large.",
+        message: "« Tous les commerces & artisans locaux » est limité aux villes, codes postaux et rayons de 15 km maximum. Choisissez des secteurs pour un territoire plus large.",
         path: ["allActivities"],
       });
     }
@@ -134,7 +134,7 @@ export function areaLabel(area: SearchArea): string {
 
 export function searchName(p: SearchParams): string {
   const cats = p.allActivities
-    ? "Toutes activités"
+    ? "Commerces & artisans locaux"
     : p.categories
         .map((s) => getCategory(s)?.label ?? s)
         .slice(0, 3)

@@ -70,9 +70,11 @@ export function CategoryPicker({
   const results = useMemo(() => (q.trim() ? searchCategories(q) : null), [q]);
 
   const click = (slug: string) => {
-    if (mode === "include" && !allActivities) {
-      const on = included.includes(slug);
-      onChange({ categories: on ? included.filter((s) => s !== slug) : [...included, slug].slice(0, 40), excludedCategories: excluded.filter((s) => s !== slug), allActivities });
+    if (mode === "include") {
+      // Choisir un secteur précis désactive « Tous les commerces & artisans locaux ».
+      const on = !allActivities && included.includes(slug);
+      const base = allActivities ? [] : included;
+      onChange({ categories: on ? base.filter((s) => s !== slug) : [...base, slug].slice(0, 40), excludedCategories: excluded.filter((s) => s !== slug), allActivities: false });
     } else {
       const on = excluded.includes(slug);
       onChange({ categories: included.filter((s) => s !== slug), excludedCategories: on ? excluded.filter((s) => s !== slug) : [...excluded, slug].slice(0, 40), allActivities });
@@ -124,7 +126,7 @@ export function CategoryPicker({
         </div>
         <label className="flex items-center gap-2 text-[13px]">
           <Switch checked={allActivities} onCheckedChange={(v) => onChange({ categories: v ? [] : included, excludedCategories: excluded, allActivities: v })} />
-          Toutes les activités
+          Tous les commerces &amp; artisans locaux
         </label>
       </div>
 
