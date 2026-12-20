@@ -5,6 +5,7 @@
 import { categoryForOsmTags } from "@/domain/categories/catalog";
 import type { NormalizedRecord } from "@/domain/companies/types";
 import { departmentFromPostalCode, regionOfDepartment } from "@/domain/geo/france";
+import { distanceKm, pointInPolygon } from "@/domain/geo/geometry";
 import { normalizeEmail, normalizePhone, parseWebsite, socialHandle, type SocialNetwork } from "@/domain/normalize/contact";
 import { applyResultFilter } from "@/domain/search/filter";
 import type { OsmTaskParams } from "@/domain/search/plan";
@@ -20,7 +21,12 @@ export type OsmElement = {
 
 const MAX_ELEMENTS = 8000;
 
-function areaStatement(area: OsmTaskParams["area"]): { prefix: string; filter: string } {
+/**
+ * Zone de la requête. Rayon et polygone passent par un rectangle englobant global ([bbox:…]), qui exploite l'index
+ * spatial d'Overpass : un filtre (around:…) répété sur chaque sélecteur dépassait le délai sur 10 km. La forme exacte
+ * (cercle, polygone) est appliquée ensuite, à la transformation des éléments.
+ */
+function areaStatement(area: OsmTaskParams["area"]): { prefix: string; filter: string; bbox?: string } {
   switch (area.kind) {
     case "communes": {
       const parts = area.codes.map((c) => `area["ref:INSEE"="${c}"]["boundary"="administrative"];`).join("");
@@ -28,24 +34,40 @@ function areaStatement(area: OsmTaskParams["area"]): { prefix: string; filter: s
     }
     case "department":
       return { prefix: `area["ref:INSEE"="${area.code}"]["boundary"="administrative"]->.zone;`, filter: "(area.zone)" };
-    case "around":
-      return { prefix: "", filter: `(around:${Math.round(area.radiusM)},${area.lat.toFixed(6)},${area.lon.toFixed(6)})` };
-    case "poly":
-      return { prefix: "", filter: `(poly:"${area.polygon.map(([la, lo]) => `${la.toFixed(6)} ${lo.toFixed(6)}`).join(" ")}")` };
+    case "around": {
+      const dLat = area.radiusM / 111_320;
+      const dLon = area.radiusM / (111_320 * Math.max(Math.cos((area.lat * Math.PI) / 180), 0.01));
+      return { prefix: "", filter: "", bbox: bboxOf([area.lat - dLat, area.lon - dLon, area.lat + dLat, area.lon + dLon]) };
+    }
+    case "poly": {
+      const lats = area.polygon.map(([la]) => la);
+      const lons = area.polygon.map(([, lo]) => lo);
+      return { prefix: "", filter: "", bbox: bboxOf([Math.min(...lats), Math.min(...lons), Math.max(...lats), Math.max(...lons)]) };
+    }
   }
+}
+
+const bboxOf = ([s, w, n, e]: [number, number, number, number]) => `${s.toFixed(6)},${w.toFixed(6)},${n.toFixed(6)},${e.toFixed(6)}`;
+
+/** L'élément est-il dans la forme exacte de la zone interrogée (cercle ou polygone) ? */
+function insideTaskArea(area: OsmTaskParams["area"], lat: number, lon: number): boolean {
+  if (area.kind === "around") return distanceKm({ lat: area.lat, lon: area.lon }, { lat, lon }) <= area.radiusM / 1000;
+  if (area.kind === "poly") return pointInPolygon({ lat, lon }, area.polygon);
+  return true;
 }
 
 /** Les sélecteurs viennent exclusivement du catalogue interne ; le mot-clé est réduit à un motif sûr. */
 export function buildOverpassQuery(params: OsmTaskParams, opts: { timeoutSec?: number; nameRegex?: boolean } = {}): string {
   const safeSelectors = params.selectors.filter((s) => /^(\["[a-z:_]+"(="[a-z_;]+"|~"[a-z_|^$()]+")?\])+$/.test(s));
-  const { prefix, filter } = areaStatement(params.area);
+  const { prefix, filter, bbox } = areaStatement(params.area);
   let nameFilter = "";
   if (opts.nameRegex && params.keyword) {
     const words = params.keyword.split(/\s+/).filter(Boolean).map((w) => w.replace(/[^\p{L}\p{N}'’&-]/gu, "."));
     if (words.length) nameFilter = `["name"~"${words.join(".*")}",i]`;
   }
   const body = safeSelectors.map((s) => `nwr${s}["name"]${nameFilter}${filter};`).join("");
-  return `[out:json][timeout:${opts.timeoutSec ?? 120}];${prefix}(${body});out tags center qt ${MAX_ELEMENTS};`;
+  const settings = `[out:json][timeout:${opts.timeoutSec ?? 120}]${bbox ? `[bbox:${bbox}]` : ""};`;
+  return `${settings}${prefix}(${body});out tags center qt ${MAX_ELEMENTS};`;
 }
 
 const PHONE_KEYS = ["phone", "contact:phone", "contact:mobile", "mobile"];
@@ -158,6 +180,10 @@ export function mapOsmElements(elements: readonly OsmElement[], params: OsmTaskP
       payload: Object.fromEntries(KEPT_TAG_KEYS.filter((k) => t[k]).map((k) => [k, t[k]])),
     };
 
+    if (lat != null && lon != null && !insideTaskArea(params.area, lat, lon)) {
+      excluded.outside++;
+      continue;
+    }
     const verdict = applyResultFilter(rec, { ...params.filter, keyword: params.keyword ?? params.filter.keyword });
     if (!verdict.keep) {
       if (verdict.reason === "keyword") excluded.keyword++;

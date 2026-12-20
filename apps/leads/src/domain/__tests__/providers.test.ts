@@ -97,6 +97,23 @@ describe("OpenStreetMap", () => {
     expect(q).toMatch(/^\[out:json\]\[timeout:\d+\];/);
     expect(q).toContain("out tags center qt");
   });
+  it("rayon : rectangle englobant global (index spatial), puis cercle exact à la transformation", () => {
+    const area = { kind: "around" as const, lat: 47.2153, lon: 6.554, radiusM: 10000 };
+    const q = buildOverpassQuery(op({ area, selectors: ['["shop"]', '["craft"]'] }));
+    expect(q).toMatch(/^\[out:json\]\[timeout:\d+\]\[bbox:47\.125\d+,6\.421\d+,47\.305\d+,6\.686\d+\];\(nwr\["shop"\]\["name"\];nwr\["craft"\]\["name"\];\);/);
+    expect(q).not.toContain("around");
+    const out = mapOsmElements(
+      [
+        { type: "node", id: 1, lat: 47.22, lon: 6.56, tags: { shop: "bakery", name: "Dans le cercle" } },
+        // Coin du rectangle : à ~14 km du centre, hors du cercle de 10 km.
+        { type: "node", id: 2, lat: 47.3, lon: 6.68, tags: { shop: "bakery", name: "Coin du rectangle" } },
+      ],
+      op({ area, selectors: ['["shop"]'], categories: [] }),
+      "",
+    );
+    expect(out.records.map((r) => r.name)).toEqual(["Dans le cercle"]);
+    expect(out.excluded.outside).toBe(1);
+  });
   it("ignore tout sélecteur qui ne vient pas du catalogue", () => {
     const q = buildOverpassQuery(op({ selectors: ['["amenity"="restaurant"]', '["name"](poly:"0 0");out;'] }));
     expect(q).not.toContain("out;\"");
