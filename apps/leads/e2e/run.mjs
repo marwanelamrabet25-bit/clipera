@@ -25,7 +25,9 @@ const ART = join(ROOT, "e2e", "artifacts");
 mkdirSync(ART, { recursive: true });
 
 const PORT = Number(process.env.E2E_PORT ?? 3100);
-const BASE = `http://localhost:${PORT}`;
+// E2E_BASE_URL : exécute les scénarios contre un déploiement existant (ex. production Vercel) sans démarrer de serveur local.
+const REMOTE = process.env.E2E_BASE_URL?.replace(/\/$/, "") || null;
+const BASE = REMOTE ?? `http://localhost:${PORT}`;
 const BROKEN_PORT = PORT + 1;
 const BROKEN = `http://localhost:${BROKEN_PORT}`;
 const EMAIL = process.env.E2E_EMAIL;
@@ -179,8 +181,10 @@ async function jobDetails(page, base, id) {
 const servers = [];
 const browser = await chromium.launch(PROXY ? { proxy: { server: PROXY, bypass: "localhost,127.0.0.1" } } : {});
 try {
-  servers.push(startServer(PORT));
-  await waitReady(BASE);
+  if (!REMOTE) {
+    servers.push(startServer(PORT));
+    await waitReady(BASE);
+  }
 
   // 11. Accès non autorisé (sans session, puis compte non autorisé)
   await scenario(11, "Accès non autorisé bloqué", async () => {
@@ -360,6 +364,8 @@ try {
 
   // 12. Échec d'une source sans perte des autres résultats
   await scenario(12, "Source en échec signalée, autres résultats conservés", async () => {
+    // Nécessite un second serveur configuré avec une source invalide : uniquement en local.
+    if (REMOTE) throw new Error("non exécutable contre un déploiement distant (lancer sans E2E_BASE_URL)");
     servers.push(startServer(BROKEN_PORT, { OVERPASS_URL: "https://overpass.invalid/api/interpreter" }));
     await waitReady(BROKEN);
     // Les cookies de session sont partagés entre ports sur localhost.

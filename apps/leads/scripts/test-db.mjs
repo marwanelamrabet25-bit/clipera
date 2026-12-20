@@ -95,13 +95,15 @@ async function main() {
     console.log(`  ✓ ${f}`);
   }
 
-  // Utilisateurs : A et C autorisés, B non autorisé, D autorisé mais e-mail non confirmé.
+  // Utilisateurs : A et C autorisés, B dont l'accès a été retiré après création du compte, D autorisé mais e-mail non confirmé.
+  // (Un compte ne peut être créé que pour une adresse autorisée : voir le test « inscription fermée ».)
+  await c.query(`insert into private.allowed_emails (email) values ('a@test.fr'), ('b@test.fr'), ('c@test.fr'), ('d@test.fr')`);
   const users = {};
   for (const [k, email, confirmed] of [["A", "a@test.fr", true], ["B", "b@test.fr", true], ["C", "c@test.fr", true], ["D", "d@test.fr", false]]) {
     const { rows } = await c.query(`insert into auth.users (email, email_confirmed_at) values ($1, $2) returning id`, [email, confirmed ? new Date() : null]);
     users[k] = rows[0].id;
   }
-  await c.query(`insert into private.allowed_emails (email) values ('a@test.fr'), ('c@test.fr'), ('d@test.fr')`);
+  await c.query(`delete from private.allowed_emails where email = 'b@test.fr'`);
 
   /** Exécute une requête sous l'identité d'un utilisateur (rôle authenticated + jwt sub), comme PostgREST. */
   async function as(user, sql, params = []) {
@@ -139,9 +141,27 @@ async function main() {
     const { rows } = await as("A", "select count(*)::int as n from prospect_statuses");
     assert(rows[0].n === 15, `got ${rows[0].n}`);
   });
-  await test("un e-mail non autorisé est refusé", async () => {
+  await test("un compte dont l'adresse n'est plus autorisée est refusé", async () => {
     const { rows } = await as("B", "select public.ensure_membership() as ok");
     assert(rows[0].ok === false, "B must not be member");
+  });
+  await test("inscription fermée : création d'un compte refusée pour une adresse non autorisée", async () => {
+    let err = null;
+    try {
+      await c.query(`insert into auth.users (email, email_confirmed_at) values ('inconnu@test.fr', now())`);
+    } catch (e) {
+      err = e;
+    }
+    assert(err && /signup_closed/.test(err.message), `expected signup_closed, got ${err?.message}`);
+    const { rows } = await c.query(`select count(*)::int as n from auth.users where email = 'inconnu@test.fr'`);
+    assert(rows[0].n === 0, "user created");
+  });
+  await test("inscription : création autorisée pour une adresse de la liste (casse ignorée)", async () => {
+    await c.query(`insert into private.allowed_emails (email) values ('nouveau@test.fr')`);
+    const { rows } = await c.query(`insert into auth.users (email, email_confirmed_at) values ('Nouveau@Test.fr', now()) returning id`);
+    assert(rows.length === 1, "user not created");
+    await c.query(`delete from auth.users where id = $1`, [rows[0].id]);
+    await c.query(`delete from private.allowed_emails where email = 'nouveau@test.fr'`);
   });
   await test("un e-mail autorisé mais non confirmé est refusé", async () => {
     const { rows } = await as("D", "select public.ensure_membership() as ok");

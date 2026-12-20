@@ -8,6 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/overla
 import type { IntegrationState } from "@/domain/integrations";
 import { DataPanel, type AuditRow, type SuppressionRow } from "./data-panel";
 import { IntegrationsPanel } from "./integrations-panel";
+import { PasswordForm } from "./password-form";
 import { ProfileForm, type SettingsRow } from "./profile-form";
 import { StatusesEditor, type StatusRow } from "./statuses-editor";
 
@@ -66,6 +67,7 @@ export function SettingsView({
           </TabsContent>
           <TabsContent value="securite">
             <div className="grid gap-4">
+              <PasswordForm />
               <Card>
                 <CardHeader title="Accès" />
                 <div className="grid gap-3 p-4 text-[13px] text-muted">
