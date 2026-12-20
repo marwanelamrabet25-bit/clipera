@@ -1,0 +1,42 @@
+# Sources de données — WEB LEADS INTELLIGENCE
+
+Chaque donnée affichée porte sa **source**, sa **date de collecte**, son **statut de vérification** et un **indice de confiance**.
+Une information introuvable est affichée « Non trouvé » : l'outil n'invente jamais une valeur.
+Les résultats d'une recherche **ne sont jamais présentés comme exhaustifs** : une recherche interrompue, plafonnée
+ou dont une source a échoué est affichée « Partielle » avec la cause.
+
+> **État de vérification (20 décembre 2026).** Vérifiés par appels réels lors des tests de bout en bout : **SIRENE**
+> (API Recherche d'entreprises) et **tuiles OpenStreetMap** ; **géocodeur IGN** joignable (requête de test, recherche par
+> adresse non jouée de bout en bout). Non vérifiés en réel, car injoignables depuis
+> l'environnement de développement : **API Géo** et **Overpass**. Tous les connecteurs sont testés hors ligne (analyse des
+> réponses, normalisation, déduplication, gestion d'erreurs : `pnpm test`). Le panneau *Paramètres › Intégrations*
+> affiche l'état réel de chaque source (dernier succès, dernière erreur, appels du jour) et propose un bouton « Tester ».
+
+| Source | Rôle | Clé | Conditions principales | Variables |
+|---|---|---|---|---|
+| **Registre SIRENE** via l'API *Recherche d'entreprises* (`https://recherche-entreprises.api.gouv.fr`) | Source officielle : raison sociale, SIREN/SIRET, NAF, adresse, état administratif, effectifs, date de création, dirigeants publiés | Aucune | Service public (DINUM), données INSEE sous Licence Ouverte 2.0. Limite publiée d'environ **7 requêtes/s par IP** : l'outil espace ses appels et respecte les réponses 429 (`Retry-After`). Les établissements **en diffusion partielle** ou **opposés au démarchage** ne sont pas importés. | — |
+| **OpenStreetMap** via l'API *Overpass* (`https://overpass-api.de/api/interpreter`) | Commerces cartographiés : coordonnées GPS, téléphone, site, horaires, réseaux quand ils sont renseignés | Aucune | © contributeurs OpenStreetMap, licence **ODbL** (attribution affichée). Instance publique partagée : une requête à la fois, découpage en zones, pauses entre requêtes, arrêt sur 429/504. Pour un usage soutenu, utilisez votre propre instance. | `OVERPASS_URL` |
+| **API Géo** (`https://geo.api.gouv.fr`) | Communes, codes postaux, départements, régions, contours | Aucune | Service public, Licence Ouverte. | `GEO_API_URL` |
+| **Géocodeur de la Géoplateforme IGN** (`https://data.geopf.fr/geocodage`) | Adresse → coordonnées (recherche par rayon autour d'une adresse) | Aucune | Service public IGN (successeur de l'API Adresse), Licence Ouverte. | `GEOCODER_URL` |
+| **Site officiel de l'entreprise** | Vérification HTTPS, titre, description, adaptation mobile, formulaire de contact, coordonnées et réseaux publiés par l'entreprise elle-même | Aucune | `robots.txt` lu et respecté avant toute page (RFC 9309) ; **3 requêtes maximum par site** (robots.txt, accueil, page contact) ; aucune protection contournée ; aucun scan de ports, aucun formulaire soumis. | `LEADS_USER_AGENT` |
+| **Fond de carte** (tuiles OpenStreetMap par défaut) | Affichage de la carte (navigateur) | Aucune | Politique d'usage des tuiles OSMF : usage modéré, attribution obligatoire, aucun téléchargement massif. Pour un usage intensif, configurez un fournisseur de tuiles. | `NEXT_PUBLIC_MAP_TILE_URL`, `NEXT_PUBLIC_MAP_ATTRIBUTION` |
+| **Assistant IA** (Anthropic par défaut) | Analyses, angles d'approche, messages, recherche en langage naturel | **Oui** | Seuls des faits sur l'entreprise sont transmis (pas de numéros ni d'e-mails personnels). Les sorties sont des **suggestions** : les hypothèses sont séparées des faits, rien n'est envoyé automatiquement. | `ANTHROPIC_API_KEY`, `AI_*` |
+
+## Sources volontairement non utilisées
+
+- **Annuaires privés, Google Maps, Pages Jaunes, LinkedIn, Instagram, Facebook** : leurs conditions interdisent l'extraction
+  automatisée ou exigent un contrat/une clé payante. Les liens vers ces profils ne sont repris **que** s'ils sont publiés par
+  l'entreprise sur son propre site ou dans OpenStreetMap ; aucune page de ces réseaux n'est consultée par l'outil.
+- **API SIRENE de l'INSEE** (`api.insee.fr`) : non nécessaire en V1 (l'API Recherche d'entreprises expose les mêmes données
+  publiques sans clé). Elle pourra être ajoutée comme connecteur facultatif avec une clé personnelle.
+
+## Données publiques ≠ données librement réutilisables
+
+Les données collectées restent soumises au RGPD dès qu'elles concernent une personne physique (dirigeant, entrepreneur
+individuel, e-mail nominatif). L'outil :
+
+- exclut les établissements SIRENE en diffusion partielle et ceux qui ont exprimé une opposition à la prospection ;
+- applique une **liste d'opposition** (SIRET, SIREN, téléphone, e-mail, domaine) avant tout import ;
+- passe un contact au statut « Ne plus contacter » sur simple demande : ses relances sont annulées et aucune nouvelle relance n'est possible (contrainte en base) ;
+- permet l'effacement d'une fiche (avec ajout facultatif à la liste d'opposition) et la purge automatique selon la durée de conservation choisie ;
+- ne score jamais sur des caractéristiques personnelles ou sensibles : uniquement des signaux d'activité et de présence numérique.

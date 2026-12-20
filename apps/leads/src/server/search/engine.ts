@@ -7,6 +7,7 @@ import "server-only";
  * enregistre l'avancement, et gère les erreurs fournisseur avec nouvelles tentatives espacées.
  */
 import type { NormalizedRecord } from "@/domain/companies/types";
+import { jobOutcome } from "@/domain/search/outcome";
 import { planSearch, type OsmTaskParams, type SireneTaskParams } from "@/domain/search/plan";
 import { SearchParams, searchName, areaLabel } from "@/domain/search/params";
 import { cacheGet, cacheKey, cacheSet, DAY } from "@/server/cache";
@@ -57,6 +58,8 @@ export async function createSearchJob(db: Db, rawParams: unknown, opts: { savedS
     }
   }
   const plan = planSearch(params);
+  // Le message précis du moteur (cause de l'échec) remplace le message générique du planificateur.
+  if (extraLimits.length) plan.limits = plan.limits.filter((l) => !l.startsWith("Communes du code postal non résolues"));
   plan.limits.push(...extraLimits);
   if (plan.tasks.length === 0) {
     throw new ProviderError("engine", "bad_request", "Aucune source ne peut être interrogée avec ces critères (secteurs sans correspondance dans les sources activées).");
@@ -246,25 +249,16 @@ async function planEnrichment(db: Db, job: Job, params: SearchParams): Promise<n
 
 async function finalize(db: Db, job: Job): Promise<Job> {
   const { data: tasks } = await db.from("search_job_tasks").select("provider, status, last_error").eq("job_id", job.id);
-  const main = (tasks ?? []).filter((t) => t.provider !== "website");
-  const failed = main.filter((t) => t.status === "error");
-  const byProvider = new Map<string, { n: number; err: string | null }>();
-  for (const t of failed) byProvider.set(t.provider, { n: (byProvider.get(t.provider)?.n ?? 0) + 1, err: t.last_error });
-  for (const [p, { n, err }] of byProvider) {
-    await appendLimit(db, job, `${PROVIDER_LABEL[p] ?? p} : ${n} zone(s) n'ont pas pu être interrogées${err ? ` (${err})` : ""}. Les résultats des autres sources sont conservés.`);
-  }
-  const websiteErrors = (tasks ?? []).filter((t) => t.provider === "website" && t.status === "error").length;
-  if (websiteErrors) await appendLimit(db, job, `Analyse des sites : ${websiteErrors} analyse(s) n'ont pas abouti.`);
-
-  const truncated = job.limits.some((l) => /tronqués|premières ont été parcourues|au-delà de la page/.test(l));
-  const status = main.length > 0 && failed.length === main.length ? "error" : failed.length > 0 || job.capped || truncated ? "partial" : "completed";
+  const outcome = jobOutcome(tasks ?? [], job, PROVIDER_LABEL);
+  for (const note of outcome.notes) await appendLimit(db, job, note);
+  const status = outcome.status;
   const { data: refreshed } = await db.rpc("refresh_search_job", { p_job_id: job.id });
   const { data: updated, error } = await db
     .from("search_jobs")
     .update({
       status,
       finished_at: new Date().toISOString(),
-      error_message: status === "error" ? "Toutes les sources ont échoué. Réessayez plus tard ou vérifiez l'état des intégrations." : null,
+      error_message: outcome.errorMessage,
     })
     .eq("id", job.id)
     .select("*")
