@@ -131,7 +131,7 @@ export function CaldavConfigForm({ id, calendars, initial, onDone }: {
         {v.pushEnabled && (
           <fieldset className="grid gap-1.5" aria-label="Calendrier où ajouter les rendez-vous">
             {calendars.map((c) => (
-              <label key={c.url} className={cn("flex cursor-pointer items-center gap-3 rounded-sm border px-3 py-2.5 text-sm", v.targetUrl === c.url ? "border-fg-2 bg-raised text-fg" : "border-line text-fg-2 hover:border-line-strong")}>
+              <label key={c.url} className={cn("flex cursor-pointer items-center gap-3 rounded-sm border px-3 py-2.5 text-sm has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-fg/60", v.targetUrl === c.url ? "border-fg-2 bg-raised text-fg" : "border-line text-fg-2 hover:border-line-strong")}>
                 <input type="radio" name="target" className="sr-only" checked={v.targetUrl === c.url} onChange={() => setV({ ...v, targetUrl: c.url })} />
                 <span className="size-2.5 shrink-0 rounded-full border border-line-strong" style={c.color ? { background: c.color.slice(0, 7) } : undefined} aria-hidden="true" />
                 <span className="min-w-0 flex-1 truncate">{c.name}</span>

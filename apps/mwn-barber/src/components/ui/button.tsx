@@ -13,7 +13,7 @@ const variants: Record<Variant, string> = {
   primary: "bg-fg text-on-light hover:bg-white active:bg-[#dcdcd8]",
   secondary: "border border-line-strong bg-transparent text-fg hover:bg-raised active:bg-overlay",
   ghost: "text-fg-2 hover:text-fg hover:bg-raised active:bg-overlay",
-  danger: "border border-red-line text-red hover:bg-red-wash active:bg-red-wash",
+  danger: "border border-red-line text-red hover:bg-red-wash hover:text-fg active:bg-red-wash active:text-fg",
   accent: "bg-red-strong text-white hover:bg-red active:bg-red-strong",
 };
 

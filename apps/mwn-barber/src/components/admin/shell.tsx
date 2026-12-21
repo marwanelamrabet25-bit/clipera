@@ -49,7 +49,7 @@ function Frame({ email, counts, children }: { email: string | null; counts: Coun
           </span>
         </Link>
         <div className="px-3">
-          <Button variant="primary" className="w-full justify-start text-[13px] tracking-[0.05em]" icon={<Plus className="size-4" />} onClick={() => open()}>
+          <Button variant="primary" className="w-full gap-1.5 px-3 text-[12.5px] tracking-[0.04em]" icon={<Plus className="size-4 shrink-0" aria-hidden="true" />} onClick={() => open()}>
             AJOUTER UN RENDEZ-VOUS
           </Button>
         </div>

@@ -122,7 +122,11 @@ export default async function BookingPage({ params }: { params: Promise<{ id: st
                   <span className="flex flex-col gap-1">
                     <span className="inline-flex items-center gap-1.5"><MapPin className="size-3.5 text-fg-3" aria-hidden="true" />À domicile</span>
                     <a href={`https://maps.apple.com/?q=${encodeURIComponent(address)}`} className="text-fg underline decoration-line-strong underline-offset-4" target="_blank" rel="noreferrer">{address}</a>
-                    {b.distance_km != null && <span className="text-[13px] text-fg-3">≈ {Number(b.distance_km).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} km à vol d&apos;oiseau</span>}
+                    {b.distance_km != null ? (
+                      <span className="text-[13px] text-fg-3">≈ {Number(b.distance_km).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} km à vol d&apos;oiseau</span>
+                    ) : b.source === "public" ? (
+                      <span className="text-[13px] text-fg-3">Distance non vérifiée : l&apos;adresse n&apos;a pas pu être localisée</span>
+                    ) : null}
                   </span>
                 ) : "Chez MWN BARBER"}
               </DetailRow>
