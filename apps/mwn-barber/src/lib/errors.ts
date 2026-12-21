@@ -25,6 +25,9 @@ const MESSAGES: Record<string, string> = {
   forbidden: "Accès refusé.",
   overlapping_hours: "Deux plages horaires se chevauchent le même jour.",
   invalid_hours: "Horaires invalides.",
+  caldav_exists: "Un calendrier Apple est déjà connecté. Déconnecte-le avant d'en ajouter un autre.",
+  invalid_input: "Données invalides.",
+  invalid_calendar: "Calendrier inconnu : relance la connexion pour actualiser la liste.",
 };
 
 export function dbErrorCode(error: { message?: string; code?: string } | null | undefined): string {

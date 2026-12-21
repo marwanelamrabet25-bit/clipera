@@ -53,3 +53,11 @@ export function normalizeCity(s: string): string {
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
 }
+
+/** Géocode une adresse saisie en une ligne (« 12 rue …, 25510 Ville ») : le code postal est repéré s'il est présent. */
+export async function geocodeLine(line: string): Promise<GeocodeResult | null> {
+  const m = line.match(/\b(\d{5})\b\s*(.*)$/);
+  if (!m) return null;
+  const street = line.slice(0, m.index).replace(/[,\s]+$/, "");
+  return geocode(street, m[1]!, m[2]!.replace(/^[,\s]+/, "") || "");
+}
