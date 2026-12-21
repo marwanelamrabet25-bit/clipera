@@ -52,7 +52,7 @@ function CaldavCredentialsForm({ onConnected }: { onConnected: (v: { id: string;
   const [pending, start] = useTransition();
   return (
     <form
-      className="space-y-4 px-5 pb-5"
+      className="space-y-4"
       noValidate
       onSubmit={(e) => {
         e.preventDefault();
@@ -108,7 +108,7 @@ export function CaldavConfigForm({ id, calendars, initial, onDone }: {
     setV((s) => ({ ...s, busyUrls: on ? [...new Set([...s.busyUrls, url])] : s.busyUrls.filter((u) => u !== url) }));
   return (
     <form
-      className={cn("space-y-5", onDone && "px-5 pb-5")}
+      className="space-y-5"
       onSubmit={(e) => {
         e.preventDefault();
         setError(null);
@@ -219,7 +219,7 @@ export function DisconnectButton({ id, name, canRemoveEvents }: { id: string; na
           </>
         }
       >
-        <div className="space-y-4 px-5 pb-2">
+        <div className="space-y-4">
           {canRemoveEvents && (
             <Checkbox label="Retirer aussi de mon agenda les rendez-vous ajoutés par MWN BARBER" checked={remove} onChange={(e) => setRemove(e.target.checked)} />
           )}
@@ -243,7 +243,7 @@ export function AddIcsButton() {
       <Button size="sm" icon={<Link2 className="size-3.5" />} onClick={() => setOpen(true)}>Ajouter un lien ICS</Button>
       <Dialog open={open} onClose={() => setOpen(false)} title="Importer un calendrier par lien" description="Lecture seule : ses événements bloquent les créneaux correspondants, sans aucun détail conservé.">
         <form
-          className="space-y-4 px-5 pb-5"
+          className="space-y-4"
           noValidate
           onSubmit={(e) => {
             e.preventDefault();

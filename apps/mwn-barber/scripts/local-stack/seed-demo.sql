@@ -39,6 +39,11 @@ from (values
   (3, interval '11:00', 'Louis', 'Fictif', '+33612340007', 'louis@example.test')
 ) v(d, h, fn, ln, ph, em);
 
+-- Période bloquée de démonstration
+insert into public.time_blocks (starts_at, ends_at, kind, label)
+select ((select today from seed_day) + 2 + time '17:00')::timestamp at time zone 'Europe/Paris',
+       ((select today from seed_day) + 2 + time '18:30')::timestamp at time zone 'Europe/Paris', 'block', 'Démo : indisponible';
+
 -- Historique de démonstration : rendez-vous passés marqués terminés (statistiques locales uniquement)
 select public.admin_create_booking(jsonb_build_object(
   'first_name', 'Client', 'last_name', 'Démo ' || n, 'phone', '+3361299' || lpad(n::text, 4, '0'),
