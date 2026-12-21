@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Logo, BrandStripe } from "@/components/brand/logo";
+import { Logo } from "@/components/brand/logo";
 import { BookingFlow } from "@/components/booking/booking-flow";
 import { publicConfig } from "@/lib/availability";
 import { priceFor } from "@/lib/offer";
@@ -25,26 +25,27 @@ export default async function ReserverPage() {
   return (
     <main className="min-h-dvh">
       <div className="mx-auto grid max-w-5xl gap-8 px-5 pt-[max(1.5rem,env(safe-area-inset-top))] pb-10 lg:grid-cols-[minmax(0,1fr)_480px] lg:gap-16 lg:px-8 lg:pt-16">
-        <header className="flex flex-col items-center text-center lg:sticky lg:top-16 lg:items-start lg:self-start lg:text-left">
-          <Logo height={34} />
-          <BrandStripe className="mt-3" />
-          <p className="eyebrow mt-6">{main?.name ?? "Coupe homme"}</p>
+        <header className="flex items-center gap-4 lg:sticky lg:top-16 lg:flex-col lg:items-start lg:gap-0 lg:self-start">
+          <Logo size={76} priority className="lg:size-[148px]" />
+          <div className="min-w-0 lg:mt-9">
+          <p className="eyebrow">{main?.name ?? "Coupe homme"}</p>
           {offer && (
-            <div className="mt-2 flex items-baseline gap-3">
-              <span className="figure text-5xl text-fg">{euros(offer.priceCents)}</span>
+            <div className="mt-1 flex items-baseline gap-3 lg:mt-2">
+              <span className="figure text-4xl text-fg lg:text-5xl">{euros(offer.priceCents)}</span>
               {offer.promotion && (
                 <span className="text-sm text-fg-3 line-through decoration-fg-3/60">{euros(offer.regularPriceCents)}</span>
               )}
             </div>
           )}
           {offer?.promotion && (
-            <p className="mt-2 text-sm text-fg-2">
+            <p className="mt-1 text-[13px] text-fg-2 lg:mt-2 lg:text-sm">
               {offer.promotion.label}
               {promoEnd && <> · jusqu&apos;au {dayLong(promoEnd).replace(/^\w+ /, "")}</>}
               {offer.promotion.applies_on === "appointment" && promoEnd && <span className="text-fg-3"> (date du rendez-vous)</span>}
             </p>
           )}
-          <p className="mt-4 text-sm text-fg-3">{cfg.settings.public_location_label}</p>
+          <p className="mt-1 text-[13px] text-fg-3 lg:mt-4 lg:text-sm">{cfg.settings.public_location_label}</p>
+          </div>
           <ol className="mt-10 hidden max-w-xs space-y-3 text-[13px] text-fg-3 lg:block">
             <li className="flex gap-3"><span className="figure w-4 text-fg-2">1</span>Tu choisis le lieu et l&apos;horaire.</li>
             <li className="flex gap-3"><span className="figure w-4 text-fg-2">2</span>MWN BARBER valide ta demande.</li>

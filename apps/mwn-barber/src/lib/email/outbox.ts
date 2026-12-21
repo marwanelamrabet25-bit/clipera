@@ -26,9 +26,10 @@ export function trackingUrl(b: Pick<Booking, "id" | "reference">): string {
 }
 
 function logoUrl(): string | null {
-  const logo = process.env.NEXT_PUBLIC_BRAND_LOGO;
-  // Les e-mails n'affichent pas de SVG de manière fiable : seul un PNG est utilisé.
-  return logo && logo.endsWith(".png") ? `${env.siteUrl()}${logo}` : null;
+  // Version PNG dédiée : les messageries n'affichent pas toutes le WebP ou le SVG.
+  // Une adresse locale (localhost) n'est pas joignable depuis une messagerie : on garde alors le nom en texte.
+  const site = env.siteUrl();
+  return process.env.NEXT_PUBLIC_BRAND_LOGO && !/localhost|127\.0\.0\.1/.test(site) ? `${site}/brand/logo-email.png` : null;
 }
 
 /**

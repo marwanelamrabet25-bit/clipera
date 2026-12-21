@@ -24,14 +24,16 @@
   --color-line-strong: rgb(255 255 255 / 0.13);
   --color-metal: #9b9ba1;
 
-  /* Accents du logo */
-  --color-red: #e5484d;
-  --color-red-strong: #d13a3f;
-  --color-red-wash: rgb(229 72 77 / 0.12);
-  --color-red-line: rgb(229 72 77 / 0.38);
-  --color-blue: #4a83f7;
-  --color-blue-wash: rgb(74 131 247 / 0.13);
-  --color-blue-line: rgb(74 131 247 / 0.42);
+  /* Accents du logo (rouge #d40709 et bleu #0a69f2 relevés sur le fichier officiel).
+     Les teintes de texte sont éclaircies juste assez pour rester lisibles sur fond noir (contraste ≥ 4,5:1). */
+  --color-red: #ec3b3e;
+  --color-red-strong: #d40709;
+  --color-red-wash: rgb(212 7 9 / 0.16);
+  --color-red-line: rgb(236 59 62 / 0.45);
+  --color-blue: #2f78f4;
+  --color-blue-strong: #0a69f2;
+  --color-blue-wash: rgb(10 105 242 / 0.17);
+  --color-blue-line: rgb(47 120 244 / 0.5);
 
 
   --text-2xs: 0.6875rem;

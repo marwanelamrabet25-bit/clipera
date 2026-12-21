@@ -79,13 +79,12 @@ function layout(opts: { preheader: string; title: string; intro: string[]; rows?
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${esc(opts.preheader)}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2f2ef;"><tr><td align="center" style="padding:24px 12px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid #e4e4e0;border-radius:10px;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#111113;">
-<tr><td style="background:#0a0a0b;padding:22px 28px;">
+<tr><td style="padding:22px 28px 0;">
 ${opts.logoUrl
-    ? `<img src="${esc(opts.logoUrl)}" alt="${BRAND}" height="32" style="display:block;height:32px;width:auto;border:0;">`
-    : `<span style="font-size:15px;font-weight:700;letter-spacing:3px;color:#f3f3f0;">${BRAND}</span>`}
-<table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:10px;"><tr><td width="8" height="2" style="background:#e5484d;font-size:0;line-height:0;">&nbsp;</td><td width="8" height="2" style="background:#f3f3f0;font-size:0;line-height:0;">&nbsp;</td><td width="8" height="2" style="background:#4a83f7;font-size:0;line-height:0;">&nbsp;</td></tr></table>
+    ? `<img src="${esc(opts.logoUrl)}" alt="${BRAND}" width="96" height="96" style="display:block;width:96px;height:96px;border:0;">`
+    : `<span style="font-size:15px;font-weight:700;letter-spacing:3px;color:#0a0a0b;">${BRAND}</span>`}
 </td></tr>
-<tr><td style="padding:28px 28px 8px;">
+<tr><td style="padding:20px 28px 8px;">
 <h1 style="margin:0 0 14px;font-size:20px;line-height:1.3;font-weight:650;color:#0a0a0b;">${esc(opts.title)}</h1>
 ${opts.intro.map((p) => `<p style="margin:0 0 12px;font-size:15px;line-height:1.55;color:#2a2a2e;">${p}</p>`).join("\n")}
 </td></tr>

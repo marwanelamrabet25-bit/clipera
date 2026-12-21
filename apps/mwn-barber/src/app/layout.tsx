@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   applicationName: "MWN BARBER",
   appleWebApp: { capable: true, title: "MWN BARBER", statusBarStyle: "black-translucent" },
   formatDetection: { telephone: false, email: false, address: false },
-  icons: { icon: "/icons/icon-192.png", apple: "/icons/apple-touch-icon.png" },
+  icons: { icon: [{ url: "/icons/favicon-32.png", sizes: "32x32" }, { url: "/icons/icon-192.png", sizes: "192x192" }], apple: "/icons/apple-touch-icon.png" },
 };
 
 export const viewport: Viewport = {

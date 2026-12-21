@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 
 // Logo officiel : détecté automatiquement s'il a été déposé dans public/brand/.
-const logo = ["logo.svg", "logo.png", "logo.webp"].find((f) => existsSync(path.join(__dirname, "public/brand", f)));
+const logo = ["logo.svg", "logo.webp", "logo.png"].find((f) => existsSync(path.join(__dirname, "public/brand", f)));
 
 const securityHeaders = [
   { key: "X-Frame-Options", value: "DENY" },
