@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+/* ════════════════════════════════════════════════════════════════════════
+   MWN BARBER — Design tokens
+   Noir profond dominant, anthracite pour les surfaces, gris métallisé pour
+   les détails. Rouge et bleu : rappels du logo, réservés à un sens précis
+   (rouge = demande ton attention · bleu = confirmé).
+   ════════════════════════════════════════════════════════════════════════ */
+@theme {
+  /* Surfaces, de la plus profonde à la plus haute */
+  --color-canvas: #0a0a0b;
+  --color-surface: #111113;
+  --color-raised: #18181b;
+  --color-overlay: #212125;
+
+  /* Texte */
+  --color-fg: #f3f3f0;
+  --color-fg-2: #b2b2b7;
+  --color-fg-3: #85858c;
+  --color-on-light: #0a0a0b;
+
+  /* Traits */
+  --color-line: rgb(255 255 255 / 0.075);
+  --color-line-strong: rgb(255 255 255 / 0.13);
+  --color-metal: #9b9ba1;
+
+  /* Accents du logo */
+  --color-red: #e5484d;
+  --color-red-strong: #d13a3f;
+  --color-red-wash: rgb(229 72 77 / 0.12);
+  --color-red-line: rgb(229 72 77 / 0.38);
+  --color-blue: #4a83f7;
+  --color-blue-wash: rgb(74 131 247 / 0.13);
+  --color-blue-line: rgb(74 131 247 / 0.42);
+
+
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+
+  --radius-sm: 5px;
+  --radius-md: 7px;
+  --radius-lg: 12px;
+
+  --shadow-pop: 0 24px 64px -12px rgb(0 0 0 / 0.65), 0 0 0 1px rgb(255 255 255 / 0.06);
+
+  --animate-fade-in: fade-in 160ms ease-out;
+  --animate-sheet-in: sheet-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-pop-in: pop-in 160ms ease-out;
+}
+
+@theme inline {
+  /* Typographie : une seule famille (Archivo), à largeur variable. */
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes sheet-in {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes pop-in {
+  from { transform: translateY(6px) scale(0.985); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-canvas);
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-canvas text-fg antialiased;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    font-feature-settings: "ss01" on;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: rgb(74 131 247 / 0.35);
+  }
+  :focus-visible {
+    outline: 2px solid rgb(243 243 240 / 0.6);
+    outline-offset: 2px;
+  }
+  /* Champs à 16px minimum : Safari iOS ne zoome pas au focus. */
+  input, select, textarea {
+    font-size: 16px;
+  }
+  button, [role="button"] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  dialog {
+    color: inherit;
+  }
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.66);
+    backdrop-filter: blur(2px);
+  }
+}
+
+@layer components {
+  /* Titres en largeur resserrée : rappel de l'enseigne de barbier, sans effet décoratif. */
+  .display {
+    font-stretch: 84%;
+    letter-spacing: -0.01em;
+    font-weight: 620;
+  }
+  .eyebrow {
+    font-size: var(--text-2xs);
+    line-height: 1rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--color-fg-3);
+  }
+  .figure {
+    font-stretch: 78%;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.015em;
+  }
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+  .hairline {
+    border-color: var(--color-line);
+  }
+  /* Zone indisponible du calendrier : hachures discrètes. */
+  .hatch {
+    background-image: repeating-linear-gradient(
+      135deg,
+      rgb(255 255 255 / 0.045) 0 1px,
+      transparent 1px 7px
+    );
+  }
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
