@@ -16,8 +16,15 @@ Prérequis : base Supabase prête (migrations appliquées, compte administrateur
 - Projet `mwn-barber`, équipe Clipera, relié au dépôt, Root Directory `apps/mwn-barber`.
 - Le build ne se relance que si `apps/mwn-barber` a changé (« Ignored Build Step » : `git diff --quiet HEAD^ HEAD -- .`).
 - Adresse de production : `https://mwn-barber.vercel.app`.
-- Déjà saisies en production : `APP_SECRET`, `APP_ENCRYPTION_KEY`, `CRON_SECRET` (Sensitive) et `NEXT_PUBLIC_SITE_URL`.
-- Restent à saisir : les trois variables Supabase et les variables Resend. Sans les variables Supabase, les pages répondent par une erreur 500 « Variable d'environnement manquante ».
+- Base : projet Supabase `mwn-barber`, région Paris (`eu-west-3`). Les 8 migrations y sont appliquées. Le schéma a été comparé à la base locale testée et il est identique : corps des 49 fonctions, colonnes, contraintes et règles RLS (empreintes MD5).
+- Déjà saisies en production : `APP_SECRET`, `APP_ENCRYPTION_KEY`, `CRON_SECRET` (Sensitive), `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
+- À faire par le propriétaire, dans les tableaux de bord et jamais dans une conversation :
+  1. Copier la clé secrète Supabase (**Project Settings → API Keys → Secret keys**, `sb_secret_…`) dans la variable Vercel `SUPABASE_SECRET_KEY`, type **Sensitive**, environnement Production. Sans elle, le parcours public et la tâche planifiée répondent par une erreur 500.
+  2. Supabase → **Authentication → Sign In / Providers** : désactiver « Allow new users to sign up ».
+  3. Créer le compte administrateur : **Authentication → Users → Add user** (e-mail + mot de passe, « Auto Confirm User » coché), puis l'ajouter à la table `public.admins` (voir [SETUP.md](SETUP.md)).
+  4. Saisir `RESEND_API_KEY` (Sensitive) et `EMAIL_FROM` une fois le domaine vérifié chez Resend.
+  5. Relancer le déploiement (**Deployments → … → Redeploy**). Une variable modifiée n'est prise en compte qu'au déploiement suivant.
+- Historique des migrations : elles ont été appliquées une par une via l'API Supabase. Leurs numéros dans `supabase_migrations.schema_migrations` ne correspondent donc pas aux noms des fichiers. Avant un futur `supabase db push`, aligner l'historique avec `supabase migration repair`.
 
 ## 2. Variables d'environnement
 

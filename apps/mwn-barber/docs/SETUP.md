@@ -87,6 +87,19 @@ pnpm admin:create prenom.nom@exemple.fr --reset-password
 
 Il peut aussi être changé depuis **Admin → Paramètres → Compte**.
 
+**Sans terminal**, depuis le tableau de bord Supabase :
+
+1. **Authentication → Users → Add user → Create new user** : saisir l'e-mail et le mot de passe (12 caractères minimum), cocher « Auto Confirm User ».
+2. **SQL Editor**, exécuter (en remplaçant l'adresse) :
+
+```sql
+insert into public.admins (user_id)
+select id from auth.users where email = lower('prenom.nom@exemple.fr')
+on conflict do nothing;
+```
+
+La requête doit indiquer « 1 row affected ». Avec 0, l'adresse ne correspond à aucun compte.
+
 ## 5. Premier paramétrage (dans l'administration)
 
 Se connecter sur `/admin/login`. Après connexion, on arrive sur le tableau de bord.
