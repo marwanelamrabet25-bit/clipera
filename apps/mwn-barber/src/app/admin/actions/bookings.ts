@@ -132,6 +132,18 @@ export async function updateBooking(bookingId: string, input: UpdateBookingInput
   return done(notify ? "Rendez-vous modifié. Le client va être prévenu." : "Rendez-vous modifié, sans e-mail au client.");
 }
 
+/** Correction du prix (seule modification possible sur un rendez-vous terminé). */
+export async function updateBookingPrice(bookingId: string, price: string): Promise<ActionResult<unknown>> {
+  const { supabase } = await requireAdmin();
+  const parsed = euroCents.safeParse(price.replace(",", "."));
+  if (!parsed.success) return fail("Prix invalide.", { fieldErrors: { price: "Prix invalide" } });
+  const { data, error } = await supabase.rpc("admin_update_booking", { p_id: bookingId, p: { price_cents: parsed.data }, p_notify: false, p_force: false });
+  if (error) return fromDb(error);
+  if (!(data as { changed?: boolean } | null)?.changed) return { ok: true, message: "Aucune modification." };
+  refresh();
+  return { ok: true, message: "Prix corrigé." };
+}
+
 /** Déplacement rapide depuis le calendrier (glisser-déposer) : heure seulement, durée conservée. */
 export async function moveBooking(bookingId: string, startsAtIso: string, notify: boolean, force = false): Promise<ActionResult<unknown>> {
   const { supabase } = await requireAdmin();
@@ -181,6 +193,14 @@ export async function createBooking(input: CreateBookingInput, force = false): P
   const parsed = createSchema.safeParse(input);
   if (!parsed.success) return fail("Vérifie les champs indiqués.", { fieldErrors: zodFieldErrors(parsed.error.issues) });
   const v = parsed.data;
+  if (v.clientId) {
+    // Fiche existante : on complète seulement les coordonnées manquantes, sans rien écraser.
+    const { data: c } = await supabase.from("clients").select("email, phone").eq("id", v.clientId).maybeSingle();
+    const patch: Record<string, string> = {};
+    if (c && !c.email && v.email) patch.email = v.email.toLowerCase();
+    if (c && !c.phone && v.phone) patch.phone = normalizePhone(v.phone)!;
+    if (Object.keys(patch).length) await supabase.from("clients").update(patch).eq("id", v.clientId);
+  }
   const payload = {
     client_id: v.clientId || null,
     first_name: v.firstName,

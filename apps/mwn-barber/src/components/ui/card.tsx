@@ -2,7 +2,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 export function Card({ className, ...rest }: ComponentProps<"div">) {
-  return <div className={cn("rounded-md border border-line bg-surface", className)} {...rest} />;
+  return <div className={cn("min-w-0 rounded-md border border-line bg-surface", className)} {...rest} />;
 }
 
 /** En-tête de section dans une carte : libellé discret + action éventuelle. */

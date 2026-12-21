@@ -23,6 +23,8 @@ const MESSAGES: Record<string, string> = {
   client_has_upcoming_bookings: "Ce client a des rendez-vous à venir : annule-les avant de supprimer sa fiche.",
   same_client: "Choisis deux fiches différentes.",
   forbidden: "Accès refusé.",
+  overlapping_hours: "Deux plages horaires se chevauchent le même jour.",
+  invalid_hours: "Horaires invalides.",
 };
 
 export function dbErrorCode(error: { message?: string; code?: string } | null | undefined): string {
