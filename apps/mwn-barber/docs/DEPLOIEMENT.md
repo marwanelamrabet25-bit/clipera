@@ -7,7 +7,17 @@ Prérequis : base Supabase prête (migrations appliquées, compte administrateur
 1. Sur Vercel : **Add New → Project**, puis importer le dépôt Git.
 2. **Root Directory** : `apps/mwn-barber`. L'application vit dans ce sous-dossier, avec son propre `pnpm-lock.yaml`.
 3. Framework : Next.js, détecté automatiquement. Les commandes d'installation et de compilation par défaut conviennent (`pnpm install`, `next build`).
-4. **Project Settings → Functions → Region** : choisir une région proche de la base Supabase. Par exemple Paris (`cdg1`) si le projet Supabase est à Paris, ou Francfort (`fra1`) s'il est à Francfort. Chaque requête interroge la base : la proximité compte.
+4. Région : `vercel.json` fixe Paris (`cdg1`), à garder proche de la base Supabase (Paris = `eu-west-3`). Chaque requête interroge la base : la proximité compte. Si la base est ailleurs, par exemple à Francfort, mettre `fra1`.
+5. Version de Node : fixée par `package.json` (`"engines": { "node": "22.x || 24.x" }`). Vercel prend la plus récente des deux. Ce champ passe avant le réglage du tableau de bord.
+6. **Branche de production** : par défaut, la branche principale du dépôt (`main`). Un envoi sur une autre branche crée un déploiement de prévisualisation, sans les variables de production ni la tâche planifiée.
+
+### État actuel du projet Vercel
+
+- Projet `mwn-barber`, équipe Clipera, relié au dépôt, Root Directory `apps/mwn-barber`.
+- Le build ne se relance que si `apps/mwn-barber` a changé (« Ignored Build Step » : `git diff --quiet HEAD^ HEAD -- .`).
+- Adresse de production : `https://mwn-barber.vercel.app`.
+- Déjà saisies en production : `APP_SECRET`, `APP_ENCRYPTION_KEY`, `CRON_SECRET` (Sensitive) et `NEXT_PUBLIC_SITE_URL`.
+- Restent à saisir : les trois variables Supabase et les variables Resend. Sans les variables Supabase, les pages répondent par une erreur 500 « Variable d'environnement manquante ».
 
 ## 2. Variables d'environnement
 
