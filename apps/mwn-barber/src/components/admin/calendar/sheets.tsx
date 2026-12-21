@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, useTransition } from "react";
+import { useState, useTransition } from "react";
 import { AlertTriangle, ArrowRight, House, MoveRight, Phone } from "lucide-react";
 import { moveBooking } from "@/app/admin/actions/bookings";
 import { AcceptButton, RefuseButton } from "@/components/admin/booking-actions";
@@ -22,8 +22,10 @@ const BLOCK_KIND: Record<CalBlock["kind"], string> = { block: "Indisponible", cl
 
 /** Fiche rapide d'un rendez-vous, sans quitter le calendrier. */
 export function BookingSheet({ booking, onClose, onMove }: { booking: CalBooking | null; onClose: () => void; onMove: (r: MoveRequest) => void }) {
-  const [moving, setMoving] = useState<{ date: string; time: string } | null>(null);
-  useEffect(() => setMoving(null), [booking?.id]);
+  // Saisie « déplacer » propre à la fiche ouverte : une autre fiche repart de zéro.
+  const [movingState, setMovingState] = useState<{ id: string; date: string; time: string } | null>(null);
+  const moving = movingState && movingState.id === booking?.id ? movingState : null;
+  const setMoving = (m: { date: string; time: string } | null) => setMovingState(m && booking ? { id: booking.id, ...m } : null);
   if (!booking) return <Dialog open={false} onClose={onClose} title="" />;
   const b = booking;
   const who = { name: b.name, email: b.email };
@@ -113,14 +115,17 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
  * et le client n'est prévenu que si la case est cochée.
  */
 export function MoveDialog({ request, onClose }: { request: MoveRequest | null; onClose: () => void }) {
-  const [notify, setNotify] = useState(true);
+  const [notify, setNotify] = useState(Boolean(request?.booking.email));
   const [error, setError] = useState<{ msg: string; force: boolean } | null>(null);
   const [pending, start] = useTransition();
   const toast = useToast();
-  useEffect(() => {
+  // Nouveau déplacement demandé : choix et message d'erreur repartent de zéro (ajustement pendant le rendu, sans effet).
+  const [shown, setShown] = useState(request);
+  if (shown !== request) {
+    setShown(request);
     setError(null);
     setNotify(Boolean(request?.booking.email));
-  }, [request]);
+  }
   if (!request) return <Dialog open={false} onClose={onClose} title="" />;
   const { booking: b, date, time } = request;
   let target: Date | null = null;

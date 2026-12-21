@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useTransition, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, useTransition, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { AlertTriangle, Search, X } from "lucide-react";
 import { createBooking, searchClients, type CreateBookingInput } from "@/app/admin/actions/bookings";
@@ -108,7 +108,9 @@ function NewBookingForm({ config, prefill, onDone }: { config: NewBookingConfig;
 
   // Le statut « terminé » n'a de sens que pour un rendez-vous passé ; « à confirmer » exige un e-mail.
   const startsAt = /^\d{4}-\d{2}-\d{2}$/.test(v.date) && /^\d{2}:\d{2}$/.test(v.time) ? localToInstant(v.date, v.time) : null;
-  const inPast = startsAt ? startsAt.getTime() < Date.now() : false;
+  // Heure d'ouverture du formulaire : suffit pour savoir si le rendez-vous saisi est déjà passé.
+  const [openedAt] = useState(() => Date.now());
+  const inPast = startsAt ? startsAt.getTime() < openedAt : false;
   const hasEmail = v.email.trim().length > 0;
 
   function submit(force = false) {
@@ -302,25 +304,23 @@ function NewBookingForm({ config, prefill, onDone }: { config: NewBookingConfig;
 
 function ClientPicker({ selected, onPick, onClear }: { selected: { id: string; label: string } | null; onPick: (c: ClientHit) => void; onClear: () => void }) {
   const [q, setQ] = useState("");
-  const [hits, setHits] = useState<ClientHit[]>([]);
-  const [loading, setLoading] = useState(false);
-  const seq = useRef(0);
+  // Résultat associé à la recherche qui l'a produit : tant qu'il ne correspond pas à la saisie, la recherche est en cours.
+  const [result, setResult] = useState<{ q: string; hits: ClientHit[] }>({ q: "", hits: [] });
+  const active = q.trim().length >= 2;
+  const hits = active && result.q === q ? result.hits : [];
+  const loading = active && result.q !== q;
 
   useEffect(() => {
-    if (q.trim().length < 2) {
-      setHits([]);
-      return;
-    }
-    const n = ++seq.current;
-    setLoading(true);
+    if (q.trim().length < 2) return;
+    let cancelled = false;
     const t = setTimeout(async () => {
       const r = await searchClients(q).catch(() => []);
-      if (n === seq.current) {
-        setHits(r);
-        setLoading(false);
-      }
+      if (!cancelled) setResult({ q, hits: r });
     }, 250);
-    return () => clearTimeout(t);
+    return () => {
+      cancelled = true;
+      clearTimeout(t);
+    };
   }, [q]);
 
   if (selected) {

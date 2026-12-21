@@ -14,7 +14,7 @@ export function ConfirmForm({ token }: { token: string }) {
           <span className="inline-flex size-9 items-center justify-center rounded-full bg-blue-wash text-fg"><Check className="size-[18px]" /></span>
           <p className="text-base font-semibold text-fg">Rendez-vous confirmé</p>
         </div>
-        <p className="mt-3 text-sm leading-relaxed text-fg-2">Merci ! Un e-mail récapitulatif vient de t&apos;être envoyé, avec le fichier pour l&apos;ajouter à ton calendrier.</p>
+        <p className="mt-3 text-sm leading-relaxed text-fg-2">Merci ! Le récapitulatif et le fichier pour ton calendrier arrivent par e-mail.</p>
         {state.address && <p className="mt-4 rounded-sm border border-line bg-raised px-3 py-2.5 text-sm text-fg">{state.address}</p>}
       </div>
     );
@@ -30,7 +30,7 @@ export function ConfirmForm({ token }: { token: string }) {
 
 export function CancelForm({ refCode, token, label }: { refCode: string; token: string; label: string }) {
   const [state, action, pending] = useActionState<PublicActionState, FormData>(cancelAppointment, { status: "idle" });
-  if (state.status === "done") return <p className="text-sm text-fg-2" role="status">C&apos;est noté : ta réservation est annulée. Un e-mail de confirmation t&apos;a été envoyé.</p>;
+  if (state.status === "done") return <p className="text-sm text-fg-2" role="status">C&apos;est noté : ta réservation est annulée. Le créneau est libéré ; une confirmation arrive par e-mail.</p>;
   return (
     <form
       action={action}

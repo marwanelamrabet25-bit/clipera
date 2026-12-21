@@ -46,9 +46,12 @@ export default async function SuiviPage({ searchParams }: { searchParams: Promis
   const salon = confirmed && b.location_type === "salon" ? await salonAddress() : null;
   const home = b.location_type === "home" ? [b.address_line, [b.postal_code, b.city].filter(Boolean).join(" ")].filter(Boolean).join(", ") : null;
   const head = HEADLINE[b.status];
+  // Page rendue à chaque visite (lien signé lu dans la requête) : l'heure courante est voulue.
+  // eslint-disable-next-line react-hooks/purity
+  const now = Date.now();
   const cancellable =
     b.status === "pending" ||
-    ((b.status === "accepted" || b.status === "confirmed") && new Date(b.starts_at).getTime() - cutoff * 3600_000 > Date.now());
+    ((b.status === "accepted" || b.status === "confirmed") && new Date(b.starts_at).getTime() - cutoff * 3600_000 > now);
   const steps = [
     { label: "Demande envoyée", done: true },
     { label: "Acceptée", done: ["accepted", "confirmed", "completed"].includes(b.status) },

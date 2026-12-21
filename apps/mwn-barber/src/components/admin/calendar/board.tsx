@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { useMediaQuery } from "@/lib/use-media-query";
 import { ChevronLeft, ChevronRight, House, Lock, Plus } from "lucide-react";
 import { useNewBooking } from "@/components/admin/new-booking";
 import { BlockForm, BlockPeriodButton } from "@/components/admin/availability-forms";
@@ -110,11 +111,8 @@ export function CalendarBoard(props: {
 }) {
   const { anchor, today, from, bookings, blocks, busy, hours } = props;
   // Sans vue choisie : semaine sur ordinateur, jour sur téléphone.
-  const [autoView, setAutoView] = useState<CalView>("semaine");
-  useEffect(() => {
-    if (!props.view && window.matchMedia("(max-width: 639px)").matches) setAutoView("jour");
-  }, [props.view]);
-  const view = props.view ?? autoView;
+  const phone = useMediaQuery("(max-width: 639px)");
+  const view = props.view ?? (phone ? "jour" : "semaine");
 
   const [now, setNow] = useState(() => new Date(props.nowIso));
   useEffect(() => {
@@ -265,8 +263,8 @@ function TimeGrid({ days, today, now, bookings, blocks, busy, hours, slotInterva
   onBlock: (date: string, time: string) => void;
   onMove: (m: MoveRequest) => void;
 }) {
-  const [canDrag, setCanDrag] = useState(false);
-  useEffect(() => setCanDrag(window.matchMedia("(pointer: fine)").matches), []);
+  // Glisser-déposer à la souris uniquement ; au doigt, le déplacement passe par la fiche.
+  const canDrag = useMediaQuery("(pointer: fine)");
   const [ghost, setGhost] = useState<{ id: string; dayIdx: number; start: number; dur: number } | null>(null);
   const [hover, setHover] = useState<{ dayIdx: number; min: number } | null>(null);
   const colsRef = useRef<HTMLDivElement>(null);

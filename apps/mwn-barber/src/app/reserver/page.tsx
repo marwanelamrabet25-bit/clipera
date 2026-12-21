@@ -24,7 +24,7 @@ export default async function ReserverPage() {
 
   return (
     <main className="min-h-dvh">
-      <div className="mx-auto grid max-w-5xl gap-8 px-5 pt-[max(1.5rem,env(safe-area-inset-top))] pb-10 lg:grid-cols-[minmax(0,1fr)_480px] lg:gap-16 lg:px-8 lg:pt-16">
+      <div className="mx-auto grid max-w-5xl grid-cols-1 gap-8 px-5 pt-[max(1.5rem,env(safe-area-inset-top))] pb-10 lg:grid-cols-[minmax(0,1fr)_480px] lg:gap-16 lg:px-8 lg:pt-16">
         <header className="flex items-center gap-4 lg:sticky lg:top-16 lg:flex-col lg:items-start lg:gap-0 lg:self-start">
           <Logo size={76} priority className="lg:size-[148px]" />
           <div className="min-w-0 lg:mt-9">
@@ -53,7 +53,7 @@ export default async function ReserverPage() {
           </ol>
         </header>
 
-        <section aria-label="Réservation">
+        <section aria-label="Réservation" className="min-w-0">
           {open ? (
             <BookingFlow
               services={cfg.services}

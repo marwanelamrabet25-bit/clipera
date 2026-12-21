@@ -36,10 +36,9 @@ export function BookingFlow({ services, homeEnabled, travel, locationLabel, form
   const [selectedDay, setSelectedDay] = useState<string | null>(null);
   const [slot, setSlot] = useState<Slot | null>(null);
   const [exhausted, setExhausted] = useState(false);
-  const [state, action, pending] = useActionState<BookingFormState, FormData>(submitBooking, { status: "idle" });
   const topRef = useRef<HTMLDivElement>(null);
   // Saisie conservée : React réinitialise le formulaire après l'envoi, on la restaure en cas d'erreur.
-  const draft = useRef<Record<string, string>>({});
+  const [draft, setDraft] = useState<Record<string, string>>({});
 
   const service = services.find((s) => s.id === serviceId)!;
 
@@ -79,15 +78,21 @@ export function BookingFlow({ services, homeEnabled, travel, locationLabel, form
     go(2);
   };
 
-  // Créneau pris entre-temps : retour au choix de l'horaire avec des disponibilités à jour.
-  useEffect(() => {
-    if (state.status === "error" && state.slotTaken && location) {
+  const [state, action, pending] = useActionState<BookingFormState, FormData>(async (prev, form) => {
+    const r = await submitBooking(prev, form);
+    // Créneau pris entre-temps : retour au choix de l'horaire avec des disponibilités à jour.
+    const loc = form.get("location_type");
+    if (r.status === "error" && r.slotTaken && (loc === "salon" || loc === "home")) {
       setSlot(null);
-      void load(location);
+      void load(loc);
       go(2);
     }
+    return r;
+  }, { status: "idle" });
+
+  useEffect(() => {
     if (state.status === "success") topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, [state, location, load]);
+  }, [state]);
 
   const current = days.find((d) => d.date === selectedDay);
   const anySlot = days.some((d) => d.slots.length > 0);
@@ -201,7 +206,7 @@ export function BookingFlow({ services, homeEnabled, travel, locationLabel, form
           className="p-4 sm:p-5"
           noValidate
           onSubmit={(e) => {
-            draft.current = Object.fromEntries([...new FormData(e.currentTarget).entries()].map(([k, v]) => [k, String(v)]));
+            setDraft(Object.fromEntries([...new FormData(e.currentTarget).entries()].map(([k, v]) => [k, String(v)])));
           }}
         >
           <Summary service={service} slot={slot} location={location} travelFee={travelFee} locationLabel={locationLabel} onEdit={() => go(2)} />
@@ -217,35 +222,35 @@ export function BookingFlow({ services, homeEnabled, travel, locationLabel, form
           <div className="mt-6 grid gap-4">
             <div className="grid grid-cols-2 gap-3">
               <Field label="Prénom" htmlFor="first_name" error={fieldError(state, "first_name")}>
-                <Input id="first_name" name="first_name" defaultValue={draft.current.first_name} autoComplete="given-name" required maxLength={60} aria-invalid={!!fieldError(state, "first_name")} />
+                <Input id="first_name" name="first_name" defaultValue={draft.first_name} autoComplete="given-name" required maxLength={60} aria-invalid={!!fieldError(state, "first_name")} />
               </Field>
               <Field label="Nom" htmlFor="last_name" error={fieldError(state, "last_name")}>
-                <Input id="last_name" name="last_name" defaultValue={draft.current.last_name} autoComplete="family-name" required maxLength={60} aria-invalid={!!fieldError(state, "last_name")} />
+                <Input id="last_name" name="last_name" defaultValue={draft.last_name} autoComplete="family-name" required maxLength={60} aria-invalid={!!fieldError(state, "last_name")} />
               </Field>
             </div>
             <Field label="E-mail" htmlFor="email" error={fieldError(state, "email")} hint="Pour recevoir la réponse et le lien de confirmation.">
-              <Input id="email" name="email" defaultValue={draft.current.email} type="email" inputMode="email" autoComplete="email" autoCapitalize="none" required aria-invalid={!!fieldError(state, "email")} />
+              <Input id="email" name="email" defaultValue={draft.email} type="email" inputMode="email" autoComplete="email" autoCapitalize="none" required aria-invalid={!!fieldError(state, "email")} />
             </Field>
             <Field label="Téléphone" htmlFor="phone" error={fieldError(state, "phone")}>
-              <Input id="phone" name="phone" defaultValue={draft.current.phone} type="tel" inputMode="tel" autoComplete="tel" required placeholder="06 12 34 56 78" aria-invalid={!!fieldError(state, "phone")} />
+              <Input id="phone" name="phone" defaultValue={draft.phone} type="tel" inputMode="tel" autoComplete="tel" required placeholder="06 12 34 56 78" aria-invalid={!!fieldError(state, "phone")} />
             </Field>
             {location === "home" && (
               <>
                 <Field label="Adresse" htmlFor="address_line" error={fieldError(state, "address_line")}>
-                  <Input id="address_line" name="address_line" defaultValue={draft.current.address_line} autoComplete="address-line1" placeholder="Numéro et nom de rue" required aria-invalid={!!fieldError(state, "address_line")} />
+                  <Input id="address_line" name="address_line" defaultValue={draft.address_line} autoComplete="address-line1" placeholder="Numéro et nom de rue" required aria-invalid={!!fieldError(state, "address_line")} />
                 </Field>
                 <div className="grid grid-cols-[120px_1fr] gap-3">
                   <Field label="Code postal" htmlFor="postal_code" error={fieldError(state, "postal_code")}>
-                    <Input id="postal_code" name="postal_code" defaultValue={draft.current.postal_code} inputMode="numeric" autoComplete="postal-code" maxLength={5} required aria-invalid={!!fieldError(state, "postal_code")} />
+                    <Input id="postal_code" name="postal_code" defaultValue={draft.postal_code} inputMode="numeric" autoComplete="postal-code" maxLength={5} required aria-invalid={!!fieldError(state, "postal_code")} />
                   </Field>
                   <Field label="Ville" htmlFor="city" error={fieldError(state, "city")}>
-                    <Input id="city" name="city" defaultValue={draft.current.city} autoComplete="address-level2" required aria-invalid={!!fieldError(state, "city")} />
+                    <Input id="city" name="city" defaultValue={draft.city} autoComplete="address-level2" required aria-invalid={!!fieldError(state, "city")} />
                   </Field>
                 </div>
               </>
             )}
             <Field label="Commentaire" htmlFor="comment" optional error={fieldError(state, "comment")}>
-              <Textarea id="comment" name="comment" defaultValue={draft.current.comment} rows={3} maxLength={1000} placeholder="Une précision utile pour ton rendez-vous" />
+              <Textarea id="comment" name="comment" defaultValue={draft.comment} rows={3} maxLength={1000} placeholder="Une précision utile pour ton rendez-vous" />
             </Field>
           </div>
 

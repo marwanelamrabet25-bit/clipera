@@ -50,7 +50,7 @@ export default async function ConfirmationPage({ searchParams }: { searchParams:
               <ConfirmForm token={token!} />
             </>
           ) : confirmed ? (
-            <p className="text-sm text-fg-2">Ton rendez-vous est déjà confirmé. À bientôt !</p>
+            <p className="text-sm text-fg-2" role="status">C&apos;est confirmé, à bientôt ! Le récapitulatif et le fichier pour ton calendrier arrivent par e-mail.</p>
           ) : expired ? (
             <>
               <p className="text-sm text-fg-2">Le délai de confirmation est dépassé : le créneau a été libéré.</p>

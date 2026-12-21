@@ -37,6 +37,8 @@ export default async function ClientsPage({ searchParams }: { searchParams: Prom
     q ? Promise.resolve({ data: null }) : supabase.from("clients").select("id, first_name, last_name, email, phone").limit(5000),
   ]);
   const rows = (data ?? []) as Row[];
+  // Composant serveur rendu à chaque requête (après lecture de la session) : l'heure courante est voulue.
+  // eslint-disable-next-line react-hooks/purity
   const now = Date.now();
 
   // Doublons possibles : même téléphone, même e-mail, ou même nom complet. Jamais fusionnés sans ton accord.

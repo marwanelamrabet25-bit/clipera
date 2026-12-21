@@ -1,5 +1,6 @@
 "use server";
 import { redirect } from "next/navigation";
+import { refresh } from "next/cache";
 import { serviceClient } from "@/lib/supabase/service";
 import { allow } from "@/lib/rate-limit";
 import { clientIp } from "@/lib/request";
@@ -18,6 +19,8 @@ export async function confirmAppointment(_prev: PublicActionState, form: FormDat
   const { error } = await serviceClient().rpc("confirm_booking", { p_token: token });
   if (error) return { status: "error", message: errorMessage(dbErrorCode(error)) };
   kick();
+  // La page se met à jour (titre, lieu) : elle affiche désormais le rendez-vous confirmé.
+  refresh();
   // L'adresse du lieu n'est communiquée qu'une fois la confirmation enregistrée.
   const b = await bookingFromConfirmToken(token);
   const address = b?.location_type === "home"
@@ -37,6 +40,7 @@ export async function cancelAppointment(_prev: PublicActionState, form: FormData
   const { error } = await serviceClient().rpc("client_cancel_booking", { p_id: booking.id });
   if (error) return { status: "error", message: errorMessage(dbErrorCode(error)) };
   kick();
+  refresh();
   return { status: "done" };
 }
 

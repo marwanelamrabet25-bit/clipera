@@ -27,7 +27,7 @@ export const ACTIVE_STATUSES: BookingStatus[] = ["pending", "accepted", "confirm
 export const BOOKING_FILTERS: { key: string; label: string; statuses: BookingStatus[] | null }[] = [
   { key: "toutes", label: "Toutes", statuses: null },
   { key: "en-attente", label: "En attente", statuses: ["pending"] },
-  { key: "attente-client", label: "Attente client", statuses: ["accepted"] },
+  { key: "attente-client", label: "Acceptées · attente client", statuses: ["accepted"] },
   { key: "confirmees", label: "Confirmées", statuses: ["confirmed"] },
   { key: "terminees", label: "Terminées", statuses: ["completed"] },
   { key: "refusees", label: "Refusées", statuses: ["refused"] },

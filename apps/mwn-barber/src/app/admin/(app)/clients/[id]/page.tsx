@@ -28,6 +28,8 @@ export default async function ClientPage({ params, searchParams }: { params: Pro
   if (!cRes.data) notFound();
   const c = cRes.data as { id: string; first_name: string; last_name: string; email: string | null; phone: string | null; notes: string | null; source: string; created_at: string };
   const bookings = (bRes.data ?? []) as unknown as BookingWithClient[];
+  // Composant serveur rendu à chaque requête (après lecture de la session) : l'heure courante est voulue.
+  // eslint-disable-next-line react-hooks/purity
   const now = Date.now();
   const upcoming = bookings.filter((b) => ["pending", "accepted", "confirmed"].includes(b.status) && new Date(b.ends_at).getTime() > now).reverse();
   const past = bookings.filter((b) => !upcoming.includes(b));

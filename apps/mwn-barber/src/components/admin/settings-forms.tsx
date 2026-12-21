@@ -11,7 +11,10 @@ import {
 } from "@/app/admin/actions/settings";
 
 /** État commun d'un formulaire de réglages : valeurs, erreurs par champ, envoi. */
-function useSettingsForm<T extends Record<string, string | boolean>>(initial: T, submit: (v: T) => Promise<ActionResult<unknown>>) {
+function useSettingsForm<T extends Record<string, string | boolean>>(
+  initial: T,
+  submit: (v: T, form: { reset: (next: T) => void }) => Promise<ActionResult<unknown>>,
+) {
   const [v, setV] = useState(initial);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [pending, start] = useTransition();
@@ -23,7 +26,7 @@ function useSettingsForm<T extends Record<string, string | boolean>>(initial: T,
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
     start(async () => {
-      const r = await submit(v);
+      const r = await submit(v, { reset: setV });
       if (r.ok) {
         setErrors({});
         toast.success(r.message ?? "Enregistré");
@@ -239,9 +242,9 @@ export function RetentionForm({ initial }: { initial: { retention_months: string
 
 // ── Mot de passe ────────────────────────────────────────────────────────
 export function PasswordForm() {
-  const f = useSettingsForm({ current: "", next: "", confirm: "" }, async (v) => {
+  const f = useSettingsForm({ current: "", next: "", confirm: "" }, async (v, form) => {
     const r = await changePassword(v);
-    if (r.ok) f.setV({ current: "", next: "", confirm: "" });
+    if (r.ok) form.reset({ current: "", next: "", confirm: "" });
     return r;
   });
   return (

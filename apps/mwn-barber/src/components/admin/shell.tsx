@@ -49,8 +49,8 @@ function Frame({ email, counts, children }: { email: string | null; counts: Coun
           </span>
         </Link>
         <div className="px-3">
-          <Button variant="primary" className="w-full justify-start" icon={<Plus className="size-4" />} onClick={() => open()}>
-            Ajouter un rendez-vous
+          <Button variant="primary" className="w-full justify-start text-[13px] tracking-[0.05em]" icon={<Plus className="size-4" />} onClick={() => open()}>
+            AJOUTER UN RENDEZ-VOUS
           </Button>
         </div>
         <nav className="mt-5 flex-1 overflow-y-auto px-3 pb-4" aria-label="Navigation principale">
