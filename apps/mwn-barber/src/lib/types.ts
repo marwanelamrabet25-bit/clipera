@@ -50,12 +50,16 @@ export type Booking = {
   created_at: string;
   updated_at: string;
   anonymized_at: string | null;
+  /** E-mail saisi pour cette réservation s'il diffère de la fiche client (prioritaire). */
+  contact_email: string | null;
+  /** Téléphone saisi pour cette réservation s'il diffère de la fiche client (prioritaire). */
+  contact_phone: string | null;
 };
 
 export type BookingWithClient = Booking & { client: Pick<Client, "id" | "first_name" | "last_name" | "email" | "phone"> | null };
 
 export const BOOKING_COLUMNS =
-  "id, reference, client_id, service_id, service_name, duration_minutes, starts_at, ends_at, blocked_from, blocked_until, location_type, address_line, postal_code, city, distance_km, price_cents, regular_price_cents, travel_fee_cents, price_kind, promotion_label, client_comment, internal_note, status, source, expires_at, accepted_at, confirmed_at, refused_at, refusal_reason, cancelled_at, cancel_reason, cancelled_by, completed_at, created_at, updated_at, anonymized_at";
+  "id, reference, client_id, service_id, service_name, duration_minutes, starts_at, ends_at, blocked_from, blocked_until, location_type, address_line, postal_code, city, distance_km, price_cents, regular_price_cents, travel_fee_cents, price_kind, promotion_label, client_comment, internal_note, status, source, expires_at, accepted_at, confirmed_at, refused_at, refusal_reason, cancelled_at, cancel_reason, cancelled_by, completed_at, created_at, updated_at, anonymized_at, contact_email, contact_phone";
 
 export const BOOKING_WITH_CLIENT = `${BOOKING_COLUMNS}, client:clients(id, first_name, last_name, email, phone)`;
 

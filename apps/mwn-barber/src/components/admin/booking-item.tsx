@@ -3,6 +3,7 @@ import { House } from "lucide-react";
 import { StatusBadge, StatusDot, Tag } from "@/components/ui/badge";
 import { cn } from "@/lib/cn";
 import { dayShort, duration, euros, hour } from "@/lib/format";
+import { bookingPhone } from "@/lib/contact";
 import { formatPhone } from "@/lib/phone";
 import type { BookingWithClient } from "@/lib/types";
 
@@ -31,7 +32,7 @@ export function BookingItem({ booking: b, showDay = true, trailing, className }:
           <p className="mt-0.5 truncate text-[13px] text-fg-3">
             {b.service_name} · {duration(b.duration_minutes)} · {euros(b.price_cents + b.travel_fee_cents)}
             {b.location_type === "home" && b.city ? ` · ${b.city}` : ""}
-            {b.client?.phone ? <span className="hidden md:inline"> · {formatPhone(b.client.phone)}</span> : null}
+            {bookingPhone(b) ? <span className="hidden md:inline"> · {formatPhone(bookingPhone(b))}</span> : null}
           </p>
         </div>
         <StatusBadge status={b.status} short className="hidden shrink-0 sm:inline-flex" />

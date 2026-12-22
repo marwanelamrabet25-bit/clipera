@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { CalendarSync, Mail, MapPin, Phone } from "lucide-react";
 import { PageHeader } from "@/components/admin/page-header";
 import { clientName } from "@/components/admin/booking-item";
+import { bookingEmail, bookingPhone } from "@/lib/contact";
 import {
   AcceptButton, CancelButton, CompleteButton, EditBookingButton, RefuseButton, ReopenButton, ResendButton, RetryEmailButton,
 } from "@/components/admin/booking-actions";
@@ -56,7 +57,8 @@ export default async function BookingPage({ params }: { params: Promise<{ id: st
   if (!bRes.data) notFound();
   type Full = Booking & { calendar_sync_needed: boolean; client: { id: string; first_name: string; last_name: string; email: string | null; phone: string | null; notes: string | null } | null };
   const b = bRes.data as unknown as Full;
-  const who = { name: clientName(b), email: b.client?.email ?? null };
+  const who = { name: clientName(b), email: bookingEmail(b) };
+  const phone = bookingPhone(b);
   const svc = (services.data ?? []) as Service[];
   const homeEnabled = Boolean(settings.data?.home_service_enabled);
   const now = new Date();
@@ -150,17 +152,24 @@ export default async function BookingPage({ params }: { params: Promise<{ id: st
             {b.client && !b.anonymized_at ? (
               <div className="space-y-3 px-4 py-4">
                 <div className="flex flex-wrap gap-2">
-                  {b.client.phone && (
-                    <a href={`tel:${b.client.phone}`} className="inline-flex h-10 items-center gap-2 rounded-sm border border-line-strong px-3 text-sm text-fg hover:bg-raised">
-                      <Phone className="size-4 text-fg-3" aria-hidden="true" /> {formatPhone(b.client.phone)}
+                  {phone && (
+                    <a href={`tel:${phone}`} className="inline-flex h-10 items-center gap-2 rounded-sm border border-line-strong px-3 text-sm text-fg hover:bg-raised">
+                      <Phone className="size-4 text-fg-3" aria-hidden="true" /> {formatPhone(phone)}
                     </a>
                   )}
-                  {b.client.email && (
-                    <a href={`mailto:${b.client.email}`} className="inline-flex h-10 min-w-0 items-center gap-2 rounded-sm border border-line-strong px-3 text-sm text-fg hover:bg-raised">
-                      <Mail className="size-4 shrink-0 text-fg-3" aria-hidden="true" /> <span className="truncate">{b.client.email}</span>
+                  {who.email && (
+                    <a href={`mailto:${who.email}`} className="inline-flex h-10 min-w-0 items-center gap-2 rounded-sm border border-line-strong px-3 text-sm text-fg hover:bg-raised">
+                      <Mail className="size-4 shrink-0 text-fg-3" aria-hidden="true" /> <span className="truncate">{who.email}</span>
                     </a>
                   )}
                 </div>
+                {(b.contact_email || b.contact_phone) && (
+                  <p className="text-[13px] text-fg-3">
+                    Coordonnées saisies pour cette demande, différentes de la fiche
+                    {" ("}{[b.contact_phone && b.client.phone ? formatPhone(b.client.phone) : null, b.contact_email ? b.client.email : null].filter(Boolean).join(" · ") || "fiche sans coordonnée"}{")"}.
+                    Les e-mails de cette réservation partent à l&apos;adresse ci-dessus.
+                  </p>
+                )}
                 {b.client.notes && <p className="text-[13px] text-fg-2"><span className="text-fg-3">Note fiche : </span>{b.client.notes}</p>}
                 <LinkClientButton bookingId={b.id} />
               </div>

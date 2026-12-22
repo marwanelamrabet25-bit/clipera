@@ -12,6 +12,7 @@ const booking: Booking = {
   expires_at: null, accepted_at: null, confirmed_at: null, refused_at: null, refusal_reason: null,
   cancelled_at: null, cancel_reason: null, cancelled_by: null, completed_at: null,
   created_at: "2026-12-21T10:00:00.000Z", updated_at: "2026-12-21T10:00:00.000Z", anonymized_at: null,
+  contact_email: null, contact_phone: null,
 };
 const SALON = "12 rue Privée, 25510 Pierrefontaine-les-Varans";
 const ctx = (template: EmailTemplate, over: Partial<Booking> = {}, payload: Record<string, unknown> = {}): EmailContext => ({

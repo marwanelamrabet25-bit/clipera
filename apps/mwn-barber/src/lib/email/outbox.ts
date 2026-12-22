@@ -1,5 +1,6 @@
 import "server-only";
 import { env } from "@/lib/env";
+import { bookingEmail, bookingPhone } from "@/lib/contact";
 import { serviceClient } from "@/lib/supabase/service";
 import { trackingToken, sha256Hex } from "@/lib/tokens";
 import { buildCalendar, bookingUid } from "@/lib/calendar/ics";
@@ -96,7 +97,9 @@ async function processOne(row: OutboxRow, settings: Settings): Promise<"sent" | 
     const rendered = renderEmail({
       template: row.template,
       booking,
-      client: booking.client,
+      client: booking.client
+        ? { ...booking.client, email: bookingEmail(booking), phone: bookingPhone(booking) }
+        : null,
       settings,
       payload: row.payload,
       logoUrl: logoUrl(),
@@ -131,7 +134,7 @@ async function processOne(row: OutboxRow, settings: Settings): Promise<"sent" | 
       subject: rendered.subject,
       html: rendered.html,
       text: rendered.text,
-      replyTo: row.template.startsWith("admin_") ? booking.client?.email : env.emailReplyTo(),
+      replyTo: row.template.startsWith("admin_") ? bookingEmail(booking) : env.emailReplyTo(),
       idempotencyKey: row.idempotency_key,
       attachments,
     });

@@ -19,6 +19,9 @@ run("file d'e-mails (Resend simulé)", () => {
   const phone = `+3361${String(Math.floor(Math.random() * 1e7)).padStart(7, "0")}`;
   let adminId = "";
   let bookingId = "";
+  let secondId = "";
+  let serviceId = "";
+  let freeSlots: string[] = [];
   let salonAddress = "";
   let receiptEnabled = true;
   let processOutbox: typeof import("@/lib/email/outbox").processOutbox;
@@ -60,7 +63,7 @@ run("file d'e-mails (Resend simulé)", () => {
     )).rows[0]!;
     salonAddress = cfg.salon_address ?? "";
     receiptEnabled = cfg.request_receipt_enabled;
-    const serviceId = (await db.q<{ id: string }>("select id from services where active order by sort_order limit 1")).rows[0]!.id;
+    serviceId = (await db.q<{ id: string }>("select id from services where active order by sort_order limit 1")).rows[0]!.id;
 
     // Premier créneau libre, à 10 jours au moins, un mardi–samedi matin (horaires de la base locale).
     const { rows } = await db.q<{ starts_at: string }>(`
@@ -69,6 +72,7 @@ run("file d'e-mails (Resend simulé)", () => {
            generate_series(540, 690, 30) m
       where extract(isodow from d) between 2 and 6
       order by 1`);
+    freeSlots = rows.map((r) => new Date(r.starts_at).toISOString());
     for (const r of rows) {
       try {
         const res = await db.asService<{ create_public_booking: { id: string } }>("select public.create_public_booking($1)", [
@@ -94,6 +98,10 @@ run("file d'e-mails (Resend simulé)", () => {
 
   afterAll(async () => {
     await fetch(`${mockUrl()}/__fail?count=0&status=500`, { method: "POST" });
+    if (secondId) {
+      await db.q("delete from notifications where booking_id = $1", [secondId]);
+      await db.q("delete from bookings where id = $1", [secondId]);
+    }
     if (bookingId) {
       await db.q("delete from notifications where booking_id = $1", [bookingId]);
       const client = (await db.q<{ client_id: string }>("select client_id from bookings where id = $1", [bookingId])).rows[0]?.client_id;
@@ -233,5 +241,39 @@ run("file d'e-mails (Resend simulé)", () => {
     const [rem] = await outbox("reminder");
     expect(rem?.status).toBe("skipped");
     expect((await mine()).length).toBe(before);
+  });
+
+  it("client déjà connu avec une nouvelle adresse : l'acceptation arrive à l'adresse saisie pour la demande", async () => {
+    const email2 = `client2-${tag}@integration.test`;
+    for (const startsAt of freeSlots) {
+      try {
+        const res = await db.asService<{ create_public_booking: { id: string } }>("select public.create_public_booking($1)", [
+          JSON.stringify({ service_id: serviceId, starts_at: startsAt, location_type: "salon", first_name: "Test", last_name: "Intégration", email: email2, phone, comment: null }),
+        ]);
+        secondId = res.rows[0]!.create_public_booking.id;
+        break;
+      } catch (e) {
+        if (!/slot_unavailable|closed/.test((e as Error).message)) throw e;
+      }
+    }
+    expect(secondId, "aucun créneau libre trouvé dans la base locale").not.toBe("");
+    const b = (await db.q<{ client_id: string; contact_email: string | null }>("select client_id, contact_email from bookings where id = $1", [secondId])).rows[0]!;
+    const first = (await db.q<{ client_id: string }>("select client_id from bookings where id = $1", [bookingId])).rows[0]!;
+    expect(b.client_id).toBe(first.client_id);
+    expect(b.contact_email).toBe(email2);
+
+    await drain();
+    const forSecond = async () => (await mockEmails()).filter((m) => m.html.includes(secondId) || m.to.includes(email2));
+    const adminMail = (await forSecond()).find((m) => m.subject === "Nouvelle demande de réservation — MWN BARBER");
+    expect(adminMail?.html).toContain(email2);
+    expect(adminMail?.html).not.toContain(email);
+
+    await db.asAdmin(adminId, "select public.admin_accept_booking($1)", [secondId]);
+    await drain();
+    const accepted = (await forSecond()).filter((m) => m.subject === "Ta demande a été acceptée — MWN BARBER");
+    expect(accepted).toHaveLength(1);
+    expect(accepted[0]!.to).toEqual([email2]);
+    const toOld = (await mockEmails()).filter((m) => m.to.includes(email) && m.html.includes(secondId));
+    expect(toOld).toEqual([]);
   });
 });

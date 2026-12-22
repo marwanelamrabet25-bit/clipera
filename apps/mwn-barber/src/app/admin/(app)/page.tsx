@@ -2,6 +2,7 @@ import Link from "next/link";
 import { AlertTriangle, ArrowRight, CalendarCheck, Inbox } from "lucide-react";
 import { PageHeader } from "@/components/admin/page-header";
 import { BookingItem, clientName } from "@/components/admin/booking-item";
+import { bookingEmail } from "@/lib/contact";
 import { AcceptButton, RefuseButton } from "@/components/admin/booking-actions";
 import { NewBookingButton } from "@/components/admin/new-booking-button";
 import { Card, CardHeader } from "@/components/ui/card";
@@ -82,7 +83,7 @@ export default async function DashboardPage() {
           ) : (
             <ul className="divide-y divide-line">
               {pendingList.slice(0, 8).map((b) => {
-                const who = { name: clientName(b), email: b.client?.email ?? null };
+                const who = { name: clientName(b), email: bookingEmail(b) };
                 return (
                   <li key={b.id}>
                     <BookingItem booking={b} />

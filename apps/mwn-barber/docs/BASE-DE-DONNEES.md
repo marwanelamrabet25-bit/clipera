@@ -59,6 +59,10 @@ Les fichiers de `supabase/migrations/` s'appliquent dans l'ordre (voir [SETUP.md
 - **Sécurité** :
   - `confirm_token_hash` : empreinte SHA-256 du lien de confirmation ;
   - `expires_at` : échéance de la demande ou de la confirmation.
+- **Coordonnées de la demande** :
+  - `contact_email`, `contact_phone` : remplis seulement quand ils diffèrent de la fiche client (client déjà connu qui utilise une autre adresse ou un autre numéro) ;
+  - ils sont prioritaires sur la fiche pour tous les e-mails de la réservation et pour le suivi ;
+  - effacés avec le reste lors de l'anonymisation.
 - **Divers** :
   - `client_comment`, `internal_note` (jamais envoyée au client) ;
   - `reminder_sent_at`, `calendar_sync_needed`, `anonymized_at`.
@@ -96,7 +100,8 @@ Contraintes notables :
 
 - `is_admin`, `assert_admin` ;
 - `find_conflict`, `within_opening_hours`, `price_for` ;
-- `match_or_create_client` : réutilise une fiche si prénom + nom identiques **et** même e-mail ou même téléphone ; sinon crée une nouvelle fiche ;
+- `match_or_create_client` : réutilise une fiche si prénom + nom identiques **et** même e-mail ou même téléphone ; sinon crée une nouvelle fiche. Une fiche existante n'est jamais modifiée par une demande publique (seules les coordonnées manquantes sont complétées) ;
+- `booking_email` : adresse des e-mails d'une réservation (`contact_email`, sinon celle de la fiche) ;
 - `enqueue_email`, `expire_stale`, `notify`, `log_event` ;
 - `new_reference`, `new_token`, `hash_token` ;
 - déclencheurs d'audit et de mise à jour.

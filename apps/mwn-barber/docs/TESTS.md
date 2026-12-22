@@ -6,15 +6,17 @@ Les résultats ci-dessous sont ceux **réellement obtenus** le 21 décembre 2026
 
 | Suite | Fichiers | Tests | Résultat |
 |---|---|---|---|
-| Unitaires (`tests/unit`) | 7 | 55 | **55 réussis** |
-| Base de données (`tests/db`) | 6 | 62 | **62 réussis** |
-| Intégration file d'e-mails (`tests/integration`) | 1 | 5 | **5 réussis** |
+| Unitaires (`tests/unit`) | 8 | 58 | **58 réussis** (22 décembre) |
+| Base de données (`tests/db`) | 6 | 65 | **65 réussis** (22 décembre) |
+| Intégration file d'e-mails (`tests/integration`) | 1 | 6 | **6 réussis** (22 décembre) |
 | Bout en bout Playwright (`tests/e2e`) : bureau et iPhone | 5 | 21 | **21 réussis** (52 s) |
 | ESLint (règles React Compiler incluses) | — | — | 0 erreur |
 | TypeScript strict (`tsc --noEmit`) | — | — | 0 erreur |
 | Compilation de production (`next build`) | — | — | Réussie |
 
 La suite de bout en bout a été lancée plusieurs fois de suite sans échec intermittent, dont une dernière fois après les retouches de design finales.
+
+Le 22 décembre, après le correctif des coordonnées propres à chaque réservation (migration `20261222000100`), les suites unitaires, base de données et intégration, ESLint et TypeScript ont été relancées. La suite de bout en bout ne l'a pas été.
 
 ## Environnement de test
 
@@ -114,6 +116,7 @@ MWN_E2E=1 pnpm test:e2e
 | Un e-mail « acceptée » en échec ne pouvait jamais être renvoyé : le lien est effacé après l'échec | Migration `0800` : le renvoi crée un nouveau lien et désactive l'ancien |
 | Après une panne du fournisseur, seuls 10 e-mails partaient par action | La file est vidée par lots, dans une limite de temps |
 | 19 erreurs des règles React Compiler (état mis à jour dans des effets, lecture de l'heure au rendu…) | Composants réécrits ; 0 erreur |
+| Trouvé en production pendant un essai réel (22 décembre) : un client déjà connu (même nom, même téléphone) qui faisait une demande avec une autre adresse recevait l'accusé de réception à cette adresse, mais l'e-mail « acceptée » et les suivants partaient à l'adresse de sa fiche | Migration `20261222000100` : l'adresse et le téléphone saisis sont gardés sur la réservation quand ils diffèrent de la fiche, et tous les e-mails de la réservation y partent. La fiche n'est jamais modifiée par un visiteur. 4 tests ajoutés (base de données et intégration), qui échouent sans le correctif |
 
 Revue visuelle finale (captures bureau et iPhone) :
 

@@ -253,6 +253,78 @@ d("Réservations : règles métier en base", () => {
     expect(ids[2]).not.toBe(ids[0]);
   });
 
+  it("client déjà connu avec une nouvelle adresse : tous les e-mails de la demande partent à l'adresse saisie", async () => {
+    // Première demande : la fiche est créée avec lucas.martin@example.test.
+    const a = await book(parisDate(17, "10:00"));
+    await admin("select public.admin_cancel_booking($1, null, false)", [a.id]);
+    // Même nom, même téléphone, autre adresse : même fiche, mais la fiche n'est pas modifiée.
+    const b = await book(parisDate(17, "12:00"), { email: "Nouvelle.Adresse@example.test" });
+    const rb = await booking(b.id);
+    expect(rb.client_id).toBe((await booking(a.id)).client_id);
+    expect(rb.contact_email).toBe("nouvelle.adresse@example.test");
+    expect(rb.contact_phone).toBeNull();
+    const fiche = await db.q("select email from public.clients where id = $1", [rb.client_id]);
+    expect(fiche.rows[0]!.email).toBe("lucas.martin@example.test");
+    // Une demande avec la même adresse que la fiche ne stocke rien de plus.
+    expect((await booking(a.id)).contact_email).toBeNull();
+
+    await admin("select public.admin_accept_booking($1)", [b.id]);
+    const accepted = (await outbox(b.id)).find((e) => e.template === "accepted")!;
+    expect(accepted.to_email).toBe("nouvelle.adresse@example.test");
+    await admin("select public.admin_resend_confirmation($1)", [b.id]);
+    const resent = (await outbox(b.id)).filter((e) => e.template === "accepted");
+    expect(resent.map((e) => e.to_email)).toEqual(["nouvelle.adresse@example.test", "nouvelle.adresse@example.test"]);
+
+    await db.as("service_role", "select public.confirm_booking($1)", [resent[1]!.payload.token]);
+    await admin("select public.admin_cancel_booking($1, null, true)", [b.id]);
+    const sent = (await outbox(b.id)).map((e) => [e.template, e.to_email]);
+    expect(sent).toEqual(expect.arrayContaining([
+      ["request_received", "nouvelle.adresse@example.test"],
+      ["confirmed", "nouvelle.adresse@example.test"],
+      ["cancelled", "nouvelle.adresse@example.test"],
+    ]));
+    expect(sent.filter(([, to]) => to === "lucas.martin@example.test")).toEqual([]);
+
+    // Effacement du client : les coordonnées saisies sur ses réservations sont effacées aussi.
+    await admin("select public.admin_delete_client($1)", [rb.client_id]);
+    const after = await booking(b.id);
+    expect(after.contact_email).toBeNull();
+    expect(after.contact_phone).toBeNull();
+  });
+
+  it("client déjà connu avec un nouveau numéro (même e-mail) : le numéro saisi est conservé sur la demande", async () => {
+    const a = await book(parisDate(19, "10:00"));
+    await admin("select public.admin_cancel_booking($1, null, false)", [a.id]);
+    const b = await book(parisDate(19, "12:00"), { phone: "+33611112222" });
+    const rb = await booking(b.id);
+    expect(rb.client_id).toBe((await booking(a.id)).client_id);
+    expect(rb.contact_phone).toBe("+33611112222");
+    expect(rb.contact_email).toBeNull();
+    // La limite de demandes actives tient compte du numéro saisi.
+    await book(parisDate(19, "14:00"), { first_name: "Autre", email: "autre@example.test", phone: "+33611112222" });
+    await expect(book(parisDate(19, "16:00"), { first_name: "Encore", email: "encore@example.test", phone: "+33611112222" }))
+      .rejects.toThrow(/too_many_requests/);
+  });
+
+  it("rendez-vous manuel pour un client existant avec une autre adresse : l'adresse saisie par le barbier est utilisée", async () => {
+    const a = await book(parisDate(20, "10:00"));
+    const clientId = (await booking(a.id)).client_id;
+    const r = await admin("select public.admin_create_booking($1) as r", [{
+      service_id: svc, starts_at: parisDate(20, "15:00"), client_id: clientId,
+      email: "manuel@example.test", status: "accepted",
+    }]);
+    const id = r.rows[0]!.r.id as string;
+    expect((await booking(id)).contact_email).toBe("manuel@example.test");
+    expect((await outbox(id)).map((e) => [e.template, e.to_email])).toEqual([["accepted", "manuel@example.test"]]);
+    // Sans adresse saisie : l'adresse de la fiche.
+    const r2 = await admin("select public.admin_create_booking($1) as r", [{
+      service_id: svc, starts_at: parisDate(20, "17:00"), client_id: clientId, status: "accepted",
+    }]);
+    const id2 = r2.rows[0]!.r.id as string;
+    expect((await booking(id2)).contact_email).toBeNull();
+    expect((await outbox(id2)).map((e) => e.to_email)).toEqual(["lucas.martin@example.test"]);
+  });
+
   it("limite de demandes actives par personne", async () => {
     await book(parisDate(18, "10:00"));
     await book(parisDate(18, "11:00"));

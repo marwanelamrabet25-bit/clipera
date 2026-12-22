@@ -2,6 +2,7 @@ import "server-only";
 import { decryptSecret } from "@/lib/crypto";
 import { env } from "@/lib/env";
 import { formatPhone } from "@/lib/phone";
+import { bookingPhone } from "@/lib/contact";
 import { serviceClient } from "@/lib/supabase/service";
 import { euros } from "@/lib/format";
 import { BOOKING_COLUMNS, type Booking } from "@/lib/types";
@@ -38,7 +39,7 @@ export function bookingToIcsEvent(b: BookingRow) {
     location: place,
     description: [
       b.location_type === "home" ? "À domicile" : "Chez MWN BARBER",
-      b.client?.phone ? `Tél. ${formatPhone(b.client.phone)}` : null,
+      bookingPhone(b) ? `Tél. ${formatPhone(bookingPhone(b))}` : null,
       `Prix ${euros(b.price_cents + b.travel_fee_cents)}`,
       `Réf. ${b.reference}`,
     ].filter(Boolean).join("\n"),

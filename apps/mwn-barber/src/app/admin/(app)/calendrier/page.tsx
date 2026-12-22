@@ -1,6 +1,7 @@
 import { CalendarBoard } from "@/components/admin/calendar/board";
 import type { CalBlock, CalBooking, CalBusy, CalView, WeekHours } from "@/components/admin/calendar/types";
 import { requireAdmin } from "@/lib/auth";
+import { bookingEmail, bookingPhone } from "@/lib/contact";
 import { ACTIVE_STATUSES } from "@/lib/status";
 import { addDaysYmd, hmToMinutes, localToInstant, localYmd, startOfWeekYmd } from "@/lib/time";
 
@@ -33,7 +34,7 @@ export default async function CalendrierPage({ searchParams }: { searchParams: P
   const [bookings, blocks, busy, hours, settings] = await Promise.all([
     supabase
       .from("bookings")
-      .select("id, reference, starts_at, ends_at, blocked_from, blocked_until, status, source, service_name, duration_minutes, location_type, city, price_cents, travel_fee_cents, client:clients(first_name, last_name, phone, email)")
+      .select("id, reference, starts_at, ends_at, blocked_from, blocked_until, status, source, service_name, duration_minutes, location_type, city, price_cents, travel_fee_cents, contact_email, contact_phone, client:clients(first_name, last_name, phone, email)")
       .in("status", ACTIVE_STATUSES)
       .lt("blocked_from", toIso)
       .gt("blocked_until", fromIso)
@@ -49,6 +50,7 @@ export default async function CalendrierPage({ searchParams }: { searchParams: P
     id: string; reference: string; starts_at: string; ends_at: string; blocked_from: string; blocked_until: string;
     status: CalBooking["status"]; source: CalBooking["source"]; service_name: string; duration_minutes: number;
     location_type: CalBooking["location"]; city: string | null; price_cents: number; travel_fee_cents: number;
+    contact_email: string | null; contact_phone: string | null;
     client: { first_name: string; last_name: string; phone: string | null; email: string | null } | null;
   };
   const calBookings: CalBooking[] = ((bookings.data ?? []) as unknown as Row[]).map((b) => ({
@@ -67,8 +69,8 @@ export default async function CalendrierPage({ searchParams }: { searchParams: P
     priceCents: b.price_cents,
     travelFeeCents: b.travel_fee_cents,
     name: b.client ? `${b.client.first_name} ${b.client.last_name}` : "Client effacé",
-    phone: b.client?.phone ?? null,
-    email: b.client?.email ?? null,
+    phone: bookingPhone(b),
+    email: bookingEmail(b),
   }));
   const calBlocks: CalBlock[] = (blocks.data ?? []).map((b) => ({
     id: b.id as string,

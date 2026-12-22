@@ -2,6 +2,7 @@
 import { redirect } from "next/navigation";
 import { refresh } from "next/cache";
 import { serviceClient } from "@/lib/supabase/service";
+import { bookingEmail } from "@/lib/contact";
 import { allow } from "@/lib/rate-limit";
 import { clientIp } from "@/lib/request";
 import { ipFingerprint, trackingToken } from "@/lib/tokens";
@@ -52,8 +53,10 @@ export async function findBooking(_prev: PublicActionState, form: FormData): Pro
   }
   const notFound = { status: "error" as const, message: "Aucune demande ne correspond à cette référence et cet e-mail." };
   if (!/^MWN-[A-Z2-9]{6}$/.test(ref) || !email.includes("@")) return notFound;
-  const { data } = await serviceClient().from("bookings").select("id, reference, client:clients(email)").eq("reference", ref).maybeSingle();
-  const clientEmail = (data?.client as unknown as { email: string | null } | null)?.email;
-  if (!data || !clientEmail || clientEmail.toLowerCase() !== email) return notFound;
+  const { data } = await serviceClient().from("bookings").select("id, reference, contact_email, client:clients(email)").eq("reference", ref).maybeSingle();
+  const known = data
+    ? bookingEmail({ contact_email: data.contact_email as string | null, client: data.client as unknown as { email: string | null } | null })
+    : null;
+  if (!data || !known || known.toLowerCase() !== email) return notFound;
   redirect(`/reservation/suivi?ref=${encodeURIComponent(ref)}&t=${trackingToken(data.id)}`);
 }

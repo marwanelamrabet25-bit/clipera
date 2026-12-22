@@ -34,6 +34,14 @@ Règles appliquées dans les modèles, vérifiées par les tests unitaires :
 - la note interne du barbier n'est jamais incluse ;
 - toutes les données saisies par les clients sont échappées (pas d'injection HTML).
 
+### Destinataire
+
+Les e-mails client d'une réservation partent à l'adresse saisie pour **cette** demande. Si la personne est déjà connue (même nom, même téléphone) mais a donné une autre adresse, la réservation garde cette adresse (`contact_email`) et tous ses e-mails y partent. La fiche client, elle, n'est pas modifiée : un visiteur ne peut pas détourner les e-mails d'un autre client.
+
+### Mode test de Resend
+
+Sans domaine vérifié, l'adresse d'envoi `onboarding@resend.dev` n'envoie **qu'à l'adresse du compte Resend**. Les autres destinataires sont refusés par Resend (erreur 403) : l'e-mail apparaît alors en « Échec » dans l'administration. Pour écrire aux clients, il faut un domaine vérifié (voir [Configuration](#configuration)).
+
 ## Fiabilité de l'envoi
 
 Les e-mails ne sont jamais envoyés « au fil de l'eau » depuis une page.
