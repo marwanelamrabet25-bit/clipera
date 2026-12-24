@@ -68,6 +68,7 @@ Une seule police : **Manrope** variable, auto-hébergée (25 Ko) et préchargée
 - titres de section : `Group` (`ui/typo`) garde un groupe de mots entier tant qu'il tient sur la ligne et le laisse se couper sinon. Pas d'espaces insécables en série : elles débordent quand le visiteur agrandit le texte ;
 - titres venus des contenus (articles, questions) : `titleGroups` et `TitleText` rattachent d'eux-mêmes chaque petit mot au mot suivant, y compris pour un futur article ;
 - quand une ligne ne manque sa place que de quelques pixels, `titleClassName` (`PageHero`) ajuste la taille sur l'écran concerné : même coupe à toutes les largeurs (créations de sites, maquette gratuite) ;
+- Nom de commune coupé en fin de ligne (« Pierrefontaine- » / « les-Varans ») : `tight`, jamais `br` au milieu du nom (Google y lirait une espace). La coupe se règle par la largeur du titre (`titleClassName`), identique avec la police de secours pour que la page ne bouge pas.
 - `ColonTitle` coupe d'abord après les deux-points, `ServiceTitle` après le premier mot (« Gestion / des réseaux sociaux ») ;
 - `KeepWords` ne coupe jamais Pierrefontaine-les-Varans, WEBPRO AGENCY ni le nom des offres ; dans un paragraphe écrit à la main : `WEBPRO&nbsp;AGENCY` ;
 - listes courtes : `text-balance`, pour ne pas laisser un mot seul sur la dernière ligne.

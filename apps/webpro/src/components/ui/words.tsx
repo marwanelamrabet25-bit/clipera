@@ -12,7 +12,10 @@ type Part =
       br?: string;
       /** Groupe gardé entier tant qu'il tient sur une ligne (voir titleGroups). */
       group?: boolean;
-      /** Aucune espace après ce groupe : il se poursuit dans le suivant (« Pierrefontaine- » + « les-Varans »). */
+      /**
+       * Aucune espace après ce groupe : il se poursuit dans le suivant (« Pierrefontaine- » + « les-Varans »).
+       * La ligne peut se couper entre les deux ; pas de `br` ici, car il compterait comme une espace dans le nom lu par les moteurs.
+       */
       tight?: boolean;
     };
 
@@ -70,7 +73,7 @@ export function Words({ as = "h1", parts, className, delay = 0, id, before }: Wo
       <Fragment key={pi}>
         {group ? <span className="inline-block">{spans}</span> : spans}
         {group && !lastPart ? " " : null}
-        {br}
+        {tight ? <wbr /> : br}
       </Fragment>
     );
   });

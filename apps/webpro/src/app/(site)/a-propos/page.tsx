@@ -44,9 +44,11 @@ export default function Page() {
       <PageHero
         crumbs={[{ name: "À propos", path: "/a-propos" }]}
         compactTitle
+        // Sur téléphone, le nom se coupe toujours après « Pierrefontaine- », avec ou sans la police du site : la page ne bouge pas.
+        titleClassName="max-sm:max-w-[10.5em]"
         title={[
           { text: "Une agence digitale", br: "" },
-          { text: "à\u00a0Pierrefontaine-", br: "sm:hidden", tight: true },
+          { text: "à\u00a0Pierrefontaine-", tight: true },
           "les-Varans.",
         ]}
         lead={
