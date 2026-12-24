@@ -3,7 +3,7 @@ import { Words } from "./words";
 import { Breadcrumbs } from "./breadcrumbs";
 import { cn } from "@/lib/cn";
 
-type Part = string | { text: string; className?: string; decoration?: ReactNode; br?: string; tight?: boolean };
+type Part = string | { text: string; className?: string; decoration?: ReactNode; br?: string; group?: boolean; tight?: boolean };
 
 /** En-tête des pages intérieures : fil d'Ariane, H1, chapô, actions et, à droite, ce qui aide à décider. */
 export function PageHero({
@@ -17,6 +17,7 @@ export function PageHero({
   mainClassName,
   below,
   compactTitle,
+  titleClassName,
   className,
 }: {
   crumbs: { name: string; path: string }[];
@@ -33,6 +34,8 @@ export function PageHero({
   below?: ReactNode;
   /** Titres longs : une taille en dessous. */
   compactTitle?: boolean;
+  /** Ajustement de taille sur un écran donné, quand une ligne du titre y manque de place pour quelques pixels. */
+  titleClassName?: string;
   className?: string;
 }) {
   const mainCols = mainClassName ?? (aside ? "lg:col-span-7" : "lg:col-span-9");
@@ -51,7 +54,7 @@ export function PageHero({
                   <span className="mb-5 block text-[0.95rem] leading-normal font-semibold tracking-normal text-mist">{eyebrow}</span>
                 )
               }
-              className={cn(compactTitle ? "t-h2" : "t-h1", "text-paper")}
+              className={cn(compactTitle ? "t-h2" : "t-h1", titleClassName, "text-paper")}
             />
             {lead && (
               <div className="enter t-lead mt-7 measure-30 text-mist sm:measure-54" style={{ "--d": 260 } as CSSProperties}>

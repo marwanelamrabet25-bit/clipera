@@ -106,7 +106,7 @@ Accessibilité 100, SEO 100. Bonnes pratiques : 96 en local, à cause du script 
 - [x] `pnpm e2e` : 29 parcours sur 29.
 - [x] `pnpm serp` : 12 titres et descriptions, aucun coupé dans l'aperçu Google.
 - [x] Accessibilité automatique (axe) : 0 défaut sur 13 pages, téléphone et ordinateur.
-- [x] Texte agrandi à 200 % et espacement élargi : aucun contenu coupé. À 320 px avec l'espacement élargi, quelques pages défilent de 2 à 43 px vers la droite (grand prix, tableau d'article).
+- [x] Texte agrandi à 200 % et espacement élargi : aucun contenu coupé. À 320 px avec l'espacement élargi, quelques pages défilent de 4 à 36 px vers la droite (grand prix, tableau d'article).
 - [x] Envoi des formulaires face à une fausse messagerie locale : 47 vérifications sur 47. Destinataire, adresse de réponse, contenu échappé, refus et panne sans faux message de succès, saisie conservée.
 - [x] Aucune clé ni adresse d'envoi dans les fichiers livrés au navigateur.
 - [x] Contrôle visuel des 13 pages entières à 390, 820 et 1440 px, et des premiers écrans à 320, 430, 768, 1024, 1280 et 1920 px.

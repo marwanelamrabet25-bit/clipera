@@ -10,6 +10,8 @@ type Part =
       decoration?: ReactNode;
       /** Retour à la ligne choisi après ce groupe ; la classe permet de le réserver à certains écrans ("" = partout). */
       br?: string;
+      /** Groupe gardé entier tant qu'il tient sur une ligne (voir titleGroups). */
+      group?: boolean;
       /** Aucune espace après ce groupe : il se poursuit dans le suivant (« Pierrefontaine- » + « les-Varans »). */
       tight?: boolean;
     };
@@ -36,6 +38,7 @@ export function Words({ as = "h1", parts, className, delay = 0, id, before }: Wo
     const cls = typeof part === "string" ? undefined : part.className;
     const decoration = typeof part === "string" ? null : part.decoration;
     const tight = typeof part !== "string" && part.tight;
+    const group = typeof part !== "string" && part.group;
     const br = typeof part === "string" || part.br === undefined ? null : <br className={part.br || undefined} />;
     const words = text.split(/[ \t\n]+/).filter(Boolean);
     const lastPart = pi === parts.length - 1;
@@ -47,7 +50,7 @@ export function Words({ as = "h1", parts, className, delay = 0, id, before }: Wo
           <span className={cn("rw", cls)}>
             <span style={{ "--i": idx } as CSSProperties}>{w}</span>
           </span>
-          {isLast && (lastPart || decoration || tight) ? null : " "}
+          {isLast && (lastPart || decoration || group || tight) ? null : " "}
         </Fragment>
       );
     });
@@ -65,7 +68,8 @@ export function Words({ as = "h1", parts, className, delay = 0, id, before }: Wo
     }
     return (
       <Fragment key={pi}>
-        {spans}
+        {group ? <span className="inline-block">{spans}</span> : spans}
+        {group && !lastPart ? " " : null}
         {br}
       </Fragment>
     );

@@ -66,6 +66,8 @@ Une seule police : **Manrope** variable, auto-hébergée (25 Ko) et préchargée
 **Titres composés, pas subis.** Une ligne de titre ne se termine pas sur un petit mot (de, à, une, votre), sauf si l'écran est trop étroit pour faire autrement :
 - titres de page : groupes de mots dans `title` (`page-hero`) ; `br` choisit le retour à la ligne par taille d'écran, `tight` colle deux groupes (« Pierrefontaine- » + « les-Varans ») ;
 - titres de section : `Group` (`ui/typo`) garde un groupe de mots entier tant qu'il tient sur la ligne et le laisse se couper sinon. Pas d'espaces insécables en série : elles débordent quand le visiteur agrandit le texte ;
+- titres venus des contenus (articles, questions) : `titleGroups` et `TitleText` rattachent d'eux-mêmes chaque petit mot au mot suivant, y compris pour un futur article ;
+- quand une ligne ne manque sa place que de quelques pixels, `titleClassName` (`PageHero`) ajuste la taille sur l'écran concerné : même coupe à toutes les largeurs (créations de sites, maquette gratuite) ;
 - `ColonTitle` coupe d'abord après les deux-points, `ServiceTitle` après le premier mot (« Gestion / des réseaux sociaux ») ;
 - `KeepWords` ne coupe jamais Pierrefontaine-les-Varans, WEBPRO AGENCY ni le nom des offres ; dans un paragraphe écrit à la main : `WEBPRO&nbsp;AGENCY` ;
 - listes courtes : `text-balance`, pour ne pas laisser un mot seul sur la dernière ligne.
@@ -124,7 +126,7 @@ Le choix du visiteur est gardé dans l'onglet (`src/lib/project-store.ts`), pré
 | `mobile-action-bar` | « Appeler » et « Maquette gratuite » sous 1024 px ; se retire devant un formulaire ou le pied de page |
 | `page-hero` | En-tête des pages : fil d'Ariane, H1, chapô, actions et, à droite, ce qui aide à décider |
 | `essentials`, `steps` | L'essentiel d'une offre en quatre lignes ; étapes numérotées |
-| `typo` | `Group`, `ServiceTitle`, `ColonTitle`, `KeepWords` : coupures de ligne choisies |
+| `typo` | `Group`, `TitleText`, `ServiceTitle`, `ColonTitle`, `KeepWords` : coupures de ligne choisies |
 | `button` | Boutons rectangulaires (rayon 3 px) et liens fléchés ; la flèche suit toujours le dernier mot |
 | `closing-cta` | Fin de page bleue : le numéro de téléphone composé dans toute la largeur |
 | `faq` | `<details>` natif : fonctionne sans JavaScript |

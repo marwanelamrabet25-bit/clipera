@@ -63,7 +63,7 @@ export function Header() {
     >
       <div
         className={cn(
-          "shell flex items-center justify-between gap-6 transition-[height] duration-300 ease-[var(--ease-out-expo)]",
+          "shell flex items-center justify-between gap-3 transition-[height] duration-300 ease-[var(--ease-out-expo)] sm:gap-6",
           scrolled ? "h-16" : "h-[var(--header-h)]",
         )}
       >

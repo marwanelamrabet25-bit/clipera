@@ -62,14 +62,12 @@ export default function Page() {
         crumbs={[{ name: "Maquette gratuite", path: "/maquette-gratuite" }]}
         compactTitle
         title={[
-          { text: "Découvrez", br: "sm:max-lg:hidden xl:hidden" },
-          { text: "gratuitement", br: "" },
-          { text: "une première", br: "sm:max-lg:hidden xl:hidden" },
-          { text: "maquette", br: "hidden sm:max-lg:inline xl:inline" },
-          { text: "de votre", br: "sm:max-lg:hidden xl:hidden" },
-          { text: "futur", br: "hidden xl:inline" },
+          { text: "Découvrez gratuitement", br: "" },
+          { text: "une première maquette", br: "" },
+          { text: "de votre futur", br: "sm:max-lg:hidden" },
           "site internet.",
         ]}
+        titleClassName="max-sm:text-[length:clamp(1.6rem,8vw,2rem)] lg:max-xl:text-[length:clamp(2.4rem,3.8vw,3.05rem)]"
         lead={
           <p>
             Vous souhaitez savoir à quoi pourrait ressembler votre futur site internet ? WEBPRO&nbsp;AGENCY vous propose de découvrir

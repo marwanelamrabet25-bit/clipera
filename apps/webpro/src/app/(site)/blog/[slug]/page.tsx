@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { PageHero } from "@/components/ui/page-hero";
 import { ArrowLink } from "@/components/ui/button";
 import { ClosingCta } from "@/components/ui/closing-cta";
+import { titleGroups } from "@/components/ui/typo";
 import { JsonLd } from "@/components/seo/json-ld";
 import { articles, articleBySlug } from "@/content/articles";
 import { abs, ORG_ID, pageMetadata } from "@/lib/seo";
@@ -57,7 +58,13 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
           { name: a.title, path: `/blog/${a.slug}` },
         ]}
         compactTitle
-        title={detail ? [{ text: subject, br: "hidden md:inline" }, detail] : [a.title]}
+        title={[subject, detail].filter(Boolean).flatMap((side, i) =>
+          titleGroups(side).map((text, j, all) => ({
+            text,
+            group: true,
+            br: i === 0 && detail && j === all.length - 1 ? "hidden md:inline" : undefined,
+          })),
+        )}
         lead={
           <>
             <p>{a.excerpt}</p>
@@ -128,36 +135,36 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
                 case "table":
                   return (
                     <table key={i} className="!my-10 w-full border-t border-line-strong text-left text-[0.92rem] leading-snug sm:text-[1rem]">
-                        <thead className="text-paper">
-                          <tr>
-                            {b.head.map((h, hi) =>
-                              h ? (
-                                <th key={hi} scope="col" className="py-3.5 pr-3 align-bottom font-semibold sm:pr-6">
-                                  {h}
+                      <thead className="text-paper">
+                        <tr>
+                          {b.head.map((h, hi) =>
+                            h ? (
+                              <th key={hi} scope="col" className="py-3.5 pr-3 align-bottom font-semibold last:pr-0 sm:pr-6">
+                                {h}
+                              </th>
+                            ) : (
+                              <td key={hi} />
+                            ),
+                          )}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {b.rows.map((r) => (
+                          <tr key={r[0]} className="border-t border-line-strong align-top">
+                            {r.map((c, ci) =>
+                              ci === 0 ? (
+                                <th key={ci} scope="row" className="py-3.5 pr-3 font-semibold text-paper sm:pr-6">
+                                  {c}
                                 </th>
                               ) : (
-                                <td key={hi} />
+                                <td key={ci} className="py-3.5 pr-3 last:pr-0 sm:pr-6">
+                                  {c}
+                                </td>
                               ),
                             )}
                           </tr>
-                        </thead>
-                        <tbody>
-                          {b.rows.map((r) => (
-                            <tr key={r[0]} className="border-t border-line-strong align-top">
-                              {r.map((c, ci) =>
-                                ci === 0 ? (
-                                  <th key={ci} scope="row" className="py-3.5 pr-3 font-semibold text-paper sm:pr-6">
-                                    {c}
-                                  </th>
-                                ) : (
-                                  <td key={ci} className="py-3.5 pr-3 sm:pr-6">
-                                    {c}
-                                  </td>
-                                ),
-                              )}
-                            </tr>
-                          ))}
-                        </tbody>
+                        ))}
+                      </tbody>
                     </table>
                   );
               }

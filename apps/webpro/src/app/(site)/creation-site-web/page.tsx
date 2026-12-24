@@ -67,12 +67,12 @@ export default function Page() {
       <PageHero
         crumbs={[{ name: "Création de sites internet", path: PATH }]}
         title={[
-          { text: "Création de", br: "sm:hidden" },
-          { text: "sites internet", br: "hidden sm:inline" },
-          { text: "pour", br: "sm:hidden" },
-          { text: "les professionnels", br: "sm:max-lg:hidden" },
+          { text: "Création", br: "sm:hidden" },
+          { text: "de sites internet", br: "" },
+          { text: "pour les professionnels", br: "sm:max-lg:hidden" },
           "du Doubs.",
         ]}
+        titleClassName="max-sm:text-[length:clamp(1.7rem,8.5vw,2.15rem)]"
         mainClassName="lg:col-span-8"
         lead={
           <p>
