@@ -8,7 +8,19 @@ import { care, offers } from "@/config/offers";
 import { contact } from "@/config/site";
 import { budgetChoices, MESSAGE_MAX, readValues, serviceOptions, validate, type ContactErrors, type Field } from "@/lib/contact-schema";
 import { cn } from "@/lib/cn";
-import { BotTraps, buildMailto, ConsentField, DeliveryAlert, FieldShell, inputCls, isAlertStatus, SubmitRow, SuccessPanel } from "@/components/forms/form-ui";
+import {
+  BotTraps,
+  buildMailto,
+  CharCount,
+  ConsentField,
+  DeliveryAlert,
+  FieldShell,
+  inputCls,
+  isAlertStatus,
+  SelectShell,
+  SubmitRow,
+  SuccessPanel,
+} from "@/components/forms/form-ui";
 
 const initial: ContactState = { status: "idle" };
 
@@ -68,7 +80,9 @@ export function ContactForm() {
       });
   };
 
+  const required: Field[] = ["firstName", "lastName", "email", "service", "message", "consent"];
   const a11y = (k: Field) => ({
+    "aria-required": required.includes(k) ? true : undefined,
     "aria-invalid": errors[k] ? true : undefined,
     "aria-describedby": errors[k] ? `${k}-error` : undefined,
     onInput: () => clearError(k),
@@ -78,7 +92,7 @@ export function ContactForm() {
     return (
       <SuccessPanel ref={statusRef} title="Merci, votre message est bien parti.">
         <p>
-          Nous l&apos;avons bien reçu et revenons vers vous pour échanger sur votre projet. Vous pouvez aussi appeler le{" "}
+          Nous l’avons bien reçu et revenons vers vous pour échanger sur votre projet. Vous pouvez aussi appeler le{" "}
           <a href={`tel:${contact.phoneE164}`} className="link-inline whitespace-nowrap">
             {contact.phoneDisplay}
           </a>
@@ -115,7 +129,7 @@ export function ContactForm() {
           <input id="lastName" name="lastName" autoComplete="family-name" defaultValue={v.lastName} maxLength={80} className={inputCls} {...a11y("lastName")} />
         </FieldShell>
         <FieldShell id="company" label="Entreprise" optional error={errors.company} className="sm:col-span-2">
-          <input id="company" name="company" autoComplete="organization" defaultValue={v.company} maxLength={120} placeholder="Nom de votre entreprise ou activité" className={inputCls} {...a11y("company")} />
+          <input id="company" name="company" autoComplete="organization" defaultValue={v.company} maxLength={120} placeholder="Votre entreprise ou activité" className={inputCls} {...a11y("company")} />
         </FieldShell>
         <FieldShell id="email" label="Email" error={errors.email}>
           <input id="email" name="email" type="email" inputMode="email" autoComplete="email" defaultValue={v.email} maxLength={160} className={inputCls} {...a11y("email")} />
@@ -124,7 +138,13 @@ export function ContactForm() {
           <input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" defaultValue={v.phone} maxLength={30} className={inputCls} {...a11y("phone")} />
         </FieldShell>
 
-        <fieldset className="sm:col-span-2" aria-describedby={errors.service ? "service-error" : undefined}>
+        <fieldset
+          role="radiogroup"
+          aria-required
+          aria-invalid={errors.service ? true : undefined}
+          aria-describedby={errors.service ? "service-error" : undefined}
+          className="sm:col-span-2"
+        >
           <legend className="mb-3 text-[0.9rem] font-medium text-paper">
             Votre demande concerne
             <span className="text-electric" aria-hidden>
@@ -132,7 +152,7 @@ export function ContactForm() {
               *
             </span>
           </legend>
-          <div className="flex flex-wrap gap-2">
+          <div className="grid gap-2 sm:flex sm:flex-wrap">
             {serviceOptions.map((opt) => (
               <label key={opt} className="relative">
                 <input
@@ -143,22 +163,23 @@ export function ContactForm() {
                   onChange={() => clearError("service")}
                   className="peer absolute inset-0 cursor-pointer opacity-0"
                 />
-                <span className="inline-flex h-11 cursor-pointer items-center rounded-[3px] border border-line-strong px-4 text-[0.92rem] text-mist transition-colors peer-checked:border-electric peer-checked:bg-electric peer-checked:text-ink peer-hover:border-paper/50 peer-hover:text-paper peer-checked:peer-hover:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-glow">
+                <span className="flex h-11 cursor-pointer items-center rounded-[3px] border border-field px-4 text-[0.95rem] text-paper transition-colors peer-checked:border-electric peer-checked:bg-electric peer-checked:font-semibold peer-checked:text-ink peer-hover:border-paper peer-checked:peer-hover:border-electric peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-glow">
                   {opt}
                 </span>
               </label>
             ))}
           </div>
           {errors.service && (
-            <p id="service-error" className="mt-2 text-sm text-[#ff8a8a]">
+            <p id="service-error" className="mt-2 text-sm text-error">
               {errors.service}
             </p>
           )}
         </fieldset>
 
         <FieldShell id="budget" label="Budget envisagé" optional error={errors.budget} className="sm:col-span-2">
-          <div className="relative">
-            <select id="budget" name="budget" defaultValue={v.budget ?? ""} className={cn(inputCls, "appearance-none pr-10")} {...a11y("budget")}>
+          <SelectShell>
+            {/* `key` : après un envoi refusé, React réinitialise le formulaire et oublierait le choix de cette liste. */}
+            <select key={v.budget ?? ""} id="budget" name="budget" defaultValue={v.budget ?? ""} className={cn(inputCls, "appearance-none pr-10")} {...a11y("budget")}>
               <option value="">Sélectionner une tranche</option>
               {budgetChoices.map((b) => (
                 <option key={b} value={b}>
@@ -166,10 +187,7 @@ export function ContactForm() {
                 </option>
               ))}
             </select>
-            <span aria-hidden className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-mist">
-              ▾
-            </span>
-          </div>
+          </SelectShell>
         </FieldShell>
 
         <FieldShell
@@ -177,11 +195,7 @@ export function ContactForm() {
           label="Votre projet"
           error={errors.message}
           className="sm:col-span-2"
-          hint={
-            <span className={cn("ml-auto font-mono text-[0.7rem]", messageLength > MESSAGE_MAX ? "text-[#ff8a8a]" : "text-slate")} aria-hidden>
-              {messageLength}/{MESSAGE_MAX}
-            </span>
-          }
+          hint={<CharCount value={messageLength} max={MESSAGE_MAX} />}
         >
           <textarea
             id="message"
@@ -201,7 +215,7 @@ export function ContactForm() {
         <ConsentField
           error={errors.consent}
           defaultChecked={v.consent === "on"}
-          text="J'accepte que les informations saisies soient utilisées par WEBPRO AGENCY pour répondre à ma demande et, le cas échéant, établir une proposition. Elles ne sont ni cédées ni utilisées à d'autres fins."
+          text="J’accepte que les informations saisies soient utilisées par WEBPRO&nbsp;AGENCY pour répondre à ma demande et, le cas échéant, établir une proposition. Elles ne sont ni cédées ni utilisées à d’autres fins."
         />
       </div>
 

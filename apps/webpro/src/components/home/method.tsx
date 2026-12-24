@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties } from "react";
-import { SectionLabel } from "@/components/ui/section-label";
 import { methodSteps } from "@/content/method";
 
 /**
@@ -9,7 +8,7 @@ import { methodSteps } from "@/content/method";
  * (aucun détournement du défilement). Mise à jour directe du DOM, sans nouveau rendu React à chaque image :
  * le fil est animé en transform, l'étape active est signalée par un attribut data-state.
  */
-export function Method({ index = "04", headingId = "method-title" }: { index?: string; headingId?: string }) {
+export function Method({ headingId = "method-title" }: { headingId?: string }) {
   const listRef = useRef<HTMLOListElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
   const countRef = useRef<HTMLSpanElement>(null);
@@ -36,7 +35,7 @@ export function Method({ index = "04", headingId = "method-title" }: { index?: s
       if (a !== last) {
         last = a;
         items.forEach((el, i) => (el.dataset.state = i < a ? "done" : i === a ? "active" : "next"));
-        if (countRef.current) countRef.current.textContent = String(a + 1).padStart(2, "0");
+        if (countRef.current) countRef.current.textContent = String(a + 1);
       }
     };
     const onScroll = () => {
@@ -55,51 +54,47 @@ export function Method({ index = "04", headingId = "method-title" }: { index?: s
   return (
     <section id="methode" aria-labelledby={headingId} className="relative border-t border-line py-20 md:py-32">
       <div className="shell grid-12 gap-y-14">
-        <div className="col-span-4 md:col-span-12 lg:col-span-5">
+        <div className="col-span-4 md:col-span-12 lg:col-span-6">
           <div className="lg:sticky lg:top-[calc(var(--header-h)+3rem)]">
-            <SectionLabel index={index}>Méthode</SectionLabel>
-            <h2 id={headingId} className="t-h2 mt-8 max-w-[15ch] text-paper">
-              Une méthode claire, <span className="text-slate">du premier échange à la mise en ligne.</span>
+            <h2 id={headingId} className="t-h2 measure-15 text-paper">
+              Une méthode claire, du premier échange à la mise en ligne.
             </h2>
-            <p className="mt-8 max-w-[38ch] text-mist">
+            <p className="mt-7 measure-40 text-mist">
               Cinq étapes, toujours dans le même ordre. Vous savez ce qui a été fait, ce qui vient ensuite et ce que nous
               attendons de vous.
             </p>
             <p
-              className="mt-12 hidden font-mono text-[4.5rem] leading-none font-light tracking-[-0.06em] text-paper lg:block"
+              className="mt-12 hidden text-[4rem] leading-none font-bold tracking-[-0.05em] text-paper tabular-nums lg:block"
               aria-hidden
             >
-              <span ref={countRef} className="text-electric tabular-nums">
-                01
-              </span>
-              <span className="text-slate">/05</span>
+              <span ref={countRef}>1</span>
+              <span className="text-slate"> / {methodSteps.length}</span>
             </p>
           </div>
         </div>
 
         <div className="relative col-span-4 md:col-span-12 lg:col-span-6 lg:col-start-7">
-          <div aria-hidden className="absolute top-2 bottom-2 left-[0.6875rem] w-px bg-line-strong">
+          <div aria-hidden className="absolute top-2 bottom-2 left-[0.7rem] w-px bg-line-strong">
             <div ref={barRef} className="h-full w-px origin-top bg-electric" style={{ transform: "scaleY(0)" }} />
           </div>
-          <ol ref={listRef} className="space-y-14 md:space-y-20">
+          <ol ref={listRef} className="space-y-11 md:space-y-16">
             {methodSteps.map((s, i) => (
               <li
                 key={s.t}
                 data-state={i === 0 ? "active" : "next"}
-                className="group relative pl-14"
+                className="group relative pl-12 md:pl-14"
                 style={{ "--i": i } as CSSProperties}
               >
                 <span
                   aria-hidden
-                  className="absolute top-1.5 left-0 grid size-[1.4rem] place-items-center rounded-full border border-line-strong bg-ink transition-colors duration-300 group-data-[state=active]:border-electric group-data-[state=active]:bg-electric group-data-[state=done]:border-electric group-data-[state=done]:bg-electric"
+                  className="absolute top-0.5 left-0 grid size-[1.45rem] place-items-center border border-line-strong bg-ink text-[0.8rem] leading-none font-bold text-mist tabular-nums transition-colors duration-300 group-data-[state=active]:border-electric group-data-[state=active]:bg-electric group-data-[state=active]:text-ink group-data-[state=done]:border-electric group-data-[state=done]:bg-electric group-data-[state=done]:text-ink"
                 >
-                  <span className="size-1.5 rounded-full bg-slate group-data-[state=active]:bg-ink group-data-[state=done]:bg-ink" />
+                  {i + 1}
                 </span>
-                <p className="t-label text-slate">Étape {String(i + 1).padStart(2, "0")}</p>
-                <h3 className="mt-3 text-[clamp(1.6rem,1.2rem+1.4vw,2.5rem)] leading-[1.05] font-bold tracking-[-0.035em] text-paper/55 transition-colors duration-300 group-data-[state=active]:text-paper">
+                <h3 className="text-[clamp(1.45rem,1.15rem+1.2vw,2.15rem)] leading-[1.1] font-bold tracking-[-0.04em] text-paper">
                   {s.t}
                 </h3>
-                <p className="mt-4 max-w-[46ch] text-mist/70 transition-colors duration-300 group-data-[state=active]:text-mist">
+                <p className="mt-3 measure-48 text-mist">
                   {s.d}
                 </p>
               </li>

@@ -33,14 +33,18 @@ export function validateMockup(v: MockupValues): MockupErrors {
   if (!v.email) e.email = "Indiquez votre adresse email.";
   else if (!EMAIL_RE.test(v.email)) e.email = "Cette adresse email ne semble pas valide.";
   if (v.phone && !PHONE_RE.test(v.phone)) e.phone = "Ce numéro de téléphone ne semble pas valide.";
-  if (!v.sector) e.sector = "Indiquez votre secteur d'activité.";
+  if (!v.sector) e.sector = "Indiquez votre secteur d’activité.";
   if (!v.description) e.description = "Présentez votre entreprise en quelques lignes.";
   else if (v.description.length < DESCRIPTION_MIN)
     e.description = `Quelques mots de plus nous aideront à préparer la maquette (au moins ${DESCRIPTION_MIN} caractères).`;
   else if (v.description.length > DESCRIPTION_MAX) e.description = `Votre description dépasse ${DESCRIPTION_MAX} caractères.`;
   if (v.siteUrl && !URL_RE.test(v.siteUrl)) e.siteUrl = "Cette adresse de site ne semble pas valide (ex. www.monentreprise.fr).";
   if (v.extra.length > EXTRA_MAX) e.extra = `Ce champ dépasse ${EXTRA_MAX} caractères.`;
-  if ((`${v.description} ${v.extra}`.match(/https?:\/\//gi) ?? []).length > 4) e.extra = "Votre message contient trop de liens.";
+  // Trop de liens au total : l'erreur s'affiche sous le champ qui en contient le plus.
+  const [inDescription, inExtra] = [v.description, v.extra].map((t) => (t.match(/https?:\/\//gi) ?? []).length);
+  if (inDescription + inExtra > 4) {
+    e[inDescription >= inExtra ? "description" : "extra"] = "Ce texte contient trop de liens (quatre au plus).";
+  }
   if (!v.consent) e.consent = "Votre accord est nécessaire pour que nous puissions traiter votre demande.";
   return e;
 }

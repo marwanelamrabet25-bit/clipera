@@ -1,9 +1,9 @@
-import { ogImage, ogSize, ogContentType } from "@/lib/og";
+import { ogSheet, ogSize, ogContentType } from "@/lib/og";
 
-export const alt = "Conseils de WEBPRO AGENCY";
+export const alt = "Conseils de WEBPRO AGENCY pour votre présence en ligne";
 export const size = ogSize;
 export const contentType = ogContentType;
 
 export default function Image() {
-  return ogImage({ eyebrow: "Conseils", title: "Des conseils clairs pour votre présence en ligne." });
+  return ogSheet({ title: "Des conseils clairs pour votre présence en ligne.", note: "Site internet, Google, réseaux sociaux", tone: "paper" });
 }

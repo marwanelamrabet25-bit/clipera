@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { KeepWords, ServiceTitle } from "@/components/ui/typo";
 import { activeSocials, brand, contact, COPYRIGHT_YEAR, location, serviceArea } from "@/config/site";
 import { services } from "@/config/services";
 import { legalNav } from "@/config/navigation";
@@ -19,26 +20,30 @@ export function Footer() {
       <h2 id="footer-title" className="sr-only">
         Informations sur {brand.name}
       </h2>
-      <div className="shell pt-20 pb-10 md:pt-24">
-        <div className="grid-12 gap-y-14">
-          <div className="col-span-4 md:col-span-5">
-            <Image
-              src={brand.logo.stacked.src}
-              width={brand.logo.stacked.width}
-              height={brand.logo.stacked.height}
-              alt={brand.name}
-              sizes="240px"
-              quality={90}
-              className="h-auto w-[13.5rem]"
-            />
-            <p className="mt-8 max-w-[22ch] text-[1.65rem] leading-[1.15] font-semibold tracking-[-0.03em] text-paper">
-              {brand.tagline}
+      <div className="shell pt-16 pb-10 md:pt-24">
+        <div className="grid-12 gap-y-12">
+          <div className="col-span-4 md:col-span-12 md:grid md:grid-cols-2 md:items-end md:gap-6 lg:col-span-5 lg:block">
+            <div>
+              <Image
+                src={brand.logo.stacked.src}
+                width={brand.logo.stacked.width}
+                height={brand.logo.stacked.height}
+                alt={brand.name}
+                sizes="240px"
+                quality={90}
+                className="h-auto w-[13.5rem]"
+              />
+              <p className="mt-8 measure-23 text-[1.65rem] leading-[1.15] font-semibold tracking-[-0.03em] text-paper">
+                {brand.tagline}
+              </p>
+            </div>
+            <p className="mt-5 measure-42 text-[0.95rem] text-mist">
+              <KeepWords text={serviceArea.sentence} />
             </p>
-            <p className="mt-5 max-w-[42ch] text-[0.95rem] text-mist">{serviceArea.sentence}</p>
           </div>
 
-          <nav aria-label="Plan du site" className="col-span-2 md:col-span-2">
-            <p className="t-label mb-5 text-slate">Navigation</p>
+          <nav aria-label="Plan du site" className="col-span-2 md:col-span-4 lg:col-span-2">
+            <p className="mb-4 font-semibold text-paper">Le site</p>
             <ul className="space-y-0.5 text-[0.95rem]">
               {navCols.map((l) => (
                 <li key={l.href}>
@@ -50,32 +55,32 @@ export function Footer() {
             </ul>
           </nav>
 
-          <nav aria-label="Prestations" className="col-span-2 md:col-span-2">
-            <p className="t-label mb-5 text-slate">Prestations</p>
-            <ul className="space-y-0.5 text-[0.95rem]">
+          <nav aria-label="Prestations" className="col-span-2 md:col-span-4 lg:col-span-2">
+            <p className="mb-4 font-semibold text-paper">Prestations</p>
+            <ul className="space-y-0.5 text-[0.95rem] text-balance">
               {services.map((s) => (
                 <li key={s.slug}>
                   <Link href={s.href} className="link-underline inline-block py-1.5 text-mist transition-colors hover:text-paper">
-                    {s.title}
+                    <ServiceTitle text={s.title} />
                   </Link>
                 </li>
               ))}
             </ul>
           </nav>
 
-          <div className="col-span-4 md:col-span-3">
-            <p className="t-label mb-5 text-slate">Contact</p>
+          <div className="col-span-4 md:col-span-4 lg:col-span-3">
+            <p className="mb-4 font-semibold text-paper">Contact</p>
             <address className="space-y-0.5 text-[0.95rem] not-italic">
               <a href={`tel:${contact.phoneE164}`} className="block py-1.5 text-paper transition-colors hover:text-glow">
                 {contact.phoneDisplay}
               </a>
-              <a href={`mailto:${contact.email}`} className="block py-1.5 break-all text-paper transition-colors hover:text-glow">
+              <a href={`mailto:${contact.email}`} className="block py-1.5 [overflow-wrap:anywhere] text-paper transition-colors hover:text-glow">
                 {contact.email}
               </a>
               <p className="pt-2 text-mist">
                 {location.locality}
                 <br />
-                {location.department} ({location.departmentCode}), {location.region}
+                {location.department} ({location.departmentCode}), <span className="whitespace-nowrap">{location.region}</span>
                 <br />
                 {location.country}
               </p>
@@ -99,9 +104,10 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-20 flex flex-col gap-3 border-t border-line pt-6 text-sm text-slate md:flex-row md:items-center md:justify-between">
+        <div className="mt-16 flex flex-col gap-3 border-t border-line pt-6 text-sm text-slate md:mt-20 lg:flex-row lg:items-center lg:justify-between">
           <p>
-            © {COPYRIGHT_YEAR} {brand.name} · Agence digitale à {location.locality}, {location.department}
+            © {COPYRIGHT_YEAR} {brand.name}, agence digitale à{" "}
+            <span className="whitespace-nowrap">{location.locality}</span> ({location.department})
           </p>
           <ul className="flex flex-wrap gap-x-6">
             {legalNav.map((l) => (

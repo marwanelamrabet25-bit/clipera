@@ -1,40 +1,38 @@
-import { SectionLabel } from "@/components/ui/section-label";
 import { Faq } from "@/components/ui/faq";
 import { ArrowLink } from "@/components/ui/button";
+import { ColonTitle } from "@/components/ui/typo";
 import { JsonLd } from "@/components/seo/json-ld";
 import { faqJsonLd } from "@/lib/seo";
 import type { QA } from "@/content/faq";
 
 export function FaqSection({
   items,
-  index = "06",
-  title = "Les questions que l'on nous pose",
-  titleMuted = "avant de se lancer.",
+  title = "Les questions que\u00a0l’on nous pose avant de se lancer.",
+  structured = true,
 }: {
   items: QA[];
-  index?: string;
   title?: string;
-  titleMuted?: string;
+  /** Données FAQPage. À couper quand les mêmes questions sont déjà balisées sur leur page dédiée. */
+  structured?: boolean;
 }) {
   return (
-    <section aria-labelledby="faq-title" className="relative border-t border-line py-20 md:py-32">
-      <div className="shell grid-12 gap-y-12">
-        <div className="col-span-4 md:col-span-12 lg:col-span-4">
-          <div className="lg:sticky lg:top-[calc(var(--header-h)+3rem)]">
-            <SectionLabel index={index}>Questions fréquentes</SectionLabel>
-            <h2 id="faq-title" className="t-h2 mt-8 max-w-[13ch] text-paper">
-              {title} <span className="text-slate">{titleMuted}</span>
+    <section aria-labelledby="faq-title" className="border-t border-line py-20 md:py-28">
+      <div className="shell grid-12 gap-y-10">
+        <div className="col-span-4 md:col-span-12 lg:col-span-5">
+          <div className="lg:sticky lg:top-[calc(var(--header-h)+2.5rem)]">
+            <h2 id="faq-title" className="t-h2 measure-14 text-paper">
+              <ColonTitle text={title} />
             </h2>
-            <div className="mt-10">
+            <p className="mt-7">
               <ArrowLink href="/contact">Une autre question ? Écrivez-nous</ArrowLink>
-            </div>
+            </p>
           </div>
         </div>
         <div className="col-span-4 md:col-span-12 lg:col-span-7 lg:col-start-6">
           <Faq items={items} />
         </div>
       </div>
-      <JsonLd data={faqJsonLd(items)} />
+      {structured && <JsonLd data={faqJsonLd(items)} />}
     </section>
   );
 }

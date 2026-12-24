@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/ui/page-hero";
 import { LegalSection, LegalValue } from "@/components/ui/legal";
+import { KeepWords } from "@/components/ui/typo";
 import { legal, legalIsComplete } from "@/config/legal";
 import { brand, contact, SITE_URL } from "@/config/site";
 import { pageMetadata } from "@/lib/seo";
@@ -19,26 +20,35 @@ export default function Page() {
     <>
       <PageHero
         crumbs={[{ name: "Mentions légales", path: "/mentions-legales" }]}
-        eyebrow="Informations légales"
+        compactTitle
         title={["Mentions légales"]}
-        wide
+        className="!pb-12 md:!pb-16"
       />
       <div className="shell pb-20 md:pb-32">
         {!legalIsComplete() && (
-          <p role="note" className="mb-12 border-l-2 border-[#ffb020] bg-[#ffb020]/10 p-5 text-[#ffd58a]">
-            Certaines informations obligatoires (statut juridique, immatriculation, adresse, téléphone de l&apos;hébergeur) restent à
-            compléter avant la mise en ligne publique du site.
+          <p role="note" className="mb-12 measure-70 bg-night p-6 text-mist">
+            Certaines informations (statut juridique, immatriculation, adresse) sont en cours de mise à jour. Elles seront
+            publiées ici dès qu’elles seront disponibles. En attendant, écrivez-nous à{" "}
+            <a href={`mailto:${contact.email}`} className="link-inline">
+              {contact.email}
+            </a>
+            .
           </p>
         )}
         <LegalSection id="ml-editeur" title="Éditeur du site">
-          <p>
-            Le site <strong>{SITE_URL.replace(/^https?:\/\//, "")}</strong> est édité par{" "}
-            <strong>
-              <LegalValue value={legal.publisherName} label="nom de l'exploitant ou dénomination sociale" />
-            </strong>
-            , exerçant sous le nom commercial {brand.name}.
-          </p>
           <ul className="space-y-1.5">
+            <li>
+              Site : <strong>{SITE_URL.replace(/^https?:\/\//, "")}</strong>
+            </li>
+            <li>
+              Éditeur :{" "}
+              <strong>
+                <LegalValue value={legal.publisherName} label="nom de l’exploitant ou dénomination sociale" />
+              </strong>
+            </li>
+            <li>
+              Nom commercial : <strong><KeepWords text={brand.name} /></strong>
+            </li>
             <li>
               Forme juridique : <LegalValue value={legal.legalForm} label="statut juridique" />
             </li>
@@ -52,7 +62,7 @@ export default function Page() {
               Immatriculation : <LegalValue value={legal.registration} label="RCS / RNE" />
             </li>
             <li>
-              TVA : <LegalValue value={legal.vatNumber} label="n° de TVA intracommunautaire ou mention d'exonération" />
+              TVA : <LegalValue value={legal.vatNumber} label="n° de TVA intracommunautaire ou mention d’exonération" />
             </li>
             <li>
               Adresse : <LegalValue value={legal.registeredAddress} label="adresse du siège ou de domiciliation" />
@@ -65,7 +75,7 @@ export default function Page() {
             </li>
           </ul>
         </LegalSection>
-        <LegalSection id="ml-direction" title="Directeur de la publication">
+        <LegalSection id="ml-direction" title={"Directeur de\u00a0la\u00a0publication"}>
           <p>
             <LegalValue value={legal.publicationDirector} label="nom du directeur ou de la directrice de la publication" />
           </p>
@@ -73,43 +83,43 @@ export default function Page() {
         <LegalSection id="ml-hebergeur" title="Hébergeur">
           <ul className="space-y-1.5">
             <li>
-              <LegalValue value={legal.host.name} label="nom de l'hébergeur" />
+              <LegalValue value={legal.host.name} label="nom de l’hébergeur" />
             </li>
             <li>
-              <LegalValue value={legal.host.address} label="adresse de l'hébergeur" />
+              <LegalValue value={legal.host.address} label="adresse de l’hébergeur" />
             </li>
             <li>
-              <LegalValue value={legal.host.phone} label="téléphone de l'hébergeur" />
+              <LegalValue value={legal.host.phone} label="téléphone de l’hébergeur" />
             </li>
           </ul>
         </LegalSection>
         <LegalSection id="ml-pi" title="Propriété intellectuelle">
           <p>
-            L&apos;ensemble des contenus de ce site (textes, logo, identité visuelle, mises en page, visuels) est la propriété de{" "}
-            {brand.name}, sauf mention contraire. Toute reproduction ou réutilisation sans autorisation écrite préalable est
+            L’ensemble des contenus de ce site (textes, logo, identité visuelle, mises en page, visuels) est la propriété de{" "}
+            <KeepWords text={brand.name} />, sauf mention contraire. Toute reproduction ou réutilisation sans autorisation écrite préalable est
             interdite.
           </p>
           <p>
             Les visuels de sites, de publications et de vidéos présentés sur ce site sont des illustrations schématiques
-            réalisées par {brand.name} : ils ne représentent ni des clients ni des réalisations.
+            réalisées par <KeepWords text={brand.name} /> : ils ne représentent ni des clients ni des réalisations.
           </p>
         </LegalSection>
         <LegalSection id="ml-credits" title="Crédits">
           <ul className="space-y-1.5">
-            <li>Conception et réalisation : {brand.name}.</li>
+            <li>Conception et réalisation : <KeepWords text={brand.name} />.</li>
             <li>
               Carte du Doubs : contours et communes issus des données IGN / INSEE (Licence Ouverte Etalab), via le projet open
               source france-geojson.
             </li>
-            <li>Polices de caractères : Manrope et Geist Mono, sous licence SIL Open Font License 1.1.</li>
+            <li>Police de caractères : Manrope, sous licence SIL Open Font License 1.1.</li>
             <li>Icônes : Lucide (licence ISC).</li>
           </ul>
         </LegalSection>
         <LegalSection id="ml-donnees" title="Données personnelles et cookies">
           <p>
             Le traitement des données transmises via le formulaire de contact est décrit dans la{" "}
-            <Link href="/politique-confidentialite">politique de confidentialité</Link>. Ce site n&apos;utilise aucun cookie de
-            mesure d&apos;audience ou publicitaire.
+            <Link href="/politique-confidentialite">politique de confidentialité</Link>. Ce site n’utilise aucun cookie de
+            mesure d’audience ou publicitaire.
           </p>
         </LegalSection>
         <LegalSection id="ml-maj" title="Mise à jour">

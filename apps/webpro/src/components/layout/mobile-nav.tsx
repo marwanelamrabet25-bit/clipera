@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
+import { ArrowRight, Phone, X } from "lucide-react";
 import { contact, serviceArea } from "@/config/site";
 import { services } from "@/config/services";
 import { primaryCta } from "@/config/navigation";
@@ -78,12 +79,9 @@ export function MobileNav() {
     >
       <div className="shell flex h-[var(--header-h)] shrink-0 items-center justify-between">
         <Logo onClick={close} />
-        <button type="button" onClick={close} className="t-label -mr-2 flex h-11 items-center gap-2.5 rounded-sm px-2 text-paper">
+        <button type="button" onClick={close} className="-mr-2 flex h-11 items-center gap-2 rounded-sm px-2 text-[0.95rem] font-semibold text-paper">
           Fermer
-          <span aria-hidden className="relative block size-4">
-            <span className="absolute top-1/2 left-0 h-px w-4 rotate-45 bg-current" />
-            <span className="absolute top-1/2 left-0 h-px w-4 -rotate-45 bg-current" />
-          </span>
+          <X aria-hidden className="size-5" strokeWidth={1.75} />
         </button>
       </div>
 
@@ -93,7 +91,7 @@ export function MobileNav() {
             <MobileItem key={l.href} l={l} i={i++} active={isActive(l.href)} onClick={close} />
           ))}
           <li className="mnav-item border-b border-line py-4 sm:py-5" style={{ "--mi": i++ } as CSSProperties}>
-            <p className="t-label mb-3 text-slate">Services</p>
+            <p className="mb-2 text-sm font-semibold text-mist">Services</p>
             <ul className="space-y-1">
               {services.map((s) => (
                 <li key={s.slug}>
@@ -101,10 +99,10 @@ export function MobileNav() {
                     href={s.href}
                     onClick={close}
                     aria-current={isActive(s.href) ? "page" : undefined}
-                    className="flex items-baseline gap-3 py-1.5 text-[1.15rem] font-semibold sm:text-xl tracking-[-0.02em] text-paper"
+                    className="flex items-center justify-between py-1.5 text-[1.3rem] leading-snug font-bold tracking-[-0.03em] text-paper sm:text-[1.4rem]"
                   >
-                    <span className="t-label text-electric">{s.index}</span>
                     {s.title}
+                    {isActive(s.href) && <span aria-hidden className="size-2 bg-electric" />}
                   </Link>
                 </li>
               ))}
@@ -122,20 +120,20 @@ export function MobileNav() {
             className="flex h-14 items-center justify-between gap-3 rounded-[3px] bg-electric px-5 font-semibold text-ink"
           >
             {primaryCta.longLabel}
-            <span aria-hidden>→</span>
+            <ArrowRight aria-hidden className="size-[1.1rem]" />
           </Link>
           <a
             href={`tel:${contact.phoneE164}`}
             className="flex h-12 items-center justify-between rounded-[3px] border border-line-strong px-5 font-semibold text-paper"
           >
             Appeler le {contact.phoneDisplay}
-            <span aria-hidden>↗</span>
+            <Phone aria-hidden className="size-[1.05rem]" />
           </a>
           <div className="grid gap-1 text-mist">
             <a href={`mailto:${contact.email}`} className="py-1 break-all text-paper">
               {contact.email}
             </a>
-            <p className="t-meta pt-2 text-slate">{serviceArea.summary}</p>
+            <p className="pt-1 text-sm">{serviceArea.summary}</p>
           </div>
         </div>
       </nav>
@@ -150,12 +148,12 @@ export function MobileNav() {
         aria-expanded={open}
         aria-controls="menu-mobile"
         onClick={() => setOpen(true)}
-        className="t-label -mr-2 flex h-11 items-center gap-3 rounded-sm px-2 text-paper lg:hidden"
+        className="-mr-2 flex h-11 items-center gap-2.5 rounded-sm px-2 text-[0.95rem] font-semibold text-paper lg:hidden"
       >
         Menu
-        <span aria-hidden className="flex w-5 flex-col gap-[5px]">
-          <span className="h-px w-5 bg-current" />
-          <span className="h-px w-3.5 self-end bg-current" />
+        <span aria-hidden className="flex w-5 flex-col gap-1.5">
+          <span className="h-[1.5px] w-5 bg-current" />
+          <span className="h-[1.5px] w-5 bg-current" />
         </span>
       </button>
       {mounted && createPortal(panel, document.body)}

@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/ui/page-hero";
-import { ButtonLink, ArrowLink } from "@/components/ui/button";
-import { SectionLabel } from "@/components/ui/section-label";
+import { ArrowLink } from "@/components/ui/button";
+import { Steps } from "@/components/ui/steps";
 import { MockupForm } from "@/components/forms/mockup-form";
-import { mockupSteps } from "@/components/offers/mockup-offer";
 import { FaqSection } from "@/components/home/faq-section";
 import { contact } from "@/config/site";
 import { formatPrice, offerById } from "@/config/offers";
 import { pageMetadata } from "@/lib/seo";
 import type { QA } from "@/content/faq";
+import { metiers } from "@/content/metiers";
+import { mockupSteps } from "@/content/mockup-steps";
 
 export const metadata: Metadata = pageMetadata({
   title: "Maquette gratuite de votre site internet",
@@ -17,10 +18,13 @@ export const metadata: Metadata = pageMetadata({
   path: "/maquette-gratuite",
 });
 
+const site = offerById("site").billing[0];
+const [packSite, packSocial] = offerById("pack").billing;
+
 const faq: QA[] = [
   {
     q: "La maquette est-elle vraiment gratuite ?",
-    a: "Oui. La première maquette visuelle est offerte. Il s'agit d'une proposition pour vous aider à imaginer votre futur site, et non de la création gratuite d'un site complet.",
+    a: "Oui. La première maquette visuelle est offerte. Il s’agit d’une proposition pour vous aider à imaginer votre futur site, et non de la création gratuite d’un site complet.",
   },
   {
     q: "La maquette est-elle générée automatiquement ?",
@@ -28,126 +32,110 @@ const faq: QA[] = [
   },
   {
     q: "Quelles informations dois-je fournir ?",
-    a: "Le nom de votre entreprise, votre secteur d'activité et une description de ce que vous faites. L'adresse de votre site actuel, votre logo ou vos couleurs sont utiles, mais facultatifs.",
+    a: "Le nom de votre entreprise, votre secteur d’activité et une description de ce que vous faites. L’adresse de votre site actuel, votre logo ou vos couleurs sont utiles, mais facultatifs.",
   },
   {
     q: "Que se passe-t-il si la maquette me plaît ?",
-    a: `Nous échangeons sur la création de votre site. Pour information, la création d'un site internet est proposée à ${formatPrice(offerById("site").billing[0].amount)} en paiement unique (hors nom de domaine, hébergement et frais externes), ou dans le WEBPRO PACK avec la gestion des réseaux sociaux.`,
+    a: `Nous échangeons sur la création de votre site. Pour information, la création d’un site internet est proposée à ${formatPrice(site.amount)} en paiement unique (hors nom de domaine, hébergement et frais externes), ou dans le WEBPRO PACK avec la gestion des réseaux sociaux.`,
+  },
+];
+
+const about = [
+  {
+    t: "Ce que c’est",
+    d: "Une première proposition visuelle, conçue pour votre entreprise et votre activité, pour vous aider à imaginer votre futur site.",
+  },
+  {
+    t: "Ce que ce n’est pas",
+    d: "Ni la création gratuite d’un site complet, ni un modèle généré automatiquement : chaque maquette est préparée par nos soins.",
+  },
+  {
+    t: "Pour qui",
+    d: "Les entreprises, artisans, commerçants et indépendants de tout le Doubs et d’ailleurs, quel que soit leur secteur d’activité.",
   },
 ];
 
 export default function Page() {
-  const site = offerById("site").billing[0];
-  const [packSite, packSocial] = offerById("pack").billing;
   return (
     <>
       <PageHero
         crumbs={[{ name: "Maquette gratuite", path: "/maquette-gratuite" }]}
-        eyebrow="Offert · Première maquette"
+        compactTitle
         title={[
-          "Découvrez gratuitement une première maquette",
-          { text: "de votre futur site internet.", className: "text-slate" },
+          { text: "Découvrez", br: "sm:max-lg:hidden xl:hidden" },
+          { text: "gratuitement", br: "" },
+          { text: "une première", br: "sm:max-lg:hidden xl:hidden" },
+          { text: "maquette", br: "hidden sm:max-lg:inline xl:inline" },
+          { text: "de votre", br: "sm:max-lg:hidden xl:hidden" },
+          { text: "futur", br: "hidden xl:inline" },
+          "site internet.",
         ]}
         lead={
           <p>
-            Vous souhaitez savoir à quoi pourrait ressembler votre futur site internet ? WEBPRO AGENCY vous propose de découvrir
+            Vous souhaitez savoir à quoi pourrait ressembler votre futur site internet ? WEBPRO&nbsp;AGENCY vous propose de découvrir
             gratuitement une première maquette visuelle adaptée à votre entreprise et à votre activité.
           </p>
         }
-        actions={
-          <>
-            <ButtonLink href="#formulaire">Demander ma maquette gratuite</ButtonLink>
-            <ButtonLink href="/tarifs" variant="outline">
-              Voir les tarifs
-            </ButtonLink>
-          </>
-        }
-      />
-
-      <section
-        id="formulaire"
-        aria-labelledby="mk-form-title"
-        className="scroll-mt-24 border-t border-line bg-ink-2/40 py-20 md:py-28"
-      >
-        <div className="shell grid-12 gap-y-12">
-          <div className="col-span-4 md:col-span-12 lg:col-span-4 lg:row-start-1">
-            <SectionLabel index="01">Votre demande</SectionLabel>
-            <h2 id="mk-form-title" className="t-h2 mt-6 max-w-[12ch] text-paper">
-              Parlez-nous de <span className="text-slate">votre entreprise.</span>
+        mainClassName="lg:col-span-6 lg:pr-6 xl:pr-8"
+        asideClassName="lg:col-span-6 lg:col-start-7"
+        aside={
+          <section
+            id="formulaire"
+            aria-labelledby="mk-form-title"
+            className="sheet -mx-[var(--gutter)] scroll-mt-24 px-[var(--gutter)] py-10 sm:mx-0 sm:p-10 xl:p-12"
+          >
+            <h2 id="mk-form-title" className="text-[clamp(1.5rem,1.3rem+0.8vw,2rem)] leading-[1.1] font-bold tracking-[-0.04em]">
+              Parlez-nous de&nbsp;votre entreprise.
             </h2>
-            <p className="mt-6 max-w-[38ch] text-mist">Plus vous nous en dites, plus la maquette vous ressemblera.</p>
-          </div>
-
-          <div className="col-span-4 md:col-span-12 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
-            <MockupForm />
-          </div>
-
-          <div className="col-span-4 md:col-span-12 lg:col-span-4 lg:row-start-2">
-            <p className="t-label text-slate">Comment ça se passe</p>
-            <ol className="mt-5 border-t border-line">
-              {mockupSteps.map((s, i) => (
-                <li key={s.t} className="grid grid-cols-[2.25rem_1fr] border-b border-line py-4">
-                  <span className="font-mono text-sm text-electric">{String(i + 1).padStart(2, "0")}</span>
-                  <div>
-                    <h3 className="text-base leading-snug font-semibold text-paper">{s.t}</h3>
-                    <p className="mt-1 text-[0.95rem] text-mist">{s.d}</p>
-                  </div>
-                </li>
+            <p className="mt-2 mb-8 text-mist">Plus vous nous en dites, plus la maquette vous ressemblera.</p>
+            <MockupForm sectors={metiers.map(({ id, sector }) => ({ id, sector }))} />
+          </section>
+        }
+        below={
+          <div className="lg:mt-4">
+            <h2 className="text-[1.35rem] leading-tight font-bold tracking-[-0.03em] text-paper">Comment ça se passe</h2>
+            <Steps items={mockupSteps} className="mt-5" />
+            <dl className="mt-10 space-y-6">
+              {about.map((it) => (
+                <div key={it.t}>
+                  <dt className="font-semibold text-paper">{it.t}</dt>
+                  <dd className="mt-1 measure-56 text-[0.95rem] leading-relaxed text-mist">{it.d}</dd>
+                </div>
               ))}
-            </ol>
-            <dl className="mt-8 space-y-5 text-[0.95rem]">
-              <div>
-                <dt className="t-label text-electric">Ce que c&apos;est</dt>
-                <dd className="mt-2 text-paper">
-                  Une première proposition visuelle, conçue pour votre entreprise et votre activité, pour vous aider à imaginer
-                  votre futur site.
-                </dd>
-              </div>
-              <div>
-                <dt className="t-label text-slate">Ce que ce n&apos;est pas</dt>
-                <dd className="mt-2 text-mist">
-                  Ni la création gratuite d&apos;un site complet, ni un modèle généré automatiquement : chaque maquette est
-                  préparée par nos soins.
-                </dd>
-              </div>
-              <div>
-                <dt className="t-label text-slate">Pour qui</dt>
-                <dd className="mt-2 text-mist">
-                  Les entreprises, artisans, commerçants et indépendants de Pierrefontaine-les-Varans, du Haut-Doubs et de tout le
-                  Doubs, quel que soit leur secteur d&apos;activité.
-                </dd>
-              </div>
             </dl>
-            <p className="mt-8 text-mist">Une question avant de remplir le formulaire ?</p>
-            <p className="mt-1">
+            <p className="mt-10 border-t border-line-strong pt-6 text-mist">
+              Une question avant de remplir le formulaire ?
               <a
                 href={`tel:${contact.phoneE164}`}
-                className="inline-block py-1 text-[1.3rem] font-bold tracking-[-0.02em] text-paper hover:text-glow"
+                className="mt-1 block w-fit py-1 text-[1.6rem] leading-tight font-bold tracking-[-0.04em] text-paper tabular-nums transition-colors hover:text-glow"
               >
                 {contact.phoneDisplay}
               </a>
             </p>
           </div>
-        </div>
-      </section>
+        }
+      />
 
-      <section aria-label="Et ensuite" className="border-t border-line py-20">
-        <div className="shell flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="t-label text-slate">Et ensuite ?</p>
-            <p className="mt-4 max-w-[52ch] text-[1.25rem] leading-snug text-paper">
-              Si la maquette vous plaît : création du site à {formatPrice(site.amount)} en paiement unique, ou WEBPRO PACK (site à{" "}
-              {formatPrice(packSite.amount)} en paiement unique, puis réseaux sociaux à {formatPrice(packSocial.amount)}/mois).
+      <section aria-labelledby="mk-next" className="border-t border-line py-16 md:py-24">
+        <div className="shell grid-12 items-end gap-y-8">
+          <div className="col-span-4 md:col-span-12 lg:col-span-7">
+            <h2 id="mk-next" className="t-h3 text-paper">
+              Et si la maquette vous plaît ?
+            </h2>
+            <p className="t-lead mt-4 measure-54 text-mist">
+              Nous créons votre site : <span className="text-paper">{formatPrice(site.amount)} en paiement unique</span>, ou{" "}
+              {formatPrice(packSite.amount)} dans le WEBPRO&nbsp;PACK, avec la gestion de vos réseaux sociaux à{" "}
+              {formatPrice(packSocial.amount)} par mois.
             </p>
           </div>
-          <div className="flex flex-col gap-4 sm:flex-row sm:gap-8">
-            <ArrowLink href="/creation-site-web">La création de sites internet</ArrowLink>
-            <ArrowLink href="/tarifs">Détail des tarifs</ArrowLink>
-          </div>
+          <p className="col-span-4 flex flex-col items-start gap-3 md:col-span-12 lg:col-span-4 lg:col-start-9">
+            <ArrowLink href="/creation-site-web">Voir ce que comprend un site</ArrowLink>
+            <ArrowLink href="/tarifs">Comparer les tarifs</ArrowLink>
+          </p>
         </div>
       </section>
 
-      <FaqSection items={faq} index="03" title="Maquette gratuite :" titleMuted="vos questions." />
+      <FaqSection items={faq} title="Maquette gratuite : vos questions." />
     </>
   );
 }

@@ -3,9 +3,9 @@ import { Words } from "./words";
 import { Breadcrumbs } from "./breadcrumbs";
 import { cn } from "@/lib/cn";
 
-type Part = string | { text: string; className?: string; decoration?: ReactNode };
+type Part = string | { text: string; className?: string; decoration?: ReactNode; br?: string; tight?: boolean };
 
-/** En-tête des pages intérieures : fil d'Ariane, H1 révélé, chapô, actions et visuel optionnel. */
+/** En-tête des pages intérieures : fil d'Ariane, H1, chapô, actions et, à droite, ce qui aide à décider. */
 export function PageHero({
   crumbs,
   eyebrow,
@@ -13,79 +13,69 @@ export function PageHero({
   lead,
   actions,
   aside,
+  asideClassName,
+  mainClassName,
+  below,
+  compactTitle,
   className,
-  titleClassName,
-  wide,
-  eyebrowInTitle,
 }: {
   crumbs: { name: string; path: string }[];
+  /** Surtitre : il fait partie du H1 (mots-clés de la page) et s'affiche sans attendre. */
   eyebrow?: string;
   title: Part[];
   lead?: ReactNode;
   actions?: ReactNode;
   aside?: ReactNode;
+  /** Colonnes de l'aparté (remplace « lg:col-span-4 lg:col-start-9 »). */
+  asideClassName?: string;
+  mainClassName?: string;
+  /** Suite de la colonne de gauche. Sur téléphone, elle passe après l'aparté (le formulaire, par exemple). */
+  below?: ReactNode;
+  /** Titres longs : une taille en dessous. */
+  compactTitle?: boolean;
   className?: string;
-  titleClassName?: string;
-  /** Titre sur toute la largeur (pas de visuel latéral). */
-  wide?: boolean;
-  /** Le surtitre fait partie du H1 (mots-clés de la page), tout en gardant son style de surtitre. */
-  eyebrowInTitle?: boolean;
 }) {
-  const eyebrowEl = eyebrow && (
-    // Dans le H1, le surtitre s'affiche sans attendre (premier rendu) ; seul le titre est animé.
-    <span
-      className={cn("t-label mb-7 flex items-center gap-3 text-mist", !eyebrowInTitle && "enter")}
-      style={eyebrowInTitle ? undefined : ({ "--d": 60 } as CSSProperties)}
-    >
-      <span aria-hidden className="inline-block size-1.5 bg-electric" />
-      {eyebrow}
-    </span>
-  );
+  const mainCols = mainClassName ?? (aside ? "lg:col-span-7" : "lg:col-span-9");
   return (
-    <section
-      className={cn(
-        "relative overflow-clip pt-[calc(var(--header-h)+2.5rem)] pb-20 md:pt-[calc(var(--header-h)+3.5rem)] md:pb-28",
-        className,
-      )}
-    >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -top-48 left-[-10%] h-[44rem] w-[60rem] opacity-50"
-        style={{
-          background: "radial-gradient(closest-side, rgba(8,123,255,0.12), transparent 75%)",
-        }}
-      />
-      <div className="shell relative">
-        <div className="enter" style={{ "--d": 0 } as CSSProperties}>
-          <Breadcrumbs items={crumbs} />
-        </div>
-        <div className="grid-12 mt-12 items-end gap-y-14 md:mt-16">
-          <div className={cn("col-span-4 md:col-span-12", wide ? "lg:col-span-11" : aside ? "lg:col-span-7" : "lg:col-span-10")}>
-            {eyebrow && !eyebrowInTitle && <p>{eyebrowEl}</p>}
+    <section className={cn("pt-[calc(var(--header-h)+1.25rem)] pb-16 md:pt-[calc(var(--header-h)+2rem)] md:pb-24", className)}>
+      <div className="shell">
+        <Breadcrumbs items={crumbs} />
+        <div className={cn("grid-12 mt-9 gap-y-12 md:mt-14", Boolean(below) && "lg:grid-rows-[auto_1fr]")}>
+          <div className={cn("col-span-4 md:col-span-12", mainCols)}>
             <Words
               as="h1"
-              auto
               delay={60}
               parts={title}
-              before={eyebrowInTitle ? eyebrowEl : undefined}
-              className={cn("t-h1 text-paper", titleClassName)}
+              before={
+                eyebrow && (
+                  <span className="mb-5 block text-[0.95rem] leading-normal font-semibold tracking-normal text-mist">{eyebrow}</span>
+                )
+              }
+              className={cn(compactTitle ? "t-h2" : "t-h1", "text-paper")}
             />
             {lead && (
-              <div className="enter t-lead mt-8 max-w-[56ch] text-mist" style={{ "--d": 320 } as CSSProperties}>
+              <div className="enter t-lead mt-7 measure-30 text-mist sm:measure-54" style={{ "--d": 260 } as CSSProperties}>
                 {lead}
               </div>
             )}
             {actions && (
-              <div className="enter mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap" style={{ "--d": 400 } as CSSProperties}>
+              <div className="enter mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap" style={{ "--d": 320 } as CSSProperties}>
                 {actions}
               </div>
             )}
           </div>
           {aside && (
-            <div className="enter col-span-4 md:col-span-12 lg:col-span-5" style={{ "--d": 300 } as CSSProperties}>
+            <div
+              className={cn(
+                "enter-soft col-span-4 md:col-span-12",
+                asideClassName ?? "lg:col-span-4 lg:col-start-9",
+                Boolean(below) && "lg:row-span-2 lg:row-start-1",
+              )}
+            >
               {aside}
             </div>
           )}
+          {below && <div className={cn("col-span-4 md:col-span-12", mainCols)}>{below}</div>}
         </div>
       </div>
     </section>

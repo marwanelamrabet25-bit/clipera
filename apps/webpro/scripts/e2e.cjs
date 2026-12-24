@@ -24,6 +24,8 @@ const check = (name, ok, detail = "") => results.push({ name, ok: Boolean(ok), d
     await page.fill("#email", "pas-un-email");
     await page.getByRole("radio", { name: "Site Internet" }).check();
     await page.fill("#message", "Bonjour, je souhaite un site vitrine pour mon activité de menuiserie dans le Haut-Doubs.");
+    const budget = await page.locator("#budget option").nth(2).getAttribute("value");
+    await page.selectOption("#budget", budget);
     await page.check('input[name="consent"]');
     await page.getByRole("button", { name: "Envoyer ma demande" }).click();
     check("Email invalide détecté", await page.getByText("Cette adresse email ne semble pas valide.").isVisible());
@@ -32,13 +34,20 @@ const check = (name, ok, detail = "") => results.push({ name, ok: Boolean(ok), d
     await page.getByRole("button", { name: "Envoyer ma demande" }).click();
     await page.waitForSelector('form [role="alert"], main [role="status"]', { timeout: 15000 });
     const alert = await page.locator('form [role="alert"]').textContent().catch(() => "");
-    const mailto = await page.locator('a[href^="mailto:"]').first().getAttribute("href");
+    // Le lien de repli est celui du message d'alerte, pas les autres adresses email de la page.
+    const mailto = await page.locator('form [role="alert"] a[href^="mailto:"]').getAttribute("href", { timeout: 2000 }).catch(() => "");
     const configured = Boolean(process.env.RESEND_API_KEY);
     if (configured) check("Envoi réel : confirmation affichée", await page.getByText("Merci, votre message est bien parti.").isVisible());
     else {
+      await page.waitForTimeout(300);
+      const kept = await page.evaluate(() => Object.fromEntries(new FormData(document.querySelector("main form"))));
+      check(
+        "Envoi impossible : toute la saisie est conservée",
+        kept.firstName === "Camille" && kept.email === "camille.test@example.com" && kept.service === "Site Internet" && kept.budget === budget && kept.consent === "on" && /menuiserie/.test(kept.message),
+        JSON.stringify({ service: kept.service, budget: kept.budget, consent: kept.consent }),
+      );
       check("Sans configuration : message honnête affiché (rien n'est déclaré envoyé)", /pas encore activé/.test(alert ?? "") && !(await page.getByText("Merci, votre message est bien parti.").isVisible()), alert?.slice(0, 80));
       check("Sans configuration : lien mailto prérempli", /menuiserie/.test(decodeURIComponent(mailto ?? "")));
-      check("Sans configuration : valeurs conservées", (await page.inputValue("#firstName")) === "Camille");
     }
     await page.close();
   }
@@ -60,7 +69,7 @@ const check = (name, ok, detail = "") => results.push({ name, ok: Boolean(ok), d
     await page.waitForTimeout(3200);
     await page.getByRole("button", { name: "Envoyer ma demande" }).click();
     await page.waitForSelector('form [role="alert"]', { timeout: 15000 });
-    check("Piège à robots : rien n'est envoyé et aucun faux succès", !(await page.getByText("Merci, votre message est bien parti.").isVisible()) && (await page.locator('form [role="alert"]').textContent()).includes("n'a pas pu être envoyée"));
+    check("Piège à robots : rien n'est envoyé et aucun faux succès", !(await page.getByText("Merci, votre message est bien parti.").isVisible()) && (await page.locator('form [role="alert"]').textContent()).includes("n’a pas pu être envoyée"));
     await page.close();
   }
 

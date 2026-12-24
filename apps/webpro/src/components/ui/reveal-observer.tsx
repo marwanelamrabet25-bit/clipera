@@ -3,10 +3,10 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
-const SELECTOR = "[data-reveal]:not([data-in]),[data-words]:not([data-in]),[data-observe]:not([data-in])";
+const SELECTOR = "[data-reveal]:not([data-in]),[data-observe]:not([data-in])";
 
 /**
- * Observe les éléments marqués [data-reveal], [data-words] ou [data-observe]
+ * Observe les éléments marqués [data-reveal] ou [data-observe]
  * et leur ajoute [data-in] lorsqu'ils entrent dans la fenêtre.
  * Un seul observateur pour tout le site, aucune bibliothèque.
  */

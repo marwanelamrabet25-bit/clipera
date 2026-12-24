@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { mainNav, primaryCta } from "@/config/navigation";
 import { services } from "@/config/services";
 import { cn } from "@/lib/cn";
@@ -57,10 +57,8 @@ export function Header() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-40 transition-[background-color,border-color,backdrop-filter] duration-300",
-        scrolled
-          ? "border-b border-line bg-ink/80 backdrop-blur-xl backdrop-saturate-150"
-          : "border-b border-transparent bg-transparent",
+        "fixed inset-x-0 top-0 z-40 border-b transition-[background-color,border-color] duration-300",
+        scrolled ? "border-line bg-ink" : "border-transparent bg-transparent",
       )}
     >
       <div
@@ -91,7 +89,7 @@ export function Header() {
                     aria-controls={panelId}
                     onClick={() => setServicesOpen((o) => !o)}
                     className={cn(
-                      "flex items-center gap-1.5 rounded-sm px-3 py-2 text-[0.9375rem] font-medium whitespace-nowrap transition-colors xl:px-3.5",
+                      "relative flex items-center gap-1.5 rounded-sm px-3 py-2 text-[0.9375rem] leading-normal font-medium whitespace-nowrap transition-colors xl:px-3.5",
                       serviceActive || servicesOpen ? "text-paper" : "text-mist hover:text-paper",
                     )}
                   >
@@ -100,9 +98,10 @@ export function Header() {
                       aria-hidden
                       className={cn("size-3.5 transition-transform duration-300", servicesOpen && "rotate-180")}
                     />
+                    {serviceActive && <span aria-hidden className="absolute inset-x-3 -bottom-0.5 h-px bg-electric xl:inset-x-3.5" />}
                   </button>
-                  <div id={panelId} hidden={!servicesOpen} className="absolute top-full left-1/2 w-[34rem] -translate-x-1/2 pt-3">
-                    <div className="enter-panel overflow-hidden rounded-[4px] border border-line bg-ink-2/95 shadow-2xl shadow-black/60 backdrop-blur-xl">
+                  <div id={panelId} hidden={!servicesOpen} className="absolute top-full left-1/2 w-[25rem] -translate-x-1/2 pt-3">
+                    <div className="enter-panel overflow-hidden rounded-[4px] border border-line-strong bg-ink-2">
                       <ul>
                         {item.children.map((s) => (
                           <li key={s.slug} className="border-b border-line last:border-b-0">
@@ -110,19 +109,16 @@ export function Header() {
                               href={s.href}
                               onClick={() => setServicesOpen(false)}
                               aria-current={pathname.startsWith(s.href) ? "page" : undefined}
-                              className="group/s grid grid-cols-[3rem_1fr_auto] items-center gap-2 px-5 py-4 transition-colors hover:bg-paper/[0.035]"
+                              className="group/s flex items-center justify-between gap-6 px-5 py-4 transition-colors hover:bg-night"
                             >
-                              <span className="t-label text-slate">{s.index}</span>
                               <span>
                                 <span className="block font-semibold tracking-[-0.01em] text-paper">{s.title}</span>
-                                <span className="block text-sm text-mist">{s.menuHint}</span>
+                                <span className="mt-0.5 block text-sm text-mist">{s.menuHint}</span>
                               </span>
-                              <span
+                              <ArrowRight
                                 aria-hidden
-                                className="text-electric opacity-0 transition-all duration-300 group-hover/s:translate-x-1 group-hover/s:opacity-100"
-                              >
-                                →
-                              </span>
+                                className="size-4 shrink-0 text-mist transition-[translate,color] duration-300 group-hover/s:translate-x-1 group-hover/s:text-electric"
+                              />
                             </Link>
                           </li>
                         ))}
@@ -136,7 +132,7 @@ export function Header() {
                     href={item.href}
                     aria-current={isActive(item.href) ? "page" : undefined}
                     className={cn(
-                      "relative rounded-sm px-3 py-2 text-[0.9375rem] font-medium whitespace-nowrap transition-colors xl:px-3.5",
+                      "relative block rounded-sm px-3 py-2 text-[0.9375rem] leading-normal font-medium whitespace-nowrap transition-colors xl:px-3.5",
                       isActive(item.href) ? "text-paper" : "text-mist hover:text-paper",
                     )}
                   >

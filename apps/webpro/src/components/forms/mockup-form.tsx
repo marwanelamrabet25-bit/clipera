@@ -5,23 +5,43 @@ import { requestMockup, type MockupState } from "@/app/(site)/maquette-gratuite/
 import { contact } from "@/config/site";
 import { DESCRIPTION_MAX, readMockup, validateMockup, type MockupErrors, type MockupField } from "@/lib/mockup-schema";
 import { cn } from "@/lib/cn";
-import { BotTraps, buildMailto, ConsentField, DeliveryAlert, FieldShell, inputCls, isAlertStatus, SubmitRow, SuccessPanel } from "./form-ui";
+import { readProject } from "@/lib/project-store";
+import {
+  BotTraps,
+  buildMailto,
+  CharCount,
+  ConsentField,
+  DeliveryAlert,
+  FieldShell,
+  inputCls,
+  isAlertStatus,
+  SubmitRow,
+  SuccessPanel,
+} from "./form-ui";
 
 const initial: MockupState = { status: "idle" };
 
-const sectorSuggestions = [
-  "Artisan du bâtiment",
-  "Menuiserie, charpente",
-  "Commerce de proximité",
-  "Restaurant, café",
-  "Coiffure, beauté",
-  "Santé, bien-être",
-  "Services aux entreprises",
-  "Industrie",
-  "Association",
-];
+/** Suggestions du champ « Secteur d'activité », en plus des métiers présentés sur le site. */
+const otherSectors = ["Santé, bien-être", "Services aux entreprises", "Industrie", "Association"];
 
-export function MockupForm() {
+type Sector = { id: string; sector: string };
+
+/** Reprend ce que le visiteur a déjà saisi sur le site (phrase à compléter), sans écraser ce qu'il a écrit ici. */
+function prefill(form: HTMLFormElement, sectors: Sector[]) {
+  const { metier, entreprise, commune } = readProject();
+  const values = {
+    company: entreprise.trim(),
+    sector: sectors.find((s) => s.id === metier)?.sector ?? "",
+    extra: commune.trim() ? `Commune : ${commune.trim()}` : "",
+  };
+  for (const [name, value] of Object.entries(values)) {
+    const field = form.elements.namedItem(name);
+    if (value && (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) && !field.value) field.value = value;
+  }
+}
+
+/** `sectors` : le secteur de chaque métier (src/content/metiers.ts), transmis par la page. */
+export function MockupForm({ sectors }: { sectors: Sector[] }) {
   const [state, action, pending] = useActionState(requestMockup, initial);
   const [clientErrors, setClientErrors] = useState<MockupErrors>({});
   const [descLength, setDescLength] = useState(0);
@@ -31,7 +51,8 @@ export function MockupForm() {
 
   useEffect(() => {
     if (startedRef.current) startedRef.current.value = String(Date.now());
-  }, []);
+    if (formRef.current) prefill(formRef.current, sectors);
+  }, [sectors]);
 
   useEffect(() => {
     if (state.status === "idle") return;
@@ -64,7 +85,9 @@ export function MockupForm() {
       });
   };
 
+  const required: MockupField[] = ["name", "company", "email", "sector", "description", "consent"];
   const a11y = (k: MockupField) => ({
+    "aria-required": required.includes(k) ? true : undefined,
     "aria-invalid": errors[k] ? true : undefined,
     "aria-describedby": errors[k] ? `${k}-error` : undefined,
     onInput: () => clearError(k),
@@ -88,12 +111,12 @@ export function MockupForm() {
   const mailto = buildMailto(`Demande de maquette gratuite — ${v.company ?? ""}`, [
     `Nom et prénom : ${v.name ?? ""}`,
     `Entreprise : ${v.company ?? ""}`,
-    `Secteur d'activité : ${v.sector ?? ""}`,
+    `Secteur d’activité : ${v.sector ?? ""}`,
     `Email : ${v.email ?? ""}`,
     `Téléphone : ${v.phone || "—"}`,
     `Site existant : ${v.siteUrl || "—"}`,
     "",
-    "Description de l'entreprise :",
+    "Description de l’entreprise :",
     v.description ?? "",
     "",
     `Informations complémentaires : ${v.extra || "—"}`,
@@ -117,10 +140,10 @@ export function MockupForm() {
         <FieldShell id="mk-phone" label="Téléphone" optional error={errors.phone}>
           <input id="mk-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" defaultValue={v.phone} maxLength={30} className={inputCls} {...a11y("phone")} aria-describedby={errors.phone ? "mk-phone-error" : undefined} />
         </FieldShell>
-        <FieldShell id="sector" label="Secteur d'activité" error={errors.sector} className="sm:col-span-2">
-          <input id="sector" name="sector" list="sector-list" defaultValue={v.sector} maxLength={120} placeholder="Ex. menuiserie, restaurant, salon de coiffure…" className={inputCls} {...a11y("sector")} />
+        <FieldShell id="sector" label="Secteur d’activité" error={errors.sector} className="sm:col-span-2">
+          <input id="sector" name="sector" list="sector-list" defaultValue={v.sector} maxLength={120} placeholder="Ex. menuiserie, restaurant" className={inputCls} {...a11y("sector")} />
           <datalist id="sector-list">
-            {sectorSuggestions.map((s) => (
+            {[...sectors.map((s) => s.sector), ...otherSectors].map((s) => (
               <option key={s} value={s} />
             ))}
           </datalist>
@@ -130,11 +153,7 @@ export function MockupForm() {
           label="Description de votre entreprise"
           error={errors.description}
           className="sm:col-span-2"
-          hint={
-            <span className={cn("ml-auto font-mono text-[0.7rem]", descLength > DESCRIPTION_MAX ? "text-[#ff8a8a]" : "text-slate")} aria-hidden>
-              {descLength}/{DESCRIPTION_MAX}
-            </span>
-          }
+          hint={<CharCount value={descLength} max={DESCRIPTION_MAX} />}
         >
           <textarea
             id="description"
@@ -160,7 +179,7 @@ export function MockupForm() {
         <ConsentField
           error={errors.consent}
           defaultChecked={v.consent === "on"}
-          text="J'accepte que les informations saisies soient utilisées par WEBPRO AGENCY pour préparer ma maquette et me recontacter à ce sujet. Elles ne sont ni cédées ni utilisées à d'autres fins."
+          text="J’accepte que les informations saisies soient utilisées par WEBPRO&nbsp;AGENCY pour préparer ma maquette et me recontacter à ce sujet. Elles ne sont ni cédées ni utilisées à d’autres fins."
         />
       </div>
 

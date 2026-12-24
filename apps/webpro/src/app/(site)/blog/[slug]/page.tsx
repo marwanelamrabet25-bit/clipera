@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/ui/page-hero";
+import { ArrowLink } from "@/components/ui/button";
 import { ClosingCta } from "@/components/ui/closing-cta";
 import { JsonLd } from "@/components/seo/json-ld";
 import { articles, articleBySlug } from "@/content/articles";
@@ -45,6 +45,8 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
   const { slug } = await params;
   const a = articleBySlug(slug);
   if (!a) notFound();
+  // « Sujet : précision » : sur grand écran, le titre se coupe après les deux-points.
+  const [subject, detail] = a.title.split(/(?<=:) /);
   const toc = a.body.filter((b): b is Extract<typeof b, { type: "h2" }> => b.type === "h2");
 
   return (
@@ -54,20 +56,34 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
           { name: "Conseils", path: "/blog" },
           { name: a.title, path: `/blog/${a.slug}` },
         ]}
-        eyebrow={`${fmt(a.published)} · ${a.readingMinutes} min de lecture`}
-        wide
-        title={[a.title]}
-        titleClassName="!text-[clamp(2.2rem,1.2rem+3.6vw,4.5rem)] max-w-[22ch]"
-        lead={<p>{a.excerpt}</p>}
+        compactTitle
+        title={detail ? [{ text: subject, br: "hidden md:inline" }, detail] : [a.title]}
+        lead={
+          <>
+            <p>{a.excerpt}</p>
+            <p className="mt-5 text-[0.95rem]">
+              Publié le <time dateTime={a.published}>{fmt(a.published)}</time>
+              {a.updated && (
+                <>
+                  , mis à jour le <time dateTime={a.updated}>{fmt(a.updated)}</time>
+                </>
+              )}
+              , {a.readingMinutes} min de lecture
+            </p>
+          </>
+        }
+        mainClassName="lg:col-span-10"
+        className="!pb-12 md:!pb-16"
       />
-      <article className="shell grid-12 gap-y-12 pb-20 md:pb-28">
+      <article className="shell">
+        <div className="grid-12 gap-y-12 border-t border-line pt-10 pb-20 md:pt-14 md:pb-28">
         <aside className="col-span-4 md:col-span-12 lg:col-span-3">
           <nav aria-label="Sommaire" className="lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
-            <p className="t-label text-slate">Sommaire</p>
-            <ol className="mt-3 space-y-0.5 border-l border-line pl-4 text-[0.92rem]">
+            <p className="font-semibold text-paper">Sommaire</p>
+            <ol className="mt-3 text-[0.95rem]">
               {toc.map((h) => (
                 <li key={h.id}>
-                  <a href={`#${h.id}`} className="inline-block py-1 text-mist transition-colors hover:text-paper">
+                  <a href={`#${h.id}`} className="inline-block py-1 leading-snug text-mist transition-colors hover:text-paper">
                     {h.text}
                   </a>
                 </li>
@@ -96,7 +112,7 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
                     <ul key={i} className="space-y-2.5">
                       {b.items.map((it) => (
                         <li key={it} className="flex gap-4">
-                          <span aria-hidden className="mt-[0.85em] h-px w-4 shrink-0 bg-electric" />
+                          <span aria-hidden className="mt-[0.68em] size-1.5 shrink-0 bg-electric" />
                           <span>{it}</span>
                         </li>
                       ))}
@@ -104,34 +120,37 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
                   );
                 case "note":
                   return (
-                    <aside key={i} className="!my-10 border-l-2 border-electric bg-ink-3/60 py-6 pr-6 pl-7">
-                      <p className="t-label text-electric">{b.title}</p>
-                      <p className="mt-3 text-[1.02rem]">{b.text}</p>
+                    <aside key={i} className="!my-10 bg-night p-6 md:p-8">
+                      <p className="font-semibold text-paper">{b.title}</p>
+                      <p className="mt-2 text-[1.02rem] leading-relaxed">{b.text}</p>
                     </aside>
                   );
                 case "table":
                   return (
-                    <div key={i} className="!my-10 overflow-x-auto rounded-[6px] border border-line">
-                      <table className="w-full min-w-[32rem] text-left text-[0.98rem]">
-                        <thead className="bg-ink-3/70 text-paper">
+                    <table key={i} className="!my-10 w-full border-t border-line-strong text-left text-[0.92rem] leading-snug sm:text-[1rem]">
+                        <thead className="text-paper">
                           <tr>
-                            {b.head.map((h) => (
-                              <th key={h} scope="col" className="px-4 py-3 font-semibold">
-                                {h}
-                              </th>
-                            ))}
+                            {b.head.map((h, hi) =>
+                              h ? (
+                                <th key={hi} scope="col" className="py-3.5 pr-3 align-bottom font-semibold sm:pr-6">
+                                  {h}
+                                </th>
+                              ) : (
+                                <td key={hi} />
+                              ),
+                            )}
                           </tr>
                         </thead>
                         <tbody>
                           {b.rows.map((r) => (
-                            <tr key={r[0]} className="border-t border-line">
+                            <tr key={r[0]} className="border-t border-line-strong align-top">
                               {r.map((c, ci) =>
                                 ci === 0 ? (
-                                  <th key={ci} scope="row" className="px-4 py-3 font-semibold text-paper">
+                                  <th key={ci} scope="row" className="py-3.5 pr-3 font-semibold text-paper sm:pr-6">
                                     {c}
                                   </th>
                                 ) : (
-                                  <td key={ci} className="px-4 py-3">
+                                  <td key={ci} className="py-3.5 pr-3 sm:pr-6">
                                     {c}
                                   </td>
                                 ),
@@ -139,16 +158,15 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
                             </tr>
                           ))}
                         </tbody>
-                      </table>
-                    </div>
+                    </table>
                   );
               }
             })}
           </div>
 
           {a.sources.length > 0 && (
-            <div className="mt-16 border-t border-line pt-8">
-              <p className="t-label text-slate">Sources</p>
+            <div className="mt-16 border-t border-line-strong pt-7">
+              <h2 className="text-[1.15rem] font-semibold tracking-[-0.02em] text-paper">Sources</h2>
               <ul className="mt-4 space-y-2 text-[0.95rem]">
                 {a.sources.map((s) => (
                   <li key={s.url}>
@@ -160,21 +178,17 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
               </ul>
             </div>
           )}
-          <div className="mt-12 border-t border-line pt-8">
-            <p className="t-label text-slate">Pour aller plus loin</p>
-            <ul className="mt-4 flex flex-col gap-3">
+          <div className="mt-12 border-t border-line-strong pt-7">
+            <h2 className="text-[1.15rem] font-semibold tracking-[-0.02em] text-paper">Pour aller plus loin</h2>
+            <ul className="mt-4 flex flex-col items-start gap-3">
               {a.related.map((r) => (
                 <li key={r.href}>
-                  <Link href={r.href} className="group inline-flex items-center gap-2 font-semibold text-paper hover:text-glow">
-                    {r.label}{" "}
-                    <span aria-hidden className="transition-transform group-hover:translate-x-1">
-                      →
-                    </span>
-                  </Link>
+                  <ArrowLink href={r.href}>{r.label}</ArrowLink>
                 </li>
               ))}
             </ul>
           </div>
+        </div>
         </div>
       </article>
       <ClosingCta />
@@ -192,7 +206,7 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
           keywords: a.tags.join(", "),
           author: { "@type": "Organization", "@id": ORG_ID, name: brand.name },
           publisher: { "@id": ORG_ID },
-          image: abs(brand.logo.icon512),
+          image: abs("/opengraph-image"),
         }}
       />
     </>

@@ -39,7 +39,8 @@ export const brand = {
   logo: {
     horizontal: { src: "/brand/logo-horizontal.png", width: 795, height: 117 },
     stacked: { src: "/brand/logo-stacked.png", width: 566, height: 239 },
-    icon512: "/brand/icon-512.png",
+    /** « W » sur fond noir : lisible sur le fond blanc de Google. */
+    icon512: "/icons/icon-512.png",
   },
 } as const;
 
@@ -76,7 +77,7 @@ export const location = {
 export const serviceArea = {
   summary: "Pierrefontaine-les-Varans · Doubs et communes environnantes",
   sentence:
-    "Basée à Pierrefontaine-les-Varans, WEBPRO AGENCY accompagne les entreprises, artisans, commerçants et indépendants dans tout le Doubs et les communes environnantes.",
+    "Basée à Pierrefontaine-les-Varans, WEBPRO AGENCY accompagne les entreprises, artisans, commerçants et indépendants dans tout le Doubs, les communes environnantes et, à distance, partout en France.",
   sectors: [
     "Pierrefontaine-les-Varans et alentours",
     "Haut-Doubs",

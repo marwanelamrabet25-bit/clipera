@@ -29,8 +29,32 @@ const securityHeaders = [
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
 ];
 
+/**
+ * L'adresse technique fournie par Vercel affiche le même site que le domaine : elle renvoie vers le domaine,
+ * pour qu'une seule adresse circule et soit référencée. La règle n'existe que si le domaine public est défini
+ * (sinon l'adresse se redirigerait vers elle-même) et ne touche pas les prévisualisations, qui ont leur propre adresse.
+ */
+const VERCEL_HOST = "webpro-agency.vercel.app";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
+const canonicalHostRedirect =
+  siteUrl && !siteUrl.includes("localhost") && new URL(siteUrl).hostname !== VERCEL_HOST
+    ? [
+        {
+          source: "/:path*",
+          has: [{ type: "host" as const, value: VERCEL_HOST }],
+          destination: `${siteUrl}/:path*`,
+          permanent: true,
+        },
+      ]
+    : [];
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  experimental: {
+    // Styles écrits dans la page (13 Ko compressés) : un aller-retour réseau de moins avant le premier affichage.
+    // Mesuré en 4G lente, voir docs/CHECKLISTS.md. Les pages suivantes utilisent le fichier CSS habituel.
+    inlineCss: true,
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     qualities: [75, 90],
@@ -42,6 +66,7 @@ const nextConfig: NextConfig = {
   // Variantes d'URL fréquentes → pages officielles (redirections permanentes).
   async redirects() {
     return [
+      ...canonicalHostRedirect,
       { source: "/services", destination: "/#expertises", permanent: false },
       // Contenus vidéo : intégrés à la gestion des réseaux sociaux.
       { source: "/creation-contenu", destination: "/gestion-reseaux-sociaux#videos", permanent: true },

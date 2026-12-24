@@ -8,7 +8,6 @@ export type ServiceSlug = "creation-site-web" | "gestion-reseaux-sociaux";
 
 export type Service = {
   slug: ServiceSlug;
-  index: string;
   /** Nom court (navigation, cartes). */
   name: string;
   /** Nom long (titres). */
@@ -27,7 +26,6 @@ export type Service = {
 export const services: Service[] = [
   {
     slug: "creation-site-web",
-    index: "01",
     name: "Sites internet",
     title: "Création de sites internet",
     pitch:
@@ -49,7 +47,6 @@ export const services: Service[] = [
   },
   {
     slug: "gestion-reseaux-sociaux",
-    index: "02",
     name: "Réseaux sociaux",
     title: "Gestion des réseaux sociaux",
     pitch:

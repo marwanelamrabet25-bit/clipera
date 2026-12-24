@@ -29,12 +29,12 @@ export async function requestMockup(_prev: MockupState, formData: FormData): Pro
       ["Entreprise", values.company],
       ["Email", values.email],
       ["Téléphone", values.phone],
-      ["Secteur d'activité", values.sector],
+      ["Secteur d’activité", values.sector],
       ["Site internet existant", values.siteUrl],
       ["Date de réception", receivedAt()],
     ],
     blocks: [
-      ["Description de l'entreprise", values.description],
+      ["Description de l’entreprise", values.description],
       ["Informations complémentaires", values.extra],
     ],
   });

@@ -63,7 +63,8 @@ export const WEBSITE_ID = `${SITE_URL}/#site`;
 export const OFFERS_ID = `${SITE_URL}/tarifs#offres`;
 
 /**
- * Zone desservie : le département entier, plus quelques communes citées comme repères (sans rayon, sans limite).
+ * Zone desservie : le département entier, quelques communes citées comme repères (sans rayon, sans limite),
+ * et la France pour les projets menés à distance.
  * Les communes sont rattachées au Doubs pour lever toute ambiguïté d'homonymie.
  */
 export function areaServedJsonLd() {
@@ -80,27 +81,29 @@ export function areaServedJsonLd() {
       name,
       containedInPlace: { "@type": "AdministrativeArea", name: location.department },
     })),
+    { "@type": "Country", name: location.country },
   ];
 }
 
 /**
- * Entité principale. ProfessionalService est utilisé car les informations publiées sont réelles
- * (nom, commune, téléphone, email, zone desservie). Aucune adresse précise, aucun horaire,
- * aucune note ni aucun avis ne sont déclarés : ils n'existent pas encore.
- * Réseaux sociaux (`sameAs`) et fondateur : ajoutés automatiquement dès qu'ils sont renseignés dans `config/site.ts`.
+ * Entité principale : `Organization`, avec les seules informations réellement publiées (nom, commune, téléphone, email).
+ * Google réserve `LocalBusiness` et ses sous-types aux établissements dont l'adresse est publique :
+ * le type devient `ProfessionalService` tout seul le jour où `location.streetAddress` est renseigné dans `config/site.ts`.
+ * Aucun horaire, aucune note ni aucun avis ne sont déclarés : ils n'existent pas.
+ * Réseaux sociaux (`sameAs`) et fondateur : ajoutés automatiquement dès qu'ils sont renseignés.
  */
 export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
+    "@type": location.streetAddress ? "ProfessionalService" : "Organization",
     "@id": ORG_ID,
     name: brand.name,
     alternateName: brand.shortName,
     slogan: brand.tagline,
     description: brand.description,
     url: SITE_URL,
-    logo: abs(brand.logo.icon512),
-    image: abs(brand.logo.icon512),
+    logo: { "@type": "ImageObject", url: abs(brand.logo.icon512), width: 512, height: 512 },
+    image: abs("/opengraph-image"),
     email: contact.email,
     telephone: contact.phoneE164,
     address: {

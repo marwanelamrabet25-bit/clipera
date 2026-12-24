@@ -58,13 +58,13 @@ export function validate(v: ContactValues): ContactErrors {
   if (!v.email) e.email = "Indiquez votre adresse email.";
   else if (!EMAIL_RE.test(v.email)) e.email = "Cette adresse email ne semble pas valide.";
   if (v.phone && !PHONE_RE.test(v.phone)) e.phone = "Ce numéro de téléphone ne semble pas valide.";
-  if (!v.service) e.service = "Choisissez l'objet de votre demande.";
+  if (!v.service) e.service = "Choisissez l’objet de votre demande.";
   else if (!serviceOptions.includes(v.service)) e.service = "Choisissez une option dans la liste.";
   if (v.budget && !budgetChoices.includes(v.budget)) e.budget = "Choisissez une tranche dans la liste.";
   if (!v.message) e.message = "Décrivez votre projet en quelques lignes.";
   else if (v.message.length < MESSAGE_MIN) e.message = `Quelques mots de plus nous aideront (au moins ${MESSAGE_MIN} caractères).`;
   else if (v.message.length > MESSAGE_MAX) e.message = `Votre message dépasse ${MESSAGE_MAX} caractères.`;
-  else if ((v.message.match(/https?:\/\//gi) ?? []).length > 4) e.message = "Votre message contient trop de liens.";
+  else if ((v.message.match(/https?:\/\//gi) ?? []).length > 4) e.message = "Votre message contient trop de liens (quatre au plus).";
   if (!v.consent) e.consent = "Votre accord est nécessaire pour que nous puissions vous répondre.";
   return e;
 }

@@ -6,32 +6,37 @@ type Part =
   | {
       text: string;
       className?: string;
-      /** Décor ancré sous ce groupe de mots (groupe insécable). */ decoration?: ReactNode;
+      /** Décor ancré sous ce groupe de mots (groupe insécable). */
+      decoration?: ReactNode;
+      /** Retour à la ligne choisi après ce groupe ; la classe permet de le réserver à certains écrans ("" = partout). */
+      br?: string;
+      /** Aucune espace après ce groupe : il se poursuit dans le suivant (« Pierrefontaine- » + « les-Varans »). */
+      tight?: boolean;
     };
 
 type WordsProps = {
-  as?: "h1" | "h2" | "h3" | "p" | "span" | "div";
+  as?: "h1" | "h2";
   parts: Part[];
   className?: string;
   /** Délai de départ en ms. */
   delay?: number;
   id?: string;
-  /** Animation au chargement (hero) plutôt qu'à l'entrée dans l'écran. */
-  auto?: boolean;
   /** Contenu placé en tête du titre, avant les mots animés (ex. surtitre intégré au H1). */
   before?: ReactNode;
 };
 
 /**
- * Titre révélé mot à mot derrière un masque.
+ * Titre principal, révélé mot à mot derrière un masque dès l'affichage de la page (sans attendre le JavaScript).
  * Le texte reste un texte normal pour les lecteurs d'écran et les moteurs de recherche.
  */
-export function Words({ as = "h2", parts, className, delay = 0, id, auto, before }: WordsProps) {
+export function Words({ as = "h1", parts, className, delay = 0, id, before }: WordsProps) {
   let i = 0;
   const children = parts.map((part, pi) => {
     const text = typeof part === "string" ? part : part.text;
     const cls = typeof part === "string" ? undefined : part.className;
     const decoration = typeof part === "string" ? null : part.decoration;
+    const tight = typeof part !== "string" && part.tight;
+    const br = typeof part === "string" || part.br === undefined ? null : <br className={part.br || undefined} />;
     const words = text.split(/[ \t\n]+/).filter(Boolean);
     const lastPart = pi === parts.length - 1;
     const spans = words.map((w, wi) => {
@@ -42,7 +47,7 @@ export function Words({ as = "h2", parts, className, delay = 0, id, auto, before
           <span className={cn("rw", cls)}>
             <span style={{ "--i": idx } as CSSProperties}>{w}</span>
           </span>
-          {isLast && (lastPart || decoration) ? null : " "}
+          {isLast && (lastPart || decoration || tight) ? null : " "}
         </Fragment>
       );
     });
@@ -54,18 +59,23 @@ export function Words({ as = "h2", parts, className, delay = 0, id, auto, before
             {decoration}
           </span>
           {lastPart ? null : " "}
+          {br}
         </Fragment>
       );
     }
-    return <Fragment key={pi}>{spans}</Fragment>;
+    return (
+      <Fragment key={pi}>
+        {spans}
+        {br}
+      </Fragment>
+    );
   });
-  const flag = auto ? { "data-words-auto": "" } : { "data-words": "" };
   return createElement(
     as,
     {
       className,
       id,
-      ...flag,
+      "data-words": "",
       style: { "--base": `${delay}ms` } as CSSProperties,
     },
     before,

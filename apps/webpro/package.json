@@ -11,7 +11,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "check": "pnpm typecheck && pnpm lint && pnpm build",
     "qa": "node scripts/qa.mjs",
-    "screens": "node scripts/screens.mjs"
+    "e2e": "node scripts/e2e.cjs",
+    "serp": "python3 scripts/serp.py"
   },
   "dependencies": {
     "@vercel/analytics": "2.0.1",

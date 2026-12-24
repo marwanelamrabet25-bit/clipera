@@ -1,114 +1,56 @@
 import type { Metadata } from "next";
-import type { CSSProperties } from "react";
 import { PageHero } from "@/components/ui/page-hero";
 import { ArrowLink, ButtonLink } from "@/components/ui/button";
-import { SectionHead } from "@/components/ui/section-head";
-import { FeatureList } from "@/components/ui/feature-list";
 import { HonestNote } from "@/components/ui/honest-note";
-import { ContentVisual, SocialVisual } from "@/components/visuals/service-visuals";
-import { WirePost, type PostKind, type WireThemeName } from "@/components/visuals/wire";
+import { Steps } from "@/components/ui/steps";
+import { Group, KeepWords } from "@/components/ui/typo";
+import { PostTrio } from "@/components/metiers/post-trio";
+import { ReelStoryboard } from "@/components/metiers/reel-storyboard";
 import { FaqSection } from "@/components/home/faq-section";
 import { ClosingCta } from "@/components/ui/closing-cta";
-import { PricingSection } from "@/components/offers/pricing-section";
+import { PriceStatement } from "@/components/offers/price-statement";
 import { JsonLd } from "@/components/seo/json-ld";
 import { pageMetadata, serviceJsonLd } from "@/lib/seo";
 import { formatPrice, offerById } from "@/config/offers";
+import { metiers } from "@/content/metiers";
 import { priceSentences, type QA } from "@/content/faq";
-import { cn } from "@/lib/cn";
 
 const PATH = "/gestion-reseaux-sociaux";
 const socialPrice = offerById("social").billing[0].amount;
+const [packSite, packSocial] = offerById("pack").billing;
 const DESCRIPTION = `Publications, visuels, montage vidéo et Reels : une présence régulière sur les réseaux sociaux pour les entreprises du Doubs. ${formatPrice(socialPrice)}/mois.`;
 
 export const metadata: Metadata = pageMetadata({
-  title: "Gestion des réseaux sociaux (Doubs)",
+  title: "Gestion réseaux sociaux dans le Doubs",
   description: DESCRIPTION,
   path: PATH,
 });
 
-const prestations = [
+/** Les neuf prestations de la catégorie, rangées dans l'ordre du travail. */
+const groups = [
   {
-    t: "Création de publications",
-    d: "Des publications pensées pour votre activité : nouveautés, coulisses, conseils, événements.",
+    t: "Créer",
+    items: [
+      { t: "Publications", d: "Nouveautés, coulisses, conseils, événements : ce qui fait la vie de votre entreprise." },
+      { t: "Visuels", d: "Aux couleurs de votre entreprise, reconnaissables d’une publication à l’autre." },
+      { t: "Contenus courts", d: "Stories, annonces, formats rapides pour garder le lien." },
+    ],
   },
   {
-    t: "Création de visuels",
-    d: "Des visuels aux couleurs de votre entreprise, reconnaissables au premier coup d'œil.",
+    t: "Monter",
+    items: [
+      { t: "Montage vidéo", d: "Vos images assemblées : découpage, titres, sous-titres." },
+      { t: "Reels", d: "Des formats verticaux courts, pensés pour être regardés jusqu’au bout." },
+      { t: "Vidéos promotionnelles", d: "Votre entreprise, un service ou un événement, en quelques dizaines de secondes." },
+    ],
   },
   {
-    t: "Montage vidéo",
-    d: "Vos images assemblées en vidéos rythmées : découpage, titres, sous-titres.",
-  },
-  {
-    t: "Création de Reels",
-    d: "Des formats verticaux courts, pensés pour être regardés jusqu'au bout.",
-  },
-  {
-    t: "Vidéos promotionnelles",
-    d: "Présenter votre entreprise, un service ou un événement en quelques dizaines de secondes.",
-  },
-  {
-    t: "Contenus courts",
-    d: "Stories, annonces, formats rapides pour garder le lien avec vos abonnés.",
-  },
-  {
-    t: "Préparation de contenus",
-    d: "Textes, accroches et formats préparés avec soin avant d'être publiés.",
-  },
-  {
-    t: "Accompagnement éditorial",
-    d: "Quoi publier, à quel rythme, sur quel ton : une ligne claire et tenable.",
-  },
-  {
-    t: "Gestion des publications",
-    d: "L'organisation et la mise en ligne de vos publications, selon la formule choisie.",
-  },
-];
-
-const formats = [
-  {
-    r: "9 / 16",
-    w: 9,
-    h: 16,
-    t: "Vertical",
-    d: "Reels, stories, vidéos courtes",
-  },
-  { r: "4 / 5", w: 4, h: 5, t: "Portrait", d: "Publications dans le fil" },
-  { r: "1 / 1", w: 1, h: 1, t: "Carré", d: "Publications, visuels d'annonce" },
-  { r: "16 / 9", w: 16, h: 9, t: "Horizontal", d: "Vidéo de présentation" },
-];
-
-const videoPrinciples = [
-  {
-    t: "Capter tout de suite",
-    d: "Les premières secondes décident si l'on continue à regarder : le message arrive vite.",
-  },
-  {
-    t: "Être compris sans le son",
-    d: "Beaucoup de vidéos sont regardées en silence : sous-titres et textes à l'écran sont essentiels.",
-  },
-  {
-    t: "Donner une suite",
-    d: "Appeler, réserver, passer en boutique, visiter le site : chaque contenu propose une prochaine étape.",
-  },
-];
-
-const audiences = [
-  {
-    t: "Commerçants",
-    d: "Annoncer les nouveautés, les arrivages, les temps forts et les horaires exceptionnels.",
-  },
-  {
-    t: "Artisans & bâtiment",
-    d: "Montrer les chantiers, les étapes de fabrication, les avant / après en vidéo.",
-  },
-  {
-    t: "Restaurants & cafés",
-    d: "Partager la carte du moment, les événements, l'ambiance du lieu.",
-  },
-  {
-    t: "Services & entreprises",
-    d: "Valoriser une expertise, présenter l'équipe, partager les actualités.",
+    t: "Organiser",
+    items: [
+      { t: "Préparation des contenus", d: "Textes, accroches et formats préparés avant d’être publiés." },
+      { t: "Accompagnement éditorial", d: "Quoi publier, à quel rythme, sur quel ton : une ligne claire et tenable." },
+      { t: "Gestion des publications", d: "L’organisation et la mise en ligne, selon la formule choisie." },
+    ],
   },
 ];
 
@@ -123,7 +65,7 @@ const steps = [
   },
   {
     t: "On prépare, vous validez",
-    d: "Les publications et vidéos sont préparées à l'avance, validées selon le mode convenu, puis publiées.",
+    d: "Les publications et vidéos sont préparées à l’avance, validées selon le mode convenu, puis publiées.",
   },
 ];
 
@@ -141,7 +83,7 @@ const faq: QA[] = [
     a: "Sur les réseaux utilisés par les entreprises locales, comme Instagram, Facebook ou TikTok. Les réseaux concernés sont choisis avec vous selon votre activité et votre clientèle.",
   },
   {
-    q: "Pouvez-vous monter des vidéos que j'ai déjà filmées ?",
+    q: "Pouvez-vous monter des vidéos que j’ai déjà filmées ?",
     a: "Oui, le montage vidéo fait partie de la prestation : vous nous transmettez vos images, nous les transformons en contenu prêt à publier.",
   },
   {
@@ -150,239 +92,161 @@ const faq: QA[] = [
   },
 ];
 
-/** Deux chartes appliquées avec la même rigueur (illustrations, sans marque réelle ni fictive). */
-const brandBoards: { name: string; d: string; theme: WireThemeName; posts: PostKind[] }[] = [
-  {
-    name: "Univers sombre et contrasté",
-    d: "Une couleur d'accent, un cadrage, un ton.",
-    theme: "night",
-    posts: ["orbit", "quote", "reel", "stat", "glow", "carousel"],
-  },
-  {
-    name: "Univers clair et chaleureux",
-    d: "Une autre charte, la même régularité.",
-    theme: "sand",
-    posts: ["glow", "stat", "orbit", "carousel", "quote", "reel"],
-  },
-];
-
 export default function Page() {
   return (
     <>
       <PageHero
         crumbs={[{ name: "Gestion des réseaux sociaux", path: PATH }]}
-        eyebrow="Service 02 · Réseaux sociaux"
-        title={["Gestion des réseaux sociaux", { text: "pour les entreprises du Doubs.", className: "text-slate" }]}
+        title={[
+          { text: "Gestion", br: "sm:max-lg:hidden" },
+          { text: "des réseaux sociaux", br: "" },
+          { text: "pour les entreprises", br: "sm:max-lg:hidden" },
+          "du Doubs.",
+        ]}
         lead={
           <p>
-            Publications, visuels, vidéos, Reels : nous vous aidons à entretenir une présence régulière et cohérente sur les
-            réseaux sociaux, sans y passer vos soirées. À {formatPrice(socialPrice)} par mois.
+            Publications, visuels, vidéos, Reels : nous vous aidons à entretenir une présence régulière et cohérente, sans y
+            passer vos soirées. <span className="whitespace-nowrap">À {formatPrice(socialPrice)} par mois.</span>
           </p>
         }
         actions={
           <>
             <ButtonLink href="/contact?offre=social">Parlons de vos réseaux</ButtonLink>
-            <ButtonLink href="#tarifs" variant="outline">
-              Voir le tarif
+            <ButtonLink href="#prestations" variant="outline" icon="none">
+              Ce qui est compris
             </ButtonLink>
           </>
         }
-        aside={<SocialVisual />}
+        aside={<PostTrio />}
+        asideClassName="lg:col-span-6 lg:col-start-7 xl:pl-6"
+        mainClassName="lg:col-span-6"
       />
 
-      <section aria-labelledby="rs-why" className="border-t border-line py-20 md:py-28">
+      <section id="prestations" aria-labelledby="rs-what" className="border-t border-line py-20 md:py-28">
         <div className="shell">
-          <SectionHead
-            index="01"
-            label="Pourquoi"
-            id="rs-why"
-            title={["Vos clients vous cherchent", { text: "aussi là.", className: "text-slate" }]}
-          >
-            <p>
-              Un profil régulièrement alimenté montre que votre entreprise est active, donne un aperçu concret de votre travail et
-              entretient le lien avec vos clients. À l&apos;inverse, un compte laissé à l&apos;abandon peut donner une impression
-              d&apos;inactivité.
+          <div className="grid-12 gap-y-6">
+            <h2 id="rs-what" className="t-h2 col-span-4 measure-17 text-paper md:col-span-12 lg:col-span-6">
+              <Group>Une seule prestation</Group> <Group>pour vos publications</Group> <Group>et vos vidéos.</Group>
+            </h2>
+            <p className="t-lead col-span-4 measure-50 text-mist md:col-span-12 lg:col-span-5 lg:col-start-8">
+              Un profil régulièrement alimenté montre que votre entreprise est active et donne un aperçu concret de votre travail.
+              Votre site informe, vos réseaux font vivre votre activité au quotidien.
             </p>
-            <p className="text-paper">
-              Les réseaux sociaux complètent votre site : l&apos;un rassure et informe, l&apos;autre fait vivre votre activité au
-              quotidien.
-            </p>
-            <p className="text-base">
-              <ArrowLink href="/blog/site-internet-ou-reseaux-sociaux">Lire : site internet ou réseaux sociaux, faut-il choisir ?</ArrowLink>
-            </p>
-          </SectionHead>
-        </div>
-      </section>
-
-      <section id="prestations" aria-labelledby="rs-what" className="border-t border-line bg-ink-2/40 py-20 md:py-28">
-        <div className="shell">
-          <SectionHead
-            index="02"
-            label="Ce qui est compris"
-            id="rs-what"
-            title={["Publications, visuels", { text: "et vidéos.", className: "text-slate" }]}
-          >
-            <p>La création de vidéos et de contenus fait partie intégrante de la gestion de vos réseaux sociaux.</p>
-          </SectionHead>
-          <FeatureList items={prestations} className="mt-16" />
+          </div>
+          <div className="mt-14 grid gap-x-10 gap-y-12 md:mt-20 lg:grid-cols-3">
+            {groups.map((g) => (
+              <section key={g.t} aria-labelledby={`rs-${g.t}`}>
+                <h3
+                  id={`rs-${g.t}`}
+                  className="border-b-2 border-paper pb-4 text-[clamp(1.7rem,1.25rem+1.7vw,2.6rem)] leading-none font-bold tracking-[-0.045em] text-paper"
+                >
+                  {g.t}
+                </h3>
+                <dl>
+                  {g.items.map((it) => (
+                    <div key={it.t} className="border-b border-line-strong py-5">
+                      <dt className="font-semibold tracking-[-0.015em] text-paper">{it.t}</dt>
+                      <dd className="mt-1 measure-44 text-[0.95rem] leading-relaxed text-mist"><KeepWords text={it.d} /></dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            ))}
+          </div>
         </div>
       </section>
 
       <section id="videos" aria-labelledby="rs-video" className="border-t border-line py-20 md:py-28">
         <div className="shell">
-          <SectionHead
-            index="03"
-            label="Vidéos & contenus courts"
-            id="rs-video"
-            title={["Des vidéos", { text: "qui donnent envie.", className: "text-slate" }]}
-          >
-            <p>Montage, Reels, vidéos promotionnelles : des formats pensés pour être vus, compris et retenus.</p>
-          </SectionHead>
-          <div className="mt-16">
-            <ContentVisual />
-            <p className="t-label mt-6 text-slate">Formats verticaux · illustrations schématiques</p>
+          <div className="grid-12 gap-y-6">
+            <h2 id="rs-video" className="t-h2 col-span-4 measure-18 text-paper md:col-span-12 lg:col-span-7">
+              Montage vidéo et Reels : quinze secondes, plan par plan.
+            </h2>
+            <p className="t-lead col-span-4 measure-50 text-mist md:col-span-12 lg:col-span-5 lg:col-start-8">
+              Une bonne vidéo courte se prépare avant d’être filmée. Vos images suffisent souvent : nous les découpons, nous
+              ajoutons les titres et les <span className="whitespace-nowrap">sous-titres.</span>
+            </p>
           </div>
-          <div className="mt-20 grid-12 gap-y-14">
-            <ol className="col-span-4 border-t border-line md:col-span-12 lg:col-span-6">
-              {videoPrinciples.map((p, i) => (
-                <li
-                  key={p.t}
-                  data-reveal
-                  style={{ "--d": i * 100 } as CSSProperties}
-                  className="grid grid-cols-[3rem_1fr] border-b border-line py-7"
-                >
-                  <span className="t-label pt-1.5 text-electric">{String(i + 1).padStart(2, "0")}</span>
-                  <div>
-                    <h3 className="text-[1.3rem] font-semibold tracking-[-0.02em] text-paper">{p.t}</h3>
-                    <p className="mt-2 text-mist">{p.d}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-            <ul className="col-span-4 grid grid-cols-2 gap-x-6 gap-y-10 md:col-span-12 lg:col-span-5 lg:col-start-8">
-              {formats.map((f, i) => (
-                <li key={f.r} data-reveal style={{ "--d": i * 90 } as CSSProperties}>
-                  <div className="flex h-36 items-end">
-                    <div
-                      className={cn("relative rounded-[6px] border border-line-strong bg-ink-3", i === 0 && "border-electric")}
-                      style={{
-                        aspectRatio: `${f.w} / ${f.h}`,
-                        height: f.h >= f.w ? "100%" : "auto",
-                        width: f.h >= f.w ? "auto" : "100%",
-                      }}
-                    >
-                      <span className="t-label absolute top-2.5 left-2.5 text-mist">{f.r}</span>
-                    </div>
-                  </div>
-                  <h3 className="mt-4 font-semibold tracking-[-0.01em] text-paper">{f.t}</h3>
-                  <p className="text-sm text-mist">{f.d}</p>
-                </li>
-              ))}
-            </ul>
+          <div className="mt-14 md:mt-16">
+            <ReelStoryboard />
           </div>
+          <p className="mt-10 measure-70 text-[0.95rem] text-mist">
+            Selon le contenu, le format change : vertical pour les Reels et les stories, portrait ou carré pour les publications,
+            horizontal pour une vidéo de présentation.
+          </p>
         </div>
       </section>
 
-      <section aria-labelledby="rs-brand" className="border-t border-line bg-ink-2/40 py-20 md:py-28">
+      <section aria-labelledby="rs-who" className="tone-light py-20 md:py-28">
         <div className="shell">
-          <SectionHead
-            index="04"
-            label="Cohérence de marque"
-            id="rs-brand"
-            title={["Une voix,", { text: "un style, une régularité.", className: "text-slate" }]}
-          >
-            <p>
-              Couleurs, typographies, ton, cadrages : quand chaque publication respecte les mêmes règles, votre entreprise devient
-              reconnaissable avant même que l&apos;on lise son nom. Ci-dessous, la même règle appliquée à deux univers différents.
+          <div className="grid-12 gap-y-6">
+            <h2 id="rs-who" className="t-h2 col-span-4 measure-17 text-ink md:col-span-12 lg:col-span-7">
+              <Group>Quoi publier</Group> <Group>quand on est artisan</Group> <Group>ou commerçant ?</Group>
+            </h2>
+            <p className="t-lead col-span-4 measure-50 text-ink/75 md:col-span-12 lg:col-span-5 lg:col-start-8">
+              Du Haut-Doubs à Besançon, chaque activité a quelque chose à montrer. Voici des pistes par métier. Le nombre de
+              publications, lui, se définit avec vous.
             </p>
-          </SectionHead>
-          <div className="mt-16 grid gap-6 md:grid-cols-2">
-            {brandBoards.map((k, i) => (
-              <figure key={k.name} data-reveal style={{ "--d": i * 140 } as CSSProperties}>
-                <div
-                  role="img"
-                  aria-label={`Illustration : six publications cohérentes, ${k.name.toLowerCase()}`}
-                  className="grid grid-cols-3 gap-[3px] overflow-hidden rounded-[6px] ring-1 ring-paper/10"
-                >
-                  {k.posts.map((kind, j) => (
-                    <div key={j} className="relative aspect-square">
-                      <WirePost kind={kind} theme={k.theme} />
-                    </div>
+          </div>
+          <ul className="mt-12 grid gap-x-10 border-t border-ink/20 sm:grid-cols-2 md:mt-16 lg:grid-cols-3">
+            {metiers.map((m) => (
+              <li key={m.id} className="border-b border-ink/20 py-6">
+                <h3 className="text-[1.35rem] leading-tight font-bold tracking-[-0.035em] text-ink">{m.tab}</h3>
+                <ul className="mt-2.5 space-y-1 text-[0.95rem] text-ink/75">
+                  {m.posts.map((p) => (
+                    <li key={p.t}>{p.t}</li>
                   ))}
-                </div>
-                <figcaption className="mt-4 flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="font-semibold text-paper">{k.name}</span>
-                  <span className="text-sm text-mist">{k.d}</span>
-                </figcaption>
-              </figure>
+                </ul>
+              </li>
             ))}
-          </div>
+          </ul>
+          <p className="mt-8">
+            <ArrowLink href="/blog/site-internet-ou-reseaux-sociaux" tone="light">
+              Lire : site internet ou réseaux sociaux, faut-il choisir ?
+            </ArrowLink>
+          </p>
         </div>
       </section>
 
-      <section aria-labelledby="rs-who" className="border-t border-line py-20 md:py-28">
-        <div className="shell">
-          <SectionHead
-            index="05"
-            label="Pour qui"
-            id="rs-who"
-            title={["Chaque activité", { text: "a quelque chose à montrer.", className: "text-slate" }]}
-          >
-            <p>
-              Du Haut-Doubs à Besançon, chaque entreprise a ses temps forts à partager. Selon votre activité, voici ce que les
-              réseaux sociaux permettent de montrer.
-            </p>
-          </SectionHead>
-          <FeatureList items={audiences} columns={4} numbered={false} className="mt-16" />
-        </div>
-      </section>
-
-      <section aria-labelledby="rs-how" className="border-t border-line bg-ink-2/40 py-20 md:py-28">
-        <div className="shell grid-12 gap-y-14">
+      <section aria-labelledby="rs-how" className="py-20 md:py-28">
+        <div className="shell grid-12 gap-y-12">
           <div className="col-span-4 md:col-span-12 lg:col-span-5">
-            <SectionHead
-              stacked
-              index="06"
-              label="Fonctionnement"
-              id="rs-how"
-              title={["Simple,", { text: "et sans surprise.", className: "text-slate" }]}
-            />
-            <HonestNote title="Ce que nous ne promettons pas" className="mt-12">
+            <h2 id="rs-how" className="t-h2 measure-13 text-paper">
+              Une voix, un style, une régularité.
+            </h2>
+            <p className="mt-7 measure-46 text-mist">
+              Couleurs, typographies, ton, cadrages : quand chaque publication respecte les mêmes règles, votre entreprise devient
+              reconnaissable avant même que l’on lise son nom.
+            </p>
+          </div>
+          <div className="col-span-4 md:col-span-12 lg:col-span-6 lg:col-start-7">
+            <Steps items={steps} large />
+            <HonestNote title="Ce que nous ne promettons pas" className="mt-10">
               <p>
-                Un nombre d&apos;abonnés, de « j&apos;aime » ou de ventes. Nous construisons une présence régulière, soignée et
-                fidèle à votre image : c&apos;est elle qui, dans la durée, inspire confiance.
+                Un nombre d’abonnés, de « j’aime » ou de ventes. Nous construisons une présence régulière, soignée et
+                fidèle à votre image : c’est elle qui, dans la durée, inspire confiance.
               </p>
             </HonestNote>
           </div>
-          <ol className="col-span-4 md:col-span-12 lg:col-span-6 lg:col-start-7">
-            {steps.map((s, i) => (
-              <li
-                key={s.t}
-                data-reveal
-                style={{ "--d": i * 120 } as CSSProperties}
-                className="grid grid-cols-[4.5rem_1fr] border-t border-line py-8 last:border-b"
-              >
-                <span className="font-mono text-4xl leading-none font-light tracking-[-0.06em] text-electric">{i + 1}</span>
-                <div>
-                  <h3 className="text-[1.5rem] leading-tight font-bold tracking-[-0.03em] text-paper">{s.t}</h3>
-                  <p className="mt-3 text-mist">{s.d}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 
-      <PricingSection
-        index="07"
-        ids={["social", "pack"]}
-        title={["Le tarif,", { text: "en toute transparence.", className: "text-slate" }]}
-        showCare={false}
-      />
-      <FaqSection items={faq} index="08" title="Réseaux sociaux :" titleMuted="vos questions." />
+      <PriceStatement
+        offerId="social"
+        title={"La gestion de\u00a0vos\u00a0réseaux sociaux"}
+        cta={{ href: "/contact?offre=social", label: "Parlons de vos réseaux" }}
+      >
+        <p>
+          Ou {formatPrice(packSocial.amount)} par mois dans le <span className="whitespace-nowrap text-paper">WEBPRO PACK</span>, avec la création de
+          votre site à {formatPrice(packSite.amount)} en paiement unique.
+        </p>
+        <p className="mt-3">
+          Le nombre de publications, de vidéos et les réseaux concernés sont définis avec vous avant le démarrage.
+        </p>
+      </PriceStatement>
+      <FaqSection items={faq} title="Réseaux sociaux : vos questions." />
       <ClosingCta
-        title="Faisons vivre"
-        highlight="votre activité en ligne."
+        title={"Faisons vivre votre\u00a0activité en ligne."}
         text="Parlez-nous de votre entreprise et de vos comptes actuels : nous vous proposons la formule adaptée."
       />
       <JsonLd

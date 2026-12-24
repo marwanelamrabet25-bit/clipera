@@ -37,15 +37,16 @@ Vérifications : `pnpm typecheck`, `pnpm lint`, `pnpm build` (ou `pnpm check` po
 - **Tailwind CSS 4** (design system dans `src/app/globals.css`)
 - **Lucide** pour les icônes
 - Animations : CSS + un seul observateur `IntersectionObserver` + View Transitions natives. Aucune bibliothèque d'animation : c'est plus léger qu'un Framer Motion ou un GSAP pour le même rendu (voir `docs/DESIGN-SYSTEM.md`).
-- Polices auto-hébergées (aucune requête vers Google Fonts) : Manrope + Geist Mono.
+- Une seule police, auto-hébergée (aucune requête vers Google Fonts) : Manrope, avec des polices de remplacement calibrées pour que rien ne bouge à son arrivée.
+- Styles écrits dans la page (`experimental.inlineCss`) : premier affichage plus rapide pour un nouveau visiteur (mesures dans `docs/CHECKLISTS.md`).
 - Aucun cookie, aucun traceur publicitaire : pas de bandeau de consentement nécessaire. Les statistiques de visite passent par Vercel Web Analytics (`<Analytics />` dans `src/app/layout.tsx`), qui fonctionne sans cookie ; à activer dans Vercel → Analytics pour un nouveau projet.
 
 ## Pages
 | URL | Rôle |
 | --- | --- |
 | `/` | Accueil : 2 prestations, maquette gratuite, tarifs, méthode, ancrage local, FAQ |
-| `/creation-site-web` | Catégorie 01 : création de sites internet |
-| `/gestion-reseaux-sociaux` | Catégorie 02 : gestion des réseaux sociaux (vidéos, Reels et contenus courts inclus) |
+| `/creation-site-web` | Première prestation : création de sites internet |
+| `/gestion-reseaux-sociaux` | Seconde prestation : gestion des réseaux sociaux (vidéos, Reels et contenus courts inclus) |
 | `/maquette-gratuite` | Offre « maquette gratuite » + formulaire dédié |
 | `/tarifs` | Site Internet, Gestion des réseaux sociaux, WEBPRO PACK, option WEBPRO CARE |
 | `/a-propos` | L'agence |
@@ -65,8 +66,13 @@ Toutes les informations modifiables sont centralisées :
 | `src/config/offers.ts` | **Offres et tarifs** (voir ci-dessous) |
 | `src/config/legal.ts` | **Informations légales** : à compléter avant publication |
 | `src/config/navigation.ts` | Menus et appel à l'action principal |
-| `src/content/faq.ts` | FAQ de l'accueil (montants lus dans `offers.ts`) |
+| `src/content/metiers.ts` | **Neuf métiers** : plan de page, ce que cherchent les clients, idées de contenus, déroulé vidéo, démonstration en ligne |
+| `src/content/method.ts` · `src/content/mockup-steps.ts` | Étapes de la méthode et de la maquette gratuite |
+| `src/content/faq.ts` | Questions fréquentes communes (montants lus dans `offers.ts`) ; chaque page service a aussi les siennes |
 | `src/content/articles.ts` | Articles de conseils |
+| `src/app/sitemap.ts` | Date de dernière modification de chaque page, à changer quand son contenu change |
+
+Après une modification de textes : `python3 scripts/fr-typo.py src` (espaces insécables, apostrophes).
 
 ## Offres et tarifs
 **Un seul fichier : `src/config/offers.ts`.** Cartes tarifaires, pages services, FAQ, formulaires, images de partage et données structurées y lisent les montants : aucun prix n'est écrit ailleurs (contrôle : `grep -rn "€" src` ne doit rien trouver hors de ce fichier et de `src/config/legal.ts`).
@@ -78,12 +84,14 @@ Toutes les informations modifiables sont centralisées :
 | WEBPRO PACK | 49,99 € + 39,99 € | création du site en paiement unique **+** réseaux sociaux par mois (deux paiements distincts) ; économie mensuelle calculée automatiquement (10 €) |
 | WEBPRO CARE (option) | 14,99 € / mois envisagé | `status: "on-request"` → affiché « Maintenance facultative — sur demande », sans prix, tant que les conditions ne sont pas validées |
 
-Pour chaque offre : nom, description, lignes de facturation (`once` / `month`), contenu, éléments non compris, conditions (vide = non communiquées, rien n'est inventé), visibilité (`visible`). Les quantités de la gestion des réseaux sociaux (`socialQuantities`) restent à `null` tant qu'elles ne sont pas validées. La mention de TVA (`vatNote`) s'affiche dès qu'elle est renseignée.
+Pour chaque offre : nom, description, lignes de facturation (`once` / `month`), contenu, éléments non compris, conditions (vide = non communiquées, rien n'est inventé), visibilité (`visible`). Les quantités de la gestion des réseaux sociaux ne sont pas validées : une fois fixées, les écrire dans `includes`. La mention de TVA (`vatNote`) s'affiche dès qu'elle est renseignée.
 
-### Visuels : des illustrations, pas de faux sites
-Le site ne montre **aucun site fictif** ni capture d'écran d'entreprise inventée. Les visuels (accueil, pages services, maquette gratuite) sont des **illustrations schématiques** dessinées en code (`src/components/visuals/wire.tsx`) : maquettes filaires, structure de page, direction visuelle, publications et vidéos verticales. Elles sont présentées comme des illustrations (libellés accessibles, légendes) et ne représentent ni des clients ni des réalisations.
+### Visuels : des plans, pas de faux sites
+Le site ne montre **aucun site fictif** ni capture d'écran d'entreprise inventée. Les visuels sont dessinés en code (`src/components/metiers/`) à partir des textes de `src/content/metiers.ts` : plan de page qui change avec le métier choisi, formats de publication, déroulé d'une vidéo, aperçu Google. Ils s'adressent au visiteur (« Votre entreprise », « Vos chantiers ») et sont présentés comme des exemples.
 
-Les anciens exemples de maquettes (entreprises fictives, pages `/apercu/...`) ont été **mis de côté** : les adresses redirigent vers `/maquette-gratuite`. Le code reste disponible dans l'historique Git (commit `ba53c54`). **À venir** : une page présentant de vrais sites de démonstration, publiés sur leur propre nom de domaine.
+Si le visiteur saisit le nom de son entreprise ou sa commune, le plan se personnalise dans son navigateur ; ces mots restent dans l'onglet et préremplissent la demande de maquette.
+
+Les anciens exemples (entreprises fictives, pages `/apercu/...`) ont été retirés ; le code reste dans l'historique Git (commit `ba53c54`). **À venir** : de vraies démonstrations en ligne. La place est prête, voir « Bibliothèque de démonstrations » dans `docs/A-VALIDER.md`.
 
 ### Logo
 Le logo officiel a été extrait de la planche d'identité fournie (`brand/source/planche-identite-visuelle.png`) avec fond transparent, sans modification des proportions (script : `brand/extract-logo.py`). Fichiers : `public/brand/`, favicon et icônes : `src/app/`.
@@ -124,20 +132,19 @@ Recommandé : **Vercel** (créateurs de Next.js, offre gratuite adaptée à un s
 6. Suivre `docs/CHECKLISTS.md`.
 
 ## Contrôle qualité
-Avec le site lancé (`pnpm start`) :
 ```bash
-BASE_URL=http://localhost:3000 node scripts/qa.mjs --shots ./captures   # 13 pages × 2 largeurs
-BASE_URL=http://localhost:3000 node scripts/e2e.cjs                     # 29 vérifications réelles
+pnpm typecheck && pnpm lint                                     # types et règles de code
+NEXT_PUBLIC_SITE_URL=https://www.webproagency.fr pnpm build     # version de production, indexable
+pnpm start                                                      # dans un autre terminal
+BASE_URL=http://localhost:3000 pnpm qa                          # 13 pages × 10 largeurs, liens, ancres, canonical, stabilité
+BASE_URL=http://localhost:3000 pnpm e2e                         # 29 vérifications dans un vrai navigateur
+BASE_URL=http://localhost:3000 pnpm serp                        # titres et descriptions sans coupure dans Google
 ```
-`qa.mjs` contrôle : statut HTTP, erreurs console, images cassées, attributs alt, débordement horizontal, H1 unique, titles et descriptions uniques et de bonne longueur, canonical, JSON-LD valide, liens internes. `e2e.cjs` teste les deux formulaires (erreurs, focus, piège à robots, repli sans configuration), la présélection d'offre depuis les tarifs, la barre d'action mobile, le menu mobile (focus, Échap, blocage du défilement), le menu Services, le lien d'évitement, la FAQ, le rendu sans JavaScript et avec mouvement réduit.
+- `qa` : statut HTTP, erreurs console, images cassées, attributs alt, identifiants en double, débordement de 320 à 1920 px, H1 unique, titres et descriptions uniques, canonical exact (jamais une adresse Vercel), données structurées valides, liens internes et ancres ; et décalage de la page quand la police arrive tard (neuf tailles d'écran).
+- `e2e` : les deux formulaires (erreurs, focus, piège à robots, repli sans configuration), présélection d'offre, barre d'action mobile, menus (focus, Échap, défilement bloqué), lien d'évitement, FAQ, rendu sans JavaScript et avec mouvement réduit.
+- `serp` : mesure en pixels, avec les métriques d'Arial.
 
-Résultats de la dernière vérification (4 décembre 2026, serveur de production local) :
-- `e2e.cjs` : 29/29. Audit responsive 13 pages × 6 largeurs (360, 390, 430, 768, 1024, 1440) : aucun débordement horizontal, aucun texte sous 12 px, aucune erreur console (hors 404 volontaire).
-- Lighthouse mobile avec bridage réel (4G lente, processeur ×4) : accueil **91** (médiane de 3 passages), création de sites 92, réseaux sociaux 94, tarifs 91, maquette gratuite 95, contact 94 ; **LCP 1,7–1,9 s**, **CLS 0**, Accessibilité 100, Bonnes pratiques 100. SEO 100 avec `NEXT_PUBLIC_SITE_URL` définie ; sans elle, le site est volontairement en `noindex` et Lighthouse affiche 69.
-- Réactivité (Chromium, processeur normal) : pire interaction mesurée 120 ms (ouverture du menu mobile), formulaires ≤ 64 ms. Ce n'est pas l'INP réel des visiteurs : il sera visible dans Search Console après la mise en ligne.
-- Ces mesures sont faites en laboratoire ; seules les données terrain (Search Console, Core Web Vitals) feront foi après publication.
-
-Typographie française : `python3 scripts/fr-typo.py src` pose les espaces insécables avant « ? ! : ; » et dans les guillemets après une modification de textes.
+Playwright (Chromium) et Pillow doivent être installés sur la machine. Derniers résultats et mesures de performance : `docs/CHECKLISTS.md`, § 5.
 
 ## Documentation
 - [`docs/A-VALIDER.md`](docs/A-VALIDER.md) — **informations manquantes et points à valider avant publication**

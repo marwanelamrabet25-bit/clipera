@@ -7,8 +7,8 @@
  * Règles :
  *  - `oneTime` = montant payé une seule fois ; `monthly` = montant mensuel. Jamais additionnés.
  *  - `visible: false` masque l'offre partout.
- *  - Les quantités (publications, vidéos, réseaux) restent `null` tant qu'elles ne sont pas validées :
- *    le site affiche alors qu'elles sont définies avec le client.
+ *  - Les quantités (publications, vidéos, réseaux) ne sont pas validées : le site indique qu'elles sont définies
+ *    avec le client. Une fois fixées, les écrire dans `includes` de l'offre `social`.
  *  - Aucune durée d'engagement ni condition de résiliation n'est inventée : `conditions` reste vide
  *    tant que l'agence ne les a pas fixées.
  */
@@ -24,7 +24,6 @@ export type Offer = {
   id: "site" | "social" | "pack";
   /** Valeur transmise au formulaire de contact (?offre=…). */
   formValue: string;
-  index: string;
   name: string;
   description: string;
   /** Lignes de facturation affichées séparément, dans cet ordre. */
@@ -44,13 +43,6 @@ export const externalCosts = ["Nom de domaine", "Hébergement", "Licences évent
 
 const externalNote = "Nom de domaine, hébergement, licences éventuelles et frais externes : non compris, précisés avant la mise en ligne.";
 
-/** Quantités de la gestion des réseaux sociaux : `null` tant qu'elles ne sont pas validées. */
-export const socialQuantities: { publicationsPerMonth: number | null; videosPerMonth: number | null; platforms: string[] | null } = {
-  publicationsPerMonth: null,
-  videosPerMonth: null,
-  platforms: null,
-};
-
 const quantitiesNote =
   "Nombre de publications, de vidéos et réseaux concernés : définis avec vous selon la formule choisie, avant le démarrage.";
 
@@ -58,12 +50,11 @@ export const offers: Offer[] = [
   {
     id: "site",
     formValue: "Site Internet",
-    index: "01",
     name: "Site Internet",
     description: "Un site internet professionnel pour présenter votre activité et développer votre présence en ligne.",
     billing: [{ label: "Création du site", amount: 99, period: "once" }],
     includes: [
-      "Création d'un site vitrine",
+      "Création d’un site vitrine",
       "Conception graphique et design personnalisé",
       "Adaptation mobile",
       "Présentation de vos activités",
@@ -78,7 +69,6 @@ export const offers: Offer[] = [
   {
     id: "social",
     formValue: "Gestion des réseaux sociaux",
-    index: "02",
     name: "Gestion des réseaux sociaux",
     description: "Une communication régulière et des contenus adaptés pour valoriser votre entreprise sur les réseaux sociaux.",
     billing: [{ label: "Gestion des réseaux sociaux", amount: 49.99, period: "month" }],
@@ -97,14 +87,13 @@ export const offers: Offer[] = [
   {
     id: "pack",
     formValue: "WEBPRO PACK",
-    index: "03",
     name: "WEBPRO PACK",
     description: "Réunissez votre site internet et votre communication digitale dans une seule offre avantageuse.",
     billing: [
       { label: "Création du site internet", amount: 49.99, period: "once" },
       { label: "Gestion des réseaux sociaux", amount: 39.99, period: "month" },
     ],
-    includes: ["Tout le contenu de l'offre Site Internet", "Tout le contenu de l'offre Gestion des réseaux sociaux"],
+    includes: ["Tout le contenu de l’offre Site Internet", "Tout le contenu de l’offre Gestion des réseaux sociaux"],
     notIncluded: [externalNote, quantitiesNote],
     conditions: [],
     highlight: "Offre combinée",
@@ -127,7 +116,7 @@ export const care = {
   /** Prestations envisagées : à confirmer selon l'hébergement retenu avant de passer en « published ». */
   includes: [
     "Vérifications régulières",
-    "Sauvegardes selon les possibilités de l'hébergement",
+    "Sauvegardes selon les possibilités de l’hébergement",
     "Mises à jour techniques compatibles",
     "Surveillance du fonctionnement",
     "Petites modifications dans une limite définie au contrat",
@@ -153,9 +142,6 @@ export function formatPrice(amount: number) {
     maximumFractionDigits: 2,
   }).format(amount);
 }
-
-export const periodLabel = (p: BillingLine["period"]) => (p === "once" ? "paiement unique" : "par mois");
-export const priceWithPeriod = (l: BillingLine) => `${formatPrice(l.amount)}${l.period === "month" ? " / mois" : ""}`;
 
 /** Économie mensuelle du pack sur la gestion des réseaux sociaux par rapport à l'offre seule (calculée, jamais saisie). */
 export function packMonthlySaving() {

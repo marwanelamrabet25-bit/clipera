@@ -95,7 +95,7 @@ export async function deliverLead({
 }): Promise<DeliveryResult> {
   const cfg = mailConfig();
   if (!cfg.apiKey) {
-    console.warn("[demandes] RESEND_API_KEY absente : la demande n'a pas été envoyée (voir README, section Formulaires).");
+    console.warn("[demandes] RESEND_API_KEY absente : la demande n’a pas été envoyée (voir README, section Formulaires).");
     return { ok: false, reason: "unconfigured" };
   }
 
@@ -104,7 +104,7 @@ export async function deliverLead({
     const r = await resendSend(cfg.apiKey, { from: cfg.from, to: [cfg.to], reply_to: replyTo, subject, html, text });
     if (!r.ok) {
       // Pas de données personnelles dans les journaux : seulement le statut et le message du fournisseur.
-      console.error(`[demandes] Resend a refusé l'envoi (${kind}) : HTTP ${r.status} — ${r.error ?? "sans détail"}`);
+      console.error(`[demandes] Resend a refusé l’envoi (${kind}) : HTTP ${r.status} — ${r.error ?? "sans détail"}`);
       return { ok: false, reason: "failed" };
     }
 

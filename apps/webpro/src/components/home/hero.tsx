@@ -1,30 +1,15 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
+import { ArrowRight } from "lucide-react";
 import { Words } from "@/components/ui/words";
 import { ButtonLink } from "@/components/ui/button";
-import { BrowserFrame, PhoneFrame } from "@/components/visuals/frames";
-import { WirePhone, WirePost, WireSite } from "@/components/visuals/wire";
-import { OrbitRing, OrbitUnderline } from "@/components/visuals/orbit";
-import { ParallaxGroup } from "./parallax-group";
-import { serviceArea } from "@/config/site";
+import { OrbitUnderline } from "@/components/visuals/orbit";
+import { MetierPicker } from "@/components/metiers/metier-picker";
+import { LivePlan } from "@/components/metiers/live-plan";
+import { DemoLink } from "@/components/metiers/demo-link";
+import { contact, serviceArea } from "@/config/site";
 import { primaryCta } from "@/config/navigation";
 import { formatPrice, offerById } from "@/config/offers";
-
-const layer = (depth: number): CSSProperties => ({
-  translate: `calc(var(--mx, 0) * ${depth}px) calc(var(--my, 0) * ${depth * 0.7}px)`,
-});
-
-function Tag({ children, className, style }: { children: React.ReactNode; className?: string; style?: CSSProperties }) {
-  return (
-    <p
-      className={`t-label pointer-events-none absolute z-20 items-center gap-2 text-[0.75rem] text-mist ${className ?? ""}`}
-      style={style}
-    >
-      <span aria-hidden className="h-px w-7 bg-paper/40" />
-      {children}
-    </p>
-  );
-}
 
 /** Les offres dès le premier écran : montants lus dans src/config/offers.ts. */
 function offerLinks() {
@@ -32,182 +17,103 @@ function offerLinks() {
   const social = offerById("social").billing[0];
   const [packSite, packSocial] = offerById("pack").billing;
   return [
-    {
-      href: "/creation-site-web",
-      index: "01",
-      label: "Site internet",
-      price: formatPrice(site.amount),
-      note: "paiement unique",
-    },
-    {
-      href: "/gestion-reseaux-sociaux",
-      index: "02",
-      label: "Réseaux sociaux",
-      price: formatPrice(social.amount),
-      note: "par mois",
-    },
-    {
-      href: "/tarifs",
-      index: "03",
-      label: "WEBPRO PACK",
-      price: formatPrice(packSite.amount),
-      note: `puis ${formatPrice(packSocial.amount)} par mois`,
-    },
-    {
-      href: "/maquette-gratuite",
-      index: "→",
-      label: "Maquette de votre site",
-      price: "Offerte",
-      note: "première proposition visuelle",
-      accent: true,
-    },
+    { href: "/creation-site-web", label: "Site internet", price: formatPrice(site.amount), note: "paiement unique" },
+    { href: "/gestion-reseaux-sociaux", label: "Réseaux sociaux", price: formatPrice(social.amount), note: "par mois" },
+    { href: "/tarifs", label: "WEBPRO PACK", price: formatPrice(packSite.amount), note: `puis ${formatPrice(packSocial.amount)} par mois` },
+    { href: "/maquette-gratuite", label: "Première maquette", price: "Gratuite", note: "avant de vous décider" },
   ];
 }
 
 export function Hero() {
   return (
-    <section
-      aria-labelledby="hero-title"
-      className="relative overflow-clip pt-[calc(var(--header-h)+2.75rem)] lg:pt-[calc(var(--header-h)+4.5rem)]"
-    >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -top-40 right-[-20%] h-[56rem] w-[70rem] opacity-60"
-        style={{
-          background: "radial-gradient(closest-side, rgba(8,123,255,0.16), rgba(8,123,255,0.04) 55%, transparent 75%)",
-        }}
-      />
-
-      <div className="shell grid-12 relative items-start gap-y-14">
-        <div className="relative z-10 col-span-4 md:col-span-10 lg:col-span-7 xl:col-span-7">
+    <section aria-labelledby="hero-title" className="relative pt-[calc(var(--header-h)+2rem)] lg:pt-[calc(var(--header-h)+3.25rem)]">
+      <div className="shell grid-12 gap-y-14">
+        <div className="col-span-4 flex flex-col md:col-span-12 lg:col-span-6 lg:pt-2.5">
           <Words
             as="h1"
             id="hero-title"
             delay={120}
-            auto
             before={
-              <span className="enter t-label mb-7 flex items-center gap-3 text-mist" style={{ "--d": 40 } as CSSProperties}>
-                <span aria-hidden className="inline-block size-1.5 bg-electric" />
-                Agence web · Doubs (25)
+              <span className="mb-6 block text-[0.95rem] leading-normal font-semibold tracking-normal text-mist">
+                Agence web dans le Doubs (25)
               </span>
             }
-            className="text-[clamp(2.6rem,1.1rem+4.7vw,5.6rem)] leading-[0.98] font-bold tracking-[-0.05em] text-paper"
+            className="text-[clamp(2.2rem,11.2vw,3.2rem)] leading-[1] font-bold tracking-[-0.05em] text-paper sm:text-[clamp(3.2rem,8.4vw,4.5rem)] lg:text-[clamp(3rem,4.75vw,4.45rem)]"
             parts={[
-              "Votre entreprise mérite une présence en ligne",
+              { text: "Votre entreprise", br: "" },
+              { text: "mérite une", br: "sm:hidden" },
+              { text: "présence", br: "hidden sm:inline" },
+              { text: "en ligne", br: "sm:hidden" },
               {
                 text: "à sa hauteur.",
                 className: "text-electric",
-                decoration: <OrbitUnderline className="-bottom-[0.24em] -left-[0.04em] h-[0.36em] w-[93%]" />,
+                decoration: <OrbitUnderline className="-bottom-[0.2em] left-0 h-[0.3em] w-[96%]" />,
               },
             ]}
           />
 
-          <p className="enter t-lead mt-8 max-w-[42ch] text-mist" style={{ "--d": 320 } as CSSProperties}>
+          <p className="enter t-lead mt-9 measure-30 text-mist sm:measure-42" style={{ "--d": 320 } as CSSProperties}>
             Nous accompagnons les professionnels dans la création de leur site internet, leur communication digitale et la mise en
             valeur de leur activité.
           </p>
 
-          <div className="enter mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap" style={{ "--d": 400 } as CSSProperties}>
+          <div className="enter mt-9 flex flex-col gap-x-8 gap-y-5 sm:flex-row sm:flex-wrap sm:items-center" style={{ "--d": 400 } as CSSProperties}>
             <ButtonLink href={primaryCta.href}>{primaryCta.longLabel}</ButtonLink>
-            <ButtonLink href="/tarifs" variant="outline">
-              Voir les tarifs
-            </ButtonLink>
+            <p className="text-mist">
+              ou appelez le{" "}
+              <a href={`tel:${contact.phoneE164}`} className="link-inline font-semibold whitespace-nowrap">
+                {contact.phoneDisplay}
+              </a>
+            </p>
           </div>
 
-          <p className="enter t-meta mt-10 flex items-center gap-3 text-mist" style={{ "--d": 480 } as CSSProperties}>
-            <span aria-hidden className="pulse-dot inline-block size-2 shrink-0 rounded-full bg-electric text-electric" />
+          <p className="enter mt-9 text-sm text-mist lg:mt-auto lg:pt-9" style={{ "--d": 460 } as CSSProperties}>
             {serviceArea.summary}
           </p>
         </div>
 
-        <div className="col-span-4 md:col-span-12 lg:col-span-5">
-          <ParallaxGroup className="relative h-[min(118vw,36rem)] lg:h-[clamp(34rem,46vw,44rem)]">
-            <div className="absolute -inset-x-[30%] -top-[6%] bottom-0 lg:-right-[40%] lg:-left-[38%]" style={layer(-6)}>
-              <OrbitRing className="enter-fade absolute inset-0 h-full w-full -rotate-6" id="hero-ring" />
+        <figure className="enter-soft col-span-4 md:col-span-12 lg:col-span-6 xl:pl-6">
+          <MetierPicker />
+          {/* La forme suit la place disponible, comme le plan : page de téléphone sous 28rem, page d’ordinateur au-dessus. */}
+          <div className="@container mt-5">
+            <div className="aspect-[1/1.86] @min-[23.5rem]:aspect-[1/1.8] @min-[28rem]:aspect-[1/0.88]">
+              <LivePlan announce />
             </div>
-
-            <div
-              className="enter absolute top-[3%] left-0 w-[100%] lg:top-[4%] lg:left-[2%] lg:w-[132%]"
-              style={{ "--d": 160, ...layer(10) } as CSSProperties}
-            >
-              <BrowserFrame label="votre-site.fr" ariaLabel="Illustration : maquette filaire d'un site vitrine sur ordinateur">
-                <WireSite theme="night" />
-              </BrowserFrame>
-            </div>
-
-            <div
-              className="enter absolute right-[4%] bottom-[2%] w-[38%] sm:w-[30%] lg:right-auto lg:bottom-[1%] lg:left-[3%] lg:w-[31%]"
-              style={{ "--d": 300, ...layer(22) } as CSSProperties}
-            >
-              <PhoneFrame ariaLabel="Illustration : maquette filaire sur téléphone">
-                <WirePhone theme="paper" />
-              </PhoneFrame>
-            </div>
-
-            <div
-              className="enter absolute bottom-[10%] left-[2%] hidden w-[34%] sm:block lg:right-[-2%] lg:bottom-[4%] lg:left-auto lg:w-[34%]"
-              style={{ "--d": 380, ...layer(16) } as CSSProperties}
-            >
-              <div
-                role="img"
-                aria-label="Illustration : publication pour les réseaux sociaux"
-                className="relative aspect-square overflow-hidden rounded-[12px] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.95)] ring-1 ring-paper/10"
-              >
-                <WirePost kind="glow" theme="night" />
-              </div>
-            </div>
-
-            <Tag className="enter top-[-3%] left-[2%] hidden lg:flex" style={{ "--d": 520 } as CSSProperties}>
-              Site vitrine
-            </Tag>
-            <Tag className="enter bottom-[-6%] left-[3%] hidden lg:flex" style={{ "--d": 580 } as CSSProperties}>
-              Version mobile
-            </Tag>
-            <Tag className="enter right-[-2%] bottom-[-3%] hidden xl:flex" style={{ "--d": 640 } as CSSProperties}>
-              Réseaux sociaux
-            </Tag>
-          </ParallaxGroup>
-        </div>
+          </div>
+          <figcaption className="mt-4 text-sm text-balance text-mist">
+            Exemple de plan : votre nom, vos photos et vos textes y prendront leur place.
+          </figcaption>
+          <DemoLink className="mt-3" />
+        </figure>
       </div>
 
-      <div className="shell relative z-10 mt-14 lg:mt-16">
-        <nav
-          aria-label="Nos offres"
-          className="enter grid border-t border-line sm:grid-cols-2 xl:grid-cols-4"
-          style={{ "--d": 560 } as CSSProperties}
-        >
+      <nav aria-label="Nos offres" className="shell mt-16 lg:mt-14">
+        <ul className="grid border-t border-line sm:grid-cols-2 xl:grid-cols-4">
           {offerLinks().map((l) => (
-            <Link
+            <li
               key={l.href}
-              href={l.href}
-              className="group flex items-end justify-between gap-4 border-b border-line py-5 transition-colors sm:pr-6 sm:odd:border-r sm:odd:pr-6 sm:even:pl-6 xl:border-r xl:border-b-0 xl:px-6 xl:odd:pr-6 xl:even:pl-6 xl:first:pl-0 xl:last:border-r-0"
+              className="border-b border-line sm:odd:border-r sm:even:pl-6 sm:odd:pr-6 xl:border-r xl:border-b-0 xl:px-6 xl:first:pl-0 xl:last:border-r-0 xl:last:pr-0"
             >
-              <span className="min-w-0">
-                <span className="flex items-baseline gap-3">
-                  <span className="t-label text-electric">{l.index}</span>
-                  <span className="text-[0.95rem] font-semibold tracking-[-0.01em] text-mist transition-colors group-hover:text-paper">
-                    {l.label}
-                  </span>
-                </span>
-                <span className="mt-2 flex flex-wrap items-baseline gap-x-2">
-                  <span
-                    className={`text-[1.6rem] leading-none font-bold tracking-[-0.04em] tabular-nums ${l.accent ? "text-glow" : "text-paper"}`}
-                  >
-                    {l.price}
-                  </span>
-                  <span className="t-meta text-slate">{l.note}</span>
-                </span>
-              </span>
-              <span
-                aria-hidden
-                className="pb-1 text-mist transition-transform duration-300 group-hover:translate-x-1 group-hover:text-electric"
+              <Link
+                href={l.href}
+                className="group grid h-full grid-cols-[1fr_auto_1rem] items-center gap-x-4 py-4 sm:grid-cols-[1fr_1rem] sm:content-start sm:py-6"
               >
-                →
-              </span>
-            </Link>
+                <span className="text-[1rem] font-semibold text-paper sm:text-[0.95rem] sm:text-mist sm:transition-colors sm:group-hover:text-paper">
+                  {l.label}
+                </span>
+                <span className="text-right text-[1.35rem] leading-none font-bold tracking-[-0.04em] text-paper tabular-nums sm:order-1 sm:col-span-2 sm:mt-3 sm:text-left sm:text-[1.75rem]">
+                  {l.price}
+                </span>
+                <ArrowRight
+                  aria-hidden
+                  className="size-4 text-mist transition-[translate,color] duration-300 group-hover:translate-x-1 group-hover:text-electric"
+                />
+                <span className="col-span-3 mt-0.5 text-sm text-mist sm:order-2 sm:col-span-2 sm:mt-2">{l.note}</span>
+              </Link>
+            </li>
           ))}
-        </nav>
-      </div>
+        </ul>
+      </nav>
     </section>
   );
 }

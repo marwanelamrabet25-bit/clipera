@@ -9,17 +9,9 @@ const manrope = localFont({
   variable: "--font-manrope",
   weight: "200 800",
   display: "swap",
-  fallback: ["ui-sans-serif", "system-ui", "Segoe UI", "Arial"],
-  adjustFontFallback: "Arial",
-});
-
-const geistMono = localFont({
-  src: "../fonts/GeistMono-Variable-latin.woff2",
-  variable: "--font-geist-mono",
-  weight: "100 900",
-  display: "swap",
-  preload: false,
-  fallback: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+  // Polices de remplacement aux proportions de Manrope : voir globals.css.
+  fallback: ["ManropeRepli", "ManropeRepliAndroid", "system-ui", "sans-serif"],
+  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
@@ -59,7 +51,7 @@ const jsFlag = `document.documentElement.classList.add('js')`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr" className={`${manrope.variable} ${geistMono.variable}`} suppressHydrationWarning>
+    <html lang="fr" className={manrope.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: jsFlag }} />
       </head>

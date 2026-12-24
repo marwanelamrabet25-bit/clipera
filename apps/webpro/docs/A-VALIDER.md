@@ -2,6 +2,13 @@
 
 Rien de ce qui suit n'a été inventé sur le site : chaque information inconnue est soit absente, soit marquée « À compléter ».
 
+**Le plus utile en premier**
+1. Mentions légales : statut, SIREN/SIRET, adresse (`src/config/legal.ts`).
+2. Ce que comprend la gestion des réseaux sociaux : nombre de publications, de vidéos, réseaux concernés, durée d'engagement.
+3. De vraies démonstrations en ligne (voir plus bas).
+4. Le nom, une photo et quelques phrases de la personne derrière l'agence.
+5. Search Console : la balise ou l'enregistrement DNS de vérification.
+
 ## Informations manquantes (bloquantes pour la publication)
 | Élément | Où le renseigner | Effet actuel |
 | --- | --- | --- |
@@ -9,6 +16,7 @@ Rien de ce qui suit n'a été inventé sur le site : chaque information inconnue
 | Statut juridique, SIREN, SIRET, immatriculation, TVA, adresse légale (identité de l'exploitant ✅ : Marwane Lamrabet) | `src/config/legal.ts` | « À compléter » visible dans les mentions légales — mis de côté, en cours de finalisation par l'exploitant |
 | ~~Directeur de la publication~~ | ✅ Marwane Lamrabet (`src/config/legal.ts`) | — |
 | Prestataires techniques et durée de conservation des données | `src/app/(site)/politique-confidentialite/page.tsx` | « À compléter » visible |
+| Expéditeur des emails (`CONTACT_FROM_EMAIL`) et accusé de réception (`CONTACT_AUTOREPLY`) | Vercel → Environment Variables, une fois le domaine `webproagency.fr` au statut *Verified* dans Resend | Les demandes arrivent, envoyées depuis l'adresse de test `onboarding@resend.dev` ; le prospect ne reçoit pas d'accusé de réception |
 | ~~Clé API Resend~~ (`RESEND_API_KEY`) | ✅ Ajoutée dans Vercel (Production) le 5 décembre 2026 | Envoi testé en réel sur les deux formulaires : réception confirmée dans webproagency25@gmail.com. Les prévisualisations (Preview) n'envoient pas d'email |
 | Téléphone de l'hébergeur (Vercel Inc.) | `src/config/legal.ts` → `host.phone` | « À compléter » visible (non publié sur les pages officielles de Vercel) |
 
@@ -17,15 +25,26 @@ Rien de ce qui suit n'a été inventé sur le site : chaque information inconnue
 | --- | --- | --- |
 | URL Instagram, Facebook, TikTok | `src/config/site.ts` → `socials` | Aucun lien de réseau affiché |
 | Logo vectoriel (SVG) et fichiers sources | `public/brand/` | Logo extrait de la planche (PNG, fond transparent) : net en usage courant, moins parfait en très grand format |
-| Photos réelles (agence, coulisses, projets) | à ajouter | Le site s'appuie sur les visuels des démonstrations |
+| Photos réelles (agence, coulisses, projets) | à ajouter | Le site s'appuie sur des plans de page dessinés en code, présentés comme des exemples |
 | Nom, photo et présentation de la personne derrière l'agence | `src/config/site.ts` → `founder` (+ photo dans `public/`) | Bloc « Qui est derrière WEBPRO AGENCY » masqué (accueil et À propos) tant que nom, photo et présentation ne sont pas tous fournis |
-| Réalisations clients | — | Pas de page réalisations ni d'exemple fictif ; visuels = illustrations schématiques. Page de vrais sites de démonstration (avec leur nom de domaine) à créer plus tard |
+| Réalisations clients | — | Pas de page réalisations ni d'exemple fictif |
+| Démonstrations par métier | `src/content/metiers.ts` → `demo` | Aucun lien affiché tant que `demo` vaut `null` (voir ci-dessous) |
+
+## Bibliothèque de démonstrations : prête, volontairement vide
+Le brief du 24 décembre prévoit des démonstrations par métier ; la page de faux sites avait été retirée le 4 décembre à ta demande (« Je veux pas de faux sites comme ça »). La demande la plus précise l'emporte : **aucun faux site n'a été recréé**, et la place des vrais est prête.
+
+Pour publier une vraie démonstration (site en ligne, sur son propre nom de domaine) :
+1. ouvrir `src/content/metiers.ts` et trouver le métier (`artisan`, `commerce`, `restaurant`, `cafe-bar`, `boulangerie`, `coiffeur`, `institut`, `hotel`, `gite`) ;
+2. remplacer `demo: null` par `demo: { url: "https://…", label: "Voir la démonstration en ligne" }` ;
+3. redéployer.
+
+Le lien s'affiche alors sous le plan de ce métier (accueil et création de sites) avec la mention « Projet conceptuel — Maquette de démonstration réalisée par WEBPRO AGENCY. ». Quand trois ou quatre démonstrations existent, une page dédiée devient justifiée : les adresses `/realisations` et `/portfolio`, aujourd'hui redirigées temporairement vers la maquette gratuite, sont libres pour l'accueillir.
 
 ## Offres et tarifs à valider (`src/config/offers.ts`)
 - **Mention fiscale** : les prix sont affichés sans mention TTC / HT. Renseigner `vatNote` selon le statut (ex. « TVA non applicable, art. 293 B du CGI » pour une micro-entreprise en franchise). Obligatoire vis-à-vis des particuliers.
-- **Site Internet 99 €** : contenu exact de la prestation (nombre de pages, nombre d'allers-retours sur la maquette, ce que recouvre « mise en ligne selon les conditions convenues »). La carte indique « sans abonnement obligatoire » : à confirmer.
-- **Gestion des réseaux sociaux 49,99 €/mois** et **WEBPRO PACK** : nombre de publications, de vidéos et réseaux inclus (`socialQuantities`), durée d'engagement et conditions de résiliation (`conditions`). Aujourd'hui, le site indique qu'ils sont définis avec le client et précisés dans la proposition.
-- **WEBPRO PACK** : le site affiche « 10 € d'économie par mois » (calculé : 49,99 − 39,99). Confirmer s'il faut aussi mentionner la différence sur la création du site (99 € seul, 49,99 € dans le pack) : ce n'est pas affiché pour l'instant.
+- **Site Internet 99 €** : contenu exact de la prestation (nombre de pages, nombre d'allers-retours sur la maquette, ce que recouvre « mise en ligne selon les conditions convenues »). La FAQ des tarifs répond qu'aucun abonnement n'est obligatoire pour le site seul : à confirmer.
+- **Gestion des réseaux sociaux 49,99 €/mois** et **WEBPRO PACK** : nombre de publications, de vidéos et réseaux inclus (à écrire dans `includes`), durée d'engagement et conditions de résiliation (`conditions`). Aujourd'hui, le site indique qu'ils sont définis avec le client et précisés dans la proposition.
+- **WEBPRO PACK** : la page Tarifs indique « Soit 10 € de moins chaque mois que la gestion des réseaux sociaux seule » (calculé : 49,99 − 39,99). Le tableau met les deux prix côte à côte ; aucun total n'est affiché, puisque l'un est payé une fois et l'autre chaque mois.
 - **WEBPRO CARE** : statut `on-request` (« Maintenance facultative — sur demande », sans prix). Passer à `published` pour afficher 14,99 €/mois une fois les prestations confirmées techniquement avec l'hébergement retenu et la limite des « petites modifications » fixée.
 - Conditions générales de vente : à rédiger avant de vendre en ligne ou d'afficher des tarifs à des particuliers.
 
@@ -45,7 +64,7 @@ Rien de ce qui suit n'a été inventé sur le site : chaque information inconnue
 - Articles de conseils (2) : relecture et validation avant publication sous le nom de l'agence.
 
 ## Choix faits en autonomie (modifiables)
-- Typographies : Manrope + Geist Mono (justification dans `DESIGN-SYSTEM.md`).
+- Une seule police : Manrope (justification dans `DESIGN-SYSTEM.md`). Geist Mono a été retirée le 24 décembre 2026.
 - Boutons bleus à texte noir (contraste accessible) plutôt que texte blanc.
 - Aucune page géographique par ville au lancement (analyse dans `SEO-LOCAL.md`).
 - Champ « budget » (facultatif) rétabli dans le formulaire de contact, à la demande ; tranches modifiables dans `src/config/offers.ts`.
@@ -53,7 +72,16 @@ Rien de ce qui suit n'a été inventé sur le site : chaque information inconnue
 - Statistiques de visite : **Vercel Web Analytics** activé le 20 décembre 2026 (sans cookie, donc pas de bandeau ; offre Hobby gratuite, 50 000 événements/mois inclus, collecte mise en pause au-delà, rien n'est facturé). Le comptage démarre à cette date : aucun chiffre n'existe pour la période précédente. Politique de confidentialité mise à jour en conséquence. Tableau de bord : Vercel → projet webpro-agency → Analytics.
 - Hébergement recommandé : Vercel ; envoi d'emails : Resend. Alternatives possibles.
 
-## Choix de la refonte de décembre 2026 (modifiables)
+## Choix du 24 décembre 2026 (modifiables)
+- **Direction** : le noir est l'agence, la feuille blanche est le client, le bleu est l'action. Couleurs, logo, accroche, prix et textes validés conservés.
+- **Plan de page par métier** sur l'accueil et la page Création de sites, idées de contenus sur la page Réseaux sociaux : neuf métiers, textes à relire dans `src/content/metiers.ts`. Les titres (« Électricien à Valdahon ») sont des exemples de formulation, pas des clients.
+- **Fiches de métiers** (« ce que vos clients cherchent en premier ») : bon sens commercial, sans chiffre ni étude citée. À corriger si ton expérience dit autre chose.
+- **Zone d'intervention** : « et, à distance, partout en France » ajouté aux textes et aux données structurées, selon le brief.
+- **Données structurées** : le type `Organization` remplace `ProfessionalService` tant qu'aucune adresse n'est publiée ; il redevient `ProfessionalService` tout seul si `streetAddress` est renseigné.
+- **Adresse technique** : `webpro-agency.vercel.app` redirige vers `www.webproagency.fr`, pour qu'une seule adresse circule.
+- **Mots exemples** « Valdahon », « Pontarlier », « Haut-Doubs » dans les plans : ce sont des repères pour le visiteur, jamais présentés comme des implantations.
+
+## Choix de la refonte du début décembre 2026 (modifiables)
 - Accueil réordonné et raccourci (−13 % de hauteur sur mobile) : hero avec les trois offres et la maquette gratuite visibles dès le premier écran → expertises → maquette gratuite (section claire) → tarifs → ancrage local → méthode courte → FAQ (6 questions) → appel final. Aucun texte supprimé du site : la méthode détaillée et les autres questions restent sur la page Création de sites.
 - Le surtitre fait partie du titre H1 sur l'accueil (« Agence web · Doubs (25) »), les tarifs et le contact, pour mieux décrire la page sans changer les textes.
 - Page Maquette gratuite : le formulaire suit directement l'en-tête (avant : 2 750 px de défilement sur mobile).
@@ -62,5 +90,5 @@ Rien de ce qui suit n'a été inventé sur le site : chaque information inconnue
 
 ## Limites rencontrées pendant la réalisation
 - Les sites de référence M-Access et Okato n'étaient pas accessibles depuis l'environnement de travail (noms de domaine introuvables) : ils n'ont pas pu être analysés directement.
-- Pas d'accès à des banques d'images ni à des outils de volumes de mots-clés : visuels conçus sur mesure (exemples fictifs) et priorisation SEO qualitative.
+- Pas d'accès à des banques d'images ni à des outils de volumes de mots-clés : visuels dessinés en code et priorisation SEO qualitative.
 - Tests réalisés dans Chromium (desktop, tablette, mobile émulés) ; un test sur appareils réels (Safari iOS notamment) reste à faire.

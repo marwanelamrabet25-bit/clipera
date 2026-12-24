@@ -20,10 +20,10 @@ export function FounderBlock({ className }: { className?: string }) {
         className="aspect-square w-[8.5rem] rounded-[4px] object-cover ring-1 ring-paper/10"
       />
       <figcaption>
-        <p className="t-label text-electric">Qui est derrière {brand.name}</p>
+        <p className="text-sm font-semibold text-mist">Qui est derrière {brand.name}</p>
         <p className="mt-3 text-[1.4rem] leading-tight font-bold tracking-[-0.03em] text-paper">{name}</p>
         {role && <p className="mt-1 text-sm text-mist">{role}</p>}
-        <div className="mt-4 max-w-[56ch] space-y-3 text-mist">
+        <div className="mt-4 measure-56 space-y-3 text-mist">
           {bio.map((p) => (
             <p key={p}>{p}</p>
           ))}

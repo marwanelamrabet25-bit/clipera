@@ -1,53 +1,50 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
-import { OrbitRing } from "@/components/visuals/orbit";
 import { ButtonLink } from "@/components/ui/button";
 import { services } from "@/config/services";
 
 export const metadata: Metadata = { title: "Page introuvable", robots: { index: false } };
 
+const links = [
+  ...services.map((s) => ({ label: s.title, href: s.href as string })),
+  { label: "Tarifs", href: "/tarifs" },
+  { label: "Maquette gratuite", href: "/maquette-gratuite" },
+];
+
 export default function NotFound() {
   return (
     <>
       <Header />
-      <main id="contenu" className="relative overflow-clip">
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-24 h-[34rem] opacity-70">
-          <OrbitRing className="absolute left-1/2 h-full w-[90rem] max-w-none -translate-x-1/2 -rotate-6" id="nf-ring" />
-        </div>
-        <section className="shell relative flex min-h-[88svh] flex-col justify-center pt-[var(--header-h)] pb-20">
-          <p className="t-label text-mist">Erreur 404</p>
-          <h1 className="t-display mt-8 max-w-[11ch] text-paper">
-            Cette page <span className="text-electric">s&apos;est égarée.</span>
-          </h1>
-          <p className="t-lead mt-8 max-w-[44ch] text-mist">
-            L&apos;adresse a peut-être changé, ou la page n&apos;existe plus. Voici de quoi reprendre le fil.
-          </p>
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href="/">Retour à l&apos;accueil</ButtonLink>
-            <ButtonLink href="/contact" variant="outline">
-              Nous contacter
-            </ButtonLink>
+      <main id="contenu">
+        <section className="shell grid-12 min-h-[78svh] content-center gap-y-14 pt-[calc(var(--header-h)+3rem)] pb-20">
+          <div className="col-span-4 md:col-span-12 lg:col-span-7">
+            <p className="text-[0.95rem] font-semibold text-mist">Erreur 404</p>
+            <h1 className="t-h1 mt-5 measure-12 text-paper">Cette page s’est égarée.</h1>
+            <p className="t-lead mt-7 measure-30 text-mist sm:measure-44">
+              L’adresse a peut-être changé, ou la page n’existe plus. Voici de quoi reprendre le fil.
+            </p>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <ButtonLink href="/">Retour à l’accueil</ButtonLink>
+              <ButtonLink href="/contact" variant="outline">
+                Nous contacter
+              </ButtonLink>
+            </div>
           </div>
-          <ul className="mt-16 flex flex-wrap gap-x-8 gap-y-1 border-t border-line pt-8">
-            {services.map((s) => (
-              <li key={s.slug}>
-                <Link href={s.href} className="link-underline inline-block py-1 text-mist hover:text-paper">
-                  {s.title}
+          <ul className="col-span-4 self-end border-t border-line-strong md:col-span-12 lg:col-span-4 lg:col-start-9">
+            {links.map((l) => (
+              <li key={l.href} className="border-b border-line-strong">
+                <Link
+                  href={l.href}
+                  className="group flex items-center justify-between gap-4 py-4 font-semibold text-paper transition-colors hover:text-glow"
+                >
+                  {l.label}
+                  <ArrowRight aria-hidden className="size-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
                 </Link>
               </li>
             ))}
-            <li>
-              <Link href="/maquette-gratuite" className="link-underline inline-block py-1 text-mist hover:text-paper">
-                Maquette gratuite
-              </Link>
-            </li>
-            <li>
-              <Link href="/tarifs" className="link-underline inline-block py-1 text-mist hover:text-paper">
-                Tarifs
-              </Link>
-            </li>
           </ul>
         </section>
       </main>

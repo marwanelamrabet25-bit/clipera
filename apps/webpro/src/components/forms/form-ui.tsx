@@ -2,12 +2,33 @@
 
 import Link from "next/link";
 import { forwardRef, type ReactNode } from "react";
-import { ArrowRight, Check, LoaderCircle } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, LoaderCircle } from "lucide-react";
 import { contact } from "@/config/site";
+import { primaryButton } from "@/components/ui/button";
+import { cn } from "@/lib/cn";
 import { HONEYPOT_FIELD } from "@/lib/form-status";
 
 export const inputCls =
-  "peer block w-full rounded-[3px] border border-line-strong bg-ink-2 px-4 py-3.5 text-[1rem] text-paper placeholder:text-slate transition-[border-color,background-color] duration-200 hover:border-paper/35 focus:border-electric focus:bg-ink-3 focus:outline-none aria-[invalid=true]:border-[#ff6b6b]";
+  "block w-full rounded-[3px] border border-field bg-ink-2 px-4 py-3.5 text-[1rem] text-paper placeholder:text-slate transition-[border-color,box-shadow] duration-200 hover:border-paper focus:border-electric focus:shadow-[0_0_0_1px_var(--color-electric)] focus:outline-none aria-[invalid=true]:border-error aria-[invalid=true]:shadow-[0_0_0_1px_var(--color-error)]";
+
+/** Compteur de caractères : visuel seulement, la limite est aussi vérifiée à l'envoi. */
+export function CharCount({ value, max }: { value: number; max: number }) {
+  return (
+    <span aria-hidden className={cn("ml-auto text-[0.8rem] font-normal tabular-nums", value > max ? "text-error" : "text-slate")}>
+      {value}/{max}
+    </span>
+  );
+}
+
+/** Liste déroulante native, avec le même chevron que les autres sélecteurs du site. */
+export function SelectShell({ children }: { children: ReactNode }) {
+  return (
+    <div className="relative">
+      {children}
+      <ChevronDown aria-hidden className="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-mist" />
+    </div>
+  );
+}
 
 export function FieldShell({
   id,
@@ -38,12 +59,12 @@ export function FieldShell({
             </span>
           )}
         </span>
-        {optional && <span className="t-label text-[0.75rem] text-slate">Facultatif</span>}
+        {optional && <span className="text-[0.8rem] font-normal text-slate">Facultatif</span>}
         {hint}
       </label>
       {children}
       {error && (
-        <p id={`${id}-error`} className="mt-2 text-sm text-[#ff8a8a]">
+        <p id={`${id}-error`} className="mt-2 text-sm text-error">
           {error}
         </p>
       )}
@@ -75,15 +96,19 @@ export const BotTraps = forwardRef<HTMLInputElement>(function BotTraps(_props, r
 export function ConsentField({ error, defaultChecked, text }: { error?: string; defaultChecked?: boolean; text: ReactNode }) {
   return (
     <div className="sm:col-span-2">
-      <label className="flex cursor-pointer items-start gap-3.5 text-[0.92rem] leading-relaxed text-mist">
-        <input
-          type="checkbox"
-          name="consent"
-          defaultChecked={defaultChecked}
-          aria-invalid={error ? true : undefined}
-          aria-describedby={error ? "consent-error" : undefined}
-          className="mt-1 size-[1.15rem] shrink-0 cursor-pointer accent-[#087BFF]"
-        />
+      <label className="flex cursor-pointer items-start gap-3.5 text-[0.95rem] leading-relaxed text-mist">
+        <span className="relative mt-px grid size-6 shrink-0 place-items-center">
+          <input
+            type="checkbox"
+            name="consent"
+            aria-required
+            defaultChecked={defaultChecked}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error ? "consent-error" : undefined}
+            className="peer absolute inset-0 size-full cursor-pointer appearance-none rounded-[3px] border border-field bg-ink-2 transition-colors checked:border-electric checked:bg-electric hover:border-paper aria-[invalid=true]:border-error"
+          />
+          <Check aria-hidden strokeWidth={3} className="pointer-events-none relative size-4 text-ink opacity-0 peer-checked:opacity-100" />
+        </span>
         <span>
           {text} En savoir plus :{" "}
           <Link href="/politique-confidentialite" className="link-inline">
@@ -97,7 +122,7 @@ export function ConsentField({ error, defaultChecked, text }: { error?: string; 
         </span>
       </label>
       {error && (
-        <p id="consent-error" className="mt-2 text-sm text-[#ff8a8a]">
+        <p id="consent-error" className="mt-2 text-sm text-error">
           {error}
         </p>
       )}
@@ -108,14 +133,14 @@ export function ConsentField({ error, defaultChecked, text }: { error?: string; 
 export function SubmitRow({ pending, label }: { pending: boolean; label: string }) {
   return (
     <>
-      <div className="mt-10 flex flex-col-reverse items-start justify-between gap-6 border-t border-line pt-8 sm:flex-row sm:items-center">
-        <p id="form-note" className="text-sm text-slate">
+      <div className="mt-9 flex flex-wrap-reverse items-center justify-between gap-5 border-t border-line pt-8">
+        <p id="form-note" className="text-sm text-mist">
           <span className="text-electric">*</span> Champs obligatoires.
         </p>
         <button
           type="submit"
           disabled={pending}
-          className="group/btn inline-flex h-14 items-center justify-between gap-5 rounded-[3px] bg-electric pr-4 pl-6 font-semibold text-ink transition-[background-color,transform] duration-200 hover:bg-glow active:scale-[0.985] disabled:cursor-wait disabled:opacity-70"
+          className={cn(primaryButton, "w-full disabled:cursor-wait disabled:opacity-70 sm:w-auto")}
         >
           {pending ? "Envoi en cours…" : label}
           {pending ? (
@@ -136,21 +161,21 @@ type AlertStatus = "unconfigured" | "failed" | "limited" | "blocked" | "too-fast
 
 const ALERTS: Record<AlertStatus, { title: string; fallback: boolean }> = {
   unconfigured: {
-    title: "L'envoi en ligne n'est pas encore activé sur ce site : votre demande n'a pas été transmise.",
+    title: "L’envoi en ligne n’est pas encore activé sur ce site : votre demande n’a pas été transmise.",
     fallback: true,
   },
   failed: {
-    title: "Votre demande n'a pas pu être envoyée pour le moment.",
+    title: "Votre demande n’a pas pu être envoyée pour le moment.",
     fallback: true,
   },
-  blocked: { title: "Votre demande n'a pas pu être envoyée.", fallback: true },
+  blocked: { title: "Votre demande n’a pas pu être envoyée.", fallback: true },
   limited: {
     title: "Plusieurs demandes ont été envoyées depuis votre connexion en peu de temps. Réessayez dans quelques minutes.",
     fallback: true,
   },
   "too-fast": {
     title:
-      "Le formulaire a été envoyé un peu trop vite. Vérifiez vos informations, puis cliquez de nouveau sur le bouton d'envoi.",
+      "Le formulaire a été envoyé un peu trop vite. Vérifiez vos informations, puis cliquez de nouveau sur le bouton d’envoi.",
     fallback: false,
   },
 };
@@ -164,7 +189,7 @@ export const DeliveryAlert = forwardRef<HTMLDivElement, { status: AlertStatus; m
 ) {
   const a = ALERTS[status];
   return (
-    <div ref={ref} tabIndex={-1} role="alert" className="mb-10 border-l-2 border-[#ff8a8a] bg-ink-3 p-6 outline-none">
+    <div ref={ref} tabIndex={-1} role="alert" className="mb-10 border border-error bg-ink-3 p-6 outline-none">
       <p className="font-semibold text-paper">{a.title}</p>
       {a.fallback && (
         <>
@@ -178,7 +203,7 @@ export const DeliveryAlert = forwardRef<HTMLDivElement, { status: AlertStatus; m
           </p>
           <a
             href={mailto}
-            className="mt-5 inline-flex h-11 items-center gap-3 rounded-[3px] bg-paper px-4 font-semibold text-ink transition-colors hover:bg-glow"
+            className="mt-5 inline-flex h-11 items-center gap-3 rounded-[3px] bg-electric px-4 font-semibold text-ink transition-colors hover:bg-glow"
           >
             Écrire depuis ma messagerie <ArrowRight className="size-4" aria-hidden />
           </a>
@@ -193,12 +218,14 @@ export const SuccessPanel = forwardRef<HTMLDivElement, { title: string; children
   ref,
 ) {
   return (
-    <div ref={ref} tabIndex={-1} role="status" className="rounded-[6px] border border-line bg-ink-2 p-8 outline-none md:p-12">
-      <span className="grid size-12 place-items-center rounded-full bg-electric text-ink">
+    <div ref={ref} tabIndex={-1} role="status" className="outline-none">
+      <span className="grid size-12 place-items-center bg-electric text-ink">
         <Check className="size-6" aria-hidden />
       </span>
-      <h2 className="mt-8 text-[2rem] leading-tight font-bold tracking-[-0.035em] text-paper">{title}</h2>
-      <div className="mt-4 max-w-[48ch] text-mist">{children}</div>
+      <h2 className="mt-8 measure-20 text-[clamp(1.7rem,1.4rem+1.2vw,2.4rem)] leading-[1.08] font-bold tracking-[-0.04em] text-paper">
+        {title}
+      </h2>
+      <div className="mt-4 measure-48 text-mist">{children}</div>
     </div>
   );
 });

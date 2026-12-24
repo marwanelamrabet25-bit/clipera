@@ -1,49 +1,34 @@
-import { SectionLabel } from "@/components/ui/section-label";
-import { Words } from "@/components/ui/words";
 import { ArrowLink } from "@/components/ui/button";
-import { CareOption, OfferGrid, PricingFootnote } from "./offer-cards";
-import type { Offer } from "@/config/offers";
+import { care } from "@/config/offers";
+import { PricingFootnote } from "./offer-cards";
+import { PricingTable } from "./pricing-table";
 
-/** Section « Tarifs » réutilisable (accueil, pages services). Tous les montants viennent de src/config/offers.ts. */
-export function PricingSection({
-  index,
-  ids,
-  title = ["Des tarifs clairs,", { text: "sans surprise.", className: "text-slate" }],
-  showCare = true,
-  showLink = true,
-  id = "tarifs",
-}: {
-  index?: string;
-  ids?: Offer["id"][];
-  title?: (string | { text: string; className?: string })[];
-  showCare?: boolean;
-  showLink?: boolean;
-  id?: string;
-}) {
+/** Section « Tarifs » de l'accueil. Tous les montants viennent de src/config/offers.ts. */
+export function PricingSection() {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="relative border-t border-line bg-ink-2/40 py-20 md:py-28">
+    <section id="tarifs" aria-labelledby="tarifs-title" className="py-20 md:py-32">
       <div className="shell">
-        <div className="grid-12 gap-y-8">
-          <div className="col-span-4 md:col-span-3">
-            <SectionLabel index={index}>Tarifs</SectionLabel>
-          </div>
-          <div className="col-span-4 md:col-span-9 md:flex md:items-end md:justify-between md:gap-10">
-            <Words id={`${id}-title`} className="t-h2 max-w-[15ch] text-paper" parts={title} />
-            <p data-reveal className="mt-6 max-w-[38ch] text-mist md:mt-0 md:mb-2">
-              Les paiements uniques et les paiements mensuels sont toujours affichés séparément.
-            </p>
-          </div>
+        <div className="grid-12 items-end gap-y-6">
+          <h2 id="tarifs-title" className="t-h2 col-span-4 text-paper md:col-span-12 lg:col-span-6">
+            Des tarifs clairs, affichés d’avance.
+          </h2>
+          <p className="col-span-4 measure-46 text-mist md:col-span-12 lg:col-span-5 lg:col-start-8 lg:pb-2">
+            Le site se paie une seule fois, les réseaux sociaux se paient chaque mois. Les deux montants restent toujours séparés.
+          </p>
         </div>
-        <div className="mt-16">
-          <OfferGrid ids={ids} />
+        <PricingTable className="mt-12 md:mt-16" />
+        {/* La seconde colonne reprend l'alignement de la colonne WEBPRO PACK du tableau. */}
+        <div className="mt-8 grid gap-y-8 lg:grid-cols-[70%_30%]">
           <PricingFootnote />
-        </div>
-        {showCare && <CareOption className="mt-10" />}
-        {showLink && (
-          <div className="mt-12">
+          <div className="flex flex-col items-start gap-3 lg:pl-9">
             <ArrowLink href="/tarifs">Voir le détail des tarifs</ArrowLink>
+            {care.status === "on-request" && (
+              <ArrowLink href="/contact?offre=care" tone="quiet">
+                Maintenance facultative — sur demande
+              </ArrowLink>
+            )}
           </div>
-        )}
+        </div>
       </div>
     </section>
   );

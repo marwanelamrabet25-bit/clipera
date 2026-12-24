@@ -21,20 +21,21 @@ export const metadata: Metadata = pageMetadata({
 });
 
 /**
- * Accueil : qui (héros + offres chiffrées) → quoi (2 expertises) → essayer sans risque (maquette, fond blanc)
- * → combien (tarifs) → où et avec qui (ancrage local) → comment (méthode) → questions → contact.
+ * Accueil : qui, pour qui, combien (héros) → quoi (deux prestations) → essayer (maquette, fond blanc)
+ * → combien (tableau des tarifs) → où et avec qui (carte du Doubs) → comment (méthode) → questions → contact (fond bleu).
  */
 export default function Home() {
   return (
     <>
       <Hero />
-      <Expertises index="01" />
-      <MockupOffer index="02" />
-      <PricingSection index="03" />
-      <Local index="04" />
-      <MethodCompact index="05" />
-      <FaqSection items={homeFaq} index="06" />
-      <ClosingCta orbit />
+      <Expertises />
+      <MockupOffer />
+      <PricingSection />
+      <Local />
+      <MethodCompact />
+      {/* Questions déjà balisées sur les pages dédiées : une question ne doit porter ses données structurées qu'une fois. */}
+      <FaqSection items={homeFaq} structured={false} />
+      <ClosingCta />
       <JsonLd data={offerCatalogJsonLd()} />
     </>
   );

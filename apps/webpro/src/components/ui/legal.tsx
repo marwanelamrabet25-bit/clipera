@@ -4,8 +4,8 @@ import type { ReactNode } from "react";
 export function LegalValue({ value, label }: { value: string | null | undefined; label: string }) {
   if (value) return <>{value}</>;
   return (
-    <mark className="rounded-[2px] bg-[#ffb020]/15 px-1.5 py-0.5 font-mono text-[0.85em] text-[#ffc861]">
-      [À compléter : {label}]
+    <mark className="bg-night px-1.5 py-0.5 text-[0.95em] text-paper">
+      À compléter : {label}
     </mark>
   );
 }
