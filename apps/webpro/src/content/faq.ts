@@ -48,7 +48,7 @@ export const faqItems = {
   },
   doubs: {
     q: "Travaillez-vous avec les entreprises du Doubs ?",
-    a: "Oui, c’est notre territoire. Basée à Pierrefontaine-les-Varans, WEBPRO AGENCY accompagne les professionnels dans tout le Doubs : Haut-Doubs, secteurs de Valdahon, Pontarlier, Morteau, Besançon, Ornans, Maîche et les autres communes du département. Nous privilégions les échanges directs, et pouvons aussi travailler à distance, partout en France.",
+    a: "Oui, c’est notre territoire. Basée à Pierrefontaine-les-Varans, WEBPRO AGENCY accompagne les professionnels de la commune, du Haut-Doubs et de tout le département : Pontarlier, Morteau, Maîche, Ornans, Besançon et toutes les autres communes. Nous privilégions les échanges directs, et pouvons aussi travailler à distance, partout en France.",
   },
   maintenance: {
     q: "Proposez-vous la maintenance du site ?",

@@ -11,7 +11,6 @@ export const doubsMap = {
   communeCount: 575,
   places: {
     "Pierrefontaine-les-Varans": [361.8, 229.3],
-    Valdahon: [272.2, 263.2],
     Pontarlier: [295.6, 414.7],
     Morteau: [375.2, 323.6],
     Besançon: [143.7, 207.8],

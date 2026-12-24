@@ -67,9 +67,9 @@ function Plan() {
   return (
     <div style={{ position: "absolute", left: 706, top: 84, width: 566, height: 620, display: "flex", flexDirection: "column", background: PAPER, color: INK, padding: "36px 40px" }}>
       <div style={{ flexShrink: 0, fontSize: 22, fontWeight: 800, letterSpacing: -0.6 }}>Votre entreprise</div>
-      <div style={{ flexShrink: 0, marginTop: 30, fontSize: 68, lineHeight: 1.0, fontWeight: 800, letterSpacing: -4, display: "flex", flexDirection: "column" }}>
+      <div style={{ flexShrink: 0, marginTop: 30, fontSize: 59, lineHeight: 1.04, fontWeight: 800, letterSpacing: -3.4, display: "flex", flexDirection: "column" }}>
         <span>Électricien</span>
-        <span>à Valdahon</span>
+        <span>à Pierrefontaine</span>
       </div>
       <div style={{ flexShrink: 0, marginTop: 28, width: 132, height: 52, display: "flex", alignItems: "center", justifyContent: "center", background: ELECTRIC, fontSize: 21, fontWeight: 700, letterSpacing: -0.4 }}>
         Appeler

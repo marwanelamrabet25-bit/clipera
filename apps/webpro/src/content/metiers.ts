@@ -6,7 +6,8 @@
  *
  * Règles :
  *  - Aucune entreprise réelle ni fictive : le plan s'adresse au visiteur (« Votre entreprise », « Vos photos »).
- *  - Les titres (« Électricien à Valdahon ») sont des exemples de formulation, pas des clients.
+ *  - Les titres (« Électricien à Pierrefontaine ») sont des exemples de formulation, pas des clients.
+ *  - Le premier métier, affiché par défaut, est situé à Pierrefontaine : c'est la commune mise en avant. Ne pas citer Valdahon.
  *  - `demo` reste à `null` tant qu'il n'existe pas de vraie démonstration en ligne. Une fois renseigné,
  *    le lien s'affiche avec la mention « Projet conceptuel » (voir docs/A-VALIDER.md).
  */
@@ -62,7 +63,7 @@ export const metiers = [
     sector: "Artisan du bâtiment",
     seek: "Savoir si vous faites ce type de travaux, si vous venez jusque chez eux, et comment vous joindre.",
     page: {
-      title: ["Électricien", "à Valdahon"],
+      title: ["Électricien", "à Pierrefontaine"],
       line: "Installation, rénovation, dépannage : maisons et locaux professionnels.",
       primary: "Appeler",
       icon: "phone",

@@ -23,7 +23,7 @@ Objectif : être trouvé par les professionnels qui cherchent un prestataire pou
 
 1. **Ancrage : Pierrefontaine-les-Varans** — présent dans le title de la page À propos et dans la description de l'accueil, le H1 de la page À propos, le pied de page de toutes les pages, la page contact, les données structurées (`addressLocality`) et l'image de partage.
 2. **Zone : le Doubs (25)** — cible commerciale centrale : H1 des deux pages services (« … du Doubs »), titles, descriptions, section « Une agence locale, ouverte à tous les projets du Doubs », carte des communes, `areaServed` dans les données structurées.
-3. **Bassins** — Haut-Doubs, Valdahon, Pontarlier, Morteau, Besançon, Ornans, Maîche (et Baume-les-Dames, Montbéliard sur la carte) : cités naturellement comme repères (FAQ, page À propos, carte), **jamais** comme limite, jamais répétés artificiellement.
+3. **Bassins** — Haut-Doubs, Pontarlier, Morteau, Besançon, Ornans, Maîche (et Baume-les-Dames, Montbéliard sur la carte) : cités naturellement comme repères (FAQ, page À propos, carte), **jamais** comme limite, jamais répétés artificiellement.
 
 Aucune fausse implantation : pas de « bureau à Besançon », pas d'adresse inventée.
 
@@ -38,7 +38,7 @@ Pertinence commerciale : forte = intention d'achat d'un prestataire ; moyenne = 
 | Expression | Intention | Prospect | Page | Pertinence | Priorité | Variantes à surveiller |
 | --- | --- | --- | --- | --- | --- | --- |
 | agence web Doubs | Trouver un prestataire | TPE/PME, commerçants | Accueil | Forte | P1 | agence web 25, agence internet Doubs, agence web Franche-Comté |
-| agence web Pierrefontaine-les-Varans | Prestataire de proximité | Professionnels du secteur | À propos (+ accueil) | Forte | P1 | agence web Haut-Doubs, agence web près de Valdahon |
+| agence web Pierrefontaine-les-Varans | Prestataire de proximité | Professionnels du secteur | À propos (+ accueil) | Forte | P1 | agence web Haut-Doubs, création site internet Pierrefontaine-les-Varans |
 | agence digitale Doubs | Prestataire « global » | PME | Accueil | Forte | P2 | agence digitale Haut-Doubs, agence marketing digital Doubs |
 | agence de communication Doubs | Prestataire com' (souvent print + web) | PME, associations | Accueil / À propos | Moyenne (périmètre plus large que l'offre) | P2 | agence de communication Besançon, Pontarlier |
 | créateur site web Doubs | Prestataire indépendant | Artisans, indépendants | Création de sites | Forte | P2 | webdesigner Doubs, développeur web Doubs |
@@ -150,7 +150,7 @@ Candidats les plus probables, dans l'ordre : **Besançon** (bassin le plus peupl
   - `Service` sur les deux pages services : offres et tarifs, zone desservie, public visé (entreprises, artisans, commerçants, indépendants), canal de contact ;
   - `OfferCatalog` (accueil, tarifs), `BreadcrumbList` (pages intérieures), `FAQPage` (création, réseaux sociaux, maquette, tarifs ; pas sur l'accueil, qui reprend des questions déjà balisées ailleurs), `Article` (articles : dates, mots-clés, rattachement à la page Conseils).
 - Maillage interne : services ↔ tarifs ↔ maquette gratuite ; page réseaux sociaux → article « Site internet ou réseaux sociaux » ; page création → article « Visibilité locale sur Google » ; chaque article renvoie vers les pages services, les tarifs et l'autre article ; maquette gratuite → page création. Ancres descriptives (« Création de sites internet dans le Doubs », « Lire : … »), jamais « cliquez ici ».
-- Ancrage local naturel, sans répétition artificielle : exemples de recherches locales sur la page création (« menuisier Pontarlier », « coiffeur Valdahon »), plans de page situés à Valdahon, Ornans, Besançon, Morteau, Pontarlier, Maîche ou dans le Haut-Doubs (exemples de formulation, jamais des implantations), « Du Haut-Doubs à Besançon… » sur la page réseaux sociaux, public visé sur la maquette gratuite (Pierrefontaine-les-Varans, Haut-Doubs, tout le Doubs).
+- Ancrage local naturel, sans répétition artificielle : exemples de recherches locales sur la page création (« menuisier Pierrefontaine-les-Varans », « coiffeur Pontarlier »), plans de page situés à Pierrefontaine (exemple par défaut), Ornans, Besançon, Morteau, Pontarlier, Maîche ou dans le Haut-Doubs (exemples de formulation, jamais des implantations), « Du Haut-Doubs à Besançon… » sur la page réseaux sociaux, public visé sur la maquette gratuite (Pierrefontaine-les-Varans, Haut-Doubs, tout le Doubs).
 
 ## 7. Architecture éditoriale
 
@@ -184,6 +184,6 @@ Règles : une question réelle par article, un exemple concret, aucune statistiq
 Observation faite avec un moteur de recherche, sans accès à Search Console : ce n'est **pas** une mesure de position dans Google.
 - Sur « agence web Doubs » et « création site internet Besançon », les premiers résultats sont des annuaires (Pages Jaunes, La Fabrique du Net, France Num) et des agences de Besançon installées depuis longtemps.
 - WEBPRO AGENCY n'apparaissait pas dans ces résultats. Le domaine a moins d'un mois : c'est attendu.
-- Conséquence : le site seul ne suffira pas sur ces expressions. Les leviers sont extérieurs : Search Console, fiche Google, présence dans les annuaires cités, premiers liens et premiers avis réels. Les recherches de proximité (« Pierrefontaine-les-Varans », « Valdahon », « Haut-Doubs ») sont l'entrée la plus réaliste.
+- Conséquence : le site seul ne suffira pas sur ces expressions. Les leviers sont extérieurs : Search Console, fiche Google, présence dans les annuaires cités, premiers liens et premiers avis réels. Les recherches de proximité (« Pierrefontaine-les-Varans », « Haut-Doubs ») sont l'entrée la plus réaliste.
 
 Aucune position n'est promise, ni à l'agence, ni à ses clients.

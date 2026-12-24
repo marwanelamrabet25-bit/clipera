@@ -156,8 +156,8 @@ export default function Page() {
             </h2>
             <p className="t-lead mt-7 measure-46 text-mist">
               Une optimisation SEO de base est comprise dans la création. Un site bien structuré, rapide et rédigé pour vos clients
-              est mieux compris par les moteurs de recherche, notamment pour les recherches locales du type « menuisier
-              Pontarlier » ou « coiffeur Valdahon ».
+              est mieux compris par les moteurs de recherche, notamment pour les recherches locales du type « menuisier{" "}
+              <span className="whitespace-nowrap">Pierrefontaine-les-Varans</span> » ou « coiffeur Pontarlier ».
             </p>
             <ul className="mt-9 border-t border-line text-balance">
               {seo.map((it) => (

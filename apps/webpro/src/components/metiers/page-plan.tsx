@@ -4,7 +4,7 @@ import type { Metier } from "@/content/metiers";
 import { cn } from "@/lib/cn";
 import { PhotoSlot } from "./photo-slot";
 
-/** « à Valdahon », « au Russey », « aux Fins » : la préposition suit l'article de la commune. */
+/** « à Ornans », « au Russey », « aux Fins » : la préposition suit l'article de la commune. */
 export function aCommune(commune: string) {
   const c = commune.trim();
   if (/^le\s/i.test(c)) return `au ${c.slice(3)}`;

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { PageHero } from "@/components/ui/page-hero";
 import { ArrowLink } from "@/components/ui/button";
 import { ClosingCta } from "@/components/ui/closing-cta";
-import { titleGroups } from "@/components/ui/typo";
+import { KeepWords, titleGroups } from "@/components/ui/typo";
 import { JsonLd } from "@/components/seo/json-ld";
 import { articles, articleBySlug } from "@/content/articles";
 import { abs, ORG_ID, pageMetadata } from "@/lib/seo";
@@ -103,7 +103,11 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
             {a.body.map((b, i) => {
               switch (b.type) {
                 case "p":
-                  return <p key={i}>{b.text}</p>;
+                  return (
+                    <p key={i}>
+                      <KeepWords text={b.text} />
+                    </p>
+                  );
                 case "h2":
                   return (
                     <h2

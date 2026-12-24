@@ -8,7 +8,6 @@ const places: { name: string; side: "left" | "right" }[] = [
   { name: "Baume-les-Dames", side: "left" },
   { name: "Montbéliard", side: "left" },
   { name: "Ornans", side: "left" },
-  { name: "Valdahon", side: "left" },
   { name: "Maîche", side: "right" },
   { name: "Morteau", side: "right" },
   { name: "Pontarlier", side: "right" },
@@ -38,8 +37,7 @@ export function DoubsMap({ className, priority }: { className?: string; /** En h
           <title id="map-title">Carte du Doubs</title>
           <desc id="map-desc">
             Chaque point représente une commune du Doubs. WEBPRO AGENCY est basée à Pierrefontaine-les-Varans et intervient dans
-            tout le département, notamment à Besançon, Baume-les-Dames, Montbéliard, Ornans, Valdahon, Maîche, Morteau et
-            Pontarlier.
+            tout le département, notamment à Besançon, Baume-les-Dames, Montbéliard, Ornans, Maîche, Morteau et Pontarlier.
           </desc>
           {places.map((p) => {
             const [x, y] = doubsMap.places[p.name];

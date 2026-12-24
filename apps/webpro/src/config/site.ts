@@ -72,27 +72,17 @@ export const location = {
 
 /**
  * Zone d'intervention : tout le Doubs, sans rayon fixe.
- * Les secteurs listés sont des repères pour le visiteur, pas une limite.
+ * Pierrefontaine-les-Varans est mise en avant ; les autres communes sont des repères, pas une limite.
  */
 export const serviceArea = {
   summary: "Pierrefontaine-les-Varans · Doubs et communes environnantes",
   sentence:
     "Basée à Pierrefontaine-les-Varans, WEBPRO AGENCY accompagne les entreprises, artisans, commerçants et indépendants dans tout le Doubs, les communes environnantes et, à distance, partout en France.",
-  sectors: [
-    "Pierrefontaine-les-Varans et alentours",
-    "Haut-Doubs",
-    "Valdahon",
-    "Pontarlier",
-    "Morteau",
-    "Besançon",
-    "Ornans",
-    "Maîche",
-  ],
   /**
    * Communes citées comme repères dans les données structurées (`areaServed`), en plus du département entier.
    * Ce sont des exemples de secteurs desservis, pas une liste limitative.
    */
-  towns: ["Pierrefontaine-les-Varans", "Valdahon", "Pontarlier", "Morteau", "Besançon", "Ornans", "Maîche"],
+  towns: ["Pierrefontaine-les-Varans", "Pontarlier", "Morteau", "Besançon", "Ornans", "Maîche"],
 } as const;
 
 /**

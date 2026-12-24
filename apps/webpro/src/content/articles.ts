@@ -43,7 +43,7 @@ export const articles: Article[] = [
     body: [
       {
         type: "p",
-        text: "Quand quelqu’un cherche « coiffeur Pontarlier », « menuisier près de chez moi » ou « restaurant Valdahon », Google affiche généralement une carte accompagnée de quelques entreprises, puis les résultats classiques. Pour une entreprise locale, apparaître dans ces résultats peut faire une vraie différence. Bonne nouvelle : plusieurs leviers sont entre vos mains.",
+        text: "Quand quelqu’un cherche « coiffeur Pierrefontaine-les-Varans », « menuisier près de chez moi » ou « restaurant Pontarlier », Google affiche généralement une carte accompagnée de quelques entreprises, puis les résultats classiques. Pour une entreprise locale, apparaître dans ces résultats peut faire une vraie différence. Bonne nouvelle : plusieurs leviers sont entre vos mains.",
       },
       { type: "h2", id: "criteres", text: "Comment Google choisit les résultats locaux" },
       {

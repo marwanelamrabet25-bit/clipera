@@ -75,12 +75,13 @@ Le lien s'affiche alors sous le plan de ce métier (accueil et création de site
 
 ## Choix du 24 décembre 2026 (modifiables)
 - **Direction** : le noir est l'agence, la feuille blanche est le client, le bleu est l'action. Couleurs, logo, accroche, prix et textes validés conservés.
-- **Plan de page par métier** sur l'accueil et la page Création de sites, idées de contenus sur la page Réseaux sociaux : neuf métiers, textes à relire dans `src/content/metiers.ts`. Les titres (« Électricien à Valdahon ») sont des exemples de formulation, pas des clients.
+- **Plan de page par métier** sur l'accueil et la page Création de sites, idées de contenus sur la page Réseaux sociaux : neuf métiers, textes à relire dans `src/content/metiers.ts`. Les titres (« Électricien à Pierrefontaine ») sont des exemples de formulation, pas des clients.
 - **Fiches de métiers** (« ce que vos clients cherchent en premier ») : bon sens commercial, sans chiffre ni étude citée. À corriger si ton expérience dit autre chose.
 - **Zone d'intervention** : « et, à distance, partout en France » ajouté aux textes et aux données structurées, selon le brief.
 - **Données structurées** : le type `Organization` remplace `ProfessionalService` tant qu'aucune adresse n'est publiée ; il redevient `ProfessionalService` tout seul si `streetAddress` est renseigné.
 - **Adresse technique** : `webpro-agency.vercel.app` redirige vers `www.webproagency.fr`, pour qu'une seule adresse circule.
-- **Mots exemples** « Valdahon », « Pontarlier », « Haut-Doubs » dans les plans : ce sont des repères pour le visiteur, jamais présentés comme des implantations.
+- **Pierrefontaine mise en avant** (ta demande du 24 décembre) : l'exemple affiché par défaut est « Électricien à Pierrefontaine » (accueil, création de sites, images de partage, champ « Ma commune »). Valdahon n'est plus cité nulle part sur le site, ni sur la carte, ni dans les données structurées. Règle : ne pas le réintroduire.
+- **Autres communes** « Pontarlier », « Ornans », « Haut-Doubs »… dans les plans des autres métiers : ce sont des repères pour le visiteur, jamais présentés comme des implantations.
 
 ## Choix de la refonte du début décembre 2026 (modifiables)
 - Accueil réordonné et raccourci (−13 % de hauteur sur mobile) : hero avec les trois offres et la maquette gratuite visibles dès le premier écran → expertises → maquette gratuite (section claire) → tarifs → ancrage local → méthode courte → FAQ (6 questions) → appel final. Aucun texte supprimé du site : la méthode détaillée et les autres questions restent sur la page Création de sites.
