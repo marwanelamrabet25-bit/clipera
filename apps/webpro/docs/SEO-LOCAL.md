@@ -13,7 +13,8 @@ Objectif : être trouvé par les professionnels qui cherchent un prestataire pou
 | ⚠️ Hypothèse | Code postal **25510** utilisé dans les données structurées (`src/config/site.ts`) : à confirmer |
 | ⚠️ Hypothèse | L'agence ne reçoit pas de public à une adresse fixe : aucune adresse précise n'est publiée |
 | ✅ Confirmé | Nom de domaine `www.webproagency.fr` (depuis le 5 décembre 2026), tarifs |
-| ❓ À valider | Statut juridique, réseaux sociaux de l'agence, éligibilité et mode de création de la fiche Google Business Profile |
+| ✅ Confirmé (par toi, 24 décembre 2026) | Fiche Google Business Profile terminée, deux avis reçus |
+| ❓ À valider | Statut juridique, réseaux sociaux de l'agence, lien de la fiche Google |
 | ❓ À valider | Volumes de recherche : **aucun volume n'est indiqué ici**, faute d'accès à un outil de données (Google Keyword Planner, Search Console). La priorisation ci-dessous est qualitative. |
 
 ---
@@ -169,7 +170,7 @@ Règles : une question réelle par article, un exemple concret, aucune statistiq
 
 1. ~~Définir `NEXT_PUBLIC_SITE_URL`~~ ✅ fait le 5 décembre 2026.
 2. Search Console + Bing Webmaster Tools, envoi du sitemap (voir `CHECKLISTS.md`).
-3. Fiche Google Business Profile si l'activité est éligible (voir `CHECKLISTS.md`, attention à l'adresse).
+3. ~~Fiche Google Business Profile~~ ✅ terminée, deux avis (24 décembre 2026). Reste à la relier au site : voir `CHECKLISTS.md` § 3.
 4. Coordonnées identiques partout (site, fiche Google, réseaux, annuaires).
 5. Inscription dans quelques annuaires **pertinents** : Pages Jaunes, annuaire de la CCI Saône-Doubs, annuaires des communes / communautés de communes, réseaux d'entreprises locaux. Éviter les annuaires de liens sans valeur.
 6. Liens locaux légitimes : partenaires, associations soutenues, presse locale, clients satisfaits (mention « site réalisé par » avec accord).

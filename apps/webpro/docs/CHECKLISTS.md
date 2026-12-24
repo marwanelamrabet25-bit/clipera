@@ -49,8 +49,10 @@ Mis à jour le 24 décembre 2026. Une case cochée est faite **et** vérifiée ;
 ## 3. Google Business Profile (fiche d'établissement)
 > Important : si l'agence travaille depuis une adresse privée et **ne reçoit pas de clients** à cette adresse, il faut créer la fiche comme **établissement de zone de service** et **masquer l'adresse**. Ne jamais publier une fausse vitrine, une adresse fictive ou une domiciliation non autorisée par les règles de Google (voir l'aide « Règles concernant la représentation de votre établissement »).
 
-- [ ] Vérifier l'éligibilité selon les règles Google en vigueur au moment de la création.
-- [ ] Créer la fiche sur business.google.com avec le nom exact « WEBPRO AGENCY » (sans ajouter de mots-clés au nom).
+**État : fiche terminée, deux avis reçus** (indiqué par toi le 24 décembre 2026 ; la fiche n'a pas été consultée depuis le projet). Les points ci-dessous servent de contrôle.
+
+- [x] Vérifier l'éligibilité selon les règles Google en vigueur au moment de la création.
+- [x] Créer la fiche sur business.google.com avec le nom exact « WEBPRO AGENCY » (sans ajouter de mots-clés au nom).
 - [ ] Catégorie principale pertinente (par ex. « Concepteur de sites Web » ou « Agence de marketing » selon la liste proposée), catégories secondaires seulement si justifiées.
 - [ ] Zone desservie : le Doubs et/ou les principales communes (sans limiter artificiellement).
 - [ ] Téléphone `07 68 35 50 56`, site internet, horaires réels (ou « sur rendez-vous »).
@@ -59,7 +61,9 @@ Mis à jour le 24 décembre 2026. Une case cochée est faite **et** vérifiée ;
   > WEBPRO AGENCY est une agence digitale basée à Pierrefontaine-les-Varans, dans le Doubs. Nous accompagnons les entreprises, artisans, commerçants et indépendants dans leur présence en ligne : création de sites internet vitrines (design personnalisé, adapté au mobile, formulaire de contact, optimisation SEO de base) et gestion des réseaux sociaux (publications, visuels, montage vidéo, Reels et contenus courts). Avant de vous décider, vous pouvez découvrir gratuitement une première maquette de votre futur site. Nous travaillons avec les professionnels de tout le Doubs : Valdahon, Pontarlier, Morteau, Besançon, Ornans, Maîche et alentours.
 - [ ] Logo, photo de couverture, quelques visuels réels (pas d'exemples fictifs présentés comme des réalisations clients).
 - [ ] Valider la fiche (procédure de validation imposée par Google).
-- [ ] Demander des avis **uniquement** à de vrais clients, après une prestation ; répondre à chaque avis.
+- [x] Demander des avis **uniquement** à de vrais clients, après une prestation (deux avis au 24 décembre 2026).
+- [ ] Répondre à chaque avis.
+- [ ] Relier le site à la fiche : copier le lien de la fiche (bouton « Partager ») pour ajouter « Voir nos avis sur Google » et le déclarer dans les données structurées (`sameAs`). Ne pas recopier les avis ni publier de note en données structurées : Google n'affiche pas les étoiles qu'une entreprise se donne sur son propre site.
 - [ ] Publier régulièrement des actualités sur la fiche (nouvelle réalisation, article de conseil).
 - [ ] Vérifier que nom, téléphone et site sont strictement identiques sur le site, la fiche, les réseaux et les annuaires.
 
@@ -126,6 +130,6 @@ Accessibilité 100, SEO 100. Bonnes pratiques : 96 en local, à cause du script 
 | Bing Webmaster Tools | — | Importer depuis Search Console |
 | PageSpeed Insights (pagespeed.web.dev) | Rien à installer | Tester l'accueil et les deux pages services après chaque mise en ligne importante |
 | Test des résultats enrichis de Google | Rien à installer | Tester une page service après la mise en ligne |
-| Fiche Google Business Profile | En cours, sur ton compte | Voir § 3 |
+| Fiche Google Business Profile | ✅ Terminée, deux avis (indiqué par toi le 24 décembre 2026) | Transmettre le lien de la fiche, répondre aux avis (§ 3) |
 
 Aucun identifiant fictif n'est présent dans le code : une variable vide n'ajoute rien à la page.

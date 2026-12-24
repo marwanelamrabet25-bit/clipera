@@ -23,6 +23,7 @@ Rien de ce qui suit n'a été inventé sur le site : chaque information inconnue
 ## Informations manquantes (non bloquantes)
 | Élément | Où | Effet actuel |
 | --- | --- | --- |
+| Lien de la fiche Google (terminée, deux avis au 24 décembre 2026) | à ajouter dans `src/config/site.ts` | Aucun lien vers les avis sur le site |
 | URL Instagram, Facebook, TikTok | `src/config/site.ts` → `socials` | Aucun lien de réseau affiché |
 | Logo vectoriel (SVG) et fichiers sources | `public/brand/` | Logo extrait de la planche (PNG, fond transparent) : net en usage courant, moins parfait en très grand format |
 | Photos réelles (agence, coulisses, projets) | à ajouter | Le site s'appuie sur des plans de page dessinés en code, présentés comme des exemples |
