@@ -54,7 +54,7 @@ Vérifications : `pnpm typecheck`, `pnpm lint`, `pnpm build` (ou `pnpm check` po
 | `/blog` · `/blog/[slug]` | Conseils (2 articles) |
 | `/mentions-legales` · `/politique-confidentialite` | Pages légales (à compléter) |
 
-Pas de page « Réalisations » : l'agence ne présente pas de réalisations clients pour l'instant. Les anciennes adresses (`/realisations`, `/portfolio`, `/apercu/...`) redirigent temporairement vers la maquette gratuite ; `/creation-contenu` redirige vers la section vidéos de la page réseaux sociaux. Voir `next.config.ts`.
+Pas de page « Réalisations » : l'agence ne présente pas de réalisations clients pour l'instant. Les anciennes adresses (`/realisations`, `/portfolio`, `/apercu/...`) redirigent temporairement vers les démonstrations de la page Création de sites ; `/creation-contenu` redirige vers la section vidéos de la page réseaux sociaux. Voir `next.config.ts`.
 
 ## Modifier les contenus
 Toutes les informations modifiables sont centralisées :
@@ -66,7 +66,8 @@ Toutes les informations modifiables sont centralisées :
 | `src/config/offers.ts` | **Offres et tarifs** (voir ci-dessous) |
 | `src/config/legal.ts` | **Informations légales** : à compléter avant publication |
 | `src/config/navigation.ts` | Menus et appel à l'action principal |
-| `src/content/metiers.ts` | **Neuf métiers** : plan de page, ce que cherchent les clients, idées de contenus, déroulé vidéo, démonstration en ligne |
+| `src/content/metiers.ts` | **Neuf métiers** : plan de page, ce que cherchent les clients, idées de contenus, déroulé vidéo |
+| `src/content/demos.ts` | **Trois démonstrations** : nom, secteur, adresse, mention obligatoire |
 | `src/content/method.ts` · `src/content/mockup-steps.ts` | Étapes de la méthode et de la maquette gratuite |
 | `src/content/faq.ts` | Questions fréquentes communes (montants lus dans `offers.ts`) ; chaque page service a aussi les siennes |
 | `src/content/articles.ts` | Articles de conseils |
@@ -86,12 +87,14 @@ Après une modification de textes : `python3 scripts/fr-typo.py src` (espaces in
 
 Pour chaque offre : nom, description, lignes de facturation (`once` / `month`), contenu, éléments non compris, conditions (vide = non communiquées, rien n'est inventé), visibilité (`visible`). Les quantités de la gestion des réseaux sociaux ne sont pas validées : une fois fixées, les écrire dans `includes`. La mention de TVA (`vatNote`) s'affiche dès qu'elle est renseignée.
 
-### Visuels : des plans, pas de faux sites
-Le site ne montre **aucun site fictif** ni capture d'écran d'entreprise inventée. Les visuels sont dessinés en code (`src/components/metiers/`) à partir des textes de `src/content/metiers.ts` : plan de page qui change avec le métier choisi, formats de publication, déroulé d'une vidéo, aperçu Google. Ils s'adressent au visiteur (« Votre entreprise », « Vos chantiers ») et sont présentés comme des exemples.
+### Visuels : des plans et trois démonstrations
+Les plans sont dessinés en code (`src/components/metiers/`) à partir des textes de `src/content/metiers.ts` : plan de page qui change avec le métier choisi, formats de publication, déroulé d'une vidéo, aperçu Google. Ils s'adressent au visiteur (« Votre entreprise », « Vos chantiers ») et sont présentés comme des exemples.
+
+Les seules captures sont celles des trois sites de démonstration (`src/content/demos.ts`, `src/components/demos/`, `src/assets/demos/`), réellement en ligne et toujours annoncés comme des projets conceptuels pour des entreprises fictives. Leur code est dans `demos/`.
 
 Si le visiteur saisit le nom de son entreprise ou sa commune, le plan se personnalise dans son navigateur ; ces mots restent dans l'onglet et préremplissent la demande de maquette.
 
-Les anciens exemples (entreprises fictives, pages `/apercu/...`) ont été retirés ; le code reste dans l'historique Git (commit `ba53c54`). **À venir** : de vraies démonstrations en ligne. La place est prête, voir « Bibliothèque de démonstrations » dans `docs/A-VALIDER.md`.
+Les anciens exemples (entreprises fictives, pages `/apercu/...`) ont été retirés ; le code reste dans l'historique Git (commit `ba53c54`).
 
 ### Logo
 Le logo officiel a été extrait de la planche d'identité fournie (`brand/source/planche-identite-visuelle.png`) avec fond transparent, sans modification des proportions (script : `brand/extract-logo.py`). Fichiers : `public/brand/`, favicon et icônes : `src/app/`.

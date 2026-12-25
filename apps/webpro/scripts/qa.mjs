@@ -16,6 +16,9 @@ const BASE = process.env.BASE_URL || "http://localhost:3000";
 const shotsDir = process.argv.includes("--shots") ? process.argv[process.argv.indexOf("--shots") + 1] : null;
 if (shotsDir) fs.mkdirSync(shotsDir, { recursive: true });
 
+/** Adresses des démonstrations (src/content/demos.ts) : les seules en vercel.app que le site a le droit d'afficher. */
+const demoUrls = [...fs.readFileSync(new URL("../src/content/demos.ts", import.meta.url), "utf8").matchAll(/url: "([^"]+)"/g)].map((m) => m[1]);
+
 const sitemap = await (await fetch(`${BASE}/sitemap.xml`)).text();
 const routes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
 routes.push("/page-inexistante");
@@ -93,6 +96,7 @@ async function checkRoute(ctx, route) {
   if (info.broken.length) problems.push(`${route} images cassées : ${info.broken.join(", ")}`);
   if (info.noAlt.length) problems.push(`${route} images sans alt : ${info.noAlt.join(", ")}`);
   if (info.jsonld.includes(false)) problems.push(`${route} JSON-LD invalide`);
+  info.badHrefs = info.badHrefs.filter((h) => !demoUrls.includes(h));
   if (info.badHrefs.length) problems.push(`${route} liens suspects : ${info.badHrefs.join(", ")}`);
   if (info.emptyButtons) problems.push(`${route} ${info.emptyButtons} lien(s)/bouton(s) sans libellé accessible`);
   if (info.duplicateIds.length) problems.push(`${route} identifiants en double : ${[...new Set(info.duplicateIds)].join(", ")}`);

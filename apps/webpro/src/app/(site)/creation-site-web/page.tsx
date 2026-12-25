@@ -3,17 +3,19 @@ import { PageHero } from "@/components/ui/page-hero";
 import { ButtonLink, ArrowLink } from "@/components/ui/button";
 import { Essentials } from "@/components/ui/essentials";
 import { HonestNote } from "@/components/ui/honest-note";
+import { DemoStrip, DemoTitle } from "@/components/demos/demo-strip";
 import { AnnotatedPlan } from "@/components/metiers/annotated-plan";
 import { SearchPreview } from "@/components/metiers/search-preview";
 import { Method } from "@/components/home/method";
 import { FaqSection } from "@/components/home/faq-section";
 import { ClosingCta } from "@/components/ui/closing-cta";
-import { Group } from "@/components/ui/typo";
+import { Group, KeepWords } from "@/components/ui/typo";
 import { PriceStatement } from "@/components/offers/price-statement";
 import { JsonLd } from "@/components/seo/json-ld";
 import { pageMetadata, serviceJsonLd } from "@/lib/seo";
 import { formatPrice, offerById } from "@/config/offers";
 import { primaryCta } from "@/config/navigation";
+import { demosMention } from "@/content/demos";
 import { metiers } from "@/content/metiers";
 import { faqItems, priceSentences, type QA } from "@/content/faq";
 
@@ -114,6 +116,24 @@ export default function Page() {
           <div className="mt-14 md:mt-20">
             <AnnotatedPlan />
           </div>
+        </div>
+      </section>
+
+      <section id="demonstrations" aria-labelledby="sw-demos" className="border-t border-line py-20 md:py-28">
+        <div className="shell">
+          <div className="grid-12 gap-y-6">
+            <h2 id="sw-demos" className="t-h2 col-span-4 text-paper md:col-span-12 lg:col-span-7">
+              <DemoTitle />
+            </h2>
+            <p className="t-lead col-span-4 measure-50 text-mist md:col-span-12 lg:col-span-5 lg:col-start-8">
+              Un artisan, un restaurant, un salon de coiffure. Chaque site est dessiné pour son métier, sans modèle commun :
+              parcourez-les sur votre téléphone ou sur un ordinateur.
+            </p>
+          </div>
+          <DemoStrip className="mt-12 md:mt-16" />
+          <p className="mt-10 text-sm text-mist">
+            <KeepWords text={demosMention} />
+          </p>
         </div>
       </section>
 

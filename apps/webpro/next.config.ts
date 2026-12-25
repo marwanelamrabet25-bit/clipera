@@ -71,15 +71,15 @@ const nextConfig: NextConfig = {
       // Contenus vidéo : intégrés à la gestion des réseaux sociaux.
       { source: "/creation-contenu", destination: "/gestion-reseaux-sociaux#videos", permanent: true },
       { source: "/creation-de-contenu", destination: "/gestion-reseaux-sociaux#videos", permanent: true },
-      // Pas de page réalisations tant qu'il n'y a pas de projets clients réels (redirection temporaire).
-      { source: "/realisations", destination: "/maquette-gratuite", permanent: false },
-      { source: "/realisations/:slug*", destination: "/maquette-gratuite", permanent: false },
-      { source: "/realisation", destination: "/maquette-gratuite", permanent: false },
-      { source: "/portfolio", destination: "/maquette-gratuite", permanent: false },
+      // Pas de page réalisations tant qu'il n'y a pas de projets clients réels : renvoi temporaire vers les démonstrations.
+      { source: "/realisations", destination: "/creation-site-web#demonstrations", permanent: false },
+      { source: "/realisations/:slug*", destination: "/creation-site-web#demonstrations", permanent: false },
+      { source: "/realisation", destination: "/creation-site-web#demonstrations", permanent: false },
+      { source: "/portfolio", destination: "/creation-site-web#demonstrations", permanent: false },
       { source: "/maquette", destination: "/maquette-gratuite", permanent: true },
-      // Anciennes pages d'exemples (entreprises fictives) retirées : elles seront remplacées par de vrais sites.
-      { source: "/apercu", destination: "/maquette-gratuite", permanent: false },
-      { source: "/apercu/:path*", destination: "/maquette-gratuite", permanent: false },
+      // Anciennes pages d'exemples, remplacées par les trois sites de démonstration.
+      { source: "/apercu", destination: "/creation-site-web#demonstrations", permanent: false },
+      { source: "/apercu/:path*", destination: "/creation-site-web#demonstrations", permanent: false },
       { source: "/prix", destination: "/tarifs", permanent: true },
       { source: "/offres", destination: "/tarifs", permanent: true },
       { source: "/creation-site-internet", destination: "/creation-site-web", permanent: true },

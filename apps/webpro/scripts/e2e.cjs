@@ -196,6 +196,42 @@ const check = (name, ok, detail = "") => results.push({ name, ok: Boolean(ok), d
     await ctx.close();
   }
 
+  // 8. Démonstrations : trois liens vers de vrais sites, annoncés comme fictifs, sans mouvement quand le métier change
+  {
+    const expected = ["https://demo-chaudeau.vercel.app", "https://demo-maison-eleane.vercel.app", "https://demo-atelier-noir.vercel.app"];
+    for (const [path, width] of [["/", 1280], ["/", 390], ["/creation-site-web", 390]]) {
+      const page = await browser.newPage({ viewport: { width, height: 844 } });
+      await page.goto(BASE + path, { waitUntil: "networkidle" });
+      const zone = page.locator("#demonstrations");
+      const cards = await zone.locator("ul a").evaluateAll((all) => all.map((a) => ({ href: a.getAttribute("href"), ok: a.target === "_blank" && a.rel.includes("noopener"), h: a.querySelector("img").parentElement.getBoundingClientRect().height })));
+      check(`Démonstrations ${path} [${width}] : trois liens attendus, dans un nouvel onglet`, cards.map((c) => c.href).join() === expected.join() && cards.every((c) => c.ok));
+      check(`Démonstrations ${path} [${width}] : mention « conceptuels » et « fictives »`, /Projets conceptuels — Maquettes de démonstration réalisées par WEBPRO AGENCY\. Entreprises fictives\./.test(await zone.innerText()));
+      if (width > 768) check(`Démonstrations ${path} [${width}] : captures à la même hauteur`, Math.max(...cards.map((c) => c.h)) - Math.min(...cards.map((c) => c.h)) < 1, cards.map((c) => c.h.toFixed(1)).join(" / "));
+      if (path === "/") {
+        const figure = page.locator("main figure").first();
+        const link = figure.locator('a[href*="demo-"], a[href="#demonstrations"]');
+        const read = async (tab) => {
+          await figure.getByRole("radio", { name: tab, exact: true }).check();
+          return [await link.getAttribute("href"), Math.round((await figure.boundingBox()).height)];
+        };
+        const seen = [await read("Artisan"), await read("Restaurant"), await read("Coiffeur"), await read("Hôtel")];
+        check(`Plan de page [${width}] : le lien suit le métier choisi`, seen.map((v) => v[0]).join() === [...expected, "#demonstrations"].join(), seen.map((v) => v[0]).join(" "));
+        check(`Plan de page [${width}] : hauteur constante quand le métier change`, new Set(seen.map((v) => v[1])).size === 1, seen.map((v) => v[1]).join(" / "));
+        await link.click();
+        await page.waitForTimeout(900);
+        const top = await zone.evaluate((e) => e.getBoundingClientRect().top);
+        check(`Plan de page [${width}] : le renvoi mène aux démonstrations`, top >= 0 && top < 400, `${Math.round(top)} px`);
+      }
+      await page.close();
+    }
+    const page = await browser.newPage();
+    for (const old of ["/realisations", "/portfolio", "/apercu/menuiserie"]) {
+      await page.goto(BASE + old, { waitUntil: "load" });
+      check(`${old} : renvoi vers les démonstrations`, /\/creation-site-web#demonstrations$/.test(page.url()), page.url());
+    }
+    await page.close();
+  }
+
   await browser.close();
   const failed = results.filter((r) => !r.ok);
   for (const r of results) console.log(`${r.ok ? "✓" : "✗"} ${r.name}${r.detail ? ` — ${r.detail}` : ""}`);

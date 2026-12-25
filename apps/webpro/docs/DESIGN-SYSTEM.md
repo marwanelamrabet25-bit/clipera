@@ -1,6 +1,6 @@
 # Design system — WEBPRO AGENCY
 
-Mis à jour le 24 décembre 2026. Ce document décrit ce qui est réellement en place dans le code.
+Mis à jour le 25 décembre 2026. Ce document décrit ce qui est réellement en place dans le code.
 
 ## 1. Direction artistique
 
@@ -22,7 +22,7 @@ Le mouvement circulaire du W du logo devient un soulignement tracé à la main. 
 - cartes identiques répétées, badges et pastilles décoratives, boutons en forme de pilule ;
 - halos, dégradés d'ambiance, verre dépoli (seul l'en-tête est flouté au défilement, pour la lisibilité), grain, particules, 3D ;
 - numérotation « 01, 02, 03 » décorative et petites capitales en chasse fixe : un numéro n'apparaît que s'il y a un ordre réel (étapes, repères) ;
-- titres bicolores, animations en boucle, chiffres, avis, logos ou sites inventés.
+- titres bicolores, animations en boucle, chiffres, avis ou logos inventés ; un site fictif n'est montré que s'il existe vraiment en ligne et s'il est annoncé comme une démonstration.
 
 ### Références étudiées
 | Référence | Ce qui en a été retenu (principes, pas d'interface copiée) |
@@ -92,7 +92,7 @@ Typographie française : espaces insécables avant `? ! : ;`, dans les guillemet
 - Cibles tactiles : 48 px au moins pour les boutons, 32 px pour les liens isolés.
 
 ### Visuels
-Tous les visuels sont **dessinés en code** à partir des textes de `src/content/metiers.ts` : plan de page, trois formats de publication, déroulé d'une vidéo, aperçu Google. Les emplacements de photo portent la grille de cadrage d'un appareil et le nom de la photo à fournir : c'est une consigne, pas une fausse photo. Les visuels s'adressent au visiteur (« Votre entreprise ») et ne représentent jamais une entreprise.
+Hors démonstrations, tous les visuels sont **dessinés en code** à partir des textes de `src/content/metiers.ts` : plan de page, trois formats de publication, déroulé d'une vidéo, aperçu Google. Les emplacements de photo portent la grille de cadrage d'un appareil et le nom de la photo à fournir : c'est une consigne, pas une fausse photo. Les visuels s'adressent au visiteur (« Votre entreprise ») et ne représentent jamais une entreprise.
 
 Photographies à venir (portrait, coulisses, projets clients) : lumière naturelle, cadrages serrés sur les mains et les matières, tons neutres ; pas de banque d'images.
 
@@ -108,9 +108,14 @@ Photographies à venir (portrait, coulisses, projets clients) : lumière naturel
 | `annotated-plan` | Le plan avec sept repères qui renvoient à la liste de ce que comprend un site |
 | `post-trio`, `reel-storyboard` | Trois formats de publication ; déroulé d'une vidéo de quinze secondes |
 | `search-preview` | Aperçu d'un résultat Google, avec son explication |
-| `demo-link` | Lien vers une vraie démonstration en ligne ; invisible tant qu'il n'y en a pas (voir `A-VALIDER.md`) |
+| `demo-link` | Sous le plan de l'accueil : le site de démonstration du métier choisi, sinon un renvoi vers les trois ; hauteur constante |
 
 Le choix du visiteur est gardé dans l'onglet (`src/lib/project-store.ts`), préremplit la demande de maquette, n'est jamais envoyé tout seul et disparaît à la fermeture de l'onglet.
+
+### Démonstrations — `components/demos/`
+| Composant | Rôle |
+| --- | --- |
+| `demo-strip` | Une seule rangée : un site vu sur ordinateur (deux colonnes), deux vus sur téléphone (une colonne chacun), à la même hauteur. Sur téléphone, le premier prend toute la largeur. Ce sont les seules photographies du site : elles apportent la couleur, le reste de la page n'en ajoute pas |
 
 ### Offres — `components/offers/`
 | Composant | Rôle |

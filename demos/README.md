@@ -20,10 +20,10 @@ Technique commune : [Astro](https://astro.build) (pages statiques, images AVIF e
 - Les formulaires n’envoient rien : la politique de sécurité de chaque page interdit toute connexion sortante (`connect-src 'none'`).
 - Les photographies viennent de Pexels (licence gratuite, usage commercial permis, attribution facultative). Identifiants et liens : `src/photos/sources.json` et page « à propos » de chaque site. Aucune image n’est commune à deux sites.
 
-## Pour la future bibliothèque du site WEBPRO AGENCY
+## Sur le site WEBPRO AGENCY
 
 `catalogue/catalogue.json` contient pour chaque site : nom, secteur, description, images de présentation (ordinateur et téléphone), mention « conceptuel » et adresse (`url`, provisoire pour l’instant).
-Le champ `metier` reprend l’identifiant utilisé par `apps/webpro/src/content/metiers.ts`. Une fois un site en ligne, il suffit d’y remplacer `demo: null` par son adresse et son libellé : le lien et la mention s’affichent déjà tout seuls.
+Le site montre les trois démonstrations sur l’accueil et la page Création de sites. Leur nom, leur adresse et leur mention se règlent dans `apps/webpro/src/content/demos.ts` ; leurs captures se refont avec `node scripts/demos.cjs` depuis `apps/webpro` (les trois sites construits et lancés).
 
 ## Outils
 

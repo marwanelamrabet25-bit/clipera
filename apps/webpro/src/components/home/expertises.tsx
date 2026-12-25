@@ -1,9 +1,11 @@
 import type { CSSProperties } from "react";
 import { ArrowLink } from "@/components/ui/button";
-import { ServiceTitle } from "@/components/ui/typo";
+import { KeepWords, ServiceTitle } from "@/components/ui/typo";
+import { DemoStrip, DemoTitle } from "@/components/demos/demo-strip";
 import { PostTrio } from "@/components/metiers/post-trio";
 import { formatPrice, offerById } from "@/config/offers";
 import { serviceBySlug } from "@/config/services";
+import { demosMention } from "@/content/demos";
 
 const web = serviceBySlug("creation-site-web");
 const social = serviceBySlug("gestion-reseaux-sociaux");
@@ -56,6 +58,18 @@ export function Expertises() {
               </li>
             ))}
           </ul>
+
+          <div id="demonstrations" className="col-span-4 pt-4 md:col-span-12 md:pt-8">
+            <div className="grid gap-x-6 gap-y-3 lg:grid-cols-2 lg:items-end">
+              <h4 className="t-h3 text-paper">
+                <DemoTitle />
+              </h4>
+              <p className="text-sm text-mist">
+                <KeepWords text={demosMention} />
+              </p>
+            </div>
+            <DemoStrip className="mt-7" />
+          </div>
         </article>
 
         <article aria-labelledby="exp-social" className="grid-12 mt-16 gap-y-12 border-t border-line-strong pt-8 md:mt-24 md:pt-10">

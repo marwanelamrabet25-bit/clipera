@@ -8,9 +8,10 @@
  *  - Aucune entreprise réelle ni fictive : le plan s'adresse au visiteur (« Votre entreprise », « Vos photos »).
  *  - Les titres (« Électricien à Pierrefontaine ») sont des exemples de formulation, pas des clients.
  *  - Le premier métier, affiché par défaut, est situé à Pierrefontaine : c'est la commune mise en avant. Ne pas citer Valdahon.
- *  - `demo` reste à `null` tant qu'il n'existe pas de vraie démonstration en ligne. Une fois renseigné,
- *    le lien s'affiche avec la mention « Projet conceptuel » (voir docs/A-VALIDER.md).
+ *  - `demo` désigne le site de démonstration du métier (src/content/demos.ts), ou `null` s'il n'y en a pas.
  */
+
+import { demos, type Demo } from "./demos";
 
 export type PostFormat = "Reel" | "Publication" | "Visuel";
 
@@ -47,8 +48,8 @@ export type Metier = {
   posts: [Idea, Idea, Idea];
   /** Le déroulé d'une vidéo courte, en quatre plans. */
   reel: [string, string, string, string];
-  /** Vraie démonstration en ligne (adresse et texte du lien), quand elle existe. Affichée par components/metiers/demo-link.tsx. */
-  demo: { url: string; label: string } | null;
+  /** Site de démonstration en ligne pour ce métier, quand il existe. Affiché par components/metiers/demo-link.tsx. */
+  demo: Demo | null;
 };
 
 type Block = { t: string; d: string };
@@ -82,7 +83,7 @@ export const metiers = [
       { format: "Visuel", t: "Pensez à l’entretien avant l’hiver", d: "Un rappel utile, au bon moment de l’année." },
     ],
     reel: ["La pièce, telle qu’on l’a trouvée.", "Les mains, l’outil, le geste.", "Le résultat, filmé au même endroit.", "Votre numéro à l’écran."],
-    demo: null,
+    demo: demos.chaudeau,
   },
   {
     id: "commerce",
@@ -140,7 +141,7 @@ export const metiers = [
       { format: "Visuel", t: "Ouvert ce jour férié", d: "L’information que l’on cherche ce jour-là." },
     ],
     reel: ["Une poêle, le bruit de la cuisson.", "Les produits, sur le plan de travail.", "L’assiette, prête à partir en salle.", "Votre numéro pour réserver."],
-    demo: null,
+    demo: demos.maisonEleane,
   },
   {
     id: "cafe-bar",
@@ -227,7 +228,7 @@ export const metiers = [
       { format: "Visuel", t: "Un créneau s’est libéré", d: "Publié le matin, pour le jour même." },
     ],
     reel: ["La cliente, de dos.", "Les mèches, les ciseaux, le geste précis.", "Le mouvement, face caméra.", "Votre numéro pour réserver."],
-    demo: null,
+    demo: demos.atelierNoir,
   },
   {
     id: "institut",

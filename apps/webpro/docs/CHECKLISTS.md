@@ -104,7 +104,10 @@ Accessibilité 100, SEO 100. Bonnes pratiques : 96 en local, à cause du script 
 
 **Pourquoi la note simulée perd 2 à 4 points alors que les pages s'affichent deux fois plus vite.** Les styles sont placés dans la page (`experimental.inlineCss`) : le premier affichage n'attend plus de second fichier. La simulation compte alors dans le « temps bloqué » un démarrage du code qui, avant, passait inaperçu parce qu'il avait lieu avant l'affichage. Trace à l'appui, les tâches longues ont baissé (415 → 260 ms sur « Création de site »). Choix assumé : la vitesse vue par le visiteur avant la note.
 
-### Contrôles passés sur la version finale
+### Ajout des démonstrations (25 décembre 2026)
+Lighthouse mobile (ralentissement simulé, un passage) : accueil 94, Création de site 91 ; ordinateur 100 et 100 ; accessibilité et SEO 100. Les trois captures pèsent 33 Ko sur un téléphone. `pnpm qa` : 13 pages, aucun problème ; `pnpm e2e` : 45 sur 45 ; axe : 0 défaut sur les trois pages modifiées.
+
+### Contrôles passés sur la version du 24 décembre
 - [x] Types, règles de code et compilation de production : aucune erreur.
 - [x] `pnpm qa` : 13 pages × 10 largeurs (320 à 1920 px), 17 liens internes et ancres ; aucun problème. Décalage à l'arrivée tardive de la police : 0,038 au plus (limite fixée à 0,05).
 - [x] `pnpm e2e` : 29 parcours sur 29.

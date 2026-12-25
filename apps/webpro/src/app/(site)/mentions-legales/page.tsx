@@ -5,6 +5,7 @@ import { LegalSection, LegalValue } from "@/components/ui/legal";
 import { KeepWords } from "@/components/ui/typo";
 import { legal, legalIsComplete } from "@/config/legal";
 import { brand, contact, SITE_URL } from "@/config/site";
+import { demos } from "@/content/demos";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -14,6 +15,9 @@ export const metadata: Metadata = pageMetadata({
   path: "/mentions-legales",
   defaultImage: true,
 });
+
+/** « Chaudeau, Maison Éléane et Atelier Noir » */
+const demoNames = new Intl.ListFormat("fr").format(Object.values(demos).map((d) => d.nom));
 
 export default function Page() {
   return (
@@ -100,8 +104,12 @@ export default function Page() {
             interdite.
           </p>
           <p>
-            Les visuels de sites, de publications et de vidéos présentés sur ce site sont des illustrations schématiques
+            Les plans de sites, de publications et de vidéos présentés sur ce site sont des illustrations schématiques
             réalisées par <KeepWords text={brand.name} /> : ils ne représentent ni des clients ni des réalisations.
+          </p>
+          <p>
+            Les sites {demoNames} sont des maquettes de démonstration conçues par <KeepWords text={brand.name} />. Ces
+            entreprises sont fictives : leurs noms, coordonnées, prix et contenus sont inventés.
           </p>
         </LegalSection>
         <LegalSection id="ml-credits" title="Crédits">
@@ -110,6 +118,10 @@ export default function Page() {
             <li>
               Carte du Doubs : contours et communes issus des données IGN / INSEE (Licence Ouverte Etalab), via le projet open
               source france-geojson.
+            </li>
+            <li>
+              Captures des sites de démonstration : photographies de la banque d’images Pexels, utilisées selon sa licence. Le
+              détail figure sur chacun des trois sites.
             </li>
             <li>Police de caractères : Manrope, sous licence SIL Open Font License 1.1.</li>
             <li>Icônes : Lucide (licence ISC).</li>

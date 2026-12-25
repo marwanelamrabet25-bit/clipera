@@ -2,7 +2,6 @@
 
 import { useProject } from "@/lib/project-store";
 import { useMetier } from "@/lib/use-metier";
-import { DemoLink } from "./demo-link";
 import { MetierSelect } from "./metier-select";
 import { Mark, PagePlan } from "./page-plan";
 
@@ -46,7 +45,6 @@ export function AnnotatedPlan() {
             <PagePlan metier={metier} entreprise={entreprise} commune={commune} />
           </span>
         </div>
-        <DemoLink className="mt-8" />
       </figure>
 
       <ol className="col-span-4 border-t border-line-strong md:col-span-12 md:columns-2 md:gap-x-8 lg:col-span-4 lg:columns-1">

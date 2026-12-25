@@ -8,6 +8,7 @@ import { legalNav } from "@/config/navigation";
 const navCols = [
   { label: "Accueil", href: "/" },
   { label: "Tarifs", href: "/tarifs" },
+  { label: "Démonstrations", href: "/creation-site-web#demonstrations" },
   { label: "Maquette gratuite", href: "/maquette-gratuite" },
   { label: "À propos", href: "/a-propos" },
   { label: "Contact", href: "/contact" },

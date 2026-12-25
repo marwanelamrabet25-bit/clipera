@@ -8,15 +8,15 @@ import { articles } from "@/content/articles";
  * jamais « pour faire frais ». Les articles prennent leur date dans src/content/articles.ts.
  */
 const pages: Record<string, string> = {
-  "/": "2026-12-24",
-  "/creation-site-web": "2026-12-24",
+  "/": "2026-12-25",
+  "/creation-site-web": "2026-12-25",
   "/gestion-reseaux-sociaux": "2026-12-24",
   "/maquette-gratuite": "2026-12-24",
   "/tarifs": "2026-12-24",
   "/a-propos": "2026-12-24",
   "/contact": "2026-12-24",
   "/blog": "2026-11-26",
-  "/mentions-legales": "2026-12-24",
+  "/mentions-legales": "2026-12-25",
   "/politique-confidentialite": "2026-12-24",
 };
 

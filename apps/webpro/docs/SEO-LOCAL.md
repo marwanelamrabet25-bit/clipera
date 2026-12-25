@@ -135,7 +135,7 @@ Candidats les plus probables, dans l'ordre : **Besançon** (bassin le plus peupl
 
 - Title, description et canonical **uniques** sur chaque page (vérifiés automatiquement par `scripts/qa.mjs`).
 - Un seul H1 par page, hiérarchie H2/H3 sans saut, structure sémantique (`header`, `nav`, `main`, `section`, `article`, `footer`, fil d'Ariane). Quand le surtitre fait partie du H1 (accueil, tarifs, contact), une espace le sépare du titre : le texte lu par les moteurs est « Agence web · Doubs (25) Votre entreprise… » et non « …(25)Votre… ».
-- URLs lisibles et stables, redirections des variantes courantes (`/portfolio`, `/devis`, `/creation-site-internet`…) ; les anciennes pages d'exemples (`/apercu/...`) redirigent vers la maquette gratuite.
+- URLs lisibles et stables, redirections des variantes courantes (`/portfolio`, `/devis`, `/creation-site-internet`…) ; les anciennes pages d'exemples (`/apercu/...`) redirigent vers les démonstrations.
 - Aucun faux site ni fausse réalisation : les visuels sont des plans de page et des formats de publication dessinés en code, présentés comme des exemples.
 - Une seule adresse référencée : `webpro-agency.vercel.app` redirige (308) vers `www.webproagency.fr` ; le canonical est contrôlé à chaque test et ne peut pas pointer vers une adresse Vercel sans faire échouer `scripts/qa.mjs`.
 - Contenu utile par métier : ce que cherchent en premier les clients de neuf activités (Création de sites) et des idées de publications pour chacune (Réseaux sociaux). Du texte lisible dans la page, pas des pages « ville × métier ».
@@ -175,7 +175,7 @@ Règles : une question réelle par article, un exemple concret, aucune statistiq
 5. Inscription dans quelques annuaires **pertinents** : Pages Jaunes, annuaire de la CCI Saône-Doubs, annuaires des communes / communautés de communes, réseaux d'entreprises locaux. Éviter les annuaires de liens sans valeur.
 6. Liens locaux légitimes : partenaires, associations soutenues, presse locale, clients satisfaits (mention « site réalisé par » avec accord).
 7. Avis authentiques : les demander après chaque projet réussi, y répondre. Jamais de faux avis.
-8. Publier de vraies réalisations dès qu'il y en a (avec accord écrit des clients), en précisant la commune du client, et créer alors une page réalisations. Prévue : une page de **vrais sites de démonstration**, publiés sur leur propre nom de domaine (pas de faux sites).
+8. Publier de vraies réalisations dès qu'il y en a (avec accord écrit des clients), en précisant la commune du client, et créer alors une page réalisations. En attendant : trois sites de démonstration, annoncés comme fictifs et fermés aux moteurs de recherche (`noindex`), sur l'accueil et la page Création de sites.
 9. Suivre l'architecture éditoriale (§ 7).
 10. Suivi mensuel : requêtes et pages dans Search Console, appels et itinéraires dans la fiche Google, demandes reçues via le formulaire.
 

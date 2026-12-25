@@ -5,7 +5,7 @@ Rien de ce qui suit n'a été inventé sur le site : chaque information inconnue
 **Le plus utile en premier**
 1. Mentions légales : statut, SIREN/SIRET, adresse (`src/config/legal.ts`).
 2. Ce que comprend la gestion des réseaux sociaux : nombre de publications, de vidéos, réseaux concernés, durée d'engagement.
-3. De vraies démonstrations en ligne (voir plus bas).
+3. ~~De vraies démonstrations en ligne~~ ✅ trois sites (voir plus bas) ; reste leur adresse définitive.
 4. Le nom, une photo et quelques phrases de la personne derrière l'agence.
 5. Search Console : la balise ou l'enregistrement DNS de vérification.
 
@@ -28,18 +28,25 @@ Rien de ce qui suit n'a été inventé sur le site : chaque information inconnue
 | Logo vectoriel (SVG) et fichiers sources | `public/brand/` | Logo extrait de la planche (PNG, fond transparent) : net en usage courant, moins parfait en très grand format |
 | Photos réelles (agence, coulisses, projets) | à ajouter | Le site s'appuie sur des plans de page dessinés en code, présentés comme des exemples |
 | Nom, photo et présentation de la personne derrière l'agence | `src/config/site.ts` → `founder` (+ photo dans `public/`) | Bloc « Qui est derrière WEBPRO AGENCY » masqué (accueil et À propos) tant que nom, photo et présentation ne sont pas tous fournis |
-| Réalisations clients | — | Pas de page réalisations ni d'exemple fictif |
-| Démonstrations par métier | `src/content/metiers.ts` → `demo` | Aucun lien affiché tant que `demo` vaut `null` (voir ci-dessous) |
+| Réalisations clients | — | Pas de page réalisations : le site montre des démonstrations, annoncées comme telles |
+| Démonstrations | `src/content/demos.ts` | Trois sites en ligne (artisan, restaurant, coiffeur) ; `demo: null` pour les six autres métiers |
 
-## Bibliothèque de démonstrations : prête, volontairement vide
-Le brief du 24 décembre prévoit des démonstrations par métier ; la page de faux sites avait été retirée le 4 décembre à ta demande (« Je veux pas de faux sites comme ça »). La demande la plus précise l'emporte : **aucun faux site n'a été recréé**, et la place des vrais est prête.
+## Démonstrations : trois sites en ligne
+Depuis le 25 décembre 2026, à ta demande, le site montre trois sites complets faits pour des entreprises fictives : Chaudeau (plomberie), Maison Éléane (restaurant), Atelier Noir (salon de coiffure).
 
-Pour publier une vraie démonstration (site en ligne, sur son propre nom de domaine) :
-1. ouvrir `src/content/metiers.ts` et trouver le métier (`artisan`, `commerce`, `restaurant`, `cafe-bar`, `boulangerie`, `coiffeur`, `institut`, `hotel`, `gite`) ;
-2. remplacer `demo: null` par `demo: { url: "https://…", label: "Voir la démonstration en ligne" }` ;
-3. redéployer.
+Où ils apparaissent :
+- accueil, dans « Création de sites internet » : une rangée de trois captures ;
+- page Création de sites : la même rangée, avec une présentation ;
+- sous le plan de page de l'accueil : un lien vers le site du métier choisi (artisan, restaurant, coiffeur) ; pour les autres métiers, un renvoi vers la rangée ;
+- pied de page : « Démonstrations » ; les adresses `/realisations`, `/portfolio` et `/apercu` y mènent aussi (redirections temporaires).
 
-Le lien s'affiche alors sous le plan de ce métier (accueil et création de sites) avec la mention « Projet conceptuel — Maquette de démonstration réalisée par WEBPRO AGENCY. ». Quand trois ou quatre démonstrations existent, une page dédiée devient justifiée : les adresses `/realisations` et `/portfolio`, aujourd'hui redirigées temporairement vers la maquette gratuite, sont libres pour l'accueillir.
+Règle : toujours « démonstration » et « entreprise fictive », jamais « client » ni « réalisation ». La mention complète accompagne chaque rangée.
+
+Tout se règle dans `src/content/demos.ts` (nom, secteur, adresse) ; les captures se refont avec `node scripts/demos.cjs`.
+
+À décider :
+- **Adresses** : elles sont encore en `vercel.app`. Des sous-domaines de webproagency.fr (gratuits, une ligne DNS par site) feraient plus professionnel ; accord nécessaire avant de toucher aux DNS.
+- **Noms** : l'existence d'entreprises ou de marques portant ces trois noms n'a pas été vérifiée dans les registres.
 
 ## Offres et tarifs à valider (`src/config/offers.ts`)
 - **Mention fiscale** : les prix sont affichés sans mention TTC / HT. Renseigner `vatNote` selon le statut (ex. « TVA non applicable, art. 293 B du CGI » pour une micro-entreprise en franchise). Obligatoire vis-à-vis des particuliers.

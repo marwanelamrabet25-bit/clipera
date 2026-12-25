@@ -4,19 +4,27 @@ import { useMetier } from "@/lib/use-metier";
 import { cn } from "@/lib/cn";
 
 /**
- * Lien vers la vraie démonstration en ligne du métier affiché, avec la mention obligatoire.
- * Rien ne s'affiche tant que `demo` vaut `null` dans src/content/metiers.ts (c'est le cas aujourd'hui pour les neuf métiers).
+ * Sous le plan de page : le site de démonstration du métier affiché s'il existe (src/content/metiers.ts → `demo`),
+ * sinon un renvoi vers la rangée des trois démonstrations de la page. Même hauteur dans les deux cas : rien ne bouge
+ * quand le visiteur change de métier.
  */
 export function DemoLink({ className }: { className?: string }) {
   const { demo } = useMetier();
-  if (!demo) return null;
   return (
-    <p className={cn("text-sm text-mist", className)}>
-      <a href={demo.url} target="_blank" rel="noopener" className="link-inline font-semibold">
-        {demo.label}
-        <span className="sr-only"> (s’ouvre dans un nouvel onglet)</span>
-      </a>
-      <span className="mt-1 block">Projet conceptuel — Maquette de démonstration réalisée par WEBPRO AGENCY.</span>
+    <p className={cn("min-h-[2lh] text-sm text-mist sm:min-h-0", className)}>
+      {demo ? (
+        <>
+          <a href={demo.url} target="_blank" rel="noopener" className="link-inline font-semibold">
+            Voir {demo.nom}, un site de démonstration
+            <span className="sr-only"> (s’ouvre dans un nouvel onglet)</span>
+          </a>{" "}
+          <span className="whitespace-nowrap">(entreprise fictive)</span>
+        </>
+      ) : (
+        <a href="#demonstrations" className="link-inline font-semibold">
+          Voir trois sites de démonstration
+        </a>
+      )}
     </p>
   );
 }

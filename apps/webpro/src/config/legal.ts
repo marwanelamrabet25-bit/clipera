@@ -34,7 +34,7 @@ export const legal = {
     phone: null as string | null,
   },
   /** Date de dernière mise à jour des pages légales (format libre). */
-  lastUpdated: "24 décembre 2026" as string | null,
+  lastUpdated: "25 décembre 2026" as string | null,
 };
 
 export const legalIsComplete = () =>
