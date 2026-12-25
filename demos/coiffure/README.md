@@ -43,7 +43,9 @@ pnpm build     # site statique dans dist/
 pnpm preview   # sert dist/ sur http://localhost:4302
 ```
 
-## Mettre en ligne (rien n’est déployé aujourd’hui)
+## En ligne
+
+Adresse provisoire : https://demo-atelier-noir.vercel.app (projet Vercel `demo-atelier-noir`, dossier racine `demos/coiffure`, déploiement lancé à la main, sans construction automatique à chaque envoi).
 
 Le site est entièrement statique : le dossier `dist/` se pose sur n’importe quel hébergement. Sur Vercel, créer un projet séparé avec `demos/coiffure` comme dossier racine ; `vercel.json` est prêt.
 Renseigner alors `SITE_URL=https://…` (adresse définitive) avant la construction : l’adresse canonique et l’image de partage absolue ne sont écrites qu’à cette condition.

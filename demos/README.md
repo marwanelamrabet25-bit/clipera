@@ -4,11 +4,11 @@ Trois sites vitrines conceptuels, chacun indépendant : son dossier, ses dépend
 
 > Projet conceptuel — Maquette de démonstration réalisée par WEBPRO AGENCY. Entreprise fictive.
 
-| Site | Secteur | Dossier | En local |
-| --- | --- | --- | --- |
-| Maison Éléane | Restaurant | [`restaurant`](restaurant/README.md) | http://localhost:4301 |
-| Atelier Noir | Salon de coiffure | [`coiffure`](coiffure/README.md) | http://localhost:4302 |
-| Chaudeau | Plomberie et chauffage | [`plomberie`](plomberie/README.md) | http://localhost:4303 |
+| Site | Secteur | Dossier | En local | En ligne (adresse provisoire) |
+| --- | --- | --- | --- | --- |
+| Maison Éléane | Restaurant | [`restaurant`](restaurant/README.md) | http://localhost:4301 | https://demo-maison-eleane.vercel.app |
+| Atelier Noir | Salon de coiffure | [`coiffure`](coiffure/README.md) | http://localhost:4302 | https://demo-atelier-noir.vercel.app |
+| Chaudeau | Plomberie et chauffage | [`plomberie`](plomberie/README.md) | http://localhost:4303 | https://demo-chaudeau.vercel.app |
 
 Technique commune : [Astro](https://astro.build) (pages statiques, images AVIF et WebP, polices hébergées avec le site). Aucune composition graphique n’est partagée, aucune bibliothèque d’animation n’est chargée.
 
@@ -22,7 +22,7 @@ Technique commune : [Astro](https://astro.build) (pages statiques, images AVIF e
 
 ## Pour la future bibliothèque du site WEBPRO AGENCY
 
-`catalogue/catalogue.json` contient pour chaque site : nom, secteur, description, images de présentation (ordinateur et téléphone), mention « conceptuel » et adresse (`url`, vide tant que rien n’est en ligne).
+`catalogue/catalogue.json` contient pour chaque site : nom, secteur, description, images de présentation (ordinateur et téléphone), mention « conceptuel » et adresse (`url`, provisoire pour l’instant).
 Le champ `metier` reprend l’identifiant utilisé par `apps/webpro/src/content/metiers.ts`. Une fois un site en ligne, il suffit d’y remplacer `demo: null` par son adresse et son libellé : le lien et la mention s’affichent déjà tout seuls.
 
 ## Outils
