@@ -1,0 +1,52 @@
+---
+/** Le plan du réseau : les communes à leur vraie place, reliées comme on poserait des tuyaux. */
+import { communes } from "../content/entreprise";
+const lons = communes.map((c) => c.lon), lats = communes.map((c) => c.lat);
+const ech = 1000 / ((Math.max(...lons) - Math.min(...lons)) * Math.cos((47.2 * Math.PI) / 180));
+const X = (lon: number) => (lon - Math.min(...lons)) * Math.cos((47.2 * Math.PI) / 180) * ech;
+const Y = (lat: number) => (Math.max(...lats) - lat) * ech;
+const H = Math.round(Y(Math.min(...lats)));
+const pt = new Map(communes.map((c) => [c.nom, [X(c.lon), Y(c.lat)] as const]));
+/** Un coude : on part à la verticale ou à l’horizontale, puis on tourne une seule fois. */
+const coude = (a: readonly [number, number], b: readonly [number, number], vertical: boolean) => {
+  const dx = b[0] - a[0], dy = b[1] - a[1];
+  const r = Math.min(46, Math.abs(dx), Math.abs(dy));
+  const sx = Math.sign(dx), sy = Math.sign(dy);
+  return vertical
+    ? `M${a[0]} ${a[1]}V${b[1] - sy * r}Q${a[0]} ${b[1]} ${a[0] + sx * r} ${b[1]}H${b[0]}`
+    : `M${a[0]} ${a[1]}H${b[0] - sx * r}Q${b[0]} ${a[1]} ${b[0]} ${a[1] + sy * r}V${b[1]}`;
+};
+const vertical = new Set(["Pays-de-Clerval", "Sancey", "Vennes", "Morteau", "Baume-les-Dames", "Belleherbe", "Le Russey"]);
+const tuyaux = communes.filter((c) => c.lien).map((c) => ({ nom: c.nom, d: coude(pt.get(c.lien!)!, pt.get(c.nom)!, vertical.has(c.nom)), second: c.lien !== "Pierrefontaine-les-Varans" }));
+---
+
+<div class="reseau" data-trace>
+  <svg viewBox={`-20 -20 1040 ${H + 40}`} aria-hidden="true">
+    {tuyaux.map((t) => <path d={t.d} pathLength="1" class:list={{ second: t.second }} />)}
+  </svg>
+  <ul aria-label="Communes de la zone de démonstration">
+    {communes.map((c) => <li class:list={[c.cote ?? "d", { centre: c.centre }]} style={`left:${((X(c.lon) + 20) / 1040) * 100}%;top:${((Y(c.lat) + 20) / (H + 40)) * 100}%`}><span>{c.nom}</span></li>)}
+  </ul>
+</div>
+
+<style>
+  .reseau { position: relative; }
+  svg { width: 100%; height: auto; overflow: visible; }
+  path { fill: none; stroke: var(--tuyau, var(--bleu)); stroke-width: 9; stroke-linecap: round; }
+  :global(.js) path { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+  :global(.js) .vu path { stroke-dashoffset: 0; transition: stroke-dashoffset 1.1s cubic-bezier(0.45, 0.1, 0.25, 1); }
+  :global(.js) .vu path.second { transition-delay: 0.7s; }
+  li { position: absolute; width: 0; height: 0; }
+  li::before { content: ""; position: absolute; left: -10px; top: -10px; width: 20px; height: 20px; border-radius: 50%; background: var(--fond-plan, #fff); border: 5px solid var(--point, var(--marine)); }
+  li span { position: absolute; top: 0; translate: 0 -50%; font-weight: 600; line-height: 1.1; white-space: nowrap; }
+  li.d span { left: 18px; }
+  li.g span { right: 18px; }
+  li.b span { top: 26px; left: -12px; }
+  li.h span { top: -26px; left: -12px; }
+  li.hd span { top: -26px; left: 4px; }
+  li.bg span { top: 26px; right: -10px; }
+  li.hg span { top: -24px; right: -4px; }
+  li.centre::before { left: -15px; top: -15px; width: 30px; height: 30px; background: var(--cuivre); border-color: var(--fond-plan, #fff); box-shadow: 0 0 0 4px var(--cuivre); }
+  li.centre span { left: 28px; font-family: var(--titre); font-weight: 700; font-size: 1.35em; }
+  @media (max-width: 620px) { .reseau { font-size: 0.9375rem; } path { stroke-width: 11; } li::before { left: -8px; top: -8px; width: 16px; height: 16px; border-width: 4px; } li.centre span { font-size: 1.15em; } li.d span { left: 13px; } li.h span { top: -20px; } li.hd span { top: -19px; left: 13px; } li.g span { right: 13px; } li.centre span { left: 24px; width: 8em; white-space: normal; } }
+</style>

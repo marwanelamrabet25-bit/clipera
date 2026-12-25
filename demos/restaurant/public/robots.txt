@@ -1,0 +1,3 @@
+# Site de démonstration : l'exploration est permise pour que la consigne « noindex » de chaque page soit lue.
+User-agent: *
+Allow: /

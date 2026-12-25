@@ -1,0 +1,17 @@
+---
+import Base from "../components/Base.astro";
+---
+
+<Base titre="Page introuvable — Chaudeau (démonstration)" description="Cette page n’existe pas ou n’existe plus.">
+  <section class="cadre">
+    <h1>Il y a une fuite, la page est partie.</h1>
+    <p>L’adresse contient peut-être une faute de frappe.</p>
+    <p><a class="btn" href="/">Revenir à l’accueil</a> <a class="lien" href="/services">Voir les services</a></p>
+  </section>
+</Base>
+
+<style>
+  section { display: grid; gap: 24px; padding-block: clamp(80px, 13vw, 190px); }
+  h1 { max-width: 11em; font-size: clamp(2.6rem, 6.2vw, 6rem); line-height: 0.98; }
+  p:last-child { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 30px; }
+</style>

@@ -1,0 +1,41 @@
+---
+import Base from "../components/Base.astro";
+import sources from "../photos/sources.json";
+import { agence, entreprise, mention } from "../content/entreprise";
+const uniques = [...new Map(sources.map((s) => [s.pexels, s])).values()];
+---
+
+<Base titre="À propos de cette démonstration : ce qui est fictif, photos et polices" description="Chaudeau n’existe pas : ce site montre ce que WEBPRO AGENCY peut créer pour un artisan. Origine des photographies, polices et données fictives.">
+  <article class="cadre">
+    <h1>Chaudeau n’existe pas.</h1>
+    <p class="chapeau">{mention} Ce site montre à quoi peut ressembler celui d’un vrai plombier chauffagiste, avec sa façon de parler et de travailler.</p>
+
+    <h2>Ce qui est inventé</h2>
+    <p>Le nom, les horaires, l’équipe, les engagements et la zone d’intervention. Les communes citées existent, mais aucune entreprise de ce nom n’y est installée. Les numéros {entreprise.tel.affiche} et {entreprise.mobile.affiche} font partie de plages réservées aux œuvres de fiction, et l’adresse e-mail se termine par « .example », un domaine qui ne peut pas exister.</p>
+
+    <h2>Ce que deviennent vos informations</h2>
+    <p>Rien. La demande de devis vérifie vos réponses et vous les remontre, avec vos photos, sur votre appareil. Elle n’envoie aucun message et n’enregistre rien.</p>
+
+    <h2>Photographies</h2>
+    <p>Elles viennent de la banque d’images Pexels et sont utilisées selon sa licence. Ce ne sont pas des chantiers réalisés. Sur la photographie d’ouverture, le mur a été prolongé pour laisser la place au titre. Les tuyaux dessinés sur la page Réalisations sont des schémas.</p>
+    <ul>{uniques.map((s) => <li><a href={`https://www.pexels.com/photo/${s.pexels}/`} rel="noopener">Photographie {s.pexels}</a></li>)}</ul>
+
+    <h2>Polices et données</h2>
+    <p>Gabarito et Atkinson Hyperlegible Next, publiées sous licence libre SIL Open Font License. La position des communes vient de l’API publique geo.api.gouv.fr.</p>
+
+    <h2>Un site comme celui-ci pour votre entreprise ?</h2>
+    <p>WEBPRO AGENCY crée des sites pour les artisans et commerçants du Doubs. La maquette est gratuite.</p>
+    <a class="btn" href={`${agence.url}/maquette-gratuite`}>Demander une maquette gratuite</a>
+  </article>
+</Base>
+
+<style>
+  article { padding-block: clamp(44px, 6vw, 100px) clamp(72px, 9vw, 144px); }
+  article > * { max-width: 40em; }
+  h1 { max-width: none; font-size: clamp(2.6rem, 6.2vw, 6rem); line-height: 0.98; }
+  .chapeau { margin-top: 24px; font-size: 1.1875rem; }
+  h2 { margin: 46px 0 10px; font-size: 1.6rem; }
+  ul { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 14px; }
+  li a { display: inline-block; padding: 4px 0; text-underline-offset: 4px; }
+  .btn { margin-top: 24px; }
+</style>

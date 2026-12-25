@@ -1,0 +1,197 @@
+---
+import "../styles/base.css";
+import serif from "@fontsource/young-serif/files/young-serif-latin-400-normal.woff2?url";
+import sans from "@fontsource-variable/karla/files/karla-latin-wght-normal.woff2?url";
+import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import couverture from "../photos/ouverture.jpg";
+import { agence, maison, mention, nav, horaires } from "../content/maison";
+
+interface Props {
+  titre: string;
+  description: string;
+  /** L’en-tête se pose sur la photographie d’ouverture (accueil). */
+  surPhoto?: boolean;
+  image?: ImageMetadata;
+}
+const { titre, description, surPhoto = false, image = couverture } = Astro.props;
+const chemin = Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "").replace(/(.)\/$/, "$1") || "/";
+const officielle = Astro.site ? new URL(chemin, Astro.site).href : null;
+const partage = await getImage({ src: image, width: 1200, height: 630, fit: "cover", format: "jpg", quality: 78 });
+const partageUrl = Astro.site ? new URL(partage.src, Astro.site).href : partage.src;
+const [avant, apres] = mention.split(agence.nom);
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script is:inline>document.documentElement.classList.add("js")</script>
+    <title>{titre}</title>
+    <meta name="description" content={description} />
+    <!-- Entreprise fictive : la démonstration ne doit pas apparaître dans les moteurs de recherche. -->
+    <meta name="robots" content="noindex, follow" />
+    {officielle && <link rel="canonical" href={officielle} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content={`${maison.nom} — démonstration ${agence.nom}`} />
+    <meta property="og:title" content={titre} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={partageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    {officielle && <meta property="og:url" content={officielle} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#47202A" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={serif} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sans} as="font" type="font/woff2" crossorigin />
+    {
+      /* Rien ne peut quitter la page : aucune connexion sortante, aucun envoi de formulaire vers un tiers. */
+      import.meta.env.PROD && (
+        <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'self'; base-uri 'self'; object-src 'none'" />
+      )
+    }
+  </head>
+  <body>
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+    <p class="mention">{avant}<a href={agence.url}>{agence.nom}</a>{apres}</p>
+
+    <header class:list={["entete", { "entete--photo": surPhoto }]} data-entete>
+      <a class="enseigne" href="/" aria-label={`${maison.nom}, accueil`}>{maison.nom}</a>
+      <nav class="liens" aria-label="Navigation principale">
+        <ul>
+          {nav.slice(1).map((l) => <li><a href={l.href} aria-current={chemin === l.href ? "page" : undefined}>{l.label}</a></li>)}
+        </ul>
+      </nav>
+      <a class="reserver" href="/contact#reservation">Réserver</a>
+      <button class="burger" type="button" data-menu-ouvrir aria-haspopup="dialog" aria-controls="menu"><span class="sr">Ouvrir le menu</span><i></i><i></i></button>
+    </header>
+
+    <dialog id="menu" class="menu" aria-label="Menu">
+      <div class="menu__haut">
+        <span class="enseigne">{maison.nom}</span>
+        <button type="button" class="menu__fermer" data-menu-fermer>Fermer</button>
+      </div>
+      <nav aria-label="Menu">
+        <ul>
+          {nav.map((l, i) => <li style={`--i:${i}`}><a href={l.href} aria-current={chemin === l.href ? "page" : undefined}>{l.label}</a></li>)}
+        </ul>
+      </nav>
+      <div class="menu__bas">
+        <a class="btn btn--creme" href="/contact#reservation">Demander une réservation</a>
+        <p>Ouvert du mercredi au dimanche<br /><a href={`tel:${maison.tel.lien}`}>{maison.tel.affiche}</a> (numéro fictif)</p>
+      </div>
+    </dialog>
+
+    <main id="contenu"><slot /></main>
+
+    <footer class="pied">
+      <div class="cadre pied__haut">
+        <div class="pied__nom">
+          <p class="pied__enseigne">{maison.nom}</p>
+          <p>{maison.signature}</p>
+          <a class="btn btn--ligne" href="/contact#reservation">Demander une réservation</a>
+        </div>
+        <div>
+          <h2>Venir</h2>
+          <address>{maison.adresse[0]}<br />{maison.adresse[1]}<br /><span class="fictif">adresse fictive</span></address>
+          <p>
+            <a href={`tel:${maison.tel.lien}`}>{maison.tel.affiche}</a><br />
+            <a href={`mailto:${maison.mail}`}>{maison.mail}</a><br />
+            <span class="fictif">coordonnées fictives</span>
+          </p>
+        </div>
+        <div>
+          <h2>Horaires</h2>
+          <dl>
+            {horaires.map((h) => <div><dt>{h.label}</dt><dd>{h.midi ? <>{h.midi}{h.soir && <><br />{h.soir}</>}</> : "Fermé"}</dd></div>)}
+          </dl>
+        </div>
+        <nav aria-label="Pied de page">
+          <h2>Pages</h2>
+          <ul>{nav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        </nav>
+      </div>
+      <div class="pied__agence">
+        <div class="cadre">
+          <p>{avant}<a href={agence.url}>{agence.nom}</a>{apres} <a href="/a-propos-de-la-demonstration">Photographies et explications</a></p>
+          <p class="pied__appel">Vous tenez un restaurant ? <a href={`${agence.url}/maquette-gratuite`}>Demandez votre maquette gratuite</a></p>
+        </div>
+      </div>
+    </footer>
+    <script>import "../scripts/site";</script>
+  </body>
+</html>
+
+<style>
+  .evitement { position: absolute; left: 12px; top: -80px; z-index: 60; padding: 12px 18px; background: var(--creme); color: var(--bordeaux-nuit); font-weight: 700; }
+  .evitement:focus { top: 12px; }
+
+  .mention { position: relative; z-index: 31; padding: 7px var(--bord); background: var(--bordeaux-nuit); color: #ecdcd2; font-size: 0.8125rem; line-height: 1.35; text-align: center; }
+  .mention a { font-weight: 700; text-underline-offset: 3px; }
+
+  .entete { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: clamp(18px, 2.4vw, 38px); min-height: var(--entete); padding-inline: var(--bord); background: var(--bordeaux); color: var(--creme); transition: translate 0.5s var(--doux), background 0.4s; }
+  .entete--photo { background: transparent; margin-bottom: calc(var(--entete) * -1); }
+  .entete[data-plein] { background: var(--bordeaux); }
+  .entete[data-retire] { translate: 0 -105%; }
+  .enseigne { font-family: var(--serif); font-size: clamp(1.35rem, 1.9vw, 1.62rem); letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; }
+  .liens { margin-left: auto; }
+  .liens ul { display: flex; gap: clamp(18px, 2.4vw, 38px); }
+  .liens a { display: block; padding: 10px 0; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 7px) / 0 1px no-repeat; transition: background-size 0.4s var(--ample); }
+  .liens a:hover, .liens a[aria-current] { background-size: 100% 1px; }
+  .reserver { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border: 1px solid rgb(245 240 231 / 0.55); font-weight: 700; text-decoration: none; transition: background 0.3s, color 0.3s; }
+  .reserver:hover { background: var(--creme); color: var(--bordeaux-nuit); }
+  .burger { display: none; }
+
+  .menu { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0 var(--bord) max(24px, env(safe-area-inset-bottom)); border: 0; background: var(--bordeaux); color: var(--creme); }
+  .menu[open] { display: flex; flex-direction: column; animation: descendre 0.55s var(--doux); }
+  .menu::backdrop { background: transparent; }
+  @keyframes descendre { from { clip-path: ellipse(0 0 at 92% 4%); } to { clip-path: ellipse(150% 150% at 92% 4%); } }
+  .menu__haut { display: flex; align-items: center; justify-content: space-between; min-height: var(--entete); }
+  .menu__fermer { min-height: 44px; padding: 0 4px; font-weight: 700; text-decoration: underline; text-underline-offset: 5px; }
+  .menu nav { margin-block: auto; padding-block: 20px; }
+  .menu li { animation: monter 0.7s var(--doux) both; animation-delay: calc(90ms + var(--i) * 55ms); }
+  @keyframes monter { from { opacity: 0; transform: translateY(24px); } }
+  .menu li a { display: block; padding: 7px 0; font-family: var(--serif); font-size: clamp(2rem, 9.6vw, 3rem); line-height: 1.15; text-decoration: none; }
+  .menu li a[aria-current] { color: var(--zeste); }
+  .menu__bas { display: grid; gap: 18px; }
+  .menu__bas p { font-size: 1rem; line-height: 1.5; color: #ecdcd2; }
+
+  .pied { background: var(--brun); color: #e9dfd2; }
+  .pied__haut { display: grid; grid-template-columns: 1.5fr 1fr 1.35fr 0.7fr; gap: 48px clamp(28px, 4vw, 72px); padding-block: clamp(56px, 7vw, 104px) 56px; }
+  .pied__nom { display: grid; justify-items: start; align-content: start; gap: 14px; }
+  .pied__enseigne { font-family: var(--serif); font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1.05; color: var(--creme); }
+  .pied__nom .btn { margin-top: 14px; }
+  .pied h2 { font-size: 1.2rem; margin-bottom: 14px; color: var(--creme); }
+  .pied address { font-style: normal; margin-bottom: 14px; }
+  .pied a { text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .pied nav a { display: inline-block; padding: 5px 0; text-decoration: none; }
+  .pied nav a:hover { text-decoration: underline; }
+  .fictif { font-size: 0.875rem; color: #bfb0a1; }
+  .pied dl { display: grid; gap: 10px; }
+  .pied dl div { display: flex; justify-content: space-between; gap: 18px; }
+  .pied dd { text-align: right; white-space: nowrap; }
+  .pied__agence { border-top: 1px solid rgb(233 223 210 / 0.18); font-size: 0.9375rem; line-height: 1.5; }
+  .pied__agence .cadre { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 40px; padding-block: 22px max(26px, env(safe-area-inset-bottom)); }
+  .pied__appel { font-weight: 700; }
+
+  @media (max-width: 1100px) {
+    .pied__haut { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 959px) {
+    :root { --entete: 66px; }
+    .liens { display: none; }
+    .entete { gap: 10px; }
+    .reserver { margin-left: auto; padding: 0 16px; }
+    .burger { display: grid; align-content: center; justify-items: end; gap: 8px; width: 46px; height: 46px; }
+    .burger i { display: block; width: 28px; height: 1.5px; background: currentColor; }
+    .burger i:last-child { width: 20px; }
+  }
+  @media (max-width: 620px) {
+    .mention { font-size: 0.75rem; padding-inline: 14px; }
+    .pied__haut { grid-template-columns: 1fr; gap: 38px; }
+  }
+</style>

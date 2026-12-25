@@ -1,0 +1,172 @@
+---
+import "../styles/base.css";
+import police from "@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url";
+import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import couverture from "../photos/parler.jpg";
+import { agence, heure, mention, nav, salon, semaine } from "../content/salon";
+
+interface Props {
+  titre: string;
+  description: string;
+  image?: ImageMetadata;
+  accueil?: boolean;
+}
+const { titre, description, image = couverture, accueil = false } = Astro.props;
+const chemin = Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "").replace(/(.)\/$/, "$1") || "/";
+const officielle = Astro.site ? new URL(chemin, Astro.site).href : null;
+const partage = await getImage({ src: image, width: 1200, height: 630, fit: "cover", format: "jpg", quality: 78 });
+const partageUrl = Astro.site ? new URL(partage.src, Astro.site).href : partage.src;
+const [avant, apres] = mention.split(agence.nom);
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script is:inline>document.documentElement.classList.add("js")</script>
+    <title>{titre}</title>
+    <meta name="description" content={description} />
+    <!-- Entreprise fictive : la démonstration ne doit pas apparaître dans les moteurs de recherche. -->
+    <meta name="robots" content="noindex, follow" />
+    {officielle && <link rel="canonical" href={officielle} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content={`${salon.nom} — démonstration ${agence.nom}`} />
+    <meta property="og:title" content={titre} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={partageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    {officielle && <meta property="og:url" content={officielle} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#111111" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={police} as="font" type="font/woff2" crossorigin />
+    {
+      /* Rien ne peut quitter la page : aucune connexion sortante, aucun envoi de formulaire vers un tiers. */
+      import.meta.env.PROD && (
+        <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'self'; base-uri 'self'; object-src 'none'" />
+      )
+    }
+  </head>
+  <body>
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+    <p class="mention">{avant}<a href={agence.url}>{agence.nom}</a>{apres}</p>
+
+    <header class:list={["haut", { "haut--accueil": accueil }]}>
+      <a class="marque" href="/" aria-label={`${salon.nom}, accueil`}>{salon.nom}</a>
+      <nav aria-label="Navigation principale">
+        <ul>{nav.slice(1).map((l) => <li><a href={l.href} aria-current={chemin === l.href ? "page" : undefined}>{l.label}</a></li>)}</ul>
+      </nav>
+      <a class="haut__rdv" href="/contact#rendez-vous">Prendre rendez-vous</a>
+    </header>
+
+    <main id="contenu"><slot /></main>
+
+    <footer class="bas sombre">
+      <div class="cadre bas__haut">
+        <p class="bas__marque" aria-hidden="true">{salon.nom}</p>
+        <div>
+          <h2>Le salon</h2>
+          <address>{salon.adresse[0]}<br />{salon.adresse[1]}</address>
+          <p><a href={`tel:${salon.tel.lien}`}>{salon.tel.affiche}</a><br /><a href={`mailto:${salon.mail}`}>{salon.mail}</a></p>
+          <p class="note">Adresse et coordonnées fictives</p>
+        </div>
+        <div>
+          <h2>Ouvert</h2>
+          <dl>{semaine.filter((j) => j.de).map((j) => <div><dt>{j.nom}</dt><dd>{heure(j.de!)} – {heure(j.a!)}</dd></div>)}</dl>
+        </div>
+        <nav aria-label="Pied de page">
+          <h2>Pages</h2>
+          <ul>{nav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        </nav>
+      </div>
+      <div class="cadre bas__agence">
+        <p>{avant}<a href={agence.url}>{agence.nom}</a>{apres} <a href="/a-propos-de-la-demonstration">Photographies et explications</a></p>
+        <p>Vous tenez un salon ? <a href={`${agence.url}/maquette-gratuite`}>Demandez votre maquette gratuite</a></p>
+      </div>
+    </footer>
+
+    <!-- Sur téléphone, la navigation est en bas, sous le pouce. -->
+    <div class="pouce">
+      <button type="button" data-menu-ouvrir aria-haspopup="dialog" aria-controls="menu"><i></i>Menu</button>
+      {chemin === "/contact" ? <a href={`tel:${salon.tel.lien}`}>Appeler le salon</a> : <a href="/contact#rendez-vous">Prendre rendez-vous</a>}
+    </div>
+    <dialog id="menu" class="menu" aria-label="Menu">
+      <nav aria-label="Menu">
+        <ul>{nav.map((l, i) => <li style={`--i:${i}`}><a href={l.href} aria-current={chemin === l.href ? "page" : undefined}>{l.label}</a></li>)}</ul>
+      </nav>
+      <p>Du mardi au samedi<br /><a href={`tel:${salon.tel.lien}`}>{salon.tel.affiche}</a> (numéro fictif)</p>
+      <div class="menu__bas">
+        <button type="button" data-menu-fermer>Fermer</button>
+        <a href="/contact#rendez-vous">Prendre rendez-vous</a>
+      </div>
+    </dialog>
+    <script>import "../scripts/site";</script>
+  </body>
+</html>
+
+<style>
+  .evitement { position: absolute; left: 12px; top: -90px; z-index: 60; padding: 12px 18px; background: var(--sable); color: var(--noir); font-weight: 600; }
+  .evitement:focus { top: 12px; }
+  .mention { padding: 7px var(--bord); background: var(--sable); color: var(--noir); font-size: 0.8125rem; line-height: 1.35; }
+  .mention a { font-weight: 700; text-underline-offset: 3px; }
+
+  .haut { position: sticky; top: 0; z-index: 30; display: flex; align-items: stretch; height: 64px; padding-left: var(--bord); background: var(--noir); color: var(--blanc); }
+  .marque { display: flex; align-items: center; margin-right: clamp(28px, 4.6vw, 80px); font-weight: 760; font-stretch: 125%; font-size: 1.0625rem; letter-spacing: 0.005em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+  .haut nav { margin-right: auto; }
+  .haut ul { display: flex; height: 100%; gap: clamp(16px, 2.2vw, 36px); }
+  .haut li a { position: relative; display: flex; align-items: center; height: 100%; text-decoration: none; color: #d6d3ce; transition: color 0.25s; }
+  .haut li a::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 2px; height: 16px; background: var(--sable); transform: skewX(calc(var(--pente) * -1)) scaleY(0); transform-origin: bottom; transition: transform 0.4s var(--net); }
+  .haut li a:hover, .haut li a[aria-current] { color: var(--blanc); }
+  .haut li a:hover::after, .haut li a[aria-current]::after { transform: skewX(calc(var(--pente) * -1)) scaleY(1); }
+  .haut__rdv { display: flex; align-items: center; padding: 0 var(--bord) 0 clamp(34px, 3.6vw, 60px); background: var(--blanc); color: var(--noir); font-weight: 600; font-stretch: 108%; text-decoration: none; clip-path: polygon(10px 0, 100% 0, 100% 100%, 0 100%); transition: background 0.3s; }
+  .haut__rdv:hover { background: var(--sable); }
+
+  .pouce, .menu { display: none; }
+
+  .bas { border-top: 1px solid #2c2c2c; }
+  .bas__haut { display: grid; grid-template-columns: 1fr 1.05fr 0.5fr; gap: 48px clamp(28px, 6vw, 110px); padding-top: clamp(56px, 6vw, 96px); padding-bottom: 56px; }
+  .bas__marque { grid-column: 1 / -1; font-weight: 760; font-stretch: 125%; font-size: calc((100vw - 2 * var(--bord)) * 0.117); line-height: 0.8; letter-spacing: -0.045em; text-transform: uppercase; white-space: nowrap; color: #2e2e2e; }
+  .bas h2 { font-size: 1.1875rem; letter-spacing: -0.02em; margin-bottom: 14px; }
+  .bas address { font-style: normal; margin-bottom: 12px; }
+  .bas .note { margin-top: 10px; }
+  .bas a { text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .bas dl { max-width: 380px; }
+  .bas dl div { display: flex; justify-content: space-between; gap: 18px; padding: 5px 0; border-bottom: 1px solid #2c2c2c; }
+  .bas dd { font-variant-numeric: tabular-nums; }
+  .bas nav a { display: inline-block; padding: 4px 0; text-decoration: none; }
+  .bas nav a:hover { text-decoration: underline; }
+  .bas__agence { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 40px; padding-block: 20px 26px; border-top: 1px solid #2c2c2c; font-size: 0.9375rem; color: #cfccc7; }
+
+  @media (max-width: 899px) {
+    .haut { height: 56px; justify-content: center; padding: 0; }
+    .haut nav, .haut__rdv { display: none; }
+    .marque { margin: 0; }
+    /* À l’accueil, le nom du salon occupe déjà tout l’écran. */
+    .haut--accueil { display: none; }
+    .bas { padding-bottom: var(--barre); }
+    .mention { font-size: 0.75rem; text-align: center; padding-inline: 14px; }
+    .pouce { position: fixed; z-index: 40; inset: auto 0 0; display: grid; grid-template-columns: 1fr 1.7fr; height: var(--barre); padding-bottom: env(safe-area-inset-bottom); background: var(--noir); color: var(--blanc); border-top: 1px solid #333; }
+    .pouce > *, .menu__bas > * { display: flex; align-items: center; justify-content: center; gap: 12px; font-weight: 600; font-stretch: 106%; text-decoration: none; }
+    .pouce a, .menu__bas a { background: var(--sable); color: var(--noir); clip-path: polygon(10px 0, 100% 0, 100% 100%, 0 100%); }
+    .pouce i { width: 20px; height: 8px; border: solid currentColor; border-width: 2px 0; }
+    .menu { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--noir); color: var(--blanc); }
+    .menu[open] { display: grid; grid-template-rows: 1fr auto auto; animation: lever-lame 0.55s var(--lame); }
+    @keyframes lever-lame { from { clip-path: polygon(0 118%, 100% 100%, 100% 100%, 0 118%); } to { clip-path: polygon(0 0, 100% -18%, 100% 100%, 0 118%); } }
+    .menu nav { align-self: end; padding: 40px var(--bord) 20px; }
+    .menu li { overflow: hidden; border-bottom: 1px solid #2c2c2c; }
+    .menu li a { display: block; padding: 13px 0 12px; font-size: clamp(1.9rem, 9.4vw, 3rem); font-weight: 640; font-stretch: 116%; letter-spacing: -0.035em; line-height: 1.1; text-decoration: none; animation: cran 0.7s var(--net) both; animation-delay: calc(0.16s + var(--i) * 45ms); }
+    .menu li a[aria-current] { color: var(--sable); }
+    @keyframes cran { from { translate: 0 105%; } }
+    .menu > p { padding: 8px var(--bord) 28px; color: #cfccc7; }
+    .menu__bas { display: grid; grid-template-columns: 1fr 1.7fr; height: var(--barre); padding-bottom: env(safe-area-inset-bottom); border-top: 1px solid #333; }
+    .bas__haut { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 620px) {
+    .bas__haut { grid-template-columns: 1fr; gap: 36px; }
+  }
+</style>

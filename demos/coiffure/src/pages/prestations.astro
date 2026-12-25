@@ -1,0 +1,212 @@
+---
+import Base from "../components/Base.astro";
+import Photo from "../components/Photo.astro";
+import meche from "../photos/meche.jpg";
+import tondeuse from "../photos/tondeuse.jpg";
+import brosse from "../photos/brosse.jpg";
+import coupeNette from "../photos/coupe-nette.jpg";
+import lissage from "../photos/lissage.jpg";
+import bac from "../photos/bac.jpg";
+import { duree, longueurs, petits, prestations } from "../content/prestations";
+const photos: Record<string, { src: ImageMetadata; alt: string }> = {
+  "coupe-femme": { src: meche, alt: "Une mèche mouillée soulevée avant la coupe" },
+  "coupe-homme": { src: tondeuse, alt: "Finition de la nuque à la tondeuse" },
+  brushing: { src: brosse, alt: "Brosse ronde et sèche-cheveux pendant un brushing" },
+  coloration: { src: coupeNette, alt: "Des mains travaillent une mèche fine aux ciseaux" },
+  balayage: { src: lissage, alt: "Longs cheveux blonds lissés mèche par mèche" },
+  soin: { src: bac, alt: "Shampoing et massage au bac" },
+};
+---
+
+<Base
+  titre="Prestations et prix : coupe, couleur, balayage, brushing (démonstration)"
+  description="Coupe femme dès 34 €, coupe homme 23 €, brushing dès 22 €, balayage dès 75 €. Choisissez votre longueur et composez votre rendez-vous. Prix fictifs."
+  image={brosse}
+>
+  <section class="tete sombre">
+    <div class="cadre">
+      <h1>Les prestations</h1>
+      <div class="tete__bas">
+        <p>Dites-nous où s’arrêtent vos cheveux, les prix s’ajustent. Vous pouvez ensuite cocher ce qui vous tente : on additionne le temps et le budget. <span class="note">Tous les prix sont fictifs.</span></p>
+        <fieldset class="longueur">
+          <legend>Vos cheveux sont…</legend>
+          {longueurs.map((l, i) => (
+            <label>
+              <input type="radio" name="longueur" value={l.id} data-longueur={i} checked={i === 1} />
+              <span class="meches" aria-hidden="true">{[0, 1, 2, 3, 4, 5, 6].map((k) => <i style={`--k:${k}`} />)}</span>
+              <span class="mot">{l.nom}</span>
+              <span class="note">{l.aide}</span>
+            </label>
+          ))}
+        </fieldset>
+      </div>
+    </div>
+  </section>
+
+  <form class="liste" action="/contact#rendez-vous" method="get" data-compose>
+    <input type="hidden" name="longueur" value="mi-long" data-longueur-champ />
+    {
+      prestations.map((p, i) => (
+        <article id={p.id} class:list={["service", { inverse: i % 2 }]}>
+          <div class="service__photo"><div data-coupe><Photo src={photos[p.id].src} alt={photos[p.id].alt} sizes="(max-width: 899px) 100vw, 34vw" /></div></div>
+          <div class="service__texte">
+            <h2 data-cran>{p.nom}</h2>
+            <p class="detail" data-cran>{p.detail}</p>
+            <p class="compris" data-cran><strong>Compris :</strong> {p.compris.toLowerCase()}</p>
+            <div class="service__choix" data-cran>
+              <p class="prix" aria-live="off"><span data-prix={p.prix.join(",")}>{p.prix[1]}</span> €</p>
+              <p class="temps" data-duree={p.duree.join(",")}>{duree(p.duree[1])}</p>
+              <label class="cocher"><input type="checkbox" name="prestation" value={p.id} data-nom={p.nom} /><span><b class="non">Ajouter</b><b class="oui">Ajouté</b></span><span class="sr">{p.nom} à mon rendez-vous</span></label>
+            </div>
+          </div>
+        </article>
+      ))
+    }
+    <div class="total" data-total hidden>
+      <p role="status"><strong data-total-noms></strong><span data-total-somme></span></p>
+      <button class="btn btn--blanc" type="submit">Continuer</button>
+    </div>
+  </form>
+
+  <section class="petits cadre">
+    <h2 class="h2" data-cran>Et aussi</h2>
+    <dl data-cran>{petits.map((p) => <div><dt>{p.nom}</dt><dd>{p.prix}</dd></div>)}</dl>
+    <div data-cran>
+      <p>Vous hésitez entre deux idées, ou vous sortez d’une couleur ratée ? Passez en parler, le diagnostic ne coûte rien.</p>
+      <a class="lien" href="/contact#rendez-vous">Prendre rendez-vous</a>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { duree } from "../content/prestations";
+  const composer = document.querySelector<HTMLFormElement>("[data-compose]")!;
+  const total = document.querySelector<HTMLElement>("[data-total]")!;
+  const radios = document.querySelectorAll<HTMLInputElement>("[data-longueur]");
+  const champ = document.querySelector<HTMLInputElement>("[data-longueur-champ]")!;
+  const doux = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const prix = [...document.querySelectorAll<HTMLElement>("[data-prix]")];
+  const temps = [...document.querySelectorAll<HTMLElement>("[data-duree]")];
+  let l = 1;
+
+  const additionner = () => {
+    const cochees = [...composer.querySelectorAll<HTMLInputElement>("[name=prestation]:checked")];
+    total.hidden = !cochees.length;
+    document.documentElement.toggleAttribute("data-panier", !!cochees.length);
+    if (!cochees.length) return;
+    let euros = 0;
+    let minutes = 0;
+    cochees.forEach((c) => {
+      const bloc = c.closest("article")!;
+      euros += Number(bloc.querySelector<HTMLElement>("[data-prix]")!.dataset.prix!.split(",")[l]);
+      minutes += Number(bloc.querySelector<HTMLElement>("[data-duree]")!.dataset.duree!.split(",")[l]);
+    });
+    total.querySelector("[data-total-noms]")!.textContent = cochees.map((c) => c.dataset.nom).join(" + ");
+    total.querySelector("[data-total-somme]")!.textContent = `${duree(minutes)}, ${euros} €`;
+  };
+
+  radios.forEach((r) => r.addEventListener("change", () => {
+    const sens = Number(r.dataset.longueur) > l ? 1 : -1;
+    l = Number(r.dataset.longueur);
+    champ.value = r.value;
+    prix.forEach((p) => {
+      const v = p.dataset.prix!.split(",")[l];
+      if (p.textContent === v) return;
+      p.textContent = v;
+      if (doux) p.animate([{ translate: `0 ${sens * 60}%`, opacity: 0 }, { translate: "0 0", opacity: 1 }], { duration: 420, easing: "cubic-bezier(.16,1,.3,1)" });
+    });
+    temps.forEach((t) => (t.textContent = duree(Number(t.dataset.duree!.split(",")[l]))));
+    additionner();
+  }));
+  composer.addEventListener("change", additionner);
+  // Retour arrière du navigateur : on repart des cases réellement cochées.
+  addEventListener("pageshow", () => {
+    const r = [...radios].find((x) => x.checked);
+    if (r && Number(r.dataset.longueur) !== l) r.dispatchEvent(new Event("change"));
+    additionner();
+  });
+</script>
+
+<style>
+  .tete { padding-block: clamp(36px, 5vw, 84px) clamp(48px, 6vw, 100px); }
+  h1 { font-size: clamp(2.7rem, 11.2vw, 12.4rem); line-height: 0.86; letter-spacing: -0.055em; margin-left: -0.03em; }
+  .tete__bas { display: grid; grid-template-columns: 1fr 1.35fr; gap: 40px clamp(32px, 8vw, 150px); align-items: end; margin-top: clamp(34px, 5vw, 84px); }
+  .tete__bas > p { max-width: 30em; font-size: 1.125rem; }
+
+  .longueur { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .longueur legend { margin-bottom: 14px; padding: 0; font-weight: 600; font-size: 1.1875rem; letter-spacing: -0.02em; }
+  .longueur label { position: relative; display: grid; align-content: start; gap: 2px; padding: 0 16px 16px; background: var(--anthracite); cursor: pointer; transition: background 0.3s, color 0.3s; }
+  .longueur input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .meches { display: flex; justify-content: center; gap: 7px; height: 128px; margin-bottom: 14px; }
+  .meches i { display: block; width: 2px; height: 30%; background: currentColor; border-radius: 0 0 2px 2px; transform-origin: top; opacity: 0.75; transition: height 0.5s var(--net); }
+  .longueur label:nth-of-type(1) i { height: calc(26% + (3 - max(var(--k) - 3, 3 - var(--k))) * 3%); }
+  .longueur label:nth-of-type(2) i { height: calc(52% + (3 - max(var(--k) - 3, 3 - var(--k))) * 4%); }
+  .longueur label:nth-of-type(3) i { height: calc(84% + (3 - max(var(--k) - 3, 3 - var(--k))) * 5%); }
+  .longueur .mot { font-weight: 620; font-stretch: 112%; font-size: 1.25rem; letter-spacing: -0.02em; }
+  .longueur .note { font-size: 0.875rem; line-height: 1.35; color: inherit; opacity: 0.78; }
+  .longueur label:hover { background: #343434; }
+  .longueur label:has(input:checked) { background: var(--sable); color: var(--noir); }
+  .longueur label:has(input:focus-visible) { outline: 2px solid var(--blanc); outline-offset: 3px; }
+
+  .service { display: grid; grid-template-columns: 34% 1fr; scroll-margin-top: 64px; border-bottom: 1px solid #cfc8bd; }
+  .service.inverse { grid-template-columns: 1fr 34%; }
+  .service.inverse .service__photo { grid-area: 1 / 2; }
+  .service.inverse .service__texte { grid-area: 1 / 1; padding-left: var(--bord); }
+  .service__photo { height: clamp(360px, 33vw, 560px); overflow: hidden; }
+  .service__photo > div, .service__photo :global(img) { width: 100%; height: 100%; }
+  .service__photo :global(img) { object-fit: cover; filter: grayscale(1) contrast(1.08); transition: filter 0.7s; }
+  .service:has(input:checked) .service__photo :global(img) { filter: none; }
+  .service__texte { display: flex; flex-direction: column; padding: clamp(28px, 3.4vw, 56px) var(--bord) clamp(28px, 3vw, 48px) clamp(28px, 5vw, 90px); }
+  .service h2 { font-size: clamp(2.2rem, 6.2vw, 6.4rem); line-height: 0.92; letter-spacing: -0.05em; }
+  .detail { max-width: 34em; margin-top: 22px; font-size: 1.125rem; }
+  .compris { margin-top: 10px; color: var(--gris-nuit); }
+  .service__choix { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 34px; margin-top: auto; padding-top: 30px; }
+  .prix { overflow: clip; overflow-clip-margin: 4px; font-weight: 620; font-stretch: 116%; font-size: clamp(2rem, 3.2vw, 3.1rem); line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+  .prix span { display: inline-block; }
+  .temps { min-width: 5em; font-variant-numeric: tabular-nums; }
+  .cocher { position: relative; margin-left: auto; cursor: pointer; }
+  .cocher input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .cocher > span:not(.sr) { position: relative; isolation: isolate; overflow: hidden; display: grid; place-items: center; min-width: 136px; min-height: 54px; padding: 0 26px; border: 1.5px solid var(--noir); }
+  .cocher > span:not(.sr)::before { content: ""; position: absolute; z-index: -1; inset: 0 -14%; background: var(--noir); transform: translateX(-104%) skewX(calc(var(--pente) * -1)); transition: transform 0.45s var(--lame); }
+  .cocher b { font-weight: 600; font-stretch: 108%; }
+  .cocher .oui { display: none; }
+  .cocher input:hover + span { background: var(--sable); }
+  .cocher input:checked + span { color: var(--blanc); }
+  .cocher input:checked + span::before { transform: translateX(0) skewX(calc(var(--pente) * -1)); }
+  .cocher input:checked + span .non { display: none; }
+  .cocher input:checked + span .oui { display: block; }
+  .cocher input:focus-visible + span { outline: 2px solid var(--noir); outline-offset: 4px; }
+
+  .total { position: sticky; z-index: 20; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px var(--bord); background: var(--noir); color: var(--blanc); animation: monter-total 0.5s var(--net); }
+  @keyframes monter-total { from { translate: 0 100%; } }
+  .total p { display: grid; line-height: 1.35; }
+  .total span { color: var(--sable); font-variant-numeric: tabular-nums; }
+
+  .petits h2 { white-space: nowrap; }
+  .petits { display: grid; grid-template-columns: auto 1.3fr 1fr; gap: clamp(28px, 5vw, 90px); padding-block: clamp(72px, 9vw, 150px); }
+  .petits dl div { display: flex; justify-content: space-between; gap: 20px; padding: 14px 0; border-top: 1px solid #cfc8bd; }
+  .petits dl div:last-child { border-bottom: 1px solid #cfc8bd; }
+  .petits dd { font-weight: 600; white-space: nowrap; }
+  .petits > div { display: grid; align-content: start; justify-items: start; gap: 18px; }
+
+  @media (max-width: 899px) {
+    h1 { font-size: clamp(2.5rem, 12.4vw, 6rem); }
+    .tete__bas { grid-template-columns: 1fr; margin-top: 22px; gap: 28px; }
+    .tete__bas > p { font-size: 1.0625rem; }
+    .longueur label { padding: 0 10px 12px; }
+    .meches { height: 84px; gap: 5px; }
+    .longueur .mot { font-size: 1.0625rem; font-stretch: 104%; }
+    .longueur .note { font-size: 0.8125rem; }
+    .service, .service.inverse { display: block; scroll-margin-top: 56px; }
+    .service__photo { height: 62vw; }
+    .service__photo :global(img) { object-position: 50% 42%; }
+    .service__texte, .service.inverse .service__texte { padding: 26px var(--bord) 34px; }
+    .service h2 { font-size: clamp(2.2rem, 10.6vw, 4.4rem); }
+    .detail { font-size: 1.0625rem; margin-top: 14px; }
+    .service__choix { gap: 8px 20px; padding-top: 22px; }
+    .temps { min-width: 0; }
+    .total { bottom: var(--barre); }
+    .total strong { display: block; max-width: 58vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .petits { grid-template-columns: 1fr; }
+  }
+</style>

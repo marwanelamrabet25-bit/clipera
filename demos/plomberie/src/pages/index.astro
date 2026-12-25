@@ -1,0 +1,212 @@
+---
+import Base from "../components/Base.astro";
+import Photo from "../components/Photo.astro";
+import Maison from "../components/Maison.astro";
+import Reseau from "../components/Reseau.astro";
+import ouverture from "../photos/ouverture.jpg";
+import bain from "../photos/salle-de-bain.jpg";
+import radiateur from "../photos/robinet-radiateur.jpg";
+import etau from "../photos/tube-cuivre.jpg";
+import vanne from "../photos/vanne-bleue.jpg";
+import { communes, engagements, entreprise } from "../content/entreprise";
+import { services } from "../content/services";
+const lignes = ["Une fuite, une chaudière,", "une salle de bain ?", "On s’en occupe."];
+---
+
+<Base
+  titre="Chaudeau, plombier chauffagiste dans le Doubs : dépannage et rénovation (démonstration)"
+  description="Fuite, chaudière, radiateur froid ou salle de bain à refaire : Chaudeau s’en occupe autour de Pierrefontaine-les-Varans. Site de démonstration, entreprise fictive."
+>
+  <section class="ouverture">
+    <div class="ouverture__photo"><Photo src={ouverture} alt="Vasque blanche et robinet noir devant un mur bleu clair" sizes="(max-width: 700px) 250vw, 100vw" largeurs={[720, 1080, 1500, 2000, 2600]} prioritaire /></div>
+    <div class="cadre ouverture__texte">
+      <h1>{lignes.map((l) => <><span>{l}</span>{" "}</>)}</h1>
+      <p>Chaudeau, plombier chauffagiste dans le Doubs, autour de Pierrefontaine-les-Varans. {entreprise.signature}</p>
+      <div class="ouverture__actions"><a class="btn" href="/devis">Demander un devis</a><a class="lien" href="/services">Découvrir les services</a></div>
+    </div>
+    <div class="eau" aria-hidden="true">
+      <svg class="eau__vague" viewBox="0 0 2400 60" preserveAspectRatio="none"><path d="M0 60V34C150 10 260 6 420 24S720 58 900 40 1220 6 1400 22 1720 56 1880 42 2220 12 2400 34V60Z" /></svg>
+      <div class="eau__dedans"><p class="cadre faux-titre">{lignes.map((l) => <span>{l}</span>)}</p></div>
+    </div>
+    <p class="cadre fuite"><strong>Ça coule en ce moment ?</strong> <a href="#coupez-l-eau">Coupez l’eau d’abord, on vous montre</a></p>
+  </section>
+
+  <section class="cadre chez-vous" aria-labelledby="titre-maison">
+    <h2 id="titre-maison">C’est où, le problème ?</h2>
+    <Maison />
+  </section>
+
+  <section class="urgence" id="coupez-l-eau" aria-labelledby="titre-urgence">
+    <div class="cadre">
+      <div>
+        <h2 id="titre-urgence">En attendant<br />le plombier</h2>
+        <div class="vue" data-eau><Photo src={vanne} alt="Main gantée qui ferme une vanne bleue" sizes="(max-width: 959px) 90vw, 32vw" /></div>
+      </div>
+      <ol>
+        <li><h3>Fermez le robinet d’arrêt.</h3><p>Il est près du compteur : à la cave, au garage, parfois dans un regard dehors. Un quart de tour, ou plusieurs vers la droite.</p></li>
+        <li><h3>Coupez le courant si l’eau approche d’une prise.</h3><p>Au tableau, le disjoncteur de la pièce suffit. Dans le doute, coupez tout.</p></li>
+        <li><h3>Ouvrez le robinet le plus bas de la maison.</h3><p>Ce qui reste dans les tuyaux part par là, au lieu de couler chez vous.</p></li>
+        <li class="appel"><h3>Appelez.</h3><p><a href={`tel:${entreprise.tel.lien}`}>{entreprise.tel.affiche}</a> <span>numéro fictif</span></p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="chantiers">
+    <article class="bain">
+      <div class="vue" data-eau><Photo src={bain} alt="Salle de bain avec meuble vert d’eau, deux miroirs ronds et carrelage bleu dans la douche" sizes="(max-width: 959px) 100vw, 64vw" /></div>
+      <div class="bain__texte">
+        <h2>Refaire la salle de bain sans y passer l’hiver</h2>
+        <p>Vous savez quand l’eau est coupée, quand elle revient, et qui passe quel jour. Le carreleur et l’électricien, c’est nous qui les appelons.</p>
+        <p><a class="lien" href="/services#renovation-de-salle-de-bain">Comment ça se passe</a></p>
+      </div>
+    </article>
+    <article class="cadre chaleur">
+      <div>
+        <h2>Et avoir chaud quand il gèle</h2>
+        <p>Ici, on chauffe d’octobre à mai. Un radiateur qui reste froid, une chaudière qui se met en sécurité, une visite d’entretien à caler avant les grands froids : on préfère vous voir en septembre qu’un 24 décembre.</p>
+        <p class="chaleur__liens"><a class="lien" href="/services#chauffage">Le chauffage</a> <a class="lien" href="/services#entretien">L’entretien annuel</a></p>
+      </div>
+      <div class="vue" data-eau><Photo src={radiateur} alt="Main qui règle le robinet d’un radiateur" sizes="(max-width: 959px) 80vw, 38vw" /></div>
+    </article>
+  </section>
+
+  <section class="promesses" aria-labelledby="titre-promesses">
+    <div class="promesses__photo"><Photo src={etau} alt="Raccord en té sur un tube de cuivre" sizes="(max-width: 959px) 100vw, 36vw" /></div>
+    <div class="promesses__texte">
+      <h2 id="titre-promesses">Quatre choses qu’on fait à chaque fois</h2>
+      <dl>{engagements.map((e) => <div><dt>{e.titre}</dt><dd>{e.texte}</dd></div>)}</dl>
+    </div>
+  </section>
+
+  <section class="cadre secteur" aria-labelledby="titre-secteur">
+    <div class="secteur__texte">
+      <h2 id="titre-secteur">On passe par chez vous ?</h2>
+      <p>On part de Pierrefontaine-les-Varans et on suit les routes des plateaux. Votre commune n’est pas sur le plan ? Demandez quand même, on vous répond franchement.</p>
+      <p class="note">Zone de démonstration : l’entreprise est fictive, elle n’est installée dans aucune de ces communes.</p>
+      <form class="phrase" action="/devis" method="get">
+        <p>
+          <label for="phrase-service">Je vous écris pour</label>
+          <select id="phrase-service" name="service">
+            <option value="">un problème à décrire</option>
+            {services.map((s) => <option value={s.id}>{s.pour}</option>)}
+          </select>
+          <label for="phrase-commune">et j’habite à</label>
+          <input id="phrase-commune" name="commune" list="communes" autocomplete="address-level2" placeholder="votre commune" />
+        </p>
+        <datalist id="communes">{communes.map((c) => <option value={c.nom} />)}</datalist>
+        <button class="btn" type="submit">Continuer ma demande</button>
+      </form>
+    </div>
+    <Reseau />
+  </section>
+</Base>
+
+<style>
+  /* Ouverture : la photographie est pleine d’eau, le niveau descend et s’arrête en bas. */
+  .ouverture { --reste: 84px; --chute: 1.7s; position: relative; display: grid; overflow: hidden; min-height: min(calc(100svh - var(--entete) - 32px), 900px); background: #a5cde4; }
+  .ouverture__photo { position: absolute; inset: 0; }
+  .ouverture__photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 100% 100%; }
+  .ouverture__texte { position: relative; align-self: start; padding-block: clamp(40px, 6.4vw, 108px) calc(var(--reste) + 40px); }
+  h1, .faux-titre { font-family: var(--titre); font-weight: 700; font-size: clamp(2.6rem, 5.9vw, 6.3rem); line-height: 0.98; letter-spacing: -0.028em; text-wrap: nowrap; }
+  h1 span, .faux-titre span { display: block; }
+  .ouverture__texte > p { max-width: 27em; margin-top: 26px; font-size: clamp(1.125rem, 1.4vw, 1.375rem); line-height: 1.5; color: var(--marine); }
+  .ouverture__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 30px; margin-top: 32px; color: var(--marine); }
+  .ouverture__actions .lien { text-decoration-color: var(--marine); }
+  .eau { position: absolute; inset: 0; overflow: visible; pointer-events: none; background: linear-gradient(var(--bleu), var(--bleu-profond) 84px); transform: translateY(calc(100% - var(--reste))); }
+  .eau__vague { position: absolute; bottom: calc(100% - 1px); left: 0; width: 160%; max-width: none; height: clamp(22px, 3vw, 46px); fill: var(--bleu); }
+  .eau__dedans { position: absolute; inset: 0; overflow: hidden; }
+  .faux-titre { display: none; padding-top: clamp(40px, 6.4vw, 108px); color: #fff; }
+  .fuite { position: relative; align-self: end; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 16px; min-height: var(--reste); padding-block: 10px; color: #fff; font-size: 1.1875rem; line-height: 1.3; }
+  .fuite a { font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .eau { animation: vider var(--chute) cubic-bezier(0.62, 0.02, 0.2, 1) 0.15s backwards; }
+    :global(.js) .faux-titre { display: block; }
+    :global(.js) .eau__dedans { animation: retenir var(--chute) cubic-bezier(0.62, 0.02, 0.2, 1) 0.15s both, effacer 0.01s calc(var(--chute) + 0.15s) forwards; }
+    :global(.js) .eau__vague { animation: houle calc(var(--chute) + 0.9s) cubic-bezier(0.3, 0.3, 0.2, 1) 0.15s both; }
+    :global(.js) .fuite { animation: paraitre 0.5s 1.35s both; }
+  }
+  @keyframes vider { from { transform: translateY(0); } }
+  @keyframes retenir { from { transform: translateY(0); } to { transform: translateY(calc(-100% + var(--reste))); } }
+  @keyframes effacer { to { visibility: hidden; } }
+  @keyframes houle { from { transform: translateX(-34%) scaleY(1.5); } to { transform: translateX(0) scaleY(1); } }
+  @keyframes paraitre { from { opacity: 0; } }
+
+  .chez-vous { padding-block: clamp(64px, 7.4vw, 128px) clamp(64px, 8vw, 136px); }
+  .chez-vous > h2 { margin-bottom: clamp(20px, 2.4vw, 40px); }
+
+  .urgence { background: var(--marine); color: #dbe7f1; scroll-margin-top: var(--entete); }
+  .urgence .cadre { display: grid; grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.6fr); gap: clamp(32px, 5vw, 96px); padding-block: clamp(60px, 7vw, 120px); }
+  .urgence h2, .urgence h3 { color: #fff; }
+  .urgence .vue { height: clamp(240px, 21vw, 360px); margin-top: clamp(28px, 3vw, 48px); border-radius: 0 var(--coude) 0 0; }
+  .urgence .vue :global(img) { object-position: 78% 30%; }
+  .urgence ol { align-content: center; counter-reset: etape; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 3.6vw, 60px) clamp(28px, 4vw, 72px); }
+  .urgence li { counter-increment: etape; position: relative; padding-left: 58px; }
+  .urgence li::before { content: counter(etape); position: absolute; left: 0; top: -0.14em; font: 800 3.2rem/1 var(--titre); letter-spacing: -0.04em; color: #6fb6ff; }
+  .urgence li p { margin-top: 8px; }
+  .appel a { font: 700 clamp(1.7rem, 2.5vw, 2.3rem)/1.1 var(--titre); color: #fff; text-decoration-thickness: 3px; text-decoration-color: var(--bleu); text-underline-offset: 7px; white-space: nowrap; }
+  .appel span { display: block; margin-top: 8px; font-size: 0.9375rem; }
+
+  .chantiers { padding-top: clamp(64px, 7.4vw, 128px); }
+  .bain { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); align-items: end; gap: clamp(28px, 4.4vw, 88px); padding-right: var(--bord); }
+  .bain .vue { height: clamp(420px, 50vw, 860px); border-radius: 0 0 var(--coude) 0; }
+  .bain__texte p, .chaleur p { max-width: 32em; margin-top: 20px; }
+  .chaleur { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.94fr); align-items: center; gap: clamp(28px, 6vw, 120px); padding-block: clamp(56px, 6vw, 104px) clamp(72px, 9vw, 152px); }
+  .chaleur > div:first-child { padding-left: clamp(0px, 9vw, 180px); }
+  .chaleur .vue { height: clamp(340px, 36vw, 620px); border-radius: var(--coude) 0 0 0; }
+  .chaleur .vue :global(img) { object-position: 70% 50%; }
+  .chaleur__liens { display: flex; flex-wrap: wrap; gap: 8px 30px; }
+
+  .promesses { display: grid; grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr); background: #120d0b; color: #f1e6df; }
+  .promesses__photo { position: relative; min-height: 460px; }
+  .promesses__photo :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
+  .promesses__texte { padding: clamp(60px, 7vw, 124px) var(--bord) clamp(60px, 7vw, 124px) clamp(8px, 3vw, 56px); }
+  .promesses h2 { max-width: 11em; color: #fff; }
+  .promesses dl { display: grid; grid-template-columns: 1fr 1fr; gap: 34px clamp(28px, 3.6vw, 64px); margin-top: clamp(32px, 3.6vw, 60px); }
+  .promesses dt { font: 700 clamp(1.35rem, 1.9vw, 1.7rem)/1.15 var(--titre); color: var(--cuivre-clair); }
+  .promesses dd { margin-top: 8px; max-width: 30em; }
+
+  .secteur { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr); align-items: center; gap: clamp(36px, 6vw, 120px); padding-block: clamp(72px, 9vw, 152px); }
+  .secteur__texte > p { max-width: 33em; margin-top: 20px; }
+  .phrase { margin-top: clamp(32px, 3.6vw, 56px); padding: clamp(26px, 2.8vw, 44px); border-radius: 26px; background: var(--gris); }
+  .phrase p { font: 600 clamp(1.35rem, 1.7vw, 1.65rem)/1.8 var(--titre); letter-spacing: -0.012em; color: var(--marine); }
+  .phrase select, .phrase input { max-width: 100%; height: 1.65em; padding: 0 0.2em; border: 0; border-bottom: 3px solid var(--bleu); border-radius: 0; background: transparent; color: var(--bleu-profond); font: inherit; line-height: 1.4; letter-spacing: inherit; }
+  .phrase label { margin-right: 0.15em; }
+  .phrase select { appearance: none; padding-right: 1.1em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.500l5 5 5-5' fill='none' stroke='%230561cf' stroke-width='2'/%3E%3C/svg%3E") right 0.2em center / 0.55em no-repeat; cursor: pointer; }
+  .phrase select option { font: 500 1rem var(--texte); color: var(--anthracite); }
+  .phrase input { width: 9.6em; }
+  .phrase input::placeholder { color: #4a77ab; opacity: 1; }
+  .phrase .btn { margin-top: 24px; }
+
+  @media (max-width: 1100px) {
+    .urgence .cadre { grid-template-columns: 1fr; }
+    .chaleur > div:first-child { padding-left: 0; }
+    .promesses dl { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 959px) {
+    .bain { grid-template-columns: 1fr; padding-right: 0; }
+    .bain .vue { height: 92vw; margin-right: 0; }
+    .bain__texte { padding-inline: var(--bord); }
+    .chaleur { grid-template-columns: 1fr; padding-top: 64px; }
+    .chaleur .vue { order: -1; height: 74vw; margin: 0 calc(var(--bord) * -1) 0 12vw; }
+    .promesses { grid-template-columns: 1fr; }
+    .promesses__photo { min-height: 0; height: 84vw; }
+    .promesses__texte { padding: 12px var(--bord) 72px; }
+    .secteur { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 700px) {
+    .ouverture { --reste: 92px; min-height: max(660px, calc(100svh - var(--entete) - 48px)); }
+    .ouverture__photo :global(img) { object-position: 88% 100%; }
+    .ouverture__texte { padding-top: 30px; }
+    .faux-titre { padding-top: 30px; }
+    h1, .faux-titre { font-size: clamp(1.8rem, 8.5vw, 3.4rem); }
+    .ouverture__texte > p { margin-top: 16px; }
+    .ouverture__actions { margin-top: 22px; }
+    .fuite { flex-direction: column; align-items: flex-start; justify-content: center; font-size: 1.0938rem; }
+    .urgence ol { grid-template-columns: 1fr; }
+    .phrase select, .phrase input { width: 100%; }
+    .phrase p { line-height: 1.5; }
+    .phrase select, .phrase input { margin: 2px 0 14px; height: 1.9em; }
+    .phrase label { display: block; }
+    .phrase .btn { width: 100%; margin-top: 8px; }
+  }
+</style>

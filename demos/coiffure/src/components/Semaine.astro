@@ -1,0 +1,49 @@
+---
+/** La semaine dessinée : une barre par jour d’ouverture, le jour courant en noir. */
+import { heure, semaine } from "../content/salon";
+const debut = 8;
+const fin = 20;
+const part = (h: number) => ((h - debut) / (fin - debut)) * 100;
+---
+
+<ol class="semaine" aria-label="Horaires d’ouverture">
+  {
+    semaine.map((j, i) => (
+      <li data-jour={j.jour} class:list={{ ferme: j.de === null }}>
+        <span class="jour">{j.nom}</span>
+        <span class="ligne">
+          {j.de === null ? (
+            <span class="repos">Fermé</span>
+          ) : (
+            <span class="barre" style={`left:${part(j.de)}%;right:${100 - part(j.a)}%`}>
+              <span class="fond" data-coupe style={`--i:${i}`} />
+              <span class="heures"><span>{heure(j.de)}</span><span class="sr"> à </span><span>{heure(j.a)}</span></span>
+            </span>
+          )}
+        </span>
+      </li>
+    ))
+  }
+</ol>
+
+<script>
+  const aujourdhui = document.querySelector(`.semaine [data-jour="${new Date().getDay()}"]`);
+  if (aujourdhui) {
+    aujourdhui.classList.add("aujourdhui");
+    aujourdhui.setAttribute("aria-current", "date");
+  }
+</script>
+
+<style>
+  .semaine { display: grid; gap: 6px; }
+  li { display: grid; grid-template-columns: clamp(6.2em, 13vw, 12em) 1fr; align-items: center; min-height: 50px; }
+  .jour { font-weight: 600; font-stretch: 108%; font-size: clamp(1.0625rem, 1.5vw, 1.3rem); }
+  .ligne { position: relative; height: 50px; border-bottom: 1px solid rgb(17 17 17 / 0.22); }
+  .barre { position: absolute; top: 0; bottom: 0; }
+  .fond { position: absolute; inset: 0; background: var(--blanc); }
+  .heures { position: absolute; inset: 0; display: flex; justify-content: space-between; align-items: center; padding-inline: clamp(12px, 1.6vw, 24px); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .repos { position: absolute; inset: 0; display: flex; align-items: center; color: #57514a; }
+  .aujourdhui .fond { background: var(--noir); }
+  .aujourdhui .heures { color: var(--blanc); }
+  .aujourdhui .jour::after { content: "aujourd’hui"; display: block; margin-top: -2px; font-weight: 400; font-size: 0.875rem; }
+</style>

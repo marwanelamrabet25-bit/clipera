@@ -1,0 +1,101 @@
+---
+import Base from "../components/Base.astro";
+import Photo from "../components/Photo.astro";
+import atelier from "../photos/cuivre-etau.jpg";
+import mains from "../photos/raccord-radiateur.jpg";
+import { entreprise } from "../content/entreprise";
+const etapes = [
+  { titre: "Vous appelez", texte: "Vous racontez, on pose trois questions. Souvent, on sait déjà quelle pièce emporter." },
+  { titre: "On passe voir", texte: "On regarde, on mesure, on vous dit ce qu’on en pense. Même quand il n’y a rien à faire." },
+  { titre: "Vous avez un prix", texte: "Un devis écrit, ligne par ligne, avec une date. Vous prenez le temps de le lire." },
+  { titre: "On fait le travail", texte: "Bâches, chaussures propres, et l’eau rétablie chaque soir quand c’est possible." },
+  { titre: "On vérifie avec vous", texte: "On ouvre les robinets ensemble. La facture reprend le devis, au centime près." },
+];
+---
+
+<Base
+  titre="L’entreprise : deux plombiers chauffagistes et une façon de travailler (démonstration)"
+  description="Chaudeau, une petite entreprise de plomberie et chauffage imaginée pour la démonstration : comment un chantier se déroule, de l’appel à la facture."
+  image={mains}
+>
+  <section class="tete">
+    <div class="tete__photo vue" data-eau><Photo src={atelier} alt="Artisan qui coupe un tube de cuivre serré dans un étau" sizes="(max-width: 959px) 100vw, 44vw" prioritaire /></div>
+    <div class="tete__texte">
+      <h1>On est deux, et c’est nous qui venons.</h1>
+      <p>Celui qui répond au téléphone est celui qui sonne à votre porte. Il a votre dossier en tête, et le bon raccord dans le fourgon.</p>
+      <p>Chaudeau, c’est chaud et eau. On n’a pas cherché plus loin : un radiateur qui chauffe, un robinet qui ne goutte pas, une maison où l’on n’y pense plus.</p>
+      <p class="note">Cette entreprise n’existe pas. Elle a été imaginée par WEBPRO AGENCY pour montrer le site d’un artisan.</p>
+    </div>
+  </section>
+
+  <section class="deroule" aria-labelledby="titre-deroule">
+    <div class="cadre">
+      <h2 id="titre-deroule">De votre appel à la facture</h2>
+      <ol data-trace>
+        {etapes.map((e) => <li><h3>{e.titre}</h3><p>{e.texte}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="cadre franc" aria-labelledby="titre-franc">
+    <div>
+      <h2 id="titre-franc">Ce qu’on ne fait pas</h2>
+      <ul>
+        <li><strong>Remplacer ce qui se répare.</strong> Un joint coûte moins cher qu’un robinet, et un robinet moins cher qu’un meuble.</li>
+        <li><strong>Chiffrer au téléphone un chantier qu’on n’a pas vu.</strong> On peut donner un ordre d’idée. Le prix, c’est après la visite.</li>
+        <li><strong>Accepter un chantier qu’on ne pourra pas tenir.</strong> Si on est pleins, on vous le dit tout de suite, pas dans trois semaines.</li>
+      </ul>
+    </div>
+    <div class="vue" data-eau><Photo src={mains} alt="Main gantée qui visse un raccord sur un radiateur" sizes="(max-width: 959px) 100vw, 46vw" /></div>
+  </section>
+
+  <section class="cadre suite">
+    <h2>{entreprise.signature}</h2>
+    <p><a class="btn" href="/devis">Demander un devis</a> <a class="lien" href="/contact">Nous appeler, nous écrire</a></p>
+  </section>
+</Base>
+
+<style>
+  .tete { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); }
+  .tete__photo { height: min(860px, 62vw); border-radius: 0 0 var(--coude) 0; }
+  .tete__photo :global(img) { object-position: 50% 40%; }
+  .tete__texte { align-self: center; padding: clamp(40px, 5vw, 88px) var(--bord) clamp(40px, 5vw, 88px) clamp(28px, 5.4vw, 104px); }
+  h1 { font-size: clamp(2.7rem, 5.6vw, 5.8rem); line-height: 0.98; letter-spacing: -0.028em; }
+  .tete__texte p { max-width: 32em; margin-top: 20px; }
+  .tete__texte h1 + p { font-size: 1.25rem; }
+
+  .deroule { padding-block: clamp(72px, 9vw, 152px); }
+  .deroule ol { --passe: 0; position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(20px, 2.4vw, 44px); margin-top: clamp(36px, 4vw, 68px); padding-top: 54px; }
+  .deroule ol::before, .deroule ol::after { content: ""; position: absolute; left: 0; top: 6px; width: calc(100% + var(--bord)); height: 14px; border-radius: 14px 0 0 14px; background: #dfe8f0; }
+  .deroule ol::after { background: linear-gradient(90deg, var(--bleu), var(--bleu-profond) 62%, var(--cuivre)); clip-path: inset(0 100% 0 0); }
+  .deroule .vu::after { clip-path: inset(0); transition: clip-path 1.9s cubic-bezier(0.45, 0.1, 0.25, 1); }
+  .deroule li { position: relative; }
+  .deroule li::before { content: ""; position: absolute; z-index: 1; left: 0; top: -54px; width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 6px solid var(--marine); }
+  .deroule li p { margin-top: 8px; }
+  :global(html:not(.js)) .deroule ol::after { clip-path: none; }
+
+  .franc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.96fr); align-items: center; gap: clamp(32px, 6vw, 120px); }
+  .franc .vue { height: clamp(360px, 40vw, 680px); border-radius: var(--coude) 0 0 0; }
+  .franc ul { margin-top: 26px; }
+  .franc li { max-width: 34em; padding: 18px 0; border-top: 1px solid var(--trait); }
+  .franc strong { display: block; font: 700 1.3125rem/1.25 var(--titre); color: var(--marine); }
+
+  .suite { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 48px; padding-block: clamp(80px, 10vw, 176px); }
+  .suite h2 { max-width: 9em; font-size: clamp(2.6rem, 5.6vw, 5.4rem); }
+  .suite p { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 30px; }
+
+  @media (max-width: 1100px) {
+    .deroule ol { grid-template-columns: 1fr; gap: 30px; padding: 0 0 0 48px; }
+    .deroule ol::before, .deroule ol::after { left: 6px; top: 0; width: 14px; height: calc(100% + 28px); border-radius: 14px; }
+    .deroule ol::after { background: linear-gradient(var(--bleu), var(--bleu-profond) 62%, var(--cuivre)); clip-path: inset(0 0 100% 0); }
+    .deroule li::before { left: -48px; top: -1px; }
+    .deroule li p { max-width: 34em; }
+  }
+  @media (max-width: 959px) {
+    .tete, .franc { grid-template-columns: 1fr; }
+    .tete__photo { height: 86vw; }
+    .tete__texte { padding: 36px var(--bord) 0; }
+    .franc .vue { height: 74vw; margin-right: calc(var(--bord) * -1); }
+    .deroule { overflow: hidden; }
+  }
+</style>

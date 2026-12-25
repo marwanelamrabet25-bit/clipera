@@ -1,0 +1,168 @@
+---
+import Base from "../components/Base.astro";
+import Photo from "../components/Photo.astro";
+import tablee from "../photos/tablee.jpg";
+import joue from "../photos/joue-ombre.jpg";
+import dessert from "../photos/dessert-vase.jpg";
+import { carte, formules, boissons, euros } from "../content/carte";
+const verts = carte.flatMap((r) => r.plats).filter((p) => p.v).length;
+---
+
+<Base
+  titre="La carte : entrées, plats, desserts et formules du midi (démonstration)"
+  description="Une carte courte qui change avec le marché : entrées dès 8 €, plats dès 16 €, formule du midi à 19 €. Plats et prix fictifs, site de démonstration."
+  image={joue}
+>
+  <div class="table">
+    <div class="tete">
+      <h1>La carte</h1>
+      <p>Treize plats, pas un de plus. Ils changent quand le marché change, alors ne vous attachez pas trop. Les prix sont donnés à titre de démonstration.</p>
+      <nav aria-label="Rubriques de la carte">
+        {carte.map((r) => <a href={`#${r.id}`}>{r.titre}</a>)}
+        <a href="#formules">Formules</a>
+        <a href="#boissons">À boire</a>
+      </nav>
+    </div>
+
+    <div class="feuille" data-feuille>
+      <div class="filtre">
+        <label><input type="checkbox" data-filtre /><span class="coche" aria-hidden="true"></span>Montrer les plats sans viande ni poisson</label>
+        <p role="status" class="note" data-filtre-etat></p>
+      </div>
+      {
+        carte.map((r) => (
+          <section id={r.id} class="rubrique">
+            <h2>{r.titre}</h2>
+            <p class="mot">{r.mot}</p>
+            <ul>
+              {r.plats.map((p) => (
+                <li data-v={p.v ? "" : undefined}>
+                  <h3><span>{p.nom}</span><i aria-hidden="true" /><b>{euros(p.prix)}</b></h3>
+                  <p>{p.detail}{p.v && <span class="sr">. Sans viande ni poisson</span>}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+      <p class="note allergies">Allergies : la liste des allergènes est disponible sur demande, plat par plat. Le poisson change selon l’arrivage.</p>
+    </div>
+
+    <div class="cotes" aria-hidden="true">
+      <div class="glisse"><Photo src={tablee} alt="" sizes="24vw" largeurs={[420, 720]} /></div>
+      <div class="glisse"><Photo src={joue} alt="" sizes="24vw" largeurs={[420, 720]} /></div>
+      <div class="glisse"><Photo src={dessert} alt="" sizes="24vw" largeurs={[420, 720]} /></div>
+    </div>
+  </div>
+
+  <section class="formules" id="formules" aria-labelledby="titre-formules">
+    <div class="cadre">
+      <h2 class="h2" id="titre-formules" data-lever>Les formules</h2>
+      <ul>
+        {formules.map((f, i) => (
+          <li data-lever style={`--i:${i}`}>
+            <p class="prix">{f.prix}</p>
+            <h3 class="h3">{f.nom}</h3>
+            <p>{f.detail}</p>
+            <p class="quand">{f.note}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="cadre boire" id="boissons" aria-labelledby="titre-boire">
+    <h2 class="h2" id="titre-boire" data-lever>À boire</h2>
+    <dl data-lever>{boissons.map((b) => <div><dt>{b.nom}</dt><dd>{b.prix}</dd></div>)}</dl>
+    <div class="boire__fin" data-lever>
+      <p>La carte des vins tient sur une page : des bouteilles du Jura, quelques voisines, et ce qui nous a plu cette année. Demandez, on vous fera goûter.</p>
+      <a class="btn" href="/contact#reservation">Demander une réservation</a>
+    </div>
+  </section>
+  <template data-nombre={verts}></template>
+</Base>
+
+<script>
+  const filtre = document.querySelector<HTMLInputElement>("[data-filtre]");
+  const feuille = document.querySelector<HTMLElement>("[data-feuille]");
+  const etat = document.querySelector<HTMLElement>("[data-filtre-etat]");
+  const nombre = document.querySelector<HTMLElement>("[data-nombre]")?.dataset.nombre;
+  filtre?.addEventListener("change", () => {
+    feuille?.toggleAttribute("data-vert", filtre.checked);
+    if (etat) etat.textContent = filtre.checked ? `${nombre} plats sans viande ni poisson` : "";
+  });
+</script>
+
+<style>
+  .table { position: relative; display: grid; grid-template-columns: minmax(230px, 0.72fr) minmax(0, 1.7fr) minmax(0, 0.72fr); gap: clamp(24px, 4vw, 72px); padding: clamp(40px, 5.5vw, 92px) var(--bord) clamp(64px, 8vw, 128px); background: var(--beige); }
+  .tete { position: sticky; top: 110px; align-self: start; }
+  h1 { font-size: clamp(3rem, 5.6vw, 5.4rem); letter-spacing: -0.025em; }
+  .tete p { margin-top: 20px; }
+  .tete nav { display: grid; justify-items: start; margin-top: 28px; }
+  .tete nav a { padding: 6px 0; font-weight: 700; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 5px) / 0 1.5px no-repeat; transition: background-size 0.4s var(--ample); }
+  .tete nav a:hover { background-size: 100% 1.5px; }
+
+  /* La feuille : un menu imprimé, avec son filet intérieur. */
+  .feuille { position: relative; padding: clamp(34px, 5vw, 76px) clamp(24px, 4.6vw, 76px); background: var(--papier); box-shadow: 0 1px 0 rgb(51 41 35 / 0.1), 0 24px 60px -30px rgb(51 41 35 / 0.45); }
+  .feuille::before { content: ""; position: absolute; inset: 12px; border: 1px solid rgb(100 47 56 / 0.32); pointer-events: none; }
+  :global(.js) .feuille { animation: poser 1s var(--doux) both; }
+  @keyframes poser { from { transform: translateY(34px) rotate(-0.6deg); opacity: 0; } }
+  .filtre { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; min-height: 48px; }
+  .filtre label { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
+  .filtre input { position: absolute; opacity: 0; width: 44px; height: 44px; margin: 0; cursor: pointer; }
+  .coche { width: 22px; height: 22px; flex: none; border: 1.5px solid var(--sauge-nuit); border-radius: 50%; transition: box-shadow 0.35s var(--doux), background 0.35s; }
+  .filtre input:checked + .coche { background: var(--sauge-nuit); box-shadow: inset 0 0 0 4px var(--papier); }
+  .filtre input:focus-visible + .coche { outline: 2px solid var(--brun); outline-offset: 4px; }
+  .rubrique { scroll-margin-top: 110px; margin-top: 44px; }
+  .rubrique + .rubrique { margin-top: 64px; }
+  .rubrique h2 { font-size: clamp(1.9rem, 3vw, 2.7rem); color: var(--bordeaux); }
+  .mot { margin-top: 6px; color: var(--brun-doux); }
+  .rubrique ul { margin-top: 26px; display: grid; gap: 22px; }
+  .rubrique li { transition: opacity 0.5s, translate 0.5s var(--doux); }
+  .rubrique h3 { display: flex; align-items: baseline; gap: 10px; font-size: clamp(1.2rem, 1.6vw, 1.42rem); line-height: 1.25; }
+  .rubrique h3 i { flex: 1; min-width: 20px; height: 0; border-bottom: 1.5px dotted #b8a792; translate: 0 -0.24em; }
+  .rubrique h3 b { font-weight: 400; white-space: nowrap; }
+  .rubrique li p { margin-top: 3px; color: var(--brun-doux); max-width: 34em; }
+  .feuille[data-vert] li:not([data-v]) { opacity: 0.24; }
+  .feuille[data-vert] li[data-v] { translate: 8px 0; }
+  .allergies { margin-top: 56px; }
+
+  .cotes { display: grid; align-content: space-between; gap: 40px; margin-right: calc(var(--bord) * -1); }
+  .cotes > div { aspect-ratio: 3 / 4; }
+  .cotes > div:nth-child(2) { width: 78%; justify-self: end; }
+  .cotes :global(img) { width: 100%; height: 100%; object-fit: cover; }
+
+  .formules { background: var(--bordeaux); color: var(--creme); padding-block: clamp(72px, 8vw, 128px); scroll-margin-top: 60px; }
+  .formules ul { display: grid; grid-template-columns: 1.25fr 1.25fr 1fr; margin-top: 48px; }
+  .formules li { padding: 6px clamp(20px, 3vw, 52px) 6px 0; }
+  .formules li + li { padding-left: clamp(20px, 3vw, 52px); border-left: 1px solid rgb(245 240 231 / 0.26); }
+  .prix { font-family: var(--serif); font-size: clamp(3rem, 5.6vw, 5.2rem); line-height: 1; color: var(--zeste); margin-bottom: 18px; }
+  .formules h3 { margin-bottom: 8px; }
+  .quand { margin-top: 12px; font-weight: 700; }
+
+  .boire { display: grid; grid-template-columns: 0.7fr 1.2fr 1fr; gap: clamp(28px, 5vw, 88px); padding-block: clamp(72px, 9vw, 144px); scroll-margin-top: 40px; }
+  .boire dl div { display: flex; justify-content: space-between; gap: 20px; padding: 13px 0; border-top: 1px solid var(--beige); }
+  .boire dd { font-family: var(--serif); white-space: nowrap; }
+  .boire__fin { display: grid; gap: 26px; justify-items: start; align-content: start; }
+
+  @media (max-width: 1100px) {
+    .table { grid-template-columns: minmax(210px, 0.6fr) minmax(0, 1.7fr); }
+    .cotes { display: none; }
+  }
+  @media (max-width: 799px) {
+    .table { display: block; padding: 34px 0 0; }
+    .tete { position: static; padding-inline: var(--bord); }
+    .tete p { margin-top: 12px; }
+    .tete nav { display: flex; gap: 0 22px; margin: 20px calc(var(--bord) * -1) 0; padding-inline: var(--bord); overflow-x: auto; scrollbar-width: none; }
+    .tete nav a { flex: none; padding: 11px 0; }
+    .feuille { margin: 16px 10px 0; padding: 36px 28px 44px; }
+    .feuille::before { inset: 9px; }
+    .rubrique h3 { align-items: flex-end; }
+    .formules ul { grid-template-columns: 1fr; gap: 30px; }
+    .formules li, .formules li + li { padding: 0; border: 0; }
+    .formules li + li { padding-top: 30px; border-top: 1px solid rgb(245 240 231 / 0.26); }
+    .boire { grid-template-columns: 1fr; }
+    .table { padding-bottom: 40px; }
+    .boire .btn { width: 100%; }
+  }
+</style>

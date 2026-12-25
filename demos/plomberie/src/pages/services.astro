@@ -1,0 +1,139 @@
+---
+import Base from "../components/Base.astro";
+import Photo from "../components/Photo.astro";
+import radiateur from "../photos/raccord-radiateur.jpg";
+import { services } from "../content/services";
+import { entreprise } from "../content/entreprise";
+---
+
+<Base
+  titre="Services : dépannage, recherche de fuite, salle de bain, chauffage (démonstration)"
+  description="Sept métiers en un appel : dépannage, recherche de fuite, sanitaire, salle de bain, chauffage, entretien et plomberie. Avec un conseil utile à chaque fois."
+  image={radiateur}
+>
+  <section class="cadre tete">
+    <h1>Du robinet qui goutte à la chaudière qui lâche</h1>
+    <p>Sept services, et pour chacun un conseil que vous pouvez garder, même si vous n’avez pas besoin de nous.</p>
+  </section>
+
+  <div class="cadre corps">
+    <nav class="colonne" aria-label="Services" data-colonne>
+      <ol>{services.map((s, i) => <li><a href={`#${s.id}`} aria-current={i === 0 ? "true" : undefined}>{s.nom}</a></li>)}</ol>
+    </nav>
+    <div class="liste">
+      {services.map((s, i) => (
+        <section id={s.id} class:list={["service", `forme-${i % 3}`]} aria-labelledby={`t-${s.id}`} data-service>
+          <div class="vue" data-eau><Photo src={s.photo} alt={s.alt} sizes="(max-width: 959px) 100vw, 46vw" /></div>
+          <div class="service__texte">
+            <p class="besoin">« {s.besoin} »</p>
+            <h2 id={`t-${s.id}`}>{s.nom}</h2>
+            <p>{s.texte}</p>
+            <ul>{s.faits.map((f) => <li>{f}</li>)}</ul>
+            <p><a class="lien" href={`/devis?service=${s.id}`}>Demander un devis<span class="sr"> pour {s.pour}</span></a></p>
+          </div>
+          <aside><h3>{s.savoir.titre}</h3><p>{s.savoir.texte}</p></aside>
+        </section>
+      ))}
+    </div>
+  </div>
+
+  <section class="doute">
+    <div class="cadre">
+      <h2>Vous ne savez pas dans quelle case ça rentre ?</h2>
+      <p>Nous non plus, tant qu’on n’a pas vu. Racontez-nous, une photo aide souvent.</p>
+      <p class="doute__actions"><a class="btn btn--clair" href="/devis">Décrire mon problème</a> <a class="lien" href={`tel:${entreprise.tel.lien}`}>{entreprise.tel.affiche}</a></p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Le tuyau de gauche se remplit jusqu’au service que l’on est en train de lire.
+  const colonne = document.querySelector<HTMLElement>("[data-colonne]")!;
+  const liens = [...colonne.querySelectorAll<HTMLAnchorElement>("a")];
+  const sections = [...document.querySelectorAll<HTMLElement>("[data-service]")];
+  const defile = colonne.querySelector("ol")!;
+  let actif = -1;
+  const suivre = () => {
+    const seuil = innerHeight * 0.42;
+    let i = 0;
+    sections.forEach((s, n) => { if (s.getBoundingClientRect().top < seuil) i = n; });
+    if (i === actif) return;
+    actif = i;
+    liens.forEach((l, n) => { n === i ? l.setAttribute("aria-current", "true") : l.removeAttribute("aria-current"); l.classList.toggle("passe", n <= i); });
+    colonne.style.setProperty("--niveau", String((i + 0.5) / liens.length));
+    if (defile.scrollWidth > defile.clientWidth) defile.scrollTo({ left: liens[i].offsetLeft - defile.offsetLeft - 20, behavior: "smooth" });
+  };
+  let attente = 0;
+  addEventListener("scroll", () => { attente ||= requestAnimationFrame(() => { attente = 0; suivre(); }); }, { passive: true });
+  addEventListener("resize", suivre);
+  suivre();
+</script>
+
+<style>
+  .tete { padding-block: clamp(44px, 6vw, 104px) clamp(44px, 5vw, 84px); }
+  h1 { max-width: 12em; font-size: clamp(2.7rem, 6.2vw, 6.4rem); line-height: 0.97; letter-spacing: -0.028em; }
+  .tete p { max-width: 32em; margin-top: 24px; font-size: 1.1875rem; }
+
+  .corps { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: clamp(28px, 4.6vw, 96px); align-items: start; }
+  .colonne { --niveau: 0.07; position: sticky; top: calc(var(--entete) + 32px); padding-left: 38px; }
+  .colonne::before, .colonne::after { content: ""; position: absolute; left: 6px; top: 0; width: 14px; height: 100%; border-radius: 14px; background: #dfe8f0; }
+  .colonne::after { background: linear-gradient(var(--bleu), var(--bleu-profond)); clip-path: inset(0 0 calc(100% - var(--niveau) * 100%) 0 round 14px); transition: clip-path 0.8s var(--eau); }
+  .colonne li { position: relative; }
+  .colonne a { display: flex; align-items: center; min-height: 58px; font: 600 1.1875rem/1.15 var(--titre); color: var(--marine-doux); text-decoration: none; transition: color 0.3s; }
+  .colonne a::before { content: ""; position: absolute; z-index: 1; left: -36px; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 5px solid #c2d1de; transition: border-color 0.35s 0.2s; }
+  .colonne a.passe::before { border-color: var(--bleu-profond); }
+  .colonne a:hover, .colonne a[aria-current] { color: var(--marine); }
+  .colonne a[aria-current] { font-weight: 800; }
+
+  .liste { display: grid; gap: clamp(72px, 9vw, 150px); }
+  .service { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 clamp(16px, 2vw, 32px); align-items: start; }
+  .service__texte p:not(.besoin) { max-width: 36em; margin-top: 18px; }
+  .besoin { margin-bottom: 10px; font: 600 clamp(1.15rem, 1.5vw, 1.35rem)/1.3 var(--titre); color: var(--cuivre); }
+  .service h2 { font-size: clamp(2rem, 3.7vw, 3.5rem); }
+  .service ul { margin-top: 20px; }
+  .service li { position: relative; padding: 6px 0 6px 34px; }
+  .service li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 20px; height: 13px; border: solid var(--bleu); border-width: 0 0 5px 5px; border-radius: 0 0 0 9px; }
+  aside { padding: 24px 28px 26px; background: var(--buee); border-radius: 22px 22px 22px 4px; }
+  aside h3 { font-size: 1.25rem; }
+  aside p { margin-top: 6px; }
+
+  .forme-0 .vue { grid-area: 1 / 1 / 2 / 13; height: clamp(300px, 29vw, 500px); border-radius: 0 var(--coude) 0 0; }
+  .forme-0 .service__texte { grid-area: 2 / 1 / 3 / 8; margin-top: clamp(26px, 2.8vw, 44px); }
+  .forme-0 aside { grid-area: 2 / 8 / 3 / 13; margin-top: clamp(26px, 2.8vw, 44px); }
+  .forme-1 .vue { grid-area: 1 / 8 / 2 / 13; height: clamp(360px, 40vw, 640px); border-radius: 0 0 var(--coude) 0; }
+  .forme-1 .service__texte { grid-area: 1 / 1 / 2 / 8; }
+  .forme-1 aside { grid-area: 2 / 3 / 3 / 11; margin-top: -40px; position: relative; }
+  .forme-2 .vue { grid-area: 1 / 1 / 3 / 6; height: clamp(360px, 42vw, 680px); border-radius: var(--coude) 0 0 0; }
+  .forme-2 .service__texte { grid-area: 1 / 6 / 2 / 13; padding-left: 12px; }
+  .forme-2 aside { grid-area: 2 / 6 / 3 / 13; margin: 28px 0 0 12px; align-self: end; }
+
+  .doute { margin-top: clamp(80px, 10vw, 176px); background: var(--bleu-profond); color: #fff; }
+  .doute .cadre { padding-block: clamp(56px, 6.6vw, 112px); }
+  .doute h2 { max-width: 13em; color: #fff; }
+  .doute p { max-width: 36em; margin-top: 18px; font-size: 1.1875rem; }
+  .doute__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 32px; }
+  .doute .lien { font: 700 1.5rem/1.2 var(--titre); text-decoration-color: #9fd0ff; }
+
+  @media (max-width: 1180px) {
+    .corps { grid-template-columns: 230px minmax(0, 1fr); gap: 32px; }
+    .forme-0 .service__texte, .forme-1 .service__texte { grid-column: 1 / 13; }
+    .forme-0 aside { grid-area: 3 / 1 / 4 / 13; }
+    .forme-1 .vue { grid-area: 2 / 1 / 3 / 13; height: 44vw; margin-top: 28px; }
+    .forme-1 aside { grid-area: 3 / 1 / 4 / 13; margin-top: 24px; }
+  }
+  @media (max-width: 959px) {
+    .corps { display: block; }
+    .colonne { position: sticky; z-index: 5; top: var(--entete); margin-inline: calc(var(--bord) * -1); padding: 0; background: #fff; box-shadow: 0 1px 0 var(--trait); }
+    .colonne::before, .colonne::after { display: none; }
+    .colonne ol { display: flex; gap: 8px; padding: 10px 20px 12px; overflow-x: auto; scrollbar-width: none; }
+    .colonne ol::-webkit-scrollbar { display: none; }
+    .colonne a { min-height: 44px; padding: 0 16px; border-radius: 99px; background: var(--gris); font-size: 1.0313rem; white-space: nowrap; transition: background 0.3s, color 0.3s; }
+    .colonne a::before { display: none; }
+    .colonne a[aria-current] { background: var(--marine); color: #fff; font-weight: 600; }
+    .liste { padding-top: 32px; }
+    .service { display: block; scroll-margin-top: calc(var(--entete) + 84px); }
+    .service .vue { height: 66vw !important; margin: 0 calc(var(--bord) * -1) 26px !important; }
+    .service__texte { padding: 0 !important; margin: 0 !important; }
+    aside { margin: 26px 0 0 !important; }
+  }
+</style>

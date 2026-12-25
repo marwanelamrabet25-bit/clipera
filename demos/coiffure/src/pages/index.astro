@@ -1,0 +1,303 @@
+---
+import Base from "../components/Base.astro";
+import Photo from "../components/Photo.astro";
+import Semaine from "../components/Semaine.astro";
+import raie from "../photos/raie.jpg";
+import parler from "../photos/parler.jpg";
+import blond from "../photos/blond.jpg";
+import pointes from "../photos/pointes.jpg";
+import tondeuse from "../photos/tondeuse.jpg";
+import brosse from "../photos/brosse.jpg";
+import coupeNette from "../photos/coupe-nette.jpg";
+import boucles from "../photos/boucles.jpg";
+import bac from "../photos/bac.jpg";
+import rire from "../photos/rire.jpg";
+import degrade from "../photos/degrade.jpg";
+import duo from "../photos/duo.jpg";
+import sechage from "../photos/sechage-homme.jpg";
+import fer from "../photos/fer.jpg";
+import ciseauxHomme from "../photos/ciseaux-homme.jpg";
+import { salon } from "../content/salon";
+import { duree, prestations } from "../content/prestations";
+
+const vignettes: Record<string, ImageMetadata> = { "coupe-femme": pointes, "coupe-homme": tondeuse, brushing: brosse, coloration: coupeNette, balayage: boucles, soin: bac };
+const bande = [
+  { src: rire, alt: "Cliente aux cheveux bruns ondulés, les yeux fermés, qui rit pendant le coiffage" },
+  { src: ciseauxHomme, alt: "Coiffeur au travail, ciseaux en main, sur une coupe courte" },
+  { src: degrade, alt: "Profil d’un homme au dégradé court et au dessus bouclé" },
+  { src: duo, alt: "Coiffeur derrière une cliente aux longues boucles blondes" },
+  { src: sechage, alt: "Séchage d’une coupe courte, la main dans les cheveux" },
+  { src: fer, alt: "Une mèche blonde enroulée autour d’un fer à boucler" },
+];
+---
+
+<Base
+  titre="Atelier Noir, salon de coiffure dans le Haut-Doubs (démonstration)"
+  description="Coupe, couleur, balayage et brushing dans un salon où l’on commence par parler. Prestations, prix et rendez-vous. Site de démonstration d’un salon fictif."
+  accueil
+>
+  <section class="scene sombre">
+    <div class="scene__photo">
+      <div class="moitie moitie--g"><Photo src={raie} alt="Une raie tracée au peigne dans des cheveux bruns et lisses" sizes="(max-width: 899px) 100vw, 56vw" prioritaire /></div>
+      <div class="moitie moitie--d" aria-hidden="true"><Photo src={raie} alt="" sizes="(max-width: 899px) 100vw, 56vw" prioritaire /></div>
+      <i class="lame" aria-hidden="true"></i>
+    </div>
+    <h1>
+      <span class="mot mot--a"><span>Atelier</span></span>{" "}
+      <span class="mot mot--b"><span>Noir</span></span>{" "}
+      <span class="signature">{salon.signature}</span>
+    </h1>
+    <div class="scene__texte">
+      <p>Un salon de coiffure à taille humaine, dans le <span class="nb">Haut-Doubs</span>. On coupe, on colore, on coiffe. Et on prend le temps d’écouter.</p>
+      <p class="scene__actions"><a class="btn btn--blanc" href="/contact#rendez-vous">Prendre rendez-vous</a> <a class="lien" href="/prestations">Voir les prestations</a></p>
+    </div>
+  </section>
+
+  <section class="parler">
+    <h2 class="cadre"><span data-cran>On commence toujours par parler.</span> <span class="apres" data-cran style="--i:2">Les ciseaux viennent après.</span></h2>
+    <div class="parler__bas">
+      <div class="parler__photo"><div data-coupe><Photo src={parler} alt="Une coiffeuse écoute sa cliente devant les miroirs éclairés du salon" sizes="(max-width: 899px) 100vw, 68vw" /></div></div>
+      <div class="parler__texte" data-cran>
+        <p>Dix minutes face au miroir, sans blouse et sans shampoing. Vous dites ce qui vous agace, on regarde comment vos cheveux poussent, et on se met d’accord sur le résultat et sur le prix.</p>
+        <p>Si l’idée n’est pas bonne pour vous, on vous le dit aussi.</p>
+        <a class="lien" href="/le-salon">Découvrir le salon</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" aria-labelledby="titre-services">
+    <div class="cadre services__tete"><h2 class="h2" id="titre-services" data-cran>Ce qu’on fait</h2><p class="note" data-cran>Prix de démonstration, pour des cheveux courts.<br />Le détail par longueur est sur la page Prestations.</p></div>
+    <ul>
+      {
+        prestations.map((p) => (
+          <li>
+            <a href={`/prestations#${p.id}`}>
+              <span class="nom">{p.nom}</span>
+              <span class="accroche">{p.accroche}</span>
+              <span class="bande" aria-hidden="true"><Photo src={vignettes[p.id]} alt="" sizes="260px" largeurs={[260, 520]} /></span>
+              <span class="temps">{duree(p.duree[0])}</span>
+              <span class="prix">{p.prix[0] === p.prix[2] ? "" : "dès "}{p.prix[0]} €</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="couleur" aria-labelledby="titre-couleur">
+    <div class="couleur__texte">
+      <h2 class="h2" id="titre-couleur" data-cran>La couleur se décide à la lumière du jour.</h2>
+      <p data-cran>Près de la vitrine, un miroir à la main. On choisit la nuance avec votre teint, vos vêtements, et le temps que vous voulez y passer entre deux rendez-vous.</p>
+      <label class="curseur" data-cran><span>Faites entrer la lumière</span><input type="range" min="0" max="100" value="58" data-lumiere aria-label="Part de la photographie montrée en couleur" /></label>
+      <p data-cran><a class="lien" href="/prestations#balayage">Le balayage, de 75 à 109 €</a></p>
+    </div>
+    <div class="couleur__photo" data-couleur style="--p:58">
+      <Photo src={blond} alt="Longs cheveux blonds ondulés, de dos, coiffés avec un peigne rouge" sizes="(max-width: 899px) 100vw, 46vw" class="gris" />
+      <div class="jour" aria-hidden="true"><Photo src={blond} alt="" sizes="(max-width: 899px) 100vw, 46vw" /></div>
+    </div>
+  </section>
+
+  <section class="film sombre" aria-labelledby="titre-film">
+    <div class="cadre film__tete">
+      <h2 class="h3" id="titre-film" data-cran>Des têtes, des gestes, un peu de vapeur</h2>
+      <div class="film__boutons"><button type="button" data-film="-1" aria-label="Photos précédentes">←</button><button type="button" data-film="1" aria-label="Photos suivantes">→</button></div>
+    </div>
+    <ul data-pellicule tabindex="0" aria-label="Photographies, à faire défiler">
+      {bande.map((b) => <li style={`--r:${b.src.width / b.src.height}`}><Photo src={b.src} alt={b.alt} sizes="(max-width: 899px) 90vw, 60vw" /></li>)}
+    </ul>
+    <p class="cadre film__fin"><a class="lien" href="/realisations">Toutes les réalisations</a> <span class="note">Photographies d’illustration</span></p>
+  </section>
+
+  <section class="venir" aria-labelledby="titre-venir">
+    <div class="cadre">
+      <h2 class="h2" id="titre-venir" data-cran>Passez quand vous voulez. Enfin, presque.</h2>
+      <Semaine />
+      <div class="venir__bas" data-cran>
+        <p>{salon.adresse[0]}, à côté de la boulangerie. On se gare sur la place, c’est gratuit.<br /><span class="note">Lieu, téléphone et horaires de démonstration.</span></p>
+        <p class="venir__actions"><a class="btn" href="/contact#rendez-vous">Prendre rendez-vous</a> <a class="lien" href={`tel:${salon.tel.lien}`}>{salon.tel.affiche}</a></p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Le curseur règle la part de couleur ; il fait un premier passage quand la photo arrive à l’écran.
+  const photo = document.querySelector<HTMLElement>("[data-couleur]");
+  const curseur = document.querySelector<HTMLInputElement>("[data-lumiere]");
+  if (photo && curseur) {
+    const poser = (v: number) => photo.style.setProperty("--p", String(v));
+    curseur.addEventListener("input", () => { photo.classList.remove("passage"); poser(Number(curseur.value)); });
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      poser(0);
+      new IntersectionObserver((es, o) => {
+        if (!es.some((e) => e.isIntersecting)) return;
+        o.disconnect();
+        photo.classList.add("passage");
+        poser(Number(curseur.value));
+      }, { threshold: 0.45 }).observe(photo);
+    }
+  }
+
+  const pellicule = document.querySelector<HTMLElement>("[data-pellicule]");
+  if (pellicule) {
+    const boutons = document.querySelectorAll<HTMLButtonElement>("[data-film]");
+    const maj = () => {
+      const fin = pellicule.scrollLeft + pellicule.clientWidth >= pellicule.scrollWidth - 4;
+      boutons[0].disabled = pellicule.scrollLeft < 4;
+      boutons[1].disabled = fin;
+    };
+    boutons.forEach((b) => b.addEventListener("click", () => pellicule.scrollBy({ left: Number(b.dataset.film) * pellicule.clientWidth * 0.62, behavior: "smooth" })));
+    pellicule.addEventListener("scroll", maj, { passive: true });
+    maj();
+    // Au doigt, la photo du milieu retrouve ses couleurs.
+    if (matchMedia("(hover: none)").matches) {
+      const o = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("vive", e.isIntersecting)), { root: pellicule, rootMargin: "0px -45% 0px -45%" });
+      pellicule.querySelectorAll("li").forEach((li) => o.observe(li));
+    }
+  }
+</script>
+
+<style>
+  /* ——— Ouverture : la photo est coupée le long de la raie, puis les deux moitiés se rejoignent. ——— */
+  .scene { position: relative; isolation: isolate; height: clamp(600px, calc(100svh - 96px), 1000px); overflow: hidden; }
+  .scene__photo { position: absolute; z-index: -1; top: 0; left: 31.5%; height: 100%; aspect-ratio: 1755 / 2000; }
+  .moitie { position: absolute; inset: 0; }
+  .moitie--g { clip-path: polygon(0 0, 64.7% 0, 47.5% 100%, 0 100%); }
+  .moitie--d { clip-path: polygon(64.5% 0, 100% 0, 100% 100%, 47.3% 100%); }
+  .moitie :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .lame { position: absolute; top: -12%; left: calc(55.9% - 1px); width: 2px; height: 124%; background: var(--blanc); transform: skewX(calc(var(--pente) * -1)); opacity: 0; }
+  :global(.js) .lame { animation: lame 1.5s linear both; }
+  @keyframes lame { 0% { opacity: 1; clip-path: inset(0 0 100% 0); animation-timing-function: var(--lame); } 38% { opacity: 1; clip-path: inset(0); } 72% { opacity: 1; } 100% { opacity: 0; } }
+  :global(.js) .moitie--g { animation: descend 1.15s var(--lame) 0.34s both; }
+  :global(.js) .moitie--d { animation: monte 1.15s var(--lame) 0.34s both; }
+  @keyframes descend { from { transform: translate(-2.4%, 14%); } }
+  @keyframes monte { from { transform: translate(2.4%, -14%); } }
+
+  h1 { display: contents; }
+  .mot { position: absolute; overflow: clip; overflow-clip-margin: 0.02em; font-weight: 720; font-stretch: 125%; font-size: min(16.4vw, 31svh); line-height: 0.76; letter-spacing: -0.055em; text-transform: uppercase; color: var(--blanc); mix-blend-mode: difference; padding: 0.02em 0.07em 0.02em 0; }
+  .mot > span { display: block; }
+  .mot--a { left: calc(var(--bord) - 0.06em); top: 9%; }
+  .mot--b { right: calc(var(--bord) - 0.06em); bottom: 8%; }
+  :global(.js) .mot > span { animation: glisse-mot 1s var(--lame) 0.2s both; }
+  :global(.js) .mot--b > span { animation-name: glisse-mot-b; animation-delay: 0.36s; }
+  @keyframes glisse-mot { from { translate: 0 104%; } }
+  @keyframes glisse-mot-b { from { translate: 0 -104%; } }
+  .signature { position: absolute; left: var(--bord); bottom: calc(8% + 214px); width: 25%; font-weight: 620; font-stretch: 116%; font-size: clamp(1.6rem, 2.5vw, 2.5rem); line-height: 1.04; letter-spacing: -0.035em; }
+  .scene__texte { position: absolute; left: var(--bord); bottom: 8%; width: 25%; height: 190px; display: flex; flex-direction: column; justify-content: space-between; color: #dcd9d3; }
+  .scene__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+  :global(.js) .signature, :global(.js) .scene__texte { animation: paraitre 0.8s var(--net) 0.85s both; }
+  :global(.js) .scene__texte { animation-delay: 0.98s; }
+  @keyframes paraitre { from { opacity: 0; translate: 0 18px; } }
+
+  /* ——— Parler d’abord ——— */
+  .parler { padding-top: clamp(72px, 9.5vw, 160px); }
+  .parler h2 { font-size: clamp(2.5rem, 7.6vw, 7.6rem); letter-spacing: -0.045em; line-height: 0.96; }
+  .parler h2 span { display: block; max-width: 10em; }
+  .parler h2 .apres { margin: 0.12em 0 0 auto; max-width: 7.4em; color: #8b857d; }
+  .parler__bas { display: grid; grid-template-columns: 67% 1fr; gap: clamp(24px, 4vw, 64px); align-items: end; margin-top: clamp(36px, 5vw, 80px); padding-right: var(--bord); }
+  .parler__photo { overflow: hidden; }
+  .parler__photo :global(img) { width: 100%; aspect-ratio: 1.6; object-fit: cover; object-position: 50% 30%; }
+  .parler__texte { display: grid; gap: 14px; justify-items: start; max-width: 25em; }
+  .parler__texte .lien { margin-top: 8px; }
+
+  /* ——— Prestations ——— */
+  .services { padding-block: clamp(84px, 10vw, 170px); }
+  .services__tete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 14px 40px; margin-bottom: clamp(24px, 3vw, 48px); }
+  .services li { border-top: 1px solid #cfc8bd; }
+  .services li:last-child { border-bottom: 1px solid #cfc8bd; }
+  .services a { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: 5.6fr 3.6fr 1fr 1fr; align-items: center; gap: 24px; min-height: clamp(88px, 8.2vw, 128px); padding-inline: var(--bord); text-decoration: none; transition: color 0.25s; }
+  .services a::before { content: ""; position: absolute; z-index: -1; inset: 0 -4%; background: var(--noir); transform: translateX(-103%) skewX(calc(var(--pente) * -1)); transition: transform 0.55s var(--lame); }
+  .nom { font-weight: 620; font-size: clamp(1.65rem, 4.5vw, 4.2rem); font-stretch: 100%; line-height: 1; letter-spacing: -0.04em; white-space: nowrap; transition: font-stretch 0.5s var(--net); }
+  .accroche { color: var(--gris-nuit); transition: color 0.25s; }
+  .temps { font-variant-numeric: tabular-nums; color: var(--gris-nuit); }
+  .prix { font-size: 1.375rem; font-weight: 600; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .bande { position: absolute; top: 0; bottom: 0; right: 25%; width: 220px; clip-path: polygon(0 0, 0 0, -18% 100%, 0 100%); transition: clip-path 0.6s var(--lame) 0.05s; }
+  .bande :global(img) { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.08); }
+  @media (hover: hover) and (min-width: 900px) {
+    .services a:hover { color: var(--blanc); }
+    .services a:hover::before { transform: translateX(0) skewX(calc(var(--pente) * -1)); }
+    .services a:hover .nom { font-stretch: 125%; }
+    .services a:hover .accroche, .services a:hover .temps { color: var(--gris); }
+    .services a:hover .bande { clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%); }
+  }
+  .services a:focus-visible { outline-offset: -4px; }
+
+  /* ——— La couleur ——— */
+  .couleur { display: grid; grid-template-columns: 1fr 46%; background: var(--anthracite); color: var(--blanc); }
+  .couleur__texte { display: grid; align-content: center; justify-items: start; gap: 26px; padding: clamp(56px, 7vw, 120px) clamp(28px, 7vw, 120px) clamp(56px, 7vw, 120px) var(--bord); }
+  .couleur__texte p { max-width: 31em; color: #dcd9d3; }
+  .couleur__photo { position: relative; height: clamp(560px, 62vw, 980px); overflow: hidden; }
+  .couleur__photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+  .couleur__photo :global(.gris) { filter: grayscale(1) contrast(1.05); }
+  @property --p { syntax: "<number>"; inherits: true; initial-value: 58; }
+  .couleur__photo.passage { transition: --p 1.6s var(--lame); }
+  .jour { position: absolute; inset: 0; clip-path: polygon(0 0, calc(var(--p) * 1.2% - 2%) 0, calc(var(--p) * 1.2% - 18%) 100%, 0 100%); }
+  .curseur { display: grid; gap: 14px; width: min(100%, 420px); margin-top: 6px; font-weight: 600; }
+  .curseur input { appearance: none; width: 100%; height: 44px; margin: 0; background: linear-gradient(var(--gris), var(--gris)) center / 100% 1.5px no-repeat; cursor: ew-resize; }
+  .curseur input::-webkit-slider-thumb { appearance: none; width: 16px; height: 40px; background: var(--sable); transform: skewX(calc(var(--pente) * -1)); transition: background 0.2s; }
+  .curseur input::-moz-range-thumb { width: 16px; height: 40px; border: 0; border-radius: 0; background: var(--sable); transform: skewX(calc(var(--pente) * -1)); }
+  .curseur input:hover::-webkit-slider-thumb { background: var(--blanc); }
+
+  /* ——— Pellicule ——— */
+  .film { padding-block: clamp(56px, 6vw, 100px); }
+  .film__tete { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 26px; }
+  .film__boutons { display: flex; gap: 2px; }
+  .film__boutons button { width: 56px; height: 48px; font-size: 1.375rem; border: 1px solid #4a4a4a; transition: background 0.25s, color 0.25s, opacity 0.25s; }
+  .film__boutons button:hover { background: var(--blanc); color: var(--noir); }
+  .film__boutons button:disabled { opacity: 0.35; pointer-events: none; }
+  .film ul { display: flex; gap: 10px; padding-inline: var(--bord); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--bord); scrollbar-width: none; overscroll-behavior-x: contain; }
+  .film li { flex: none; scroll-snap-align: start; height: clamp(360px, 40vw, 640px); aspect-ratio: var(--r); }
+  .film :global(img) { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); transition: filter 0.6s; }
+  .film li:hover :global(img), .film li:global(.vive) :global(img) { filter: none; }
+  .film__fin { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px 30px; margin-top: 26px; }
+
+  /* ——— Horaires ——— */
+  .venir { background: var(--sable); padding-block: clamp(72px, 9vw, 150px); }
+  .venir h2 { max-width: 11em; margin-bottom: clamp(36px, 4.4vw, 70px); }
+  .venir__bas { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 28px 60px; margin-top: 44px; }
+  .venir .note { color: #4f4a43; }
+  .venir__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+
+  @media (max-width: 1180px) and (min-width: 900px) {
+    .scene__photo { left: 36%; }
+    .signature, .scene__texte { width: 30%; }
+    .scene__texte { height: 230px; }
+    .signature { bottom: calc(8% + 250px); }
+  }
+  @media (max-width: 899px) {
+    .scene { height: auto; display: flex; flex-direction: column; padding-bottom: 44px; }
+    .scene__photo { position: relative; left: 0; height: auto; width: 100%; max-height: 66svh; }
+    .mot { font-size: 18.6vw; }
+    .mot--a { top: 16px; left: calc(var(--bord) - 0.04em); }
+    .mot--b { top: calc(min(114vw, 66svh) - 13vw); bottom: auto; right: calc(var(--bord) - 0.08em); }
+    .signature, .scene__texte { position: static; width: auto; height: auto; padding-inline: var(--bord); }
+    .signature { margin-top: calc(5vw + 24px); font-size: clamp(1.75rem, 7.6vw, 2.6rem); }
+    .scene__texte { display: block; margin-top: 14px; }
+    .scene__actions { margin-top: 22px; }
+    .scene__actions .btn { display: none; }
+
+    .parler h2 { font-size: clamp(2.5rem, 11.6vw, 5rem); }
+    .parler h2 .apres { margin-left: 0; }
+    .parler__bas { grid-template-columns: 1fr; padding-right: 0; gap: 28px; }
+    .parler__photo :global(img) { aspect-ratio: 1.08; object-position: 66% 30%; }
+    .parler__texte { padding-inline: var(--bord); }
+
+    .services a { grid-template-columns: 1fr auto; gap: 4px 18px; padding-block: 18px; min-height: 0; }
+    .nom { font-stretch: 112%; font-size: clamp(1.6rem, 7.2vw, 2.4rem); }
+    .accroche { grid-area: 2 / 1; font-size: 1rem; }
+    .temps { grid-area: 2 / 2; text-align: right; font-size: 1rem; }
+    .prix { grid-area: 1 / 2; align-self: baseline; }
+    .bande { display: none; }
+
+    .couleur { grid-template-columns: 1fr; }
+    .couleur__photo { height: 118vw; max-height: 78svh; grid-row: 1; }
+    .couleur__texte { padding: 40px var(--bord) 60px; gap: 20px; }
+    .couleur__texte .curseur { order: -1; margin: 0; }
+
+    .film li { height: auto; width: min(76vw, 420px); aspect-ratio: 0.78; scroll-snap-align: center; }
+    .film__boutons { display: none; }
+    .film ul { scroll-snap-type: x mandatory; }
+    .venir .btn { flex: 1; justify-content: center; white-space: nowrap; }
+    .venir__actions { width: 100%; }
+  }
+</style>

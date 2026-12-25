@@ -1,0 +1,132 @@
+---
+import Base from "../components/Base.astro";
+import Photo from "../components/Photo.astro";
+import passe from "../photos/passe.jpg";
+import cuisinier from "../photos/cuisinier.jpg";
+import dressage from "../photos/dressage.jpg";
+import tableDressee from "../photos/table-dressee.jpg";
+import bougies from "../photos/bougies.jpg";
+import gnocchis from "../photos/gnocchis.jpg";
+
+const journee = [
+  { h: "8 h", t: "Le marché décide", p: "On fait le tour des étals et des fermes avant d’écrire l’ardoise. Si les épinards sont plus beaux que les blettes, ce sera des épinards." },
+  { h: "11 h 30", t: "On mange ensemble", p: "Cuisine et salle à la même table, vingt minutes, le plat du jour. C’est aussi là qu’on se dit ce qui manque de sel." },
+  { h: "12 h", t: "Le service du midi", p: "Entrée, plat, café : on sait que vous avez un après-midi. Comptez trois quarts d’heure si vous êtes pressé, le double si vous ne l’êtes pas.", photo: dressage, alt: "Une main termine le dressage d’une assiette sur une planche" },
+  { h: "15 h", t: "Les cuissons lentes", p: "Les joues de bœuf partent au four, le pain lève, on prépare les bases du lendemain. La salle sent déjà le dîner." },
+  { h: "19 h", t: "Les bougies", p: "Même carte, autre rythme. On vous installe, on ouvre le vin, et la table est à vous pour la soirée.", photo: bougies, alt: "Une main allume les bougies d’une table servie" },
+];
+---
+
+<Base
+  titre="Le restaurant : la salle, la cuisine ouverte et l’équipe (démonstration)"
+  description="Une salle d’une trentaine de couverts, une cuisine ouverte et des journées rythmées par le marché. Présentation d’un restaurant fictif du Haut-Doubs."
+  image={passe}
+>
+  <section class="tete">
+    <h1>Une salle, une cuisine ouverte, et c’est tout.</h1>
+    <div class="tete__photo glisse"><Photo src={passe} alt="La cuisine ouverte, vue depuis la salle : un cuisinier au travail derrière le passe" prioritaire sizes="100vw" /></div>
+    <div class="tete__texte" data-lever>
+      <p>Pas d’étage, pas de salon privé, pas de deuxième service qui attend derrière la porte. Trente couverts, une poignée de plats, et des gens qui cuisinent devant vous.</p>
+      <p>On a voulu un endroit où l’on vient en semaine sans raison, et le dimanche avec les grands-parents. Un endroit où l’on connaît votre prénom à la troisième visite.</p>
+    </div>
+  </section>
+
+  <section class="cadre produits">
+    <div class="produits__photo glisse" data-ouvrir><Photo src={gnocchis} alt="Gnocchis poêlés et courge rôtie dans une assiette creuse, lumière du soir" sizes="(max-width: 899px) 100vw, 40vw" /></div>
+    <div class="produits__texte">
+      <h2 class="h2" data-lever>D’où vient ce qu’il y a dans l’assiette</h2>
+      <dl data-lever>
+        <div><dt>Les légumes</dt><dd>Du marché et des maraîchers des environs. La liste change toutes les semaines, la carte aussi.</dd></div>
+        <div><dt>La viande</dt><dd>Des bêtes élevées dans la région. On travaille les morceaux qui demandent du temps : joue, poitrine, épaule.</dd></div>
+        <div><dt>Le fromage</dt><dd>Comté, morbier, bleu de Gex. On ne va pas le chercher loin, il est fait ici.</dd></div>
+        <div><dt>Le pain</dt><dd>Au levain, cuit le matin. S’il en reste le soir, il devient croûton, chapelure ou pain perdu.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="journee">
+    <div class="cadre">
+      <h2 class="h2" data-lever>Une journée chez nous</h2>
+      <ol>
+        {
+          journee.map((j) => (
+            <li class:list={{ avec: j.photo }} data-lever>
+              <p class="heure">{j.h}</p>
+              <div>
+                <h3 class="h3">{j.t}</h3>
+                <p>{j.p}</p>
+              </div>
+              {j.photo && <div class="journee__photo glisse"><Photo src={j.photo} alt={j.alt!} sizes="(max-width: 899px) 100vw, 34vw" /></div>}
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="cadre salle">
+    <div class="salle__texte">
+      <h2 class="h2" data-lever>Bon à savoir avant de venir</h2>
+      <ul data-lever>
+        <li>Les enfants sont les bienvenus. Il y a des chaises hautes et un menu à leur taille.</li>
+        <li>Une allergie, un régime ? Dites-le en réservant, la cuisine s’adapte.</li>
+        <li>La salle est de plain-pied. Prévenez-nous si vous venez en fauteuil ou avec une poussette, on dégage la meilleure table.</li>
+        <li>Les chiens calmes dorment très bien sous les tables.</li>
+        <li>Pour un anniversaire ou un repas de famille, on peut réserver la salle le dimanche midi.</li>
+      </ul>
+      <a class="btn" href="/contact#reservation" data-lever>Demander une réservation</a>
+    </div>
+    <div class="salle__photos">
+      <div class="glisse"><Photo src={tableDressee} alt="Verres et serviettes bordeaux sur une table en bois, une cliente au fond" sizes="(max-width: 899px) 60vw, 28vw" /></div>
+      <div class="glisse"><Photo src={cuisinier} alt="Un cuisinier nappe un plat de sauce sous le regard de son collègue" sizes="(max-width: 899px) 40vw, 20vw" /></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .tete { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; background: linear-gradient(var(--bordeaux) 0 62%, var(--creme) 62%); padding: clamp(40px, 6vw, 96px) var(--bord) 0; }
+  .tete h1 { grid-column: 1 / 10; color: var(--creme); font-size: clamp(2.6rem, 6.6vw, 6.6rem); line-height: 1; letter-spacing: -0.022em; }
+  .tete__photo { grid-column: 2 / 13; margin: clamp(32px, 4.4vw, 68px) calc(var(--bord) * -1) 0 0; aspect-ratio: 2.05; }
+  .tete__photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+  .tete__texte { grid-column: 5 / 12; display: grid; grid-template-columns: 1fr 1fr; gap: 20px 44px; margin-top: 44px; font-size: 1.125rem; }
+
+  .produits { display: grid; grid-template-columns: 0.8fr 1fr; gap: clamp(36px, 7vw, 128px); align-items: center; padding-block: clamp(84px, 11vw, 176px); }
+  .produits__photo { aspect-ratio: 4 / 5; }
+  .produits__photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 74%; }
+  .produits dl { margin-top: 38px; }
+  .produits dl div { display: grid; grid-template-columns: 8.5em 1fr; gap: 20px; padding: 20px 0; border-top: 1px solid var(--beige); }
+  .produits dt { font-family: var(--serif); font-size: 1.22rem; line-height: 1.35; }
+
+  .journee { background: var(--sauge-nuit); color: #f3f1e6; padding-block: clamp(72px, 9vw, 144px); }
+  .journee ol { margin-top: clamp(36px, 5vw, 76px); }
+  .journee li { display: grid; grid-template-columns: 0.62fr 1.1fr 1fr; gap: clamp(20px, 4vw, 64px); padding-block: 30px; border-top: 1px solid rgb(243 241 230 / 0.24); align-items: start; }
+  .heure { font-family: var(--serif); font-size: clamp(2.2rem, 4.8vw, 4.4rem); line-height: 1; color: var(--zeste); white-space: nowrap; }
+  .journee h3 { margin-bottom: 10px; }
+  .journee li p:not(.heure) { max-width: 32em; }
+  .journee__photo { aspect-ratio: 4 / 3; margin-block: -58px 0; }
+  .journee__photo :global(img) { width: 100%; height: 100%; object-fit: cover; }
+
+  .salle { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 7vw, 128px); padding-block: clamp(84px, 10vw, 160px); align-items: center; }
+  .salle ul { display: grid; gap: 14px; margin: 34px 0 38px; }
+  .salle li { padding-left: 26px; position: relative; }
+  .salle li::before { content: ""; position: absolute; left: 2px; top: 0.58em; width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--bordeaux); }
+  .salle__photos { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; align-items: end; }
+  .salle__photos > div { aspect-ratio: 2 / 3; }
+  .salle__photos > div:last-child { translate: 0 60px; }
+  .salle__photos :global(img) { width: 100%; height: 100%; object-fit: cover; }
+
+  @media (max-width: 899px) {
+    .tete { display: block; background: linear-gradient(var(--bordeaux) 0 58%, var(--creme) 58%); }
+    .tete h1 { font-size: clamp(2.6rem, 11.4vw, 5rem); }
+    .tete__photo { margin-right: calc(var(--bord) * -1); aspect-ratio: 1.15; }
+    .tete__photo :global(img) { object-position: 32% 60%; }
+    .tete__texte { grid-template-columns: 1fr; margin-top: 30px; font-size: 1.0625rem; }
+    .produits, .salle { grid-template-columns: 1fr; }
+    .produits__photo { margin-inline: calc(var(--bord) * -1); aspect-ratio: 1; }
+    .produits dl div { grid-template-columns: 1fr; gap: 4px; }
+    .journee li { grid-template-columns: 1fr; gap: 12px; padding-block: 26px; }
+    .journee__photo { margin: 10px 0 0; aspect-ratio: 3 / 2; }
+    .salle__photos > div:last-child { translate: 0 34px; }
+    .salle { padding-bottom: 120px; }
+  }
+</style>

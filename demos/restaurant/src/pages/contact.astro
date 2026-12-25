@@ -1,0 +1,266 @@
+---
+import Base from "../components/Base.astro";
+import Photo from "../components/Photo.astro";
+import dessert from "../photos/dessert-vase.jpg";
+import { maison, horaires, mention } from "../content/maison";
+const midi = ["12:00", "12:15", "12:30", "12:45", "13:00", "13:15", "13:30"];
+const soir = ["19:00", "19:15", "19:30", "19:45", "20:00", "20:15", "20:30"];
+---
+
+<Base
+  titre="Contact et réservation : demander une table, horaires et accès (démonstration)"
+  description="Choisissez le jour, l’heure et le nombre de convives pour demander une table. Formulaire de démonstration : rien n’est envoyé, aucune réservation n’est prise."
+  image={dessert}
+>
+  <div class="plan">
+    <section class="reservation" id="reservation" aria-labelledby="titre-resa">
+      <h1 id="titre-resa">Demander une table</h1>
+      <p class="intro">On vous rappelle pour confirmer, parce qu’on préfère se parler. <strong>Ici, c’est une démonstration : rien n’est envoyé et aucune table n’est réservée.</strong></p>
+
+      <form data-formulaire novalidate>
+        <fieldset class="convives">
+          <legend>Vous serez combien ?</legend>
+          <div class="ronds">
+            {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => <label><input type="radio" name="personnes" value={n} checked={n === 2} /><span>{n}</span></label>)}
+          </div>
+          <p class="note">Plus de huit ? Appelez-nous, on préparera la salle avec vous.</p>
+        </fieldset>
+
+        <div class="champ">
+          <label for="date">Quel jour ?</label>
+          <input id="date" name="date" type="date" required aria-describedby="date-aide date-erreur" />
+          <p class="note" id="date-aide">Du mercredi au dimanche. Le dimanche, seulement le midi.</p>
+          <p class="erreur" id="date-erreur" hidden></p>
+        </div>
+
+        <fieldset class="heures" aria-describedby="heure-erreur">
+          <legend>À quelle heure ?</legend>
+          <div class="service"><p>Midi</p><div>{midi.map((h) => <label><input type="radio" name="heure" value={h} /><span>{h.replace(":", " h ").replace(" h 00", " h")}</span></label>)}</div></div>
+          <div class="service" data-soir><p>Soir</p><div>{soir.map((h) => <label><input type="radio" name="heure" value={h} /><span>{h.replace(":", " h ").replace(" h 00", " h")}</span></label>)}</div></div>
+          <p class="erreur" id="heure-erreur" hidden></p>
+        </fieldset>
+
+        <div class="deux">
+          <div class="champ"><label for="prenom">Prénom</label><input id="prenom" name="prenom" autocomplete="given-name" required aria-describedby="prenom-erreur" /><p class="erreur" id="prenom-erreur" hidden></p></div>
+          <div class="champ"><label for="nom">Nom</label><input id="nom" name="nom" autocomplete="family-name" required aria-describedby="nom-erreur" /><p class="erreur" id="nom-erreur" hidden></p></div>
+          <div class="champ"><label for="telephone">Téléphone</label><input id="telephone" name="telephone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="telephone-erreur" /><p class="erreur" id="telephone-erreur" hidden></p></div>
+          <div class="champ"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-erreur" /><p class="erreur" id="email-erreur" hidden></p></div>
+        </div>
+        <div class="champ">
+          <label for="message">Un mot pour la cuisine ou la salle <span class="note">(facultatif)</span></label>
+          <textarea id="message" name="message" rows="4" maxlength="600" placeholder="Une allergie, un anniversaire, une chaise haute…"></textarea>
+        </div>
+        <button class="btn" type="submit" data-envoi disabled>Voir ma demande</button>
+        <noscript><p class="note">Ce formulaire de démonstration a besoin de JavaScript pour fonctionner.</p></noscript>
+      </form>
+
+      <div class="ticket" data-ticket tabindex="-1" hidden>
+        <p class="ticket__tete">Démonstration : rien n’a été envoyé</p>
+        <h2 class="h3">Voici ce que le restaurant aurait reçu</h2>
+        <dl data-recap></dl>
+        <p>Aucune table n’est réservée et vos informations n’ont pas quitté votre téléphone ou votre ordinateur. Sur un vrai site, cette demande arriverait dans la boîte e-mail du restaurant.</p>
+        <button type="button" class="lien" data-modifier>Modifier ma demande</button>
+      </div>
+    </section>
+
+    <aside class="infos">
+      <div class="infos__photo glisse"><Photo src={dessert} alt="Meringue et fruits rouges près d’un vase en grès" sizes="(max-width: 999px) 100vw, 38vw" /></div>
+      <div class="infos__texte">
+        <h2 class="h3">Horaires</h2>
+        <dl>{horaires.map((h) => <div><dt>{h.label}</dt><dd>{h.midi ? <>{h.midi}{h.soir && <><br />{h.soir}</>}</> : "Fermé"}</dd></div>)}</dl>
+        <h2 class="h3">Nous joindre</h2>
+        <p><a class="tel" href={`tel:${maison.tel.lien}`}>{maison.tel.affiche}</a><br /><a href={`mailto:${maison.mail}`}>{maison.mail}</a></p>
+        <p class="note">Le téléphone sonne dans le vide pendant le service. Essayez plutôt entre 10 h et 11 h 30, ou après 15 h.</p>
+        <h2 class="h3">Nous trouver</h2>
+        <p>{maison.adresse[0]}, sous le grand arbre. On se gare devant la mairie, à une minute à pied. Terrasse aux beaux jours.</p>
+        <p class="note">{mention} L’adresse, les horaires et les coordonnées sont inventés.</p>
+      </div>
+    </aside>
+  </div>
+</Base>
+
+<script>
+  const formulaire = document.querySelector<HTMLFormElement>("[data-formulaire]")!;
+  const ticket = document.querySelector<HTMLElement>("[data-ticket]")!;
+  const recap = document.querySelector<HTMLElement>("[data-recap]")!;
+  const soir = document.querySelector<HTMLElement>("[data-soir]")!;
+  const champ = (n: string) => formulaire.elements.namedItem(n) as HTMLInputElement;
+  const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const jour = (v: string) => { const [a, m, j] = v.split("-").map(Number); return new Date(a, m - 1, j); };
+
+  document.querySelector<HTMLButtonElement>("[data-envoi]")!.disabled = false;
+  champ("date").min = iso(new Date());
+
+  // Valeurs choisies sur la page d’accueil.
+  const recu = new URLSearchParams(location.search);
+  const date = recu.get("date");
+  if (date && /^\d{4}-\d{2}-\d{2}$/.test(date) && date >= iso(new Date())) champ("date").value = date;
+  const personnes = formulaire.querySelector<HTMLInputElement>(`[name="personnes"][value="${Number(recu.get("personnes")) || 2}"]`);
+  if (personnes) personnes.checked = true;
+
+  const erreur = (nom: string, texte: string) => {
+    const p = document.getElementById(`${nom}-erreur`)!;
+    p.textContent = texte;
+    p.hidden = !texte;
+    formulaire.querySelectorAll(`[name="${nom}"]`).forEach((c) => (texte ? c.setAttribute("aria-invalid", "true") : c.removeAttribute("aria-invalid")));
+    return !texte;
+  };
+  const choisi = (n: string) => new FormData(formulaire).get(n)?.toString().trim() ?? "";
+  const regles: Record<string, () => string> = {
+    date: () => {
+      const v = choisi("date");
+      if (!v) return "Choisissez un jour.";
+      if (v < iso(new Date())) return "Cette date est déjà passée.";
+      if ([1, 2].includes(jour(v).getDay())) return "Nous sommes fermés le lundi et le mardi. Essayez le mercredi ?";
+      return "";
+    },
+    heure: () => (choisi("heure") ? "" : "Choisissez une heure."),
+    prenom: () => (choisi("prenom") ? "" : "Indiquez votre prénom."),
+    nom: () => (choisi("nom") ? "" : "Indiquez votre nom."),
+    telephone: () => (/^(?:\+\d{8,14}|0\d{9})$/.test(choisi("telephone").replace(/[\s.()-]/g, "")) ? "" : "Il faut un numéro à dix chiffres, par exemple 06 00 00 00 00."),
+    email: () => (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(choisi("email")) ? "" : "Vérifiez l’adresse e-mail, il manque quelque chose."),
+  };
+  const verifier = (n: string) => erreur(n, regles[n]());
+
+  const ouvrirSoir = () => {
+    const v = choisi("date");
+    const dimanche = !!v && jour(v).getDay() === 0;
+    soir.hidden = dimanche;
+    if (dimanche) soir.querySelectorAll("input").forEach((i) => (i.checked = false));
+  };
+  ouvrirSoir();
+  formulaire.addEventListener("change", (e) => {
+    const n = (e.target as HTMLInputElement).name;
+    if (n === "date") { ouvrirSoir(); verifier("date"); }
+    else if (n === "heure") verifier("heure");
+  });
+  formulaire.addEventListener("focusout", (e) => {
+    const c = e.target as HTMLInputElement;
+    if (c.value && c.name in regles && c.type !== "radio") verifier(c.name);
+  });
+  formulaire.addEventListener("input", (e) => {
+    const c = e.target as HTMLInputElement;
+    if (c.getAttribute("aria-invalid") && c.name in regles) verifier(c.name);
+  });
+
+  formulaire.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const fautes = Object.keys(regles).filter((n) => !verifier(n));
+    if (fautes.length) {
+      formulaire.querySelector<HTMLElement>(`[name="${fautes[0]}"]`)?.focus();
+      return;
+    }
+    const n = Number(choisi("personnes"));
+    const lignes: [string, string][] = [
+      ["Table", `${n} ${n > 1 ? "personnes" : "personne"}`],
+      ["Jour", jour(choisi("date")).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })],
+      ["Heure", choisi("heure").replace(":", " h ").replace(" h 00", " h")],
+      ["Au nom de", `${choisi("prenom")} ${choisi("nom")}`],
+      ["Téléphone", choisi("telephone")],
+      ["E-mail", choisi("email")],
+    ];
+    if (choisi("message")) lignes.push(["Message", choisi("message")]);
+    recap.replaceChildren(
+      ...lignes.map(([t, v]) => {
+        const div = document.createElement("div");
+        const dt = document.createElement("dt");
+        const dd = document.createElement("dd");
+        dt.textContent = t;
+        dd.textContent = v;
+        div.append(dt, dd);
+        return div;
+      }),
+    );
+    formulaire.hidden = true;
+    ticket.hidden = false;
+    ticket.focus({ preventScroll: true });
+    ticket.scrollIntoView({ block: "center" });
+  });
+  document.querySelector("[data-modifier]")!.addEventListener("click", () => {
+    ticket.hidden = true;
+    formulaire.hidden = false;
+    champ("date").focus();
+  });
+</script>
+
+<style>
+  .plan { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
+  .reservation { padding: clamp(40px, 5.5vw, 92px) clamp(24px, 5vw, 88px) clamp(64px, 8vw, 128px) var(--bord); scroll-margin-top: 0; }
+  h1 { font-size: clamp(2.6rem, 5.8vw, 5.6rem); line-height: 1; letter-spacing: -0.022em; }
+  .intro { max-width: 36em; margin-top: 22px; font-size: 1.125rem; }
+  form { display: grid; gap: 34px; max-width: 720px; margin-top: 44px; }
+  legend, .champ > label { display: block; margin-bottom: 12px; font-family: var(--serif); font-size: 1.25rem; line-height: 1.25; }
+  legend { padding: 0; }
+  .champ > label .note { font-family: var(--sans); }
+
+  /* Une assiette par convive. */
+  .ronds { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .ronds label { position: relative; }
+  .ronds input, .heures input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .ronds span { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; border: 1.5px solid #b8a792; font-family: var(--serif); font-size: 1.25rem; transition: background 0.35s, color 0.35s, box-shadow 0.35s var(--doux), border-color 0.35s; }
+  .ronds input:hover + span { border-color: var(--bordeaux); }
+  .ronds input:checked + span { background: var(--bordeaux); border-color: var(--bordeaux); color: var(--creme); box-shadow: inset 0 0 0 5px var(--bordeaux), inset 0 0 0 6px rgb(245 240 231 / 0.6); }
+  input:focus-visible + span { outline: 2px solid var(--brun); outline-offset: 3px; }
+
+  .champ input, .champ textarea { width: 100%; min-height: 54px; padding: 13px 16px; border: 1.5px solid #a8957f; background: var(--papier); transition: border-color 0.25s, box-shadow 0.25s; }
+  .champ input[type="date"] { max-width: 280px; }
+  .champ textarea { display: block; resize: vertical; line-height: 1.5; }
+  .champ ::placeholder { color: #75655a; opacity: 1; }
+  .champ input:hover, .champ textarea:hover { border-color: var(--brun); }
+  .champ input:focus, .champ textarea:focus { outline: 0; border-color: var(--bordeaux); box-shadow: 0 0 0 3px rgb(100 47 56 / 0.2); }
+  .champ .note { margin-top: 8px; }
+  [aria-invalid] { border-color: #a3271f !important; }
+  .erreur { margin-top: 8px; font-size: 0.9688rem; font-weight: 700; color: #9a231c; }
+
+  .service { display: grid; grid-template-columns: 3.4em 1fr; gap: 8px; align-items: baseline; margin-top: 10px; }
+  .service > p { font-weight: 700; }
+  .service > div { display: flex; flex-wrap: wrap; gap: 8px; }
+  .heures label { position: relative; }
+  .heures span { display: grid; place-items: center; min-width: 84px; min-height: 46px; padding: 4px 12px; border: 1.5px solid #b8a792; transition: background 0.3s, color 0.3s, border-color 0.3s; }
+  .heures input:hover + span { border-color: var(--bordeaux); }
+  .heures input:checked + span { background: var(--bordeaux); border-color: var(--bordeaux); color: var(--creme); font-weight: 700; }
+  .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 20px; }
+  form .btn { justify-self: start; }
+  .btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+
+  .ticket { position: relative; max-width: 600px; margin-top: 44px; padding: 40px clamp(24px, 4vw, 48px) 44px; background: var(--papier); box-shadow: 0 24px 60px -30px rgb(51 41 35 / 0.5); animation: sortir-ticket 0.9s var(--doux); outline: 0; }
+  .ticket::before { content: ""; position: absolute; inset: 0 0 auto; height: 6px; background: var(--sauge); }
+  @keyframes sortir-ticket { from { clip-path: inset(0 0 100% 0); transform: translateY(-18px); } to { clip-path: inset(0 0 -60px 0); } }
+  .ticket__tete { margin-bottom: 10px; font-weight: 700; color: var(--sauge-nuit); }
+  .ticket dl { margin: 22px 0; }
+  .ticket dl :global(div) { display: grid; grid-template-columns: 7em 1fr; gap: 16px; padding: 10px 0; border-top: 1px dashed #b8a792; }
+  .ticket dl :global(dt) { color: var(--brun-doux); }
+  .ticket dl :global(dd) { overflow-wrap: anywhere; font-weight: 700; }
+  .ticket .lien { margin-top: 22px; }
+
+  .infos { background: var(--bordeaux); color: var(--creme); }
+  .infos__photo { aspect-ratio: 1.12; }
+  .infos__photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 66%; }
+  .infos__texte { padding: clamp(36px, 4vw, 64px) var(--bord) clamp(56px, 6vw, 96px) clamp(24px, 4vw, 64px); }
+  .infos h2:not(:first-child) { margin-top: 38px; }
+  .infos dl { margin-top: 12px; }
+  .infos dl div { display: flex; justify-content: space-between; gap: 18px; padding: 10px 0; border-top: 1px solid rgb(245 240 231 / 0.22); }
+  .infos dd { text-align: right; }
+  .infos p { margin-top: 12px; }
+  .infos .note { color: #e7d6cd; }
+  .infos .tel { font-family: var(--serif); font-size: 1.6rem; text-decoration: none; }
+
+  @media (max-width: 999px) {
+    .plan { grid-template-columns: 1fr; }
+    .reservation { padding-inline: var(--bord); }
+    .infos__photo { aspect-ratio: 1.5; }
+    .infos__texte { padding-inline: var(--bord); }
+  }
+  @media (max-width: 620px) {
+    h1 { font-size: clamp(2.6rem, 12vw, 4rem); }
+    .ronds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 320px; }
+    .ronds span { width: 100%; height: auto; aspect-ratio: 1; }
+    .service { grid-template-columns: 1fr; margin-top: 16px; }
+    .service > div { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .heures span { min-width: 0; padding: 4px 2px; font-size: 1rem; }
+    .deux { grid-template-columns: 1fr; }
+    .champ input[type="date"] { max-width: none; }
+    form .btn { width: 100%; }
+    .ticket dl :global(div) { grid-template-columns: 1fr; gap: 0; }
+  }
+</style>

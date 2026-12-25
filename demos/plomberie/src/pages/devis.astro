@@ -1,0 +1,261 @@
+---
+import Base from "../components/Base.astro";
+import vasque from "../photos/vasque-bleue.jpg";
+import { communes, entreprise } from "../content/entreprise";
+import { services } from "../content/services";
+---
+
+<Base
+  titre="Demande de devis : décrivez votre besoin, ajoutez vos photos (démonstration)"
+  description="Décrivez votre problème, choisissez le type de travaux et ajoutez jusqu’à quatre photos. Formulaire de démonstration : rien n’est envoyé, aucun devis n’est établi."
+  image={vasque}
+>
+  <div class="cadre page">
+    <div class="cote">
+      <h1>Racontez-nous</h1>
+      <p>Plus on en sait, plus le prix est juste. <strong>Ici, c’est une démonstration : rien n’est envoyé.</strong></p>
+      <div class="mano" data-mano>
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="92" class="mano__corps" />
+          <path class="mano__fond" pathLength="100" d="M50.500 149.500A70 70 0 1 1 149.500 149.500" />
+          <path class="mano__niveau" pathLength="100" d="M50.500 149.500A70 70 0 1 1 149.500 149.500" />
+          <g class="mano__aiguille"><path d="M97 100 100 44 103 100Z" /><circle cx="100" cy="100" r="9" /></g>
+        </svg>
+        <p data-compte>7 réponses à donner</p>
+      </div>
+      <p class="presse">C’est urgent ? N’écrivez pas, <a href={`tel:${entreprise.tel.lien}`}>appelez</a> et <a href="/#coupez-l-eau">coupez l’eau</a>.</p>
+    </div>
+
+    <div class="droite">
+      <form data-formulaire novalidate>
+        <fieldset aria-describedby="service-erreur">
+          <legend>C’est pour quoi ?</legend>
+          <div class="types">
+            {services.map((s) => <label><input type="radio" name="service" value={s.id} data-nom={s.nom} /><span>{s.nom}</span></label>)}
+            <label><input type="radio" name="service" value="autre" data-nom="À définir ensemble" /><span>Je ne sais pas</span></label>
+          </div>
+          <p class="erreur" id="service-erreur" hidden></p>
+        </fieldset>
+        <div class="champ">
+          <label for="besoin">Que se passe-t-il ?</label>
+          <textarea id="besoin" name="besoin" rows="5" maxlength="1200" required aria-describedby="besoin-erreur" placeholder="Depuis quand, dans quelle pièce, ce que vous avez déjà essayé…"></textarea>
+          <p class="erreur" id="besoin-erreur" hidden></p>
+        </div>
+        <div class="champ">
+          <p class="etiquette" id="photos-titre">Des photos ? <span class="note">(facultatif, quatre au maximum)</span></p>
+          <div class="photos">
+            <ul data-apercus aria-label="Photos ajoutées"></ul>
+            <label class="ajouter"><input type="file" id="photos" accept="image/*" multiple aria-describedby="photos-aide photos-erreur" data-photos /><span>Ajouter une photo</span></label>
+          </div>
+          <p class="note" id="photos-aide">Dans cette démonstration, elles restent sur votre appareil.</p>
+          <p class="erreur" id="photos-erreur" role="alert" hidden></p>
+        </div>
+        <div class="deux">
+          <div class="champ"><label for="prenom">Prénom</label><input id="prenom" name="prenom" autocomplete="given-name" required aria-describedby="prenom-erreur" /><p class="erreur" id="prenom-erreur" hidden></p></div>
+          <div class="champ"><label for="nom">Nom</label><input id="nom" name="nom" autocomplete="family-name" required aria-describedby="nom-erreur" /><p class="erreur" id="nom-erreur" hidden></p></div>
+          <div class="champ"><label for="telephone">Téléphone</label><input id="telephone" name="telephone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="telephone-erreur" /><p class="erreur" id="telephone-erreur" hidden></p></div>
+          <div class="champ"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-erreur" /><p class="erreur" id="email-erreur" hidden></p></div>
+        </div>
+        <div class="champ">
+          <label for="commune">Commune</label>
+          <input id="commune" name="commune" list="communes" autocomplete="address-level2" required aria-describedby="commune-erreur" />
+          <datalist id="communes">{communes.map((c) => <option value={c.nom} />)}</datalist>
+          <p class="erreur" id="commune-erreur" hidden></p>
+        </div>
+        <button class="btn" type="submit" data-envoi disabled>Voir ma demande</button>
+        <noscript><p class="note">Ce formulaire de démonstration a besoin de JavaScript pour fonctionner.</p></noscript>
+      </form>
+
+      <div class="bon" data-bon tabindex="-1" hidden>
+        <p class="bon__tete">Démonstration : rien n’a été envoyé</p>
+        <h2>Ce que l’artisan aurait reçu</h2>
+        <dl data-recap></dl>
+        <ul class="bon__photos" data-bon-photos></ul>
+        <p>Vos réponses et vos photos n’ont pas quitté votre appareil, et aucun devis ne sera établi. Sur un vrai site, cette fiche arriverait dans la boîte e-mail de l’artisan, photos comprises.</p>
+        <button type="button" class="lien" data-modifier>Modifier ma demande</button>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<script>
+  const formulaire = document.querySelector<HTMLFormElement>("[data-formulaire]")!;
+  const bon = document.querySelector<HTMLElement>("[data-bon]")!;
+  const mano = document.querySelector<HTMLElement>("[data-mano]")!;
+  const compte = document.querySelector<HTMLElement>("[data-compte]")!;
+  const choisi = (n: string) => new FormData(formulaire).get(n)?.toString().trim() ?? "";
+  document.querySelector<HTMLButtonElement>("[data-envoi]")!.disabled = false;
+
+  // Ce qui a été choisi sur une autre page.
+  const recu = new URLSearchParams(location.search);
+  const coche = [...formulaire.querySelectorAll<HTMLInputElement>('[name="service"]')].find((i) => i.value === recu.get("service"));
+  if (coche) coche.checked = true;
+  const commune = recu.get("commune")?.slice(0, 80);
+  if (commune) (formulaire.elements.namedItem("commune") as HTMLInputElement).value = commune;
+
+  const regles: Record<string, () => string> = {
+    service: () => (choisi("service") ? "" : "Choisissez une ligne, ou « Je ne sais pas »."),
+    besoin: () => (choisi("besoin").length >= 10 ? "" : "Dites-nous en une phrase ce qui se passe."),
+    prenom: () => (choisi("prenom") ? "" : "Indiquez votre prénom."),
+    nom: () => (choisi("nom") ? "" : "Indiquez votre nom."),
+    telephone: () => (/^(?:\+\d{8,14}|0\d{9})$/.test(choisi("telephone").replace(/[\s.()-]/g, "")) ? "" : "Il faut un numéro à dix chiffres, par exemple 06 00 00 00 00."),
+    email: () => (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(choisi("email")) ? "" : "Vérifiez l’adresse e-mail, il manque quelque chose."),
+    commune: () => (choisi("commune").length >= 2 ? "" : "Indiquez votre commune."),
+  };
+  const noms = Object.keys(regles);
+  const verifier = (nom: string) => {
+    const texte = regles[nom]();
+    const p = document.getElementById(`${nom}-erreur`)!;
+    p.textContent = texte;
+    p.hidden = !texte;
+    formulaire.querySelectorAll(`[name="${nom}"]`).forEach((c) => (texte ? c.setAttribute("aria-invalid", "true") : c.removeAttribute("aria-invalid")));
+    return !texte;
+  };
+  // Le manomètre monte avec les réponses valables.
+  const jauger = () => {
+    const reste = noms.filter((n) => regles[n]()).length;
+    mano.style.setProperty("--p", String((noms.length - reste) / noms.length));
+    mano.classList.toggle("plein", !reste);
+    compte.textContent = reste ? `${reste} ${reste > 1 ? "réponses" : "réponse"} à donner` : "Tout est là, merci";
+  };
+  jauger();
+  formulaire.addEventListener("input", (e) => {
+    const c = e.target as HTMLInputElement;
+    if (c.name in regles && (c.type === "radio" || c.getAttribute("aria-invalid"))) verifier(c.name);
+    jauger();
+  });
+  formulaire.addEventListener("focusout", (e) => {
+    const c = e.target as HTMLInputElement;
+    if (c.name in regles && c.type !== "radio" && c.value) verifier(c.name);
+  });
+
+  // Photographies : aperçu local, rien n’est téléversé.
+  const MAX = 4, POIDS = 12 * 1024 * 1024;
+  let photos: { fichier: File; url: string }[] = [];
+  const champPhotos = document.querySelector<HTMLInputElement>("[data-photos]")!;
+  const apercus = document.querySelector<HTMLElement>("[data-apercus]")!;
+  const erreurPhotos = document.getElementById("photos-erreur")!;
+  const vignette = (p: { fichier: File; url: string }) => {
+    const img = new Image();
+    img.src = p.url;
+    img.alt = p.fichier.name;
+    img.onerror = () => { const s = document.createElement("span"); s.textContent = p.fichier.name; img.replaceWith(s); };
+    return img;
+  };
+  const dessiner = () => {
+    apercus.replaceChildren(...photos.map((p) => {
+      const li = document.createElement("li");
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = "Retirer";
+      b.setAttribute("aria-label", `Retirer la photo ${p.fichier.name}`);
+      b.addEventListener("click", () => { URL.revokeObjectURL(p.url); photos = photos.filter((x) => x !== p); erreurPhotos.hidden = true; dessiner(); champPhotos.focus(); });
+      li.append(vignette(p), b);
+      return li;
+    }));
+    champPhotos.closest("label")!.hidden = photos.length >= MAX;
+  };
+  champPhotos.addEventListener("change", () => {
+    const refus: string[] = [];
+    for (const f of champPhotos.files ?? []) {
+      if (!f.type.startsWith("image/")) refus.push(`« ${f.name} » n’est pas une image.`);
+      else if (f.size > POIDS) refus.push(`« ${f.name} » dépasse 12 Mo.`);
+      else if (photos.length >= MAX) { refus.push("Quatre photos suffisent, les suivantes n’ont pas été ajoutées."); break; }
+      else photos.push({ fichier: f, url: URL.createObjectURL(f) });
+    }
+    champPhotos.value = "";
+    erreurPhotos.textContent = refus.join(" ");
+    erreurPhotos.hidden = !refus.length;
+    dessiner();
+  });
+
+  formulaire.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const fautes = noms.filter((n) => !verifier(n));
+    if (fautes.length) { formulaire.querySelector<HTMLElement>(`[name="${fautes[0]}"]`)?.focus(); return; }
+    const type = formulaire.querySelector<HTMLInputElement>('[name="service"]:checked')!.dataset.nom!;
+    const lignes: [string, string][] = [
+      ["Type", type], ["Besoin", choisi("besoin")], ["Client", `${choisi("prenom")} ${choisi("nom")}`],
+      ["Commune", choisi("commune")], ["Téléphone", choisi("telephone")], ["E-mail", choisi("email")],
+    ];
+    document.querySelector("[data-recap]")!.replaceChildren(...lignes.map(([t, v]) => {
+      const div = document.createElement("div"), dt = document.createElement("dt"), dd = document.createElement("dd");
+      dt.textContent = t; dd.textContent = v; div.append(dt, dd);
+      return div;
+    }));
+    document.querySelector("[data-bon-photos]")!.replaceChildren(...photos.map((p) => { const li = document.createElement("li"); li.append(vignette(p)); return li; }));
+    formulaire.hidden = true;
+    bon.hidden = false;
+    bon.focus({ preventScroll: true });
+    bon.scrollIntoView({ block: "center" });
+  });
+  document.querySelector("[data-modifier]")!.addEventListener("click", () => { bon.hidden = true; formulaire.hidden = false; formulaire.querySelector<HTMLElement>('[name="besoin"]')!.focus(); });
+</script>
+
+<style>
+  .page { display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr); gap: clamp(32px, 7vw, 140px); align-items: start; padding-block: clamp(44px, 5.4vw, 92px) clamp(72px, 9vw, 152px); }
+  .cote { position: sticky; top: calc(var(--entete) + 36px); }
+  h1 { font-size: clamp(2.8rem, 5.6vw, 5.8rem); line-height: 0.97; letter-spacing: -0.028em; }
+  .cote > p { max-width: 28em; margin-top: 18px; font-size: 1.1875rem; }
+  .mano { --p: 0; display: flex; align-items: center; gap: 22px; margin-top: clamp(24px, 2.8vw, 44px); font: 600 1.375rem/1.25 var(--titre); color: var(--marine); }
+  .mano svg { width: clamp(120px, 12vw, 180px); flex: none; }
+  .mano__corps { fill: #fff; stroke: var(--marine); stroke-width: 7; }
+  .mano__fond, .mano__niveau { fill: none; stroke: #dfe8f0; stroke-width: 14; }
+  .mano__niveau { stroke: var(--bleu); stroke-dasharray: 100 100; stroke-dashoffset: calc(100 - var(--p) * 100); transition: stroke-dashoffset 0.8s var(--eau); }
+  .mano__aiguille { fill: var(--cuivre); transform-origin: 100px 100px; rotate: calc(-135deg + var(--p) * 270deg); transition: rotate 0.9s cubic-bezier(0.3, 1.5, 0.5, 1); }
+  .mano__aiguille circle { fill: var(--marine); }
+  .presse a { font-weight: 700; text-underline-offset: 4px; }
+
+  .droite { min-width: 0; }
+  form { display: grid; gap: 34px; }
+  legend, .champ > label, .etiquette { display: block; margin-bottom: 12px; padding: 0; font: 700 1.3125rem/1.25 var(--titre); color: var(--marine); }
+  .etiquette .note { font: 400 1rem/1.4 var(--texte); }
+  .types { display: flex; flex-wrap: wrap; gap: 10px; }
+  .types label, .ajouter { position: relative; }
+  .types input, .ajouter input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .types span { display: grid; place-items: center; min-height: 50px; padding: 8px 22px; border-radius: 99px; background: var(--gris); font-weight: 600; color: var(--marine); transition: background 0.25s, color 0.25s; }
+  .types input:hover + span { background: var(--buee); }
+  .types input:checked + span { background: var(--marine); color: #fff; }
+  input:focus-visible + span { outline: 3px solid var(--bleu); outline-offset: 3px; }
+  .champ > input, .champ > textarea { width: 100%; min-height: 58px; padding: 14px 20px; border: 2px solid #8ea6bb; border-radius: 16px; background: #fff; transition: border-color 0.2s, box-shadow 0.2s; }
+  .champ > textarea { display: block; resize: vertical; line-height: 1.5; }
+  .champ ::placeholder { color: #5f7488; opacity: 1; }
+  .champ > input:hover, .champ > textarea:hover { border-color: var(--marine); }
+  .champ > input:focus, .champ > textarea:focus { outline: 0; border-color: var(--bleu-profond); box-shadow: 0 0 0 4px rgb(8 123 255 / 0.2); }
+  [aria-invalid]:not([type="radio"]) { border-color: #b3261e !important; }
+  .erreur { margin-top: 8px; font-size: 1rem; font-weight: 700; color: #a3221b; }
+  .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+  .photos { display: flex; flex-wrap: wrap; gap: 12px; }
+  .photos ul { display: contents; }
+  .ajouter span { display: grid; place-items: center; width: 132px; height: 132px; padding: 14px; border: 2px dashed #8ea6bb; border-radius: 16px; font-weight: 600; line-height: 1.25; text-align: center; color: var(--marine); transition: background 0.25s, border-color 0.25s; }
+  .ajouter input:hover + span { background: var(--buee); border-color: var(--bleu-profond); }
+  .photos :global(li) { position: relative; overflow: hidden; display: grid; place-items: center; width: 132px; height: 132px; border-radius: 16px; background: var(--gris); font-size: 0.875rem; overflow-wrap: anywhere; }
+  .photos :global(li img) { width: 100%; height: 100%; object-fit: cover; }
+  .photos :global(li button) { position: absolute; inset: auto 0 0; min-height: 44px; background: rgb(22 50 74 / 0.86); color: #fff; font-weight: 700; font-size: 1rem; }
+  .champ .note { margin-top: 10px; }
+  form .btn { justify-self: start; min-width: 260px; }
+
+  .bon { padding: clamp(26px, 3.4vw, 52px); border-radius: 26px 26px var(--coude) 26px; background: var(--buee); outline: 0; animation: emplir 0.9s var(--eau); }
+  @keyframes emplir { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+  .bon__tete { margin-bottom: 8px; font-weight: 700; color: var(--bleu-profond); }
+  .bon h2 { font-size: clamp(1.8rem, 2.8vw, 2.6rem); }
+  .bon dl { margin: 22px 0; }
+  .bon dl :global(div) { display: grid; grid-template-columns: 6.5em 1fr; gap: 16px; padding: 11px 0; border-top: 1px solid rgb(22 50 74 / 0.2); }
+  .bon dl :global(dd) { font-weight: 700; color: var(--marine); overflow-wrap: anywhere; white-space: pre-line; }
+  .bon__photos { display: flex; flex-wrap: wrap; gap: 10px; }
+  .bon__photos:not(:empty) { margin-bottom: 22px; }
+  .bon__photos :global(img) { width: 96px; height: 96px; border-radius: 12px; object-fit: cover; }
+  .bon .lien { margin-top: 20px; min-height: 44px; text-decoration-line: underline; }
+
+  @media (max-width: 959px) {
+    .page { grid-template-columns: 1fr; }
+    .cote { position: static; }
+    .mano svg { width: 96px; }
+  }
+  @media (max-width: 620px) {
+    .deux { grid-template-columns: 1fr; }
+    .types span { padding: 8px 18px; }
+    form .btn { width: 100%; }
+    .bon dl :global(div) { grid-template-columns: 1fr; gap: 0; }
+  }
+</style>

@@ -1,0 +1,92 @@
+---
+import Base from "../components/Base.astro";
+import Reseau from "../components/Reseau.astro";
+import thermostat from "../photos/thermostat.jpg";
+import { entreprise, horaires, mention } from "../content/entreprise";
+const noms = ["Du lundi au vendredi", "Samedi", "Dimanche"];
+---
+
+<Base
+  titre="Contact : téléphone, horaires et communes desservies (démonstration)"
+  description="Un numéro, des horaires, le plan des communes et ce qu’il vaut mieux avoir sous la main avant d’appeler. Site de démonstration, coordonnées fictives."
+  image={thermostat}
+>
+  <section class="appel">
+    <div class="cadre">
+      <h1>Le plus simple, c’est d’appeler.</h1>
+      <p class="numero"><a href={`tel:${entreprise.tel.lien}`}>{entreprise.tel.affiche}</a></p>
+      <div class="infos">
+        <dl>{horaires.map((h, i) => <div data-jour={i}><dt>{noms[i]}</dt><dd>{h.heures}</dd></div>)}</dl>
+        <div>
+          <p>On est souvent sous un évier. Si ça ne répond pas, laissez un message ou envoyez un SMS au <a class="nb" href={`tel:${entreprise.mobile.lien}`}>{entreprise.mobile.affiche}</a>.</p>
+          <p><a href={`mailto:${entreprise.mail}`}>{entreprise.mail}</a></p>
+          <p class="petit">Numéros et adresse fictifs : personne ne répondra.</p>
+        </div>
+      </div>
+    </div>
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V26C1300 56 1180 58 1000 36S680 8 500 30 170 58 0 34Z" /></svg>
+  </section>
+
+  <section class="cadre main" aria-labelledby="titre-main">
+    <h2 id="titre-main">À garder sous la main avant d’appeler</h2>
+    <ul>
+      <li><h3>Une photo</h3><p>De la fuite, du dessous de l’évier, du radiateur entier. Même floue.</p></li>
+      <li><h3>La marque et le modèle</h3><p>Pour une chaudière ou un chauffe-eau, l’étiquette est souvent sous le capot ou sur le côté.</p></li>
+      <li><h3>Le robinet d’arrêt</h3><p>Savez-vous où il est ? Sinon, <a href="/#coupez-l-eau">on vous aide à le trouver</a>.</p></li>
+    </ul>
+    <p class="ecrire">Rien ne presse ? <a class="btn" href="/devis">Demander un devis par écrit</a></p>
+  </section>
+
+  <section class="plan">
+    <div class="cadre">
+      <div>
+        <h2>Où on se déplace</h2>
+        <p>Autour de Pierrefontaine-les-Varans, jusqu’à la vallée du Doubs d’un côté et aux plateaux du Haut-Doubs de l’autre. Un peu plus loin ? Demandez.</p>
+        <p class="note">{mention} La zone est donnée en exemple.</p>
+      </div>
+      <Reseau />
+    </div>
+  </section>
+</Base>
+
+<script>
+  const j = new Date().getDay();
+  const ligne = document.querySelector(`[data-jour="${j === 0 ? 2 : j === 6 ? 1 : 0}"]`);
+  ligne?.classList.add("jour");
+</script>
+
+<style>
+  .appel { position: relative; background: var(--bleu-profond); color: #fff; }
+  .appel .cadre { padding-block: clamp(44px, 6vw, 100px) clamp(48px, 5.4vw, 88px); }
+  .appel h1 { color: #fff; font-size: clamp(1.7rem, 3.2vw, 3rem); line-height: 1.05; }
+  .numero { margin: 10px 0 clamp(28px, 3.4vw, 56px); }
+  .numero a { display: inline-block; font: 800 calc((min(100vw, 1680px) - 2 * var(--bord)) * 0.17)/0.95 var(--titre); letter-spacing: -0.045em; color: #fff; text-decoration: none; white-space: nowrap; background: linear-gradient(#fff, #fff) 0 100% / 0 0.05em no-repeat; transition: background-size 0.6s var(--eau); }
+  .numero a:hover { background-size: 100% 0.05em; }
+  .infos { display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px clamp(32px, 7vw, 140px); font-size: 1.1875rem; }
+  .infos dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; padding: 11px 0; border-top: 1px solid rgb(255 255 255 / 0.34); }
+  .infos .jour { font-weight: 700; }
+  .infos p + p { margin-top: 14px; }
+  .infos a { font-weight: 700; text-underline-offset: 4px; }
+  .petit { font-size: 1rem; }
+  .appel svg { position: absolute; top: calc(100% - 1px); left: 0; z-index: 1; width: 100%; height: clamp(24px, 4vw, 60px); fill: var(--bleu-profond); }
+
+  .main { padding-block: clamp(104px, 12vw, 200px) clamp(72px, 9vw, 144px); }
+  .main h2 { max-width: 12em; }
+  .main ul { display: grid; grid-template-columns: 0.8fr 1.1fr 1fr; gap: clamp(28px, 4.4vw, 84px); margin-top: clamp(28px, 3.4vw, 56px); }
+  .main li p { margin-top: 8px; }
+  .main li a { font-weight: 700; text-underline-offset: 4px; }
+  .ecrire { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 26px; margin-top: clamp(40px, 4.4vw, 72px); font: 600 1.375rem/1.3 var(--titre); color: var(--marine); }
+  .ecrire .btn { font: 700 1.125rem/1.2 var(--texte); }
+
+  .plan { background: var(--marine); color: #dbe7f1; --fond-plan: var(--marine); --point: #fff; --tuyau: #4aa3ff; }
+  .plan .cadre { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); align-items: center; gap: clamp(36px, 7vw, 140px); padding-block: clamp(72px, 8vw, 140px); }
+  .plan h2 { color: #fff; }
+  .plan p { max-width: 32em; margin-top: 20px; }
+  .plan .note { color: #b5c8d8; }
+
+  @media (max-width: 959px) {
+    .infos, .plan .cadre { grid-template-columns: 1fr; }
+    .main ul { grid-template-columns: 1fr; }
+    .main li { max-width: 34em; }
+  }
+</style>

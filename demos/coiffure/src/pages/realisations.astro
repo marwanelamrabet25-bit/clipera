@@ -1,0 +1,206 @@
+---
+import { getImage } from "astro:assets";
+import Base from "../components/Base.astro";
+import Photo from "../components/Photo.astro";
+import blond from "../photos/blond.jpg";
+import boucles from "../photos/boucles.jpg";
+import lissage from "../photos/lissage.jpg";
+import fer from "../photos/fer.jpg";
+import duo from "../photos/duo.jpg";
+import rire from "../photos/rire.jpg";
+import degrade from "../photos/degrade.jpg";
+import ciseauxHomme from "../photos/ciseaux-homme.jpg";
+import tondeuse from "../photos/tondeuse.jpg";
+import sechage from "../photos/sechage-homme.jpg";
+import brosse from "../photos/brosse.jpg";
+import pointes from "../photos/pointes.jpg";
+import meche from "../photos/meche.jpg";
+import coupeNette from "../photos/coupe-nette.jpg";
+
+const genres = [
+  { id: "coupes", nom: "Coupes" },
+  { id: "couleurs", nom: "Couleurs" },
+  { id: "coiffages", nom: "Coiffages" },
+];
+const photos = [
+  { src: rire, g: "coupes", alt: "Carré ondulé brun, cliente souriante, les yeux fermés", nom: "Carré ondulé, séché aux doigts", l: 5 },
+  { src: blond, g: "couleurs", alt: "Longs cheveux blonds ondulés de dos, un peigne rouge à la main", nom: "Blond miel, longueurs ondulées", l: 4 },
+  { src: degrade, g: "coupes", alt: "Profil d’homme, dégradé court et dessus bouclé", nom: "Dégradé court, dessus en matière", l: 3 },
+  { src: ciseauxHomme, g: "coupes", alt: "Coiffeur en chemise blanche, coupe courte aux ciseaux", nom: "Coupe courte, aux ciseaux", l: 7 },
+  { src: brosse, g: "coiffages", alt: "Brosse ronde et sèche-cheveux dans des cheveux bruns", nom: "Brushing à la brosse ronde", l: 5 },
+  { src: boucles, g: "couleurs", alt: "Boucles blondes soulevées à la main", nom: "Blond clair, boucles larges", l: 4 },
+  { src: duo, g: "couleurs", alt: "Coiffeur derrière une cliente aux longues boucles blondes", nom: "Blond perle et frange longue", l: 8 },
+  { src: meche, g: "coupes", alt: "Une mèche mouillée soulevée avant la coupe", nom: "Les longueurs, avant la coupe", l: 4 },
+  { src: lissage, g: "coiffages", alt: "Cheveux blonds lissés mèche par mèche", nom: "Lissage souple", l: 4 },
+  { src: sechage, g: "coiffages", alt: "Séchage d’une coupe courte, la main dans les cheveux", nom: "Coupe courte, séchée à la main", l: 4 },
+  { src: tondeuse, g: "coupes", alt: "Finition de la nuque à la tondeuse", nom: "Nuque nette", l: 7 },
+  { src: fer, g: "coiffages", alt: "Mèche blonde enroulée autour d’un fer", nom: "Boucles au fer", l: 5 },
+  { src: pointes, g: "coupes", alt: "Pointes coupées net dans des cheveux bruns et lisses", nom: "Pointes nettes", l: 6 },
+  { src: coupeNette, g: "coupes", alt: "Mèche fine tenue entre deux doigts, coupée aux ciseaux", nom: "Mèche à mèche", l: 6 },
+];
+const grandes = await Promise.all(photos.map((p) => getImage({ src: p.src, width: Math.min(1500, p.src.width), format: "avif", quality: 58 })));
+---
+
+<Base
+  titre="Réalisations : coupes, couleurs et coiffages en photos (démonstration)"
+  description="Carrés, dégradés, blonds, boucles et brushings : des images pour trouver des idées avant votre rendez-vous. Photographies d’illustration, salon fictif."
+  image={duo}
+>
+  <section class="tete cadre">
+    <h1>Pour vous donner des idées</h1>
+    <div class="tete__bas">
+      <p>Montrez-nous celle qui vous plaît, on vous dira si elle est faite pour vous. <span class="note">Ces photographies viennent d’une banque d’images : elles illustrent la maquette, ce ne sont pas des coiffures réalisées par un salon.</span></p>
+      <div class="filtres" role="group" aria-label="Filtrer les photographies">
+        <button type="button" data-genre="" aria-pressed="true">Tout <sup>{photos.length}</sup></button>
+        {genres.map((g) => <button type="button" data-genre={g.id} aria-pressed="false">{g.nom} <sup>{photos.filter((p) => p.g === g.id).length}</sup></button>)}
+      </div>
+    </div>
+  </section>
+
+  <ul class="planche" data-planche>
+    {
+      photos.map((p, i) => (
+        <li data-g={p.g} style={`--l:${p.l}`}>
+          <button type="button" data-n={i} data-grande={grandes[i].src} data-la={grandes[i].attributes.width} data-ha={grandes[i].attributes.height} data-alt={p.alt} data-nom={p.nom}>
+            <Photo src={p.src} alt={p.alt} sizes="(max-width: 899px) 50vw, 36vw" />
+          </button>
+          <p>{p.nom}</p>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="sr" role="status" data-planche-etat></p>
+
+  <section class="fin sombre">
+    <div class="cadre">
+      <h2 class="h2" data-cran>Vous avez déjà une photo dans votre téléphone ?</h2>
+      <p data-cran>Apportez-la. C’est souvent le meilleur point de départ.</p>
+      <a class="btn btn--blanc" href="/contact#rendez-vous" data-cran>Prendre rendez-vous</a>
+    </div>
+  </section>
+
+  <dialog class="vue" data-vue aria-label="Photographie en grand">
+    <img alt="" data-vue-image />
+    <div class="vue__bas">
+      <p data-vue-nom></p>
+      <button type="button" data-vue-pas="-1">Précédente</button>
+      <button type="button" data-vue-pas="1">Suivante</button>
+      <button type="button" data-vue-fermer>Fermer</button>
+    </div>
+  </dialog>
+</Base>
+
+<script>
+  const planche = document.querySelector<HTMLElement>("[data-planche]")!;
+  const cases = [...planche.querySelectorAll<HTMLElement>("li")];
+  const etat = document.querySelector("[data-planche-etat]")!;
+  const filtres = [...document.querySelectorAll<HTMLButtonElement>("[data-genre]")];
+  const doux = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const filtrer = (genre: string) => {
+    filtres.forEach((f) => f.setAttribute("aria-pressed", String(f.dataset.genre === genre)));
+    let n = 0;
+    cases.forEach((c) => {
+      c.hidden = !!genre && c.dataset.g !== genre;
+      if (c.hidden) return;
+      if (doux) c.animate([{ clipPath: "polygon(0 0, 0 0, -18% 100%, 0 100%)" }, { clipPath: "polygon(0 0, 118% 0, 100% 100%, 0 100%)" }], { duration: 620, delay: Math.min(n, 8) * 45, easing: "cubic-bezier(.8,0,.12,1)", fill: "backwards" });
+      n++;
+    });
+    planche.toggleAttribute("data-filtre", !!genre);
+    etat.textContent = `${n} photographies affichées`;
+  };
+  filtres.forEach((f) => f.addEventListener("click", () => filtrer(f.dataset.genre!)));
+
+  const vue = document.querySelector<HTMLDialogElement>("[data-vue]")!;
+  const image = vue.querySelector<HTMLImageElement>("[data-vue-image]")!;
+  let courant: HTMLButtonElement | null = null;
+  const visibles = () => cases.filter((c) => !c.hidden).map((c) => c.querySelector<HTMLButtonElement>("button")!);
+  const montrer = (b: HTMLButtonElement) => {
+    courant = b;
+    image.width = Number(b.dataset.la);
+    image.height = Number(b.dataset.ha);
+    image.src = b.dataset.grande!;
+    image.alt = b.dataset.alt!;
+    vue.querySelector("[data-vue-nom]")!.textContent = b.dataset.nom!;
+    if (doux) image.animate([{ filter: "grayscale(1)", clipPath: "polygon(0 0, 0 0, -18% 100%, 0 100%)" }, { filter: "grayscale(1)", clipPath: "polygon(0 0, 118% 0, 100% 100%, 0 100%)", offset: 0.6 }, { filter: "none", clipPath: "polygon(0 0, 118% 0, 100% 100%, 0 100%)" }], { duration: 900, easing: "cubic-bezier(.8,0,.12,1)" });
+  };
+  const pas = (n: number) => {
+    const v = visibles();
+    montrer(v[(v.indexOf(courant!) + n + v.length) % v.length]);
+  };
+  planche.addEventListener("click", (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>("button");
+    if (!b) return;
+    montrer(b);
+    vue.showModal();
+  });
+  vue.querySelectorAll<HTMLButtonElement>("[data-vue-pas]").forEach((b) => b.addEventListener("click", () => pas(Number(b.dataset.vuePas))));
+  vue.querySelector("[data-vue-fermer]")!.addEventListener("click", () => vue.close());
+  vue.addEventListener("click", (e) => e.target === vue && vue.close());
+  vue.addEventListener("close", () => courant?.focus());
+  vue.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") pas(-1);
+    if (e.key === "ArrowRight") pas(1);
+  });
+  let depart = 0;
+  vue.addEventListener("pointerdown", (e) => (depart = e.clientX));
+  vue.addEventListener("pointerup", (e) => {
+    if (e.pointerType !== "mouse" && Math.abs(e.clientX - depart) > 48) pas(e.clientX < depart ? 1 : -1);
+  });
+</script>
+
+<style>
+  .tete { padding-top: clamp(36px, 5vw, 84px); }
+  h1 { font-size: clamp(2.7rem, 9.4vw, 9.8rem); line-height: 0.88; letter-spacing: -0.055em; max-width: 8.6em; margin-left: -0.03em; }
+  .tete__bas { display: grid; grid-template-columns: 1fr auto; gap: 26px clamp(32px, 8vw, 150px); align-items: end; margin-top: clamp(28px, 4vw, 64px); }
+  .tete__bas > p { max-width: 36em; }
+  .filtres { display: flex; flex-wrap: wrap; gap: 0 28px; }
+  .filtres button { position: relative; min-height: 48px; font-weight: 600; font-stretch: 100%; font-size: 1.1875rem; letter-spacing: -0.015em; color: var(--gris-nuit); transition: color 0.25s; }
+  .filtres button::after { content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 3px; background: var(--noir); scale: 0 1; transform-origin: left; transition: scale 0.45s var(--lame); }
+  .filtres button:hover, .filtres [aria-pressed="true"] { color: var(--noir); }
+  .filtres [aria-pressed="true"]::after { scale: 1 1; }
+  .filtres sup { font-size: 0.7em; font-weight: 500; vertical-align: 0.5em; line-height: 0; }
+
+  .planche { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(18px, 2.2vw, 34px) 10px; padding: clamp(30px, 4vw, 64px) var(--bord) clamp(72px, 9vw, 150px); }
+  .planche li { grid-column: span var(--l); }
+  .planche[data-filtre] li { grid-column: span 3; }
+  .planche button { display: block; width: 100%; height: clamp(300px, 36vw, 600px); overflow: hidden; }
+  .planche[data-filtre] button { height: clamp(260px, 32vw, 520px); }
+  .planche :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 34%; filter: grayscale(1) contrast(1.06); transition: filter 0.6s, scale 0.9s var(--net); }
+  .planche button:hover :global(img), .planche button:focus-visible :global(img) { filter: none; scale: 1.02; }
+  .planche button:focus-visible { outline: 3px solid var(--noir); }
+  .planche li p { margin-top: 8px; font-size: 0.9688rem; line-height: 1.35; }
+
+  .fin { padding-block: clamp(72px, 9vw, 150px); }
+  .fin .cadre { display: grid; justify-items: start; gap: 22px; }
+  .fin h2 { max-width: 12em; }
+
+  .vue { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--noir); color: var(--blanc); touch-action: pan-y; }
+  .vue[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; }
+  .vue img { width: auto; height: 100%; max-width: 100%; min-height: 0; object-fit: contain; }
+  .vue__bas { display: flex; align-items: center; gap: 6px 28px; width: 100%; padding: 12px var(--bord) max(12px, env(safe-area-inset-bottom)); }
+  .vue__bas p { margin-right: auto; font-weight: 600; font-stretch: 108%; }
+  .vue__bas button { min-height: 48px; font-weight: 600; text-decoration: underline; text-underline-offset: 6px; }
+
+  @media (max-width: 899px) {
+    h1 { font-size: clamp(2.7rem, 13.4vw, 6rem); }
+    .tete__bas { grid-template-columns: 1fr; }
+    .filtres { gap: 0 20px; }
+    .filtres button { font-size: 1.0625rem; }
+    .planche { grid-template-columns: 1fr 1fr; gap: 18px 8px; }
+    .planche li, .planche[data-filtre] li { grid-column: auto; }
+    .planche:not([data-filtre]) li:nth-child(5n + 1), .planche:not([data-filtre]) li:last-child { grid-column: 1 / -1; }
+    .planche button, .planche[data-filtre] button { height: 62vw; }
+    .planche:not([data-filtre]) li:nth-child(5n + 1) button, .planche:not([data-filtre]) li:last-child button { height: 104vw; }
+    .planche li p { font-size: 0.9375rem; }
+    .vue__bas { flex-wrap: wrap; justify-content: space-between; }
+    .vue__bas p { width: 100%; }
+  }
+  /* Au doigt, il n’y a pas de survol : les couleurs reviennent quand la photo passe au centre de l’écran. */
+  @media (hover: none) {
+    @supports (animation-timeline: view()) {
+      .planche :global(img) { animation: couleur linear both; animation-timeline: view(); animation-range: entry 80% exit 20%; }
+      @keyframes couleur { 0%, 14% { filter: grayscale(1) contrast(1.06); } 40%, 62% { filter: grayscale(0) contrast(1); } 88%, 100% { filter: grayscale(1) contrast(1.06); } }
+    }
+  }
+</style>

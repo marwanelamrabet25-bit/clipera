@@ -1,0 +1,86 @@
+@font-face { font-family: "Young Serif"; font-weight: 400; font-display: swap; src: url("@fontsource/young-serif/files/young-serif-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Karla"; font-weight: 200 800; font-display: swap; src: url("@fontsource-variable/karla/files/karla-latin-wght-normal.woff2") format("woff2"); }
+/* Polices de secours ajustées : le texte ne bouge pas quand la vraie police arrive. */
+@font-face { font-family: "Young Serif Secours"; src: local("Georgia"); size-adjust: 104%; ascent-override: 98%; descent-override: 27%; line-gap-override: 0%; }
+@font-face { font-family: "Karla Secours"; src: local("Arial"); size-adjust: 97%; ascent-override: 94%; descent-override: 26%; line-gap-override: 0%; }
+
+:root {
+  --creme: #f5f0e7;
+  --papier: #fbf8f2;
+  --beige: #ded3c2;
+  --bordeaux: #642f38;
+  --bordeaux-nuit: #47202a;
+  --brun: #332923;
+  --brun-doux: #6a5a4e;
+  --sauge: #87927a;
+  --sauge-nuit: #4f5945;
+  --zeste: #eab65a;
+  --serif: "Young Serif", "Young Serif Secours", Georgia, serif;
+  --sans: "Karla", "Karla Secours", Arial, sans-serif;
+  --bord: clamp(20px, 5.2vw, 84px);
+  --doux: cubic-bezier(0.22, 0.8, 0.26, 1);
+  --ample: cubic-bezier(0.72, 0, 0.14, 1);
+  --entete: 76px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 104px; background: var(--creme); }
+body { margin: 0; font: 400 1.0625rem/1.6 var(--sans); color: var(--brun); background: var(--creme); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset, blockquote { margin: 0; padding: 0; border: 0; min-width: 0; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.08; letter-spacing: -0.012em; text-wrap: balance; }
+p { text-wrap: pretty; }
+ul, ol { list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; border-radius: 0; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+[hidden] { display: none !important; }
+::selection { background: var(--bordeaux); color: var(--creme); }
+
+.cadre { padding-inline: var(--bord); max-width: 1520px; margin-inline: auto; }
+.h2 { font-size: clamp(2.1rem, 4.6vw, 4rem); }
+.h3 { font-size: clamp(1.35rem, 2vw, 1.7rem); line-height: 1.2; }
+.note { font-size: 0.9375rem; line-height: 1.5; color: var(--brun-doux); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Bouton : une étiquette de menu, avec son liseré intérieur. */
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 12px 30px; font-weight: 700; line-height: 1.2; text-decoration: none; text-align: center; background: var(--bordeaux); color: var(--creme); transition: background 0.35s var(--doux), color 0.35s var(--doux); }
+.btn::after { content: ""; position: absolute; inset: 4px; border: 1px solid currentColor; opacity: 0.38; transition: inset 0.35s var(--doux), opacity 0.35s; pointer-events: none; }
+.btn:hover::after { inset: 7px; opacity: 0.9; }
+.btn:active::after { inset: 9px; }
+.btn--creme { background: var(--creme); color: var(--bordeaux-nuit); }
+.btn--ligne { background: transparent; color: inherit; }
+.btn--ligne::after { inset: 0; opacity: 0.5; }
+.btn--ligne:hover::after { inset: 4px; }
+.nb { white-space: nowrap; }
+/* Lien : le trait se retire puis revient. */
+.lien { font-weight: 700; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat; padding-bottom: 3px; transition: background-size 0.45s var(--ample); }
+.lien:hover { background-size: 0 1.5px; background-position: 100% 100%; }
+
+/* Apparitions. Sans JavaScript, tout est visible d’emblée. */
+.js [data-lever] { opacity: 0; transform: translateY(22px); transition: opacity 0.9s var(--doux), transform 1.1s var(--doux); transition-delay: calc(var(--i, 0) * 90ms); }
+.js [data-lever].vu { opacity: 1; transform: none; }
+/* La photographie s’ouvre comme on découvre une assiette. */
+.js [data-ouvrir] { clip-path: ellipse(34% 30% at 50% 56%); transition: clip-path 1.5s var(--ample); }
+.js [data-ouvrir].vu { clip-path: ellipse(110% 110% at 50% 56%); }
+
+/* Léger glissement de l’image dans son cadre, piloté par le défilement (sans script). */
+@supports (animation-timeline: view()) {
+  .glisse { overflow: hidden; }
+  .glisse img { scale: 1.12; animation: glisse linear both; animation-timeline: view(); }
+}
+@keyframes glisse { from { translate: 0 -5%; } to { translate: 0 5%; } }
+
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: 0.28s ease both sortir; }
+::view-transition-new(root) { animation: 0.5s ease both entrer; }
+@keyframes sortir { to { opacity: 0; } }
+@keyframes entrer { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; transition-delay: 0ms !important; scroll-behavior: auto !important; }
+  .js [data-lever], .js [data-ouvrir] { opacity: 1; transform: none; clip-path: none; }
+  .glisse img { animation: none; scale: 1; }
+  @view-transition { navigation: none; }
+}

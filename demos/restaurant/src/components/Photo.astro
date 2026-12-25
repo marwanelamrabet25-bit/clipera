@@ -1,0 +1,31 @@
+---
+/** Photographie optimisée : AVIF, avec repli WebP, dans les largeurs utiles. */
+import { Picture } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  sizes?: string;
+  largeurs?: number[];
+  prioritaire?: boolean;
+  class?: string;
+}
+const { src, alt, sizes = "100vw", largeurs = [420, 720, 1080, 1500, 2000], prioritaire = false, class: classe } = Astro.props;
+const widths = largeurs.filter((l) => l < src.width).concat(src.width <= Math.max(...largeurs) ? [src.width] : []);
+---
+
+<Picture
+  src={src}
+  alt={alt}
+  widths={widths}
+  sizes={sizes}
+  formats={["avif"]}
+  fallbackFormat="webp"
+  quality={54}
+  loading={prioritaire ? "eager" : "lazy"}
+  fetchpriority={prioritaire ? "high" : undefined}
+  decoding={prioritaire ? "sync" : "async"}
+  pictureAttributes={{ style: "display:contents" }}
+  class={classe}
+/>

@@ -1,0 +1,18 @@
+[
+  { "nom": "salle-de-bain", "pexels": 15062128, "cadre": [0, 0.06, 0.9, 1], "max": 2300 },
+  { "nom": "vasque-pierre", "pexels": 6580366, "max": 1900 },
+  { "nom": "douche-noire", "pexels": 35021548, "max": 1900 },
+  { "nom": "baignoire", "pexels": 1457847, "max": 1900 },
+  { "nom": "vasque-ronde", "pexels": 39338476, "max": 1900, "effacer": [[0.425, 0.813, 0.445, 0.836]] },
+  { "nom": "vasque-bleue", "pexels": 33528567, "cadre": [0.1, 0, 1, 1], "max": 1900 },
+  { "nom": "douche-italienne", "pexels": 36777589, "max": 2000 },
+  { "nom": "cuivre-etau", "pexels": 39885416, "max": 1800 },
+  { "nom": "raccord-radiateur", "pexels": 29226620, "max": 2200 },
+  { "nom": "vanne-bleue", "pexels": 29226619, "max": 2000 },
+  { "nom": "tube-cuivre", "pexels": 3721272, "max": 1800 },
+  { "nom": "robinet-radiateur", "pexels": 12644994, "max": 2000, "traitement": { "saturation": 0.72, "blancs": [0.98, 1.0, 1.1] } },
+  { "nom": "thermostat", "pexels": 36818203, "max": 1900 },
+  { "nom": "pompe-a-chaleur", "pexels": 41253546, "max": 1900 },
+  { "nom": "douche-blanche", "pexels": 4992466, "max": 1800 },
+  { "nom": "robinet", "pexels": 41320074, "max": 1800, "traitement": { "teinte": ["#0f2a40", "#6f9fc4", "#f3f9ff"] } }
+]

@@ -1,0 +1,17 @@
+---
+import Base from "../components/Base.astro";
+---
+
+<Base titre="Page introuvable — Atelier Noir (démonstration)" description="Cette page n’existe pas ou n’existe plus.">
+  <section class="cadre sombre">
+    <h1>Coupée un peu trop court.</h1>
+    <p>Cette page n’existe plus, ou l’adresse contient une faute de frappe.</p>
+    <p><a class="btn btn--blanc" href="/">Revenir à l’accueil</a> <a class="lien" href="/prestations">Voir les prestations</a></p>
+  </section>
+</Base>
+
+<style>
+  section { display: grid; gap: 26px; padding-block: clamp(70px, 11vw, 190px); }
+  h1 { font-size: clamp(2.9rem, 10.4vw, 11rem); line-height: 0.88; letter-spacing: -0.055em; max-width: 7em; }
+  p:last-child { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; }
+</style>

@@ -1,0 +1,41 @@
+---
+import Base from "../components/Base.astro";
+import sources from "../photos/sources.json";
+import { agence, maison, mention } from "../content/maison";
+const uniques = [...new Map(sources.map((s) => [s.pexels, s])).values()];
+---
+
+<Base titre="À propos de cette démonstration : ce qui est fictif, photos et polices" description="Maison Éléane n’existe pas : ce site montre ce que WEBPRO AGENCY peut créer pour un restaurant. Origine des photographies, polices et données fictives.">
+  <article class="cadre">
+    <h1>Maison Éléane n’existe pas.</h1>
+    <p class="chapeau">{mention} Ce site montre à quoi peut ressembler celui d’un vrai restaurant indépendant, avec sa carte, ses photos et sa façon de parler.</p>
+
+    <h2 class="h3">Ce qui est inventé</h2>
+    <p>Le nom, l’adresse, les horaires, la carte, les prix et l’histoire racontée ici. Le numéro {maison.tel.affiche} fait partie d’une plage réservée aux œuvres de fiction, et l’adresse e-mail se termine par « .example », un domaine qui ne peut pas exister.</p>
+
+    <h2 class="h3">Ce que deviennent vos informations</h2>
+    <p>Rien. Le formulaire de réservation vérifie vos réponses et vous les remontre, sur votre appareil. Il n’envoie aucun message et n’enregistre rien.</p>
+
+    <h2 class="h3">Photographies</h2>
+    <p>Elles viennent de la banque d’images Pexels et sont utilisées selon sa licence. Ce ne sont ni les plats ni l’équipe d’un établissement réel.</p>
+    <ul>{uniques.map((s) => <li><a href={`https://www.pexels.com/photo/${s.pexels}/`} rel="noopener">Photographie {s.pexels}</a></li>)}</ul>
+
+    <h2 class="h3">Polices</h2>
+    <p>Young Serif et Karla, publiées sous licence libre SIL Open Font License.</p>
+
+    <h2 class="h3">Un site comme celui-ci pour votre restaurant ?</h2>
+    <p>WEBPRO AGENCY crée des sites pour les commerçants et artisans du Doubs. La maquette est gratuite.</p>
+    <a class="btn" href={`${agence.url}/maquette-gratuite`}>Demander une maquette gratuite</a>
+  </article>
+</Base>
+
+<style>
+  article { padding-block: clamp(44px, 6vw, 100px) clamp(72px, 9vw, 144px); }
+  article > * { max-width: 40em; }
+  h1 { max-width: none; font-size: clamp(2.5rem, 6.2vw, 6rem); line-height: 1; letter-spacing: -0.022em; }
+  .chapeau { margin-top: 24px; font-size: 1.1875rem; }
+  h2 { margin: 46px 0 10px; }
+  ul { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 14px; }
+  li a { display: inline-block; padding: 4px 0; text-underline-offset: 4px; }
+  .btn { margin-top: 24px; }
+</style>

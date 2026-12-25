@@ -1,0 +1,117 @@
+---
+import Base from "../components/Base.astro";
+import Photo from "../components/Photo.astro";
+import Derriere from "../components/Derriere.astro";
+import douche from "../photos/douche-noire.jpg";
+import vasque from "../photos/vasque-pierre.jpg";
+import bain from "../photos/baignoire.jpg";
+import italienne from "../photos/douche-italienne.jpg";
+import blanche from "../photos/douche-blanche.jpg";
+import ronde from "../photos/vasque-ronde.jpg";
+import pompe from "../photos/pompe-a-chaleur.jpg";
+---
+
+<Base
+  titre="Réalisations : salles de bain, douches et ce qui se cache derrière (démonstration)"
+  description="Trois pièces d’eau terminées et, d’un geste, les tuyaux qu’il a fallu poser avant de refermer le mur. Photographies d’illustration, entreprise fictive."
+  image={bain}
+>
+  <section class="cadre tete">
+    <h1>La pièce finie, et ce qu’il y a derrière</h1>
+    <div>
+      <p>Une belle salle de bain, c’est d’abord des tuyaux bien posés qu’on ne reverra plus. Alors on vous les montre.</p>
+      <p class="note">Ces photographies viennent d’une banque d’images. Elles illustrent la maquette : ce ne sont pas des chantiers réalisés par une entreprise, et les tracés sont des schémas.</p>
+    </div>
+  </section>
+
+  <div class="cadre scenes">
+    <Derriere id="derriere-douche" photo={douche} hauteur={150} alt="Douche de plain-pied en pierre claire avec robinetterie noire encastrée" titre="La douche sans marche" texte="On y entre sans lever le pied, et l’eau reste où elle doit. Tout se joue avant le carrelage."
+      notes={[
+        { x: 70, y: 98, texte: "Eau chaude et eau froide montent dans la cloison, jusqu’au mitigeur encastré." },
+        { x: 53, y: 58, texte: "Une seule colonne part du mitigeur et rejoint la pomme de douche par le plafond." },
+        { x: 66, y: 127, texte: "L’évacuation descend d’au moins un centimètre par mètre. Sans cette pente, l’eau stagne." },
+        { x: 88, y: 139, texte: "L’étanchéité couvre tout le sol et remonte sur les murs, sous le carrelage." },
+      ]}>
+      <path class="s" d="M17 111H82L100 131V150H4Z" /><path class="o" d="M17 111H82L100 131M17 111 4 150" />
+      <path class="e" d="M26 119 34 127H100" />
+      <path class="f" pathLength="1" d="M82 107H58Q56 107 56 105V82" /><path class="c" pathLength="1" d="M82 103H53Q51 103 51 101V82" />
+      <path class="m" pathLength="1" d="M53.500 77V40Q53.500 37 51 35.500L41 29.800" /><path class="o" d="M45 75H58V84H45Z" />
+    </Derriere>
+
+    <Derriere inverse id="derriere-vasque" photo={vasque} hauteur={150} alt="Vasque en pierre posée sur un plan en bois devant un mur de carreaux verts" titre="Le robinet qui sort du mur" texte="Pas de trou dans la vasque, un plan facile à essuyer. En échange, il faut tomber juste du premier coup."
+      notes={[
+        { x: 60, y: 70, texte: "Le boîtier du mitigeur se scelle avant le carrelage, à la bonne profondeur." },
+        { x: 62, y: 112, texte: "L’eau chaude arrive à gauche, l’eau froide à droite. Oui, il y a des maisons où c’est l’inverse." },
+        { x: 38, y: 104, texte: "Le siphon se cache sous le plan, mais on peut toujours l’ouvrir pour le nettoyer." },
+      ]}>
+      <path class="o" d="M43 71H58V81H43Z" />
+      <path class="f" pathLength="1" d="M56 131V84Q56 80 54 79" /><path class="c" pathLength="1" d="M51.500 131V84Q51.500 80 53 79" />
+      <path class="m" pathLength="1" d="M53.500 76H47.500" />
+      <path class="e" d="M47 92V106Q47 111 43.500 111T40 106H31V131" />
+    </Derriere>
+
+    <Derriere id="derriere-wc" photo={bain} hauteur={135} alt="Salle de bain claire avec baignoire îlot, WC suspendu et meuble vasque" titre="Le WC qui ne touche pas le sol" texte="Plus simple à nettoyer, et plus silencieux. Le réservoir n’a pas disparu, il est dans le mur."
+      notes={[
+        { x: 57.500, y: 54, texte: "Un châssis en acier porte la cuvette. Il est fixé au sol et au mur." },
+        { x: 70, y: 66, texte: "La plaque se retire à la main. C’est par là qu’on répare, sans rien casser." },
+        { x: 57, y: 109, texte: "La baignoire se vide sous le carrelage : on contrôle la pente avant de refermer." },
+      ]}>
+      <path class="o" d="M51 60H65V92H51ZM53 62H63V76H53ZM51 92V60M65 92V60" />
+      <path class="f" pathLength="1" d="M42 90H47Q48.500 90 48.500 88V70Q48.500 68.500 50 68.500H53" />
+      <path class="f" pathLength="1" d="M85 108V72Q85 68 88 67" /><path class="c" pathLength="1" d="M81 108V70Q81 65 85 65H87" />
+      <path class="e" d="M58 77V94Q58 97 55 97H46" /><path class="e" d="M24 96V109H50" />
+    </Derriere>
+  </div>
+
+  <section class="cadre idees" aria-labelledby="titre-idees">
+    <h2 id="titre-idees">D’autres idées à nous montrer</h2>
+    <ul>
+      <li class="a"><div class="vue" data-eau><Photo src={italienne} alt="Grande douche en marbre clair avec paroi de verre" sizes="(max-width: 700px) 100vw, 56vw" /></div><p>Une grande douche à la place d’un placard.</p></li>
+      <li class="b"><div class="vue" data-eau><Photo src={blanche} alt="Petite salle de bain blanche avec plante verte" sizes="(max-width: 700px) 70vw, 30vw" /></div><p>Quatre mètres carrés, du blanc et une plante.</p></li>
+      <li class="c"><div class="vue" data-eau><Photo src={pompe} alt="Unité extérieure de pompe à chaleur contre une façade en bois" sizes="(max-width: 700px) 100vw, 36vw" /></div><p>La pompe à chaleur, posée loin des chambres.</p></li>
+      <li class="d"><div class="vue" data-eau><Photo src={ronde} alt="Vasque ronde blanche sous un miroir éclairé" sizes="(max-width: 700px) 80vw, 44vw" /></div><p>Un miroir éclairé, une vasque, rien d’autre.</p></li>
+    </ul>
+    <p class="fin">Vous avez une photo qui vous fait envie ? Joignez-la à votre demande, on vous dira ce qu’il y a derrière. <a class="btn" href="/devis?service=renovation-de-salle-de-bain">Demander un devis</a></p>
+  </section>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-scene]").forEach((scene) => {
+    const bouton = scene.querySelector<HTMLButtonElement>("[data-bascule]")!;
+    bouton.addEventListener("click", () => {
+      const ouvert = scene.classList.toggle("ouvert");
+      bouton.setAttribute("aria-pressed", String(ouvert));
+      bouton.textContent = ouvert ? "Refermer le mur" : "Voir derrière le mur";
+    });
+  });
+</script>
+
+<style>
+  .tete { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: end; gap: 24px clamp(28px, 5vw, 96px); padding-block: clamp(44px, 6vw, 104px) clamp(44px, 5vw, 88px); }
+  h1 { font-size: clamp(2.7rem, 6.2vw, 6.4rem); line-height: 0.97; letter-spacing: -0.028em; }
+  .tete p { font-size: 1.1875rem; }
+  .tete .note { margin-top: 14px; font-size: 0.9688rem; }
+  .scenes { display: grid; gap: clamp(72px, 9vw, 160px); }
+  .idees { padding-block: clamp(80px, 10vw, 176px) clamp(72px, 9vw, 152px); }
+  .idees ul { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(28px, 3.4vw, 60px) clamp(16px, 2vw, 34px); margin-top: clamp(28px, 3vw, 52px); }
+  .idees .vue { height: 100%; }
+  .idees li { display: grid; grid-template-rows: 1fr auto; gap: 12px; }
+  .a { grid-column: 1 / 9; height: clamp(320px, 42vw, 720px); }
+  .b { grid-column: 9 / 13; height: clamp(320px, 42vw, 720px); }
+  .c { grid-column: 1 / 6; height: clamp(280px, 30vw, 520px); }
+  .d { grid-column: 6 / 13; height: clamp(280px, 30vw, 520px); }
+  .a .vue { border-radius: 0 var(--coude) 0 0; }
+  .c .vue { border-radius: 0 0 0 var(--coude); }
+  .fin { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px 40px; margin-top: clamp(44px, 5vw, 80px); font: 600 clamp(1.3rem, 1.9vw, 1.75rem)/1.35 var(--titre); color: var(--marine); }
+  .fin .btn { font: 700 1.125rem/1.2 var(--texte); }
+  @media (max-width: 959px) { .tete { grid-template-columns: 1fr; } }
+  @media (max-width: 700px) {
+    .idees ul { display: flex; flex-direction: column; gap: 34px; }
+    .a .vue, .c .vue { height: 68vw; margin-inline: calc(var(--bord) * -1); }
+    .b .vue { height: 96vw; margin-left: 22vw; }
+    .d .vue { height: 58vw; margin-right: 12vw; }
+    .b p { margin-left: 22vw; }
+    .a, .b, .c, .d { height: auto; }
+    .fin .btn { width: 100%; }
+  }
+</style>

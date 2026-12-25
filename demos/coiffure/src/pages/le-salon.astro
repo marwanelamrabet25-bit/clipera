@@ -1,0 +1,147 @@
+---
+import Base from "../components/Base.astro";
+import Photo from "../components/Photo.astro";
+import miroir from "../photos/miroir.jpg";
+import cheval from "../photos/cheval.jpg";
+import outils from "../photos/outils.jpg";
+import ciseaux from "../photos/ciseaux.jpg";
+import fauteuils from "../photos/fauteuils.jpg";
+
+const etapes = [
+  { t: "10 min", nom: "On parle", p: "Face au miroir, cheveux secs. Ce que vous aimez, ce qui vous agace, et combien de temps vous y passez le matin." },
+  { t: "15 min", nom: "Le bac", p: "Shampoing choisi pour vos longueurs, et un vrai massage. C’est le moment où l’on se tait." },
+  { t: "30 min", nom: "La coupe", p: "On avance par petites touches et on vérifie avec vous. Il est toujours plus facile de couper un peu plus que de recoller." },
+  { t: "10 min", nom: "Le geste", p: "On vous montre comment refaire le coiffage chez vous, avec ce que vous avez déjà dans la salle de bain." },
+];
+---
+
+<Base
+  titre="Le salon : quatre fauteuils, un vrai accueil et du temps (démonstration)"
+  description="Un petit salon où chaque rendez-vous commence par une discussion. Le lieu, le déroulé d’une visite et nos habitudes. Présentation d’un salon fictif."
+  image={miroir}
+>
+  <section class="entree sombre">
+    <div class="entree__photo"><div data-coupe><Photo src={miroir} alt="Une coiffeuse assise, son reflet dans un grand miroir bordé d’ampoules" prioritaire sizes="(max-width: 899px) 100vw, 44vw" /></div></div>
+    <div class="entree__texte">
+      <h1><span>Quatre fauteuils.</span> <span>Pas un de plus.</span></h1>
+      <div class="entree__p" data-cran>
+        <p>On aurait pu en mettre huit. On a gardé de la place, pour que vous n’entendiez pas la conversation d’à côté, et pour que la personne qui vous coiffe reste avec vous du début à la fin.</p>
+        <p>Pas de chrono, pas de deuxième cliente qui attend sous le casque pendant votre coupe.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="deroule cadre" aria-labelledby="titre-deroule">
+    <h2 class="h2" id="titre-deroule" data-cran>Une heure, à peu près</h2>
+    <ol>
+      {etapes.map((e, i) => (
+        <li style={`--i:${i};--d:${parseInt(e.t)}`} data-cran>
+          <p class="t">{e.t}</p>
+          <h3 class="h3">{e.nom}</h3>
+          <p>{e.p}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="note">Déroulé d’une coupe femme, donné comme exemple.</p>
+  </section>
+
+  <section class="enfants">
+    <div class="enfants__photo"><div data-coupe><Photo src={cheval} alt="Ancien fauteuil de barbier équipé d’une tête de cheval en bois pour les enfants" sizes="(max-width: 899px) 100vw, 40vw" /></div></div>
+    <div class="enfants__texte">
+      <h2 data-cran>Les moins de six ans montent à cheval.</h2>
+      <p data-cran>Le fauteuil a été chiné, le cheval aussi. Les plus petits s’assoient dessus, oublient les ciseaux, et ne veulent plus descendre.</p>
+      <p class="tarif" data-cran><strong>17 €</strong> la coupe enfant, jusqu’à 11 ans. Le cheval est compris.</p>
+    </div>
+  </section>
+
+  <section class="habitudes">
+    <div class="cadre habitudes__grille">
+      <h2 class="h2" data-cran>Nos petites manies</h2>
+      <ul>
+        <li data-cran><h3 class="h3">Le prix avant les ciseaux</h3><p>Vous savez combien vous allez payer avant de vous asseoir au bac. Et ça ne bouge plus.</p></li>
+        <li data-cran><h3 class="h3">Rien à vendre à la caisse</h3><p>Si un produit vous serait utile, on vous dit lequel. Vous l’achetez où vous voulez.</p></li>
+        <li data-cran><h3 class="h3">La retouche sans discussion</h3><p>Une mèche qui rebique au bout de quelques jours ? Repassez, on la reprend.</p></li>
+        <li data-cran><h3 class="h3">Le silence est autorisé</h3><p>Dites-le en arrivant, ou venez avec un livre. Personne ne vous demandera vos projets de vacances.</p></li>
+      </ul>
+    </div>
+    <div class="habitudes__photos">
+      <div><div data-coupe><Photo src={outils} alt="Ciseaux et brosses rangés dans un plan de travail en bois" sizes="(max-width: 899px) 100vw, 60vw" /></div></div>
+      <div><div data-coupe style="--i:2"><Photo src={fauteuils} alt="Fauteuils en cuir et miroirs éclairés du salon" sizes="(max-width: 899px) 60vw, 26vw" /></div></div>
+    </div>
+  </section>
+
+  <section class="appel sombre">
+    <div class="appel__photo"><Photo src={ciseaux} alt="Une paire de ciseaux tenue face à l’objectif" sizes="(max-width: 899px) 100vw, 50vw" /></div>
+    <div class="appel__texte">
+      <h2 class="h2" data-cran>On regarde ça ensemble ?</h2>
+      <a class="btn btn--blanc" href="/contact#rendez-vous" data-cran>Prendre rendez-vous</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .entree { display: grid; grid-template-columns: 1fr 44%; min-height: calc(100svh - 96px); }
+  .entree__photo { position: relative; z-index: -1; grid-area: 1 / 2; min-height: 620px; }
+  .entree__photo > div, .entree__photo :global(img) { width: 100%; height: 100%; }
+  .entree__photo :global(img) { object-fit: cover; object-position: 50% 34%; }
+  .entree__texte { grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: space-between; gap: 50px; padding: clamp(36px, 5vw, 84px) 0 clamp(36px, 4.4vw, 72px) var(--bord); }
+  h1 span { display: block; text-wrap: balance; }
+  @media (min-width: 900px) { h1 span:last-child { white-space: nowrap; } }
+  h1 { width: 126%; color: var(--blanc); text-wrap: wrap; font-size: clamp(3rem, 9vw, 9.4rem); line-height: 0.9; letter-spacing: -0.05em; mix-blend-mode: difference; }
+  .entree { isolation: isolate; }
+  .entree__p { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 36px; max-width: 720px; padding-right: 40px; color: #dcd9d3; }
+
+  .deroule { padding-block: clamp(80px, 10vw, 170px); }
+  .deroule ol { display: grid; grid-template-columns: 10fr 15fr 30fr 10fr; gap: 6px; margin: clamp(36px, 5vw, 80px) 0 30px; }
+  .deroule li { position: relative; padding: 26px 22px 0 0; border-top: 10px solid var(--noir); min-width: 200px; }
+  .deroule .t { font-weight: 600; font-variant-numeric: tabular-nums; margin-bottom: 26px; }
+  .deroule h3 { margin-bottom: 8px; }
+  .deroule li p:last-child { max-width: 25em; font-size: 1rem; }
+
+  .enfants { display: grid; grid-template-columns: 40% 1fr; background: var(--sable); }
+  .enfants__photo { height: clamp(520px, 58vw, 900px); }
+  .enfants__photo > div, .enfants__photo :global(img) { width: 100%; height: 100%; }
+  .enfants__photo :global(img) { object-fit: cover; object-position: 40% 50%; }
+  .enfants__texte { align-self: end; display: grid; gap: 22px; padding: 48px var(--bord) clamp(40px, 6vw, 100px) clamp(28px, 6vw, 110px); }
+  .enfants h2 { font-size: clamp(2.4rem, 6.4vw, 6.4rem); line-height: 0.94; letter-spacing: -0.045em; }
+  .enfants p { max-width: 32em; }
+  .tarif strong { font-size: 1.75rem; font-stretch: 116%; letter-spacing: -0.03em; margin-right: 0.2em; }
+
+  .habitudes { padding-top: clamp(80px, 10vw, 170px); }
+  .habitudes__grille { display: grid; grid-template-columns: 1fr 1.5fr; gap: clamp(36px, 6vw, 110px); }
+  .habitudes ul { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 3.6vw, 60px) clamp(24px, 4vw, 70px); }
+  .habitudes li p { margin-top: 8px; }
+  .habitudes__photos { display: grid; grid-template-columns: 60% 1fr; gap: 10px; align-items: end; margin-top: clamp(56px, 7vw, 120px); padding-right: var(--bord); }
+  .habitudes__photos > div:first-child :global(img) { width: 100%; aspect-ratio: 1.7; object-fit: cover; }
+  .habitudes__photos > div:last-child { width: 72%; margin-bottom: clamp(40px, 7vw, 120px); }
+
+  .appel { display: grid; grid-template-columns: 1fr 1fr; }
+  .appel__photo { height: clamp(420px, 46vw, 760px); }
+  .appel__photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 40% 30%; }
+  .appel__texte { align-self: center; display: grid; justify-items: start; gap: 34px; padding-inline: clamp(28px, 6vw, 110px) var(--bord); }
+
+  @media (max-width: 899px) {
+    .entree { display: block; min-height: 0; }
+    .entree__photo { height: 104vw; min-height: 0; max-height: 62svh; }
+    .entree__texte { gap: 18px; padding: 0 var(--bord) 48px; }
+    h1 { width: auto; margin-top: -0.52em; font-size: clamp(3rem, 14.6vw, 6rem); }
+    .entree__p { grid-template-columns: 1fr; padding: 0; margin-top: 8px; }
+    .deroule ol { display: block; }
+    .deroule li { display: grid; grid-template: auto 1fr / 5.4em 1fr; gap: 2px 0; padding: 0 0 26px 0; border: 0; }
+    .deroule li::before { content: ""; position: absolute; left: 4.4em; top: 4px; bottom: -1px; width: 5px; background: var(--noir); }
+    .deroule li { min-height: calc(var(--d) * 6px); }
+    .deroule .t { margin: 0; grid-row: 1 / 3; }
+    .deroule h3, .deroule li p:last-child { padding-left: 10px; }
+    .deroule h3 { margin: 0; }
+    .enfants, .habitudes__grille, .appel { grid-template-columns: 1fr; }
+    .enfants__photo { height: 112vw; max-height: 76svh; }
+    .enfants__texte { padding: 34px var(--bord) 56px; gap: 16px; }
+    .habitudes ul { grid-template-columns: 1fr; }
+    .habitudes__photos { grid-template-columns: 1.5fr 1fr; padding-right: 0; }
+    .habitudes__photos > div:first-child :global(img) { aspect-ratio: 1; }
+    .habitudes__photos > div:last-child { width: 100%; margin: 0; }
+    .habitudes__photos > div:last-child :global(img) { aspect-ratio: 0.66; object-fit: cover; }
+    .appel__photo { height: 86vw; }
+    .appel__texte { padding: 34px var(--bord) 56px; gap: 24px; }
+  }
+</style>

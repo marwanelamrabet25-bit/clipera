@@ -1,0 +1,192 @@
+---
+import "../styles/base.css";
+import titres from "@fontsource-variable/gabarito/files/gabarito-latin-wght-normal.woff2?url";
+import texte from "@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2?url";
+import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import Marque from "./Marque.astro";
+import couverture from "../photos/ouverture.jpg";
+import { agence, entreprise, horaires, mention, nav } from "../content/entreprise";
+import { services } from "../content/services";
+
+interface Props {
+  titre: string;
+  description: string;
+  image?: ImageMetadata;
+}
+const { titre, description, image = couverture } = Astro.props;
+const chemin = Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "").replace(/(.)\/$/, "$1") || "/";
+const officielle = Astro.site ? new URL(chemin, Astro.site).href : null;
+const partage = await getImage({ src: image, width: 1200, height: 630, fit: "cover", position: "bottom", format: "jpg", quality: 78 });
+const partageUrl = Astro.site ? new URL(partage.src, Astro.site).href : partage.src;
+const [avant, apres] = mention.split(agence.nom);
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script is:inline>document.documentElement.classList.add("js")</script>
+    <title>{titre}</title>
+    <meta name="description" content={description} />
+    <!-- Entreprise fictive : la démonstration ne doit pas apparaître dans les moteurs de recherche. -->
+    <meta name="robots" content="noindex, follow" />
+    {officielle && <link rel="canonical" href={officielle} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content={`${entreprise.nom} — démonstration ${agence.nom}`} />
+    <meta property="og:title" content={titre} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={partageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    {officielle && <meta property="og:url" content={officielle} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#16324A" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={titres} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={texte} as="font" type="font/woff2" crossorigin />
+    {
+      /* Rien ne peut quitter la page : aucune connexion sortante, aucun envoi de formulaire vers un tiers. */
+      import.meta.env.PROD && (
+        <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'self'; base-uri 'self'; object-src 'none'" />
+      )
+    }
+  </head>
+  <body>
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+    <p class="mention">{avant}<a href={agence.url}>{agence.nom}</a>{apres}</p>
+
+    <header class="entete">
+      <a class="enseigne" href="/" aria-label={`${entreprise.nom}, accueil`}><Marque /><small>{entreprise.metier}</small></a>
+      <nav aria-label="Navigation principale">
+        <ul>{nav.slice(1).map((l) => <li><a href={l.href} aria-current={chemin === l.href ? "page" : undefined}>{l.label}</a></li>)}</ul>
+      </nav>
+      <a class="telephone" href={`tel:${entreprise.tel.lien}`}>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6.6 3.5 9.300 8.200 7.500 10.300c1.200 2.700 3.500 5 6.200 6.200l2.100-1.800 4.700 2.700v2.100c0 1-1 1.800-2 1.700C10.600 20.300 3.700 13.400 2.800 5.500c-.1-1 .7-2 1.700-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></svg>
+        <span class="telephone__numero">{entreprise.tel.affiche}</span><span class="telephone__court">Appeler</span>
+      </a>
+      <a class="btn devis" href="/devis">Demander un devis</a>
+      <button class="ouvrir" type="button" data-menu-ouvrir aria-haspopup="dialog" aria-controls="menu">Menu</button>
+    </header>
+
+    <dialog id="menu" class="menu" aria-label="Menu">
+      <div class="menu__eau">
+        <div class="menu__haut"><Marque /><button type="button" data-menu-fermer>Fermer</button></div>
+        <nav aria-label="Menu"><ul>{nav.map((l) => <li><a href={l.href} aria-current={chemin === l.href ? "page" : undefined}>{l.label}</a></li>)}</ul></nav>
+        <a class="btn btn--clair" href="/devis">Demander un devis</a>
+        <p>Une fuite en ce moment ? <a href="/#coupez-l-eau">Coupez l’eau d’abord</a></p>
+        <svg class="menu__vague" viewBox="0 0 400 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H400V14C340 34 290 34 232 18S110-2 60 14 14 28 0 20Z" /></svg>
+      </div>
+    </dialog>
+
+    <main id="contenu"><slot /></main>
+
+    <footer class="pied">
+      <div class="cadre pied__haut">
+        <div class="pied__marque">
+          <Marque />
+          <p>{entreprise.signature}</p>
+        </div>
+        <div>
+          <h2>Nous joindre</h2>
+          <p class="pied__tel"><a href={`tel:${entreprise.tel.lien}`}>{entreprise.tel.affiche}</a></p>
+          <p><a href={`tel:${entreprise.mobile.lien}`}>{entreprise.mobile.affiche}</a><br /><a href={`mailto:${entreprise.mail}`}>{entreprise.mail}</a></p>
+          <p class="note">Coordonnées fictives</p>
+        </div>
+        <div>
+          <h2>On répond</h2>
+          <dl>{horaires.map((h) => <><dt>{h.jours}</dt><dd>{h.heures}</dd></>)}</dl>
+        </div>
+        <nav aria-label="Services">
+          <h2>Services</h2>
+          <ul>{services.map((s) => <li><a href={`/services#${s.id}`}>{s.nom}</a></li>)}</ul>
+        </nav>
+        <nav aria-label="Pied de page">
+          <h2>Le site</h2>
+          <ul>{nav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}<li><a href="/devis">Demande de devis</a></li></ul>
+        </nav>
+      </div>
+      <div class="cadre pied__agence">
+        <p>{avant}<a href={agence.url}>{agence.nom}</a>{apres} <a href="/a-propos-de-la-demonstration">Photographies et explications</a></p>
+        <p>Vous êtes artisan ? <a href={`${agence.url}/maquette-gratuite`}>Demandez votre maquette gratuite</a></p>
+      </div>
+    </footer>
+    <script>import "../scripts/site";</script>
+  </body>
+</html>
+
+<style>
+  .evitement { position: absolute; left: 12px; top: -80px; z-index: 60; padding: 12px 18px; border-radius: 8px; background: var(--marine); color: #fff; font-weight: 700; }
+  .evitement:focus { top: 12px; }
+  .mention { padding: 7px var(--bord); background: var(--marine); color: #dbe7f1; font-size: 0.8125rem; line-height: 1.35; }
+  .mention a { font-weight: 700; color: #fff; text-underline-offset: 3px; }
+
+  .entete { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: clamp(16px, 2vw, 34px); min-height: var(--entete); padding-inline: var(--bord); background: var(--blanc); }
+  .enseigne { display: grid; gap: 1px; font-size: clamp(1.75rem, 2.3vw, 2.1rem); text-decoration: none; }
+  .enseigne small { font-size: 0.875rem; line-height: 1.2; font-weight: 500; color: var(--marine-doux); }
+  .entete nav { margin-inline: auto; }
+  .entete nav ul { display: flex; gap: clamp(16px, 2.2vw, 38px); }
+  .entete nav a { position: relative; display: block; padding: 12px 0; font-weight: 600; color: var(--marine); text-decoration: none; }
+  .entete nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 4px; border-radius: 4px; background: var(--bleu); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.45s var(--eau); }
+  .entete nav a:hover::after, .entete nav a[aria-current]::after { transform: none; }
+  .telephone { display: inline-flex; align-items: center; gap: 9px; min-height: 48px; font: 700 1.25rem/1.2 var(--titre); color: var(--marine); text-decoration: none; white-space: nowrap; }
+  .telephone:hover { color: var(--bleu-profond); }
+  .telephone__court, .ouvrir { display: none; }
+  .devis { min-height: 50px; padding: 10px 24px; white-space: nowrap; }
+
+  .menu { width: 100%; max-width: none; margin: 0; padding: 0; border: 0; background: none; color: #fff; overflow: visible; }
+  .menu::backdrop { background: rgb(22 50 74 / 0.5); }
+  .menu[open] { animation: couler 0.6s var(--eau); }
+  .menu[open]::backdrop { animation: voile 0.4s; }
+  @keyframes couler { from { transform: translateY(-104%); } }
+  @keyframes voile { from { opacity: 0; } }
+  .menu__eau { position: relative; display: grid; justify-items: start; gap: 18px; padding: 0 var(--bord) 20px; background: var(--bleu-profond); }
+  .menu__haut { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: var(--entete); font-size: 1.75rem; --marque-chaud: #fff; --marque-eau: #cfe6ff; }
+  .menu__haut button { min-height: 48px; font-size: 1.0625rem; font-weight: 700; text-decoration: underline; text-underline-offset: 5px; }
+  .menu ul { padding-bottom: 6px; }
+  .menu li a { display: block; padding: 6px 0; font-family: var(--titre); font-weight: 700; font-size: clamp(1.9rem, 8.6vw, 2.6rem); line-height: 1.15; letter-spacing: -0.02em; text-decoration: none; }
+  .menu li a[aria-current] { color: #bfe0ff; }
+  .menu p a { font-weight: 700; text-underline-offset: 4px; }
+  .menu__vague { position: absolute; top: calc(100% - 1px); left: 0; width: 100%; height: 34px; fill: var(--bleu-profond); }
+
+  .pied { background: var(--gris); }
+  .pied__haut { display: grid; grid-template-columns: 1.7fr 1.15fr 1.25fr 1.15fr 0.8fr; gap: 44px clamp(24px, 3.4vw, 64px); padding-block: clamp(56px, 6.4vw, 104px) clamp(44px, 5vw, 76px); }
+  .pied__marque { display: grid; align-content: start; gap: 12px; font-size: clamp(2.6rem, 4.6vw, 4.6rem); }
+  .pied__marque p { font-size: 1.1875rem; }
+  .pied h2 { margin-bottom: 12px; font-size: 1.1875rem; letter-spacing: -0.005em; }
+  .pied a { text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .pied__tel { font-family: var(--titre); font-weight: 700; font-size: 1.4rem; color: var(--marine); }
+  .pied .note { margin-top: 6px; }
+  .pied dl { display: grid; }
+  .pied dt { font-weight: 700; }
+  .pied dd:not(:last-child) { margin-bottom: 10px; }
+  .pied li a { display: inline-block; padding: 4px 0; text-decoration: none; }
+  .pied li a:hover { text-decoration: underline; }
+  .pied__agence { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 40px; padding-block: 20px max(28px, env(safe-area-inset-bottom)); font-size: 0.9375rem; line-height: 1.5; }
+  .pied__agence p:last-child { font-weight: 700; }
+
+  @media (max-width: 1240px) {
+    .telephone__numero { display: none; }
+    .telephone { justify-content: center; width: 50px; border-radius: 50%; background: var(--gris); }
+    .pied__haut { grid-template-columns: 1fr 1fr 1fr; }
+    .pied__marque { grid-column: 1 / -1; }
+  }
+  @media (max-width: 959px) {
+    .entete { gap: 12px; }
+    .entete nav, .devis { display: none; }
+    .enseigne small { font-size: 0.8125rem; }
+    .telephone { margin-left: auto; width: auto; min-height: 46px; padding: 0 18px 0 14px; border-radius: 99px; background: var(--bleu-profond); color: #fff; font-size: 1.0625rem; }
+    .telephone:hover { color: #fff; }
+    .telephone__numero { display: none; }
+    .telephone__court { display: inline; }
+    .ouvrir { display: block; min-height: 46px; padding: 0 2px 0 6px; font-weight: 700; color: var(--marine); text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--bleu); text-underline-offset: 6px; }
+  }
+  @media (max-width: 620px) {
+    .mention { font-size: 0.75rem; }
+    .pied__haut { grid-template-columns: 1fr 1fr; gap: 36px 20px; }
+    .pied__haut > div:nth-child(2), .pied__haut > div:nth-child(3) { grid-column: 1 / -1; }
+  }
+</style>

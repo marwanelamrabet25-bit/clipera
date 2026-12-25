@@ -1,0 +1,22 @@
+[
+  { "nom": "ouverture", "pexels": 8112954, "max": 2400 },
+  { "nom": "cuisine", "pexels": 4253297 },
+  { "nom": "assiette-poisson", "pexels": 8112954, "cadre": [0.23, 0.43, 1, 0.8433], "max": 1100 },
+  { "nom": "assiette-joue", "pexels": 8112932, "cadre": [0, 0.045, 1, 0.7117], "max": 1100 },
+  { "nom": "assiette-poitrine", "pexels": 8112944, "max": 1400 },
+  { "nom": "assiette-saint-jacques", "pexels": 8112945, "cadre": [0.52, 0.36, 1, 0.68], "max": 1100 },
+  { "nom": "assiette-dessert", "pexels": 8112929, "max": 1400 },
+  { "nom": "marche", "pexels": 31930012 },
+  { "nom": "table-dressee", "pexels": 4253316 },
+  { "nom": "tablee", "pexels": 8112945 },
+  { "nom": "bougies", "pexels": 8112941 },
+  { "nom": "dressage", "pexels": 4253314 },
+  { "nom": "poele", "pexels": 4253311 },
+  { "nom": "table-bordeaux", "pexels": 4253317 },
+  { "nom": "passe", "pexels": 4253304 },
+  { "nom": "cuisinier", "pexels": 4253312 },
+  { "nom": "gnocchis", "pexels": 8112934 },
+  { "nom": "joue-ombre", "pexels": 8112923 },
+  { "nom": "dessert-vase", "pexels": 8112926 },
+  { "nom": "sauce", "pexels": 4253318 }
+]

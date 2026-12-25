@@ -1,0 +1,17 @@
+---
+import Base from "../components/Base.astro";
+---
+
+<Base titre="Page introuvable — Maison Éléane (démonstration)" description="Cette page n’existe pas ou n’existe plus.">
+  <section class="cadre">
+    <h1>Cette page a été débarrassée.</h1>
+    <p>Elle n’est plus sur la table, ou l’adresse contient une faute de frappe.</p>
+    <p><a class="btn" href="/">Revenir à l’accueil</a> <a class="lien" href="/la-carte">Voir la carte</a></p>
+  </section>
+</Base>
+
+<style>
+  section { display: grid; gap: 24px; padding-block: clamp(80px, 14vw, 200px); }
+  h1 { font-size: clamp(2.5rem, 6.2vw, 6rem); max-width: 10em; }
+  p:last-child { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 30px; }
+</style>

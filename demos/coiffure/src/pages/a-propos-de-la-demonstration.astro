@@ -1,0 +1,42 @@
+---
+import Base from "../components/Base.astro";
+import sources from "../photos/sources.json";
+import { agence, mention, salon } from "../content/salon";
+---
+
+<Base titre="À propos de cette démonstration : ce qui est fictif, photos et police" description="Atelier Noir n’existe pas : ce site montre ce que WEBPRO AGENCY peut créer pour un salon de coiffure. Origine des photographies et données fictives.">
+  <article class="cadre">
+    <h1>Atelier Noir n’existe pas.</h1>
+    <div class="colonnes">
+      <p class="chapeau">{mention} Ce site montre à quoi peut ressembler celui d’un salon indépendant qui a du caractère.</p>
+      <div>
+        <h2 class="h3">Ce qui est inventé</h2>
+        <p>Le nom, l’adresse, les horaires, les prestations, les prix et la façon de travailler décrite ici. Le numéro {salon.tel.affiche} fait partie d’une plage réservée aux œuvres de fiction, et l’adresse e-mail se termine par « .example », un domaine qui ne peut pas exister.</p>
+        <h2 class="h3">Ce que deviennent vos informations</h2>
+        <p>Rien. Le formulaire de rendez-vous vérifie vos réponses et vous les remontre, sur votre appareil. Il n’envoie aucun message et n’enregistre rien.</p>
+        <h2 class="h3">Photographies</h2>
+        <p>Elles viennent de la banque d’images Pexels et sont utilisées selon sa licence. Le passage en noir et blanc et les cadrages sont de nous. Les personnes photographiées n’ont aucun lien avec ce salon fictif ni avec WEBPRO AGENCY.</p>
+        <ul>{sources.map((s) => <li><a href={`https://www.pexels.com/photo/${s.pexels}/`} rel="noopener">Photographie {s.pexels}</a></li>)}</ul>
+        <h2 class="h3">Police</h2>
+        <p>Archivo, publiée sous licence libre SIL Open Font License.</p>
+        <h2 class="h3">Un site comme celui-ci pour votre salon ?</h2>
+        <p>WEBPRO AGENCY crée des sites pour les commerçants et artisans du Doubs. La maquette est gratuite.</p>
+        <a class="btn" href={`${agence.url}/maquette-gratuite`}>Demander une maquette gratuite</a>
+      </div>
+    </div>
+  </article>
+</Base>
+
+<style>
+  article { padding-block: clamp(36px, 5vw, 84px) clamp(72px, 9vw, 150px); }
+  h1 { font-size: clamp(2.7rem, 9.4vw, 9.8rem); line-height: 0.88; letter-spacing: -0.055em; max-width: 8em; }
+  .colonnes { display: grid; grid-template-columns: 1fr 1.3fr; gap: 34px clamp(32px, 7vw, 130px); margin-top: clamp(34px, 5vw, 80px); }
+  .chapeau { font-size: 1.25rem; font-weight: 500; }
+  .colonnes > div { max-width: 40em; }
+  h2 { margin: 40px 0 8px; }
+  h2:first-child { margin-top: 0; }
+  ul { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 12px; }
+  li a { display: inline-block; padding: 4px 0; text-underline-offset: 4px; }
+  .btn { margin-top: 22px; }
+  @media (max-width: 899px) { .colonnes { grid-template-columns: 1fr; } }
+</style>
