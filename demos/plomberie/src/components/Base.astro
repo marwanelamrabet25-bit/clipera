@@ -170,7 +170,8 @@ const [avant, apres] = mention.split(agence.nom);
   .pied__agence p:last-child { font-weight: 700; }
 
   @media (max-width: 1240px) {
-    .telephone__numero { display: none; }
+    /* L’icône seule reste visible, le numéro reste lu par les lecteurs d’écran. */
+    .telephone__numero { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .telephone { justify-content: center; width: 50px; border-radius: 50%; background: var(--gris); }
     .pied__haut { grid-template-columns: 1fr 1fr 1fr; }
     .pied__marque { grid-column: 1 / -1; }

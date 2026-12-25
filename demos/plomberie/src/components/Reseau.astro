@@ -48,5 +48,7 @@ const tuyaux = communes.filter((c) => c.lien).map((c) => ({ nom: c.nom, d: coude
   li.hg span { top: -24px; right: -4px; }
   li.centre::before { left: -15px; top: -15px; width: 30px; height: 30px; background: var(--cuivre); border-color: var(--fond-plan, #fff); box-shadow: 0 0 0 4px var(--cuivre); }
   li.centre span { left: 28px; font-family: var(--titre); font-weight: 700; font-size: 1.35em; }
+  /* Plan étroit à côté du texte : le nom du centre passe sur deux lignes pour rester dans la page. */
+  @media (min-width: 960px) and (max-width: 1240px) { li.centre span { width: 8em; white-space: normal; } }
   @media (max-width: 620px) { .reseau { font-size: 0.9375rem; } path { stroke-width: 11; } li::before { left: -8px; top: -8px; width: 16px; height: 16px; border-width: 4px; } li.centre span { font-size: 1.15em; } li.d span { left: 13px; } li.h span { top: -20px; } li.hd span { top: -19px; left: 13px; } li.g span { right: 13px; } li.centre span { left: 24px; width: 8em; white-space: normal; } }
 </style>
