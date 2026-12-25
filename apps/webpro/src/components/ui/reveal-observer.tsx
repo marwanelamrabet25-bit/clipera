@@ -14,6 +14,8 @@ export function RevealObserver() {
   const pathname = usePathname();
 
   useEffect(() => {
+    // Le code du site a démarré : le filet de sécurité de src/app/layout.tsx n'a pas à intervenir.
+    document.documentElement.setAttribute("data-ready", "");
     if (!("IntersectionObserver" in window)) {
       document.querySelectorAll<HTMLElement>(SELECTOR).forEach((el) => el.setAttribute("data-in", ""));
       return;

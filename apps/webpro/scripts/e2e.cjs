@@ -183,6 +183,24 @@ const check = (name, ok, detail = "") => results.push({ name, ok: Boolean(ok), d
     await ctx.close();
   }
 
+  // 6 bis. Fichiers JavaScript perdus en route : le contenu finit par s'afficher ; s'ils arrivent, les animations restent en place
+  {
+    const read = (page) => page.evaluate(() => ({ js: document.documentElement.classList.contains("js"), op: getComputedStyle(document.querySelector("#demonstrations [data-reveal]")).opacity }));
+    const lost = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await lost.route(/\/_next\/static\/.*\.js/, (r) => r.abort());
+    await lost.goto(`${BASE}/`, { waitUntil: "load" });
+    await lost.waitForTimeout(5200);
+    const a = await read(lost);
+    check("Fichiers perdus : contenus visibles après quelques secondes", !a.js && a.op === "1", JSON.stringify(a));
+    await lost.close();
+    const normal = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await normal.goto(`${BASE}/`, { waitUntil: "load" });
+    await normal.waitForTimeout(5200);
+    const b = await read(normal);
+    check("Chargement normal : animations d'entrée conservées", b.js && b.op === "0", JSON.stringify(b));
+    await normal.close();
+  }
+
   // 7. Mouvement réduit : contenus visibles sans animation
   {
     const ctx = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1280, height: 900 } });

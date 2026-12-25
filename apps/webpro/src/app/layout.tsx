@@ -46,8 +46,10 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
-/** Marque le document comme « JS actif » avant l'affichage : les animations d'entrée ne masquent jamais le contenu sans JavaScript. */
-const jsFlag = `document.documentElement.classList.add('js')`;
+/** Marque le document comme « JS actif » avant l'affichage : les animations d'entrée ne masquent jamais le contenu sans JavaScript.
+ *  Filet de sécurité : si le code du site n'a pas démarré après 4 secondes (fichier perdu sur un mauvais réseau), la marque est retirée
+ *  et tout le contenu s'affiche. RevealObserver signale le démarrage avec l'attribut data-ready. */
+const jsFlag = `(function(d){d.classList.add('js');setTimeout(function(){d.hasAttribute('data-ready')||d.classList.remove('js')},4000)})(document.documentElement)`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
