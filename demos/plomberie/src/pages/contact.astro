@@ -7,7 +7,7 @@ const noms = ["Du lundi au vendredi", "Samedi", "Dimanche"];
 ---
 
 <Base
-  titre="Contact : téléphone, horaires et communes desservies (démonstration)"
+  titre="Contact, horaires et communes desservies (démonstration)"
   description="Un numéro, des horaires, le plan des communes et ce qu’il vaut mieux avoir sous la main avant d’appeler. Site de démonstration, coordonnées fictives."
   image={thermostat}
 >
@@ -60,7 +60,7 @@ const noms = ["Du lundi au vendredi", "Samedi", "Dimanche"];
   .appel .cadre { padding-block: clamp(44px, 6vw, 100px) clamp(48px, 5.4vw, 88px); }
   .appel h1 { color: #fff; font-size: clamp(1.7rem, 3.2vw, 3rem); line-height: 1.05; }
   .numero { margin: 10px 0 clamp(28px, 3.4vw, 56px); }
-  .numero a { display: inline-block; font: 800 calc((min(100vw, 1680px) - 2 * var(--bord)) * 0.17)/0.95 var(--titre); letter-spacing: -0.045em; color: #fff; text-decoration: none; white-space: nowrap; background: linear-gradient(#fff, #fff) 0 100% / 0 0.05em no-repeat; transition: background-size 0.6s var(--eau); }
+  .numero a { display: inline-block; font: 800 calc((100vw - 2 * var(--bord)) * 0.17)/0.95 var(--titre); letter-spacing: -0.045em; color: #fff; text-decoration: none; white-space: nowrap; background: linear-gradient(#fff, #fff) 0 100% / 0 0.05em no-repeat; transition: background-size 0.6s var(--eau); }
   .numero a:hover { background-size: 100% 0.05em; }
   .infos { display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px clamp(32px, 7vw, 140px); font-size: 1.1875rem; }
   .infos dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; padding: 11px 0; border-top: 1px solid rgb(255 255 255 / 0.34); }

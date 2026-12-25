@@ -216,7 +216,7 @@ const soir = ["19:00", "19:15", "19:30", "19:45", "20:00", "20:15", "20:30"];
   .service > p { font-weight: 700; }
   .service > div { display: flex; flex-wrap: wrap; gap: 8px; }
   .heures label { position: relative; }
-  .heures span { display: grid; place-items: center; min-width: 84px; min-height: 46px; padding: 4px 12px; border: 1.5px solid #b8a792; transition: background 0.3s, color 0.3s, border-color 0.3s; }
+  .heures span { display: grid; place-items: center; min-width: 78px; min-height: 46px; padding: 4px 12px; border: 1.5px solid #b8a792; transition: background 0.3s, color 0.3s, border-color 0.3s; }
   .heures input:hover + span { border-color: var(--bordeaux); }
   .heures input:checked + span { background: var(--bordeaux); border-color: var(--bordeaux); color: var(--creme); font-weight: 700; }
   .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 20px; }
@@ -243,6 +243,7 @@ const soir = ["19:00", "19:15", "19:30", "19:45", "20:00", "20:15", "20:30"];
   .infos dd { text-align: right; }
   .infos p { margin-top: 12px; }
   .infos .note { color: #e7d6cd; }
+  .infos p a { display: inline-block; padding-block: 4px; }
   .infos .tel { font-family: var(--serif); font-size: 1.6rem; text-decoration: none; }
 
   @media (max-width: 999px) {

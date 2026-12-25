@@ -103,7 +103,7 @@ const verts = carte.flatMap((r) => r.plats).filter((p) => p.v).length;
   .tete nav a:hover { background-size: 100% 1.5px; }
 
   /* La feuille : un menu imprimé, avec son filet intérieur. */
-  .feuille { position: relative; padding: clamp(34px, 5vw, 76px) clamp(24px, 4.6vw, 76px); background: var(--papier); box-shadow: 0 1px 0 rgb(51 41 35 / 0.1), 0 24px 60px -30px rgb(51 41 35 / 0.45); }
+  .feuille { position: relative; align-self: start; padding: clamp(34px, 5vw, 76px) clamp(24px, 4.6vw, 76px); background: var(--papier); box-shadow: 0 1px 0 rgb(51 41 35 / 0.1), 0 24px 60px -30px rgb(51 41 35 / 0.45); }
   .feuille::before { content: ""; position: absolute; inset: 12px; border: 1px solid rgb(100 47 56 / 0.32); pointer-events: none; }
   :global(.js) .feuille { animation: poser 1s var(--doux) both; }
   @keyframes poser { from { transform: translateY(34px) rotate(-0.6deg); opacity: 0; } }

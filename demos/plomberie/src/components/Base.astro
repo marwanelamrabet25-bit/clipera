@@ -27,7 +27,7 @@ const [avant, apres] = mention.split(agence.nom);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <script is:inline>document.documentElement.classList.add("js")</script>
+    <script is:inline>document.documentElement.classList.add("js");["pageswap","pagereveal"].forEach((n)=>addEventListener(n,(e)=>{e.viewTransition?.ready.catch(()=>{});e.viewTransition?.finished.catch(()=>{})}))</script>
     <title>{titre}</title>
     <meta name="description" content={description} />
     <!-- Entreprise fictive : la démonstration ne doit pas apparaître dans les moteurs de recherche. -->
@@ -57,10 +57,10 @@ const [avant, apres] = mention.split(agence.nom);
   </head>
   <body>
     <a class="evitement" href="#contenu">Aller au contenu</a>
-    <p class="mention">{avant}<a href={agence.url}>{agence.nom}</a>{apres}</p>
+    <aside class="mention" aria-label="Avertissement">{avant}<a href={agence.url}>{agence.nom}</a>{apres}</aside>
 
     <header class="entete">
-      <a class="enseigne" href="/" aria-label={`${entreprise.nom}, accueil`}><Marque /><small>{entreprise.metier}</small></a>
+      <a class="enseigne" href="/"><Marque /><small>{entreprise.metier}</small><span class="sr">Accueil</span></a>
       <nav aria-label="Navigation principale">
         <ul>{nav.slice(1).map((l) => <li><a href={l.href} aria-current={chemin === l.href ? "page" : undefined}>{l.label}</a></li>)}</ul>
       </nav>
@@ -100,7 +100,7 @@ const [avant, apres] = mention.split(agence.nom);
           <h2>On répond</h2>
           <dl>{horaires.map((h) => <><dt>{h.jours}</dt><dd>{h.heures}</dd></>)}</dl>
         </div>
-        <nav aria-label="Services">
+        <nav aria-label="Nos services">
           <h2>Services</h2>
           <ul>{services.map((s) => <li><a href={`/services#${s.id}`}>{s.nom}</a></li>)}</ul>
         </nav>
@@ -122,7 +122,7 @@ const [avant, apres] = mention.split(agence.nom);
   .evitement { position: absolute; left: 12px; top: -80px; z-index: 60; padding: 12px 18px; border-radius: 8px; background: var(--marine); color: #fff; font-weight: 700; }
   .evitement:focus { top: 12px; }
   .mention { padding: 7px var(--bord); background: var(--marine); color: #dbe7f1; font-size: 0.8125rem; line-height: 1.35; }
-  .mention a { font-weight: 700; color: #fff; text-underline-offset: 3px; }
+  .mention a { display: inline-block; padding-block: 6px; margin-block: -6px; font-weight: 700; color: #fff; text-underline-offset: 3px; }
 
   .entete { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: clamp(16px, 2vw, 34px); min-height: var(--entete); padding-inline: var(--bord); background: var(--blanc); }
   .enseigne { display: grid; gap: 1px; font-size: clamp(1.75rem, 2.3vw, 2.1rem); text-decoration: none; }
@@ -163,6 +163,7 @@ const [avant, apres] = mention.split(agence.nom);
   .pied dl { display: grid; }
   .pied dt { font-weight: 700; }
   .pied dd:not(:last-child) { margin-bottom: 10px; }
+  .pied p a { display: inline-block; padding-block: 3px; }
   .pied li a { display: inline-block; padding: 4px 0; text-decoration: none; }
   .pied li a:hover { text-decoration: underline; }
   .pied__agence { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 40px; padding-block: 20px max(28px, env(safe-area-inset-bottom)); font-size: 0.9375rem; line-height: 1.5; }

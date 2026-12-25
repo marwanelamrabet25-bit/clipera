@@ -184,15 +184,19 @@ const mots = maison.signature.split(" ");
   .ouverture { position: relative; display: grid; grid-template-columns: 44% 56%; min-height: min(calc(100svh - 34px), 960px); background: var(--bordeaux); color: var(--creme); overflow: hidden; }
   .ouverture__texte { grid-area: 1 / 1; align-self: center; z-index: 2; padding: calc(var(--entete) + 24px) 24px 48px var(--bord); }
   .ouverture__texte > p { max-width: 25em; margin-top: 26px; font-size: 1.1875rem; line-height: 1.5; color: #f0e4da; }
-  h1 { max-width: 7.4em; font-size: clamp(2.6rem, min(5.7vw, 10.4vh), 6rem); line-height: 1.02; letter-spacing: -0.022em; }
+  h1 { max-width: 7.4em; font-size: clamp(2.6rem, min(5.7vw, 10.4vh, (44vw - var(--bord) - 24px) / 6.05), 6rem); line-height: 1.02; letter-spacing: -0.022em; }
   .mot { display: inline-block; overflow: clip; overflow-clip-margin: 0.04em; padding-block: 0.12em; margin-block: -0.12em; vertical-align: top; }
   .mot > span { display: inline-block; }
   .ouverture__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; margin-top: 34px; }
   .ouverture__table { grid-area: 1 / 2; position: relative; container-type: size; overflow: hidden; }
   /* L’assiette (60,6 % ; 63,6 % de la photographie) reste au même endroit du cadre à toutes les tailles. */
+  /* Une ombre en haut de la photographie : le menu reste lisible même quand la bougie passe dessous. */
+  .ouverture__table::after { content: ""; position: absolute; inset: 0 0 auto; height: 130px; background: linear-gradient(rgb(28 14 10 / 0.72), rgb(28 14 10 / 0.5) 45%, transparent); pointer-events: none; }
   .ouverture__photo { --l: max(100cqw, 84cqh); position: absolute; width: var(--l); height: calc(var(--l) * 1.5); right: 0; top: min(0px, calc(56cqh - var(--l) * 0.954)); }
   .ouverture__photo :global(img) { width: 100%; height: 100%; object-fit: cover; }
   :global(.js) .ouverture__photo { animation: servir 1.9s var(--ample) 0.35s both; }
+  :global(.js) .ouverture__table::after { animation: ombrer 0.7s 1.15s both; }
+  @keyframes ombrer { from { opacity: 0; } }
   @keyframes servir { from { clip-path: ellipse(38.6% 19.4% at 60.8% 63.6%); } to { clip-path: ellipse(135% 110% at 60.8% 63.6%); } }
   :global(.js) .mot > span { animation: poser 1s var(--doux) both; animation-delay: calc(0.25s + var(--i) * 60ms); }
   @keyframes poser { from { transform: translateY(112%); } }
@@ -263,12 +267,14 @@ const mots = maison.signature.split(" ");
   .venir__table { margin-top: 30px; font-family: var(--serif); font-size: clamp(1.35rem, 2.2vw, 1.9rem); line-height: 1.9; }
   .venir__table label { display: inline-block; margin-right: 0.25em; }
   .venir__table select, .venir__table input { min-height: 48px; padding: 4px 10px; margin-inline: 4px; border: 0; border-bottom: 1.5px solid var(--zeste); background: rgb(0 0 0 / 0.14); color: var(--creme); font: inherit; line-height: 1.2; color-scheme: dark; }
+  .venir__table select:focus-visible, .venir__table input:focus-within { outline: 2px solid var(--zeste); outline-offset: 2px; }
   .venir__table option { font: 400 1rem var(--sans); color: var(--brun); background: var(--papier); }
   .venir__table .btn { display: flex; width: fit-content; margin-top: 26px; font: 700 1.0625rem/1.2 var(--sans); }
   .venir__heures { display: grid; margin-top: 52px; max-width: 520px; }
   .venir__heures div { display: flex; justify-content: space-between; gap: 20px; padding: 11px 0; border-top: 1px solid rgb(245 240 231 / 0.22); }
   .venir__heures dd { text-align: right; }
   .venir__ou { margin-top: 26px; }
+  .venir__ou a { display: inline-block; padding-block: 4px; }
   .venir__ou small { font-size: 0.9375rem; color: #e2cfc6; }
 
   @media (max-width: 899px) {

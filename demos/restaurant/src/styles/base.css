@@ -17,7 +17,8 @@
   --zeste: #eab65a;
   --serif: "Young Serif", "Young Serif Secours", Georgia, serif;
   --sans: "Karla", "Karla Secours", Arial, sans-serif;
-  --bord: clamp(20px, 5.2vw, 84px);
+  /* Sur grand écran, la marge s’élargit : en-tête, textes et pied de page gardent le même alignement. */
+  --bord: max(clamp(20px, 5.2vw, 84px), calc((100vw - 1352px) / 2));
   --doux: cubic-bezier(0.22, 0.8, 0.26, 1);
   --ample: cubic-bezier(0.72, 0, 0.14, 1);
   --entete: 76px;
@@ -38,7 +39,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 [hidden] { display: none !important; }
 ::selection { background: var(--bordeaux); color: var(--creme); }
 
-.cadre { padding-inline: var(--bord); max-width: 1520px; margin-inline: auto; }
+.cadre { padding-inline: var(--bord); }
 .h2 { font-size: clamp(2.1rem, 4.6vw, 4rem); }
 .h3 { font-size: clamp(1.35rem, 2vw, 1.7rem); line-height: 1.2; }
 .note { font-size: 0.9375rem; line-height: 1.5; color: var(--brun-doux); }
@@ -55,7 +56,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .btn--ligne:hover::after { inset: 4px; }
 .nb { white-space: nowrap; }
 /* Lien : le trait se retire puis revient. */
-.lien { font-weight: 700; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat; padding-bottom: 3px; transition: background-size 0.45s var(--ample); }
+.lien { display: inline-block; padding-top: 3px; font-weight: 700; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat; padding-bottom: 3px; transition: background-size 0.45s var(--ample); }
 .lien:hover { background-size: 0 1.5px; background-position: 100% 100%; }
 
 /* Apparitions. Sans JavaScript, tout est visible d’emblée. */
@@ -84,3 +85,6 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
   .glisse img { animation: none; scale: 1; }
   @view-transition { navigation: none; }
 }
+
+/* Les feuilles se posent légèrement de travers : ce mouvement ne doit jamais élargir la page. */
+main { overflow-x: clip; }

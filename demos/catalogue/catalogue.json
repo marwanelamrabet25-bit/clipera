@@ -1,0 +1,50 @@
+{
+  "mention": "Projet conceptuel — Maquette de démonstration réalisée par WEBPRO AGENCY. Entreprise fictive.",
+  "demonstrations": [
+    {
+      "id": "restaurant",
+      "metier": "restaurant",
+      "nom": "Maison Éléane",
+      "secteur": "Restaurant",
+      "dossier": "demos/restaurant",
+      "description": "Le site d’un restaurant de village : une carte qui se lit d’un coup d’œil, les produits du mois, une galerie et une demande de réservation.",
+      "couverture": {
+        "ordinateur": "catalogue/restaurant-ordinateur.webp",
+        "telephone": "catalogue/restaurant-telephone.webp",
+        "alt": "Page d’accueil de Maison Éléane : un poisson à la peau croustillante servi à la lumière du soir"
+      },
+      "conceptuel": true,
+      "url": null
+    },
+    {
+      "id": "coiffure",
+      "metier": "coiffeur",
+      "nom": "Atelier Noir",
+      "secteur": "Salon de coiffure",
+      "dossier": "demos/coiffure",
+      "description": "Le site d’un salon en noir et blanc : des prix qui suivent la longueur des cheveux, une planche de photos à filtrer et une demande de rendez-vous.",
+      "couverture": {
+        "ordinateur": "catalogue/coiffure-ordinateur.webp",
+        "telephone": "catalogue/coiffure-telephone.webp",
+        "alt": "Page d’accueil d’Atelier Noir : le nom du salon traverse la photographie d’une coupe au carré"
+      },
+      "conceptuel": true,
+      "url": null
+    },
+    {
+      "id": "plomberie",
+      "metier": "artisan",
+      "nom": "Chaudeau",
+      "secteur": "Plomberie et chauffage",
+      "dossier": "demos/plomberie",
+      "description": "Le site d’un artisan du Doubs : une maison où l’on montre son problème, les bons gestes en attendant le plombier et une demande de devis avec photos.",
+      "couverture": {
+        "ordinateur": "catalogue/plomberie-ordinateur.webp",
+        "telephone": "catalogue/plomberie-telephone.webp",
+        "alt": "Page d’accueil de Chaudeau : une vasque blanche et son robinet noir, l’eau qui monte en bas de l’image"
+      },
+      "conceptuel": true,
+      "url": null
+    }
+  ]
+}

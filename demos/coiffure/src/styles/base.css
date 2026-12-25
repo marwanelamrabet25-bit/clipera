@@ -48,7 +48,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .btn:hover { color: var(--noir); }
 .btn--blanc { background: var(--blanc); color: var(--noir); }
 .btn[disabled] { opacity: 0.45; pointer-events: none; }
-.lien { display: inline-block; font-weight: 600; font-stretch: 108%; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; transition: text-underline-offset 0.3s var(--net); }
+.lien { display: inline-block; padding-block: 4px; font-weight: 600; font-stretch: 108%; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; transition: text-underline-offset 0.3s var(--net); }
 .lien:hover { text-underline-offset: 9px; }
 
 /* La coupe : les images se découvrent derrière une lame inclinée, les titres montent d’un cran. */

@@ -27,7 +27,7 @@ const [avant, apres] = mention.split(agence.nom);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <script is:inline>document.documentElement.classList.add("js")</script>
+    <script is:inline>document.documentElement.classList.add("js");["pageswap","pagereveal"].forEach((n)=>addEventListener(n,(e)=>{e.viewTransition?.ready.catch(()=>{});e.viewTransition?.finished.catch(()=>{})}))</script>
     <title>{titre}</title>
     <meta name="description" content={description} />
     <!-- Entreprise fictive : la démonstration ne doit pas apparaître dans les moteurs de recherche. -->
@@ -57,7 +57,7 @@ const [avant, apres] = mention.split(agence.nom);
   </head>
   <body>
     <a class="evitement" href="#contenu">Aller au contenu</a>
-    <p class="mention">{avant}<a href={agence.url}>{agence.nom}</a>{apres}</p>
+    <aside class="mention" aria-label="Avertissement">{avant}<a href={agence.url}>{agence.nom}</a>{apres}</aside>
 
     <header class:list={["entete", { "entete--photo": surPhoto }]} data-entete>
       <a class="enseigne" href="/" aria-label={`${maison.nom}, accueil`}>{maison.nom}</a>
@@ -131,7 +131,7 @@ const [avant, apres] = mention.split(agence.nom);
   .evitement:focus { top: 12px; }
 
   .mention { position: relative; z-index: 31; padding: 7px var(--bord); background: var(--bordeaux-nuit); color: #ecdcd2; font-size: 0.8125rem; line-height: 1.35; text-align: center; }
-  .mention a { font-weight: 700; text-underline-offset: 3px; }
+  .mention a { display: inline-block; padding-block: 6px; margin-block: -6px; font-weight: 700; text-underline-offset: 3px; }
 
   .entete { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: clamp(18px, 2.4vw, 38px); min-height: var(--entete); padding-inline: var(--bord); background: var(--bordeaux); color: var(--creme); transition: translate 0.5s var(--doux), background 0.4s; }
   .entete--photo { background: transparent; margin-bottom: calc(var(--entete) * -1); }
@@ -168,6 +168,7 @@ const [avant, apres] = mention.split(agence.nom);
   .pied h2 { font-size: 1.2rem; margin-bottom: 14px; color: var(--creme); }
   .pied address { font-style: normal; margin-bottom: 14px; }
   .pied a { text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .pied p a:not(.btn) { display: inline-block; padding-block: 4px; }
   .pied nav a { display: inline-block; padding: 5px 0; text-decoration: none; }
   .pied nav a:hover { text-decoration: underline; }
   .fictif { font-size: 0.875rem; color: #bfb0a1; }
@@ -189,6 +190,10 @@ const [avant, apres] = mention.split(agence.nom);
     .burger { display: grid; align-content: center; justify-items: end; gap: 8px; width: 46px; height: 46px; }
     .burger i { display: block; width: 28px; height: 1.5px; background: currentColor; }
     .burger i:last-child { width: 20px; }
+  }
+  @media (max-width: 350px) {
+    .enseigne { font-size: 1.2rem; }
+    .reserver { padding: 0 12px; }
   }
   @media (max-width: 620px) {
     .mention { font-size: 0.75rem; padding-inline: 14px; }

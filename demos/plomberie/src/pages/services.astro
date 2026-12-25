@@ -7,7 +7,7 @@ import { entreprise } from "../content/entreprise";
 ---
 
 <Base
-  titre="Services : dépannage, recherche de fuite, salle de bain, chauffage (démonstration)"
+  titre="Services : dépannage, salle de bain, chauffage (démonstration)"
   description="Sept métiers en un appel : dépannage, recherche de fuite, sanitaire, salle de bain, chauffage, entretien et plomberie. Avec un conseil utile à chaque fois."
   image={radiateur}
 >
@@ -17,7 +17,7 @@ import { entreprise } from "../content/entreprise";
   </section>
 
   <div class="cadre corps">
-    <nav class="colonne" aria-label="Services" data-colonne>
+    <nav class="colonne" aria-label="Aller à un service" data-colonne>
       <ol>{services.map((s, i) => <li><a href={`#${s.id}`} aria-current={i === 0 ? "true" : undefined}>{s.nom}</a></li>)}</ol>
     </nav>
     <div class="liste">

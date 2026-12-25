@@ -25,7 +25,7 @@ const [avant, apres] = mention.split(agence.nom);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <script is:inline>document.documentElement.classList.add("js")</script>
+    <script is:inline>document.documentElement.classList.add("js");["pageswap","pagereveal"].forEach((n)=>addEventListener(n,(e)=>{e.viewTransition?.ready.catch(()=>{});e.viewTransition?.finished.catch(()=>{})}))</script>
     <title>{titre}</title>
     <meta name="description" content={description} />
     <!-- Entreprise fictive : la démonstration ne doit pas apparaître dans les moteurs de recherche. -->
@@ -54,7 +54,7 @@ const [avant, apres] = mention.split(agence.nom);
   </head>
   <body>
     <a class="evitement" href="#contenu">Aller au contenu</a>
-    <p class="mention">{avant}<a href={agence.url}>{agence.nom}</a>{apres}</p>
+    <aside class="mention" aria-label="Avertissement">{avant}<a href={agence.url}>{agence.nom}</a>{apres}</aside>
 
     <header class:list={["haut", { "haut--accueil": accueil }]}>
       <a class="marque" href="/" aria-label={`${salon.nom}, accueil`}>{salon.nom}</a>
@@ -91,10 +91,10 @@ const [avant, apres] = mention.split(agence.nom);
     </footer>
 
     <!-- Sur téléphone, la navigation est en bas, sous le pouce. -->
-    <div class="pouce">
+    <nav class="pouce" aria-label="Accès rapide">
       <button type="button" data-menu-ouvrir aria-haspopup="dialog" aria-controls="menu"><i></i>Menu</button>
       {chemin === "/contact" ? <a href={`tel:${salon.tel.lien}`}>Appeler le salon</a> : <a href="/contact#rendez-vous">Prendre rendez-vous</a>}
-    </div>
+    </nav>
     <dialog id="menu" class="menu" aria-label="Menu">
       <nav aria-label="Menu">
         <ul>{nav.map((l, i) => <li style={`--i:${i}`}><a href={l.href} aria-current={chemin === l.href ? "page" : undefined}>{l.label}</a></li>)}</ul>
@@ -113,7 +113,7 @@ const [avant, apres] = mention.split(agence.nom);
   .evitement { position: absolute; left: 12px; top: -90px; z-index: 60; padding: 12px 18px; background: var(--sable); color: var(--noir); font-weight: 600; }
   .evitement:focus { top: 12px; }
   .mention { padding: 7px var(--bord); background: var(--sable); color: var(--noir); font-size: 0.8125rem; line-height: 1.35; }
-  .mention a { font-weight: 700; text-underline-offset: 3px; }
+  .mention a { display: inline-block; padding-block: 6px; margin-block: -6px; font-weight: 700; text-underline-offset: 3px; }
 
   .haut { position: sticky; top: 0; z-index: 30; display: flex; align-items: stretch; height: 64px; padding-left: var(--bord); background: var(--noir); color: var(--blanc); }
   .marque { display: flex; align-items: center; margin-right: clamp(28px, 4.6vw, 80px); font-weight: 760; font-stretch: 125%; font-size: 1.0625rem; letter-spacing: 0.005em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
@@ -130,8 +130,9 @@ const [avant, apres] = mention.split(agence.nom);
 
   .bas { border-top: 1px solid #2c2c2c; }
   .bas__haut { display: grid; grid-template-columns: 1fr 1.05fr 0.5fr; gap: 48px clamp(28px, 6vw, 110px); padding-top: clamp(56px, 6vw, 96px); padding-bottom: 56px; }
-  .bas__marque { grid-column: 1 / -1; font-weight: 760; font-stretch: 125%; font-size: calc((100vw - 2 * var(--bord)) * 0.117); line-height: 0.8; letter-spacing: -0.045em; text-transform: uppercase; white-space: nowrap; color: #2e2e2e; }
+  .bas__marque { grid-column: 1 / -1; font-weight: 760; font-stretch: 125%; font-size: calc((100vw - 2 * var(--bord)) * 0.117); line-height: 0.8; letter-spacing: -0.045em; text-transform: uppercase; white-space: nowrap; color: #646464; }
   .bas h2 { font-size: 1.1875rem; letter-spacing: -0.02em; margin-bottom: 14px; }
+  .bas p a, .bas__agence a { display: inline-block; padding-block: 4px; }
   .bas address { font-style: normal; margin-bottom: 12px; }
   .bas .note { margin-top: 10px; }
   .bas a { text-decoration-thickness: 1px; text-underline-offset: 4px; }

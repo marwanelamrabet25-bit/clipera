@@ -159,7 +159,7 @@ const grandes = await Promise.all(photos.map((p) => getImage({ src: p.src, width
   .filtres button::after { content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 3px; background: var(--noir); scale: 0 1; transform-origin: left; transition: scale 0.45s var(--lame); }
   .filtres button:hover, .filtres [aria-pressed="true"] { color: var(--noir); }
   .filtres [aria-pressed="true"]::after { scale: 1 1; }
-  .filtres sup { font-size: 0.7em; font-weight: 500; vertical-align: 0.5em; line-height: 0; }
+  .filtres sup { font-size: max(0.72em, 12px); font-weight: 500; vertical-align: 0.5em; line-height: 0; }
 
   .planche { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(18px, 2.2vw, 34px) 10px; padding: clamp(30px, 4vw, 64px) var(--bord) clamp(72px, 9vw, 150px); }
   .planche li { grid-column: span var(--l); }
