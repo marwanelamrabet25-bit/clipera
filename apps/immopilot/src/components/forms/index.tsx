@@ -104,18 +104,19 @@ const DEFS: Record<FormKind, Def> = {
   },
 };
 
-type Req = { kind: FormKind; id: string | null; values?: V; title?: string; stay?: boolean };
-const FormsCtx = createContext<{ create: (k: FormKind, values?: V, o?: { stay?: boolean; title?: string }) => void; edit: (k: FormKind, id: string, values: V) => void }>({ create: () => {}, edit: () => {} });
+type Opts = { stay?: boolean; title?: string; submit?: (raw: V) => Promise<Result> };
+type Req = { kind: FormKind; id: string | null; values?: V } & Opts;
+const FormsCtx = createContext<{ create: (k: FormKind, values?: V, o?: Opts) => void; edit: (k: FormKind, id: string, values: V) => void }>({ create: () => {}, edit: () => {} });
 export const useForms = () => useContext(FormsCtx);
 
 export function FormsProvider({ children }: { children: React.ReactNode }) {
   const app = useApp(); const router = useRouter(); const [req, setReq] = useState<Req | null>(null); const [n, setN] = useState(0);
   const open = useCallback((r: Req) => { setN((x) => x + 1); setReq(r); }, []);
-  const api = useMemo(() => ({ create: (kind: FormKind, values?: V, x?: { stay?: boolean; title?: string }) => open({ kind, id: null, values, ...x }), edit: (kind: FormKind, id: string, values: V) => open({ kind, id, values }) }), [open]);
+  const api = useMemo(() => ({ create: (kind: FormKind, values?: V, x?: Opts) => open({ kind, id: null, values, ...x }), edit: (kind: FormKind, id: string, values: V) => open({ kind, id, values }) }), [open]);
   const d = req && DEFS[req.kind]; const vals = useMemo(() => (req && d ? { ...(req.id ? {} : d.defaults(app)), ...Object.fromEntries(Object.entries(req.values ?? {}).filter(([, v]) => v !== undefined)) } : {}), [req, d, app]);
   return (
     <FormsCtx.Provider value={api}>{children}
-      {req && d && <FormSheet key={n} open onClose={() => setReq(null)} title={req.title ?? d.title[req.id ? 1 : 0]} submitLabel={req.id ? "Enregistrer" : req.kind === "communication" ? "Consigner" : "Créer"} schema={d.schema} fields={d.fields(app, vals, req.id)} defaults={vals} success={d.success[req.id ? 1 : 0]} submit={(raw, x) => d.submit(req.id, raw, x)}
+      {req && d && <FormSheet key={n} open onClose={() => setReq(null)} title={req.title ?? d.title[req.id ? 1 : 0]} submitLabel={req.id || req.submit ? "Enregistrer" : req.kind === "communication" ? "Consigner" : "Créer"} schema={d.schema} fields={d.fields(app, vals, req.id)} defaults={vals} success={d.success[req.id ? 1 : 0]} submit={(raw, x) => (req.submit ? req.submit(raw) : d.submit(req.id, raw, x))}
         onDone={(r) => { setReq(null); if (!req.id && d.path && r.id && !req.stay) router.push(`${d.path}/${r.id}`); else router.refresh(); }} />}
     </FormsCtx.Provider>
   );

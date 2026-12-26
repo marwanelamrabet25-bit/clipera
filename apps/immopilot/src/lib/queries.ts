@@ -1,6 +1,7 @@
 import "server-only";
 import type { Session } from "./session";
-import { like, PAGE_SIZE, type ListParams } from "./list-params";
+import { like, PAGE_SIZE, type ListParams, type SP } from "./list-params";
+import { addMonths, parisDate, parisToUtc } from "./format";
 import { UserError } from "./action";
 
 // Requêtes de listes, communes aux tableaux et à l'export. La RLS filtre ; organization_id cible l'espace actif.
@@ -15,11 +16,12 @@ async function run<T>(p: ListParams, build: () => { range: (a: number, b: number
 }
 const pick = (p: ListParams, allowed: Record<string, string>, def: [string, boolean]): [string, { ascending: boolean; nullsFirst: boolean }] => { const c = p.sort ? allowed[p.sort] : undefined; return c ? [c, { ascending: p.asc, nullsFirst: false }] : [def[0], { ascending: def[1], nullsFirst: false }]; };
 
-export const listContacts = (s: Session, p: ListParams) => run(p, () => {
+export const listContacts = (s: Session, p: ListParams, before?: string | null) => run(p, () => {
   let r = s.db.from("contacts").select("id, civility, first_name, last_name, display_name, company, email, phone, address, postal_code, city, source, status, assigned_to, contact_preference, last_contact_at, archived_at, created_at, contact_roles(role), buyer_criteria(budget_max, is_active), filtre:contact_roles!inner(role)".replace(p.f.role?.length ? "" : ", filtre:contact_roles!inner(role)", "") as "id, civility, first_name, last_name, display_name, company, email, phone, address, postal_code, city, source, status, assigned_to, contact_preference, last_contact_at, archived_at, created_at, contact_roles(role), buyer_criteria(budget_max, is_active)", { count: "exact" }).eq("organization_id", s.org).is("anonymized_at", null);
   r = p.f.archives?.length ? r.not("archived_at", "is", null) : r.is("archived_at", null);
   if (p.q.trim()) r = r.like("search_text", like(p.q)); if (p.f.role?.length) r = r.in("filtre.role" as never, p.f.role as never);
   if (p.f.statut?.length) r = r.in("status", p.f.statut); if (p.f.responsable?.length) r = r.in("assigned_to", p.f.responsable);
+  if (before) r = r.or(`last_contact_at.lt.${before},and(last_contact_at.is.null,created_at.lt.${before})`);
   return r.order(...pick(p, { nom: "sort_name", ville: "city", statut: "status", echange: "last_contact_at", cree: "created_at" }, ["created_at", false])).order("id");
 });
 export type ContactRow = Awaited<ReturnType<typeof listContacts>>["rows"][number];
@@ -67,3 +69,6 @@ export const listVisits = (s: Session, p: ListParams, now: string) => run(p, () 
   return r.order(...pick(p, { date: "scheduled_at" }, ["scheduled_at", v === "a-venir"])).order("id");
 });
 export type VisitRow = Awaited<ReturnType<typeof listVisits>>["rows"][number];
+
+/** Limite de conservation choisie par l'agence : au-delà, une fiche sans échange est proposée au tri. */
+export const retentionLimit = async (s: Session, sp: SP) => { if (!sp.a_trier) return null; const { data } = await s.db.from("organizations").select("retention_months").eq("id", s.org).single(); return parisToUtc(addMonths(parisDate(), -(data?.retention_months ?? 36))).toISOString(); };

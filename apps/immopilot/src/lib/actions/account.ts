@@ -2,6 +2,7 @@
 import { createHash, randomBytes } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { createClient as createBare } from "@supabase/supabase-js";
 import { z } from "zod";
 import { act, affected, explain, fieldErrors, must, UserError, type Result } from "@/lib/action";
 import * as S from "@/lib/schemas";
@@ -50,6 +51,14 @@ export async function setNewPassword(raw: unknown): Promise<Result> {
   if (error) return { ok: false, error: error.status === 401 || error.status === 403 ? "Le lien a expiré. Demandez-en un nouveau." : authError(error) };
   await db.auth.signOut({ scope: "others" });
   return { ok: true };
+}
+/** Depuis les paramètres : le mot de passe actuel est revérifié par Supabase Auth, sans toucher à la session en cours. */
+export async function changePassword(raw: unknown): Promise<Result> {
+  const p = S.changePasswordSchema.safeParse(raw); if (!p.success) return { ok: false, error: "Vérifiez les champs signalés.", fields: fieldErrors(p.error) };
+  const { profile } = await getSession(); const probe = createBare(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!, { auth: { persistSession: false, autoRefreshToken: false } });
+  const { error } = await probe.auth.signInWithPassword({ email: profile.email, password: p.data.current });
+  if (error) return error.code === "invalid_credentials" ? { ok: false, error: "Vérifiez les champs signalés.", fields: { current: "Mot de passe actuel incorrect" } } : { ok: false, error: authError(error) };
+  await probe.auth.signOut({ scope: "local" }); return setNewPassword({ password: p.data.password, confirm: p.data.confirm });
 }
 export async function signOut() { await (await createClient()).auth.signOut({ scope: "local" }); redirect("/connexion"); }
 

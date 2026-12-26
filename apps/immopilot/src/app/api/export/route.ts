@@ -17,7 +17,7 @@ export async function GET(req: NextRequest) {
   const P = (f: string[]) => ({ ...listParams(sp, f), all: true }); let head: string[], rows: Cell[][];
   if (what === "clients") {
     head = ["Nom", "Prénom", "Société", "Type", "Statut", "Téléphone", "Email", "Adresse", "Code postal", "Ville", "Origine", "Responsable", "Dernier échange", "Créé le"];
-    rows = (await Q.listContacts(s, P(["role", "statut", "responsable", "archives"]))).rows.map((c) => [c.last_name, c.first_name, c.company, c.contact_roles.map((r) => label(CONTACT_ROLE, r.role)).join(", "), label(CONTACT_STATUS, c.status), c.phone, c.email, c.address, c.postal_code, c.city, c.source, name(c.assigned_to), day(c.last_contact_at), day(c.created_at)]);
+    rows = (await Q.listContacts(s, P(["role", "statut", "responsable", "archives"]), await Q.retentionLimit(s, sp))).rows.map((c) => [c.last_name, c.first_name, c.company, c.contact_roles.map((r) => label(CONTACT_ROLE, r.role)).join(", "), label(CONTACT_STATUS, c.status), c.phone, c.email, c.address, c.postal_code, c.city, c.source, name(c.assigned_to), day(c.last_contact_at), day(c.created_at)]);
   } else if (what === "biens") {
     head = ["Référence", "Titre", "Type", "Statut", "Adresse", "Code postal", "Ville", "Prix", "Surface m²", "Terrain m²", "Pièces", "Chambres", "DPE", "Propriétaire", "Responsable", "Mis en vente le"];
     rows = (await Q.listProperties(s, P(["type", "statut", "categorie", "responsable", "prix", "surface", "archives"]))).rows.map((p) => [p.reference, p.title, label(PROPERTY_TYPE, p.type), p.property_statuses?.label, p.address, p.postal_code, p.city, p.price, p.surface, p.land_surface, p.rooms, p.bedrooms, p.dpe, p.owner?.display_name, name(p.assigned_to), day(p.listed_at)]);

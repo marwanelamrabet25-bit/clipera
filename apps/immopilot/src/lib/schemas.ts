@@ -32,6 +32,7 @@ export const passwordRule = z.string().min(8, "8 caractères au minimum").max(72
 export const signInSchema = z.object({ email: z.email("Adresse email invalide"), password: z.string().min(1, "Saisissez votre mot de passe") });
 export const signUpSchema = z.object({ first_name: required("Indiquez votre prénom", 80), last_name: required("Indiquez votre nom", 80), email: z.preprocess((v) => String(v ?? "").trim().toLowerCase(), z.email("Adresse email invalide")), password: passwordRule, confirm: z.string() })
   .refine((v) => v.password === v.confirm, { path: ["confirm"], message: "Les deux mots de passe sont différents" });
+export const changePasswordSchema = z.object({ current: z.string().min(1, "Saisissez votre mot de passe actuel"), password: passwordRule, confirm: z.string() }).refine((v) => v.password === v.confirm, { path: ["confirm"], message: "Les deux mots de passe sont différents" });
 export const newPasswordSchema = z.object({ password: passwordRule, confirm: z.string() }).refine((v) => v.password === v.confirm, { path: ["confirm"], message: "Les deux mots de passe sont différents" });
 
 // ───────── CRM ─────────
