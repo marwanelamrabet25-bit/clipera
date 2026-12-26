@@ -1,0 +1,4 @@
+import { Skeleton } from "@/components/ui/misc";
+export default function Loading() {
+  return <div role="status" aria-label="Chargement" className="space-y-5"><div className="flex items-end justify-between"><div className="space-y-2"><Skeleton className="h-7 w-52" /><Skeleton className="h-4 w-36" /></div><Skeleton className="h-9 w-32" /></div><div className="overflow-hidden rounded-lg border bg-surface">{Array.from({ length: 8 }, (_, i) => <div key={i} className="flex items-center gap-4 border-b px-4 py-3.5 last:border-0"><Skeleton className="size-8 rounded-full" /><div className="flex-1 space-y-2"><Skeleton className="h-3.5 w-1/3" /><Skeleton className="h-3 w-1/5" /></div><Skeleton className="h-3.5 w-20 max-md:hidden" /><Skeleton className="h-3.5 w-24 max-md:hidden" /></div>)}</div></div>;
+}

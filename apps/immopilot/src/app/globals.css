@@ -1,0 +1,81 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* IMMOPILOT — jetons de design. Palette de marque : #101828 · #3478F6 · #5B91F8 · #F7F9FC · #182230 · #667085 · #EAECF0 */
+@theme {
+  --color-navy: #101828;
+  --color-brand: #3478f6;
+  --color-brand-hover: #2566e0;
+  --color-brand-2: #5b91f8;
+  --color-brand-ink: #1f5fd9; /* bleu de texte : contraste 5,6:1 sur blanc */
+  --color-brand-wash: #eef4ff;
+  --color-brand-line: #c7dafd;
+
+  --color-canvas: #f7f9fc;
+  --color-surface: #ffffff;
+  --color-sunken: #f2f4f8;
+  --color-ink: #182230;
+  --color-ink-2: #475467;
+  --color-muted: #667085;
+  --color-line: #eaecf0;
+  --color-line-2: #d6dae1;
+
+  --color-ok: #067647;
+  --color-ok-wash: #ecfdf3;
+  --color-ok-line: #abefc6;
+  --color-warn: #b54708;
+  --color-warn-wash: #fff6ed;
+  --color-warn-line: #f9dbaf;
+  --color-bad: #b42318;
+  --color-bad-solid: #d92d20;
+  --color-bad-wash: #fef3f2;
+  --color-bad-line: #fecdca;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --text-xs: 0.78125rem; --text-xs--line-height: 1.125rem;
+  --text-sm: 0.84375rem; --text-sm--line-height: 1.25rem;
+  --text-base: 0.90625rem; --text-base--line-height: 1.375rem;
+  --text-lg: 1.0625rem; --text-lg--line-height: 1.5rem;
+  --text-xl: 1.25rem; --text-xl--line-height: 1.75rem; --text-xl--letter-spacing: -0.015em;
+  --text-2xl: 1.5rem; --text-2xl--line-height: 2rem; --text-2xl--letter-spacing: -0.022em;
+  --text-3xl: 1.875rem; --text-3xl--line-height: 2.25rem; --text-3xl--letter-spacing: -0.028em;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  --shadow-xs: 0 1px 2px rgb(16 24 40 / 0.05);
+  --shadow-pop: 0 0 0 1px rgb(16 24 40 / 0.06), 0 4px 8px -2px rgb(16 24 40 / 0.08), 0 16px 32px -8px rgb(16 24 40 / 0.14);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  * { border-color: var(--color-line); }
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-canvas text-ink font-sans text-base antialiased; font-feature-settings: "cv11", "ss01"; }
+  h1, h2, h3 { text-wrap: balance; }
+  button, [role="button"], label[for], select, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; border-radius: 4px; }
+  input, textarea, select { font: inherit; }
+  /* iOS zoome sur les champs de moins de 16 px */
+  @media (max-width: 767px) { input, textarea, select { font-size: 16px !important; } }
+  ::selection { background: #cfe0ff; }
+  ::placeholder { color: #98a2b3; opacity: 1; }
+}
+
+@utility num { font-variant-numeric: tabular-nums; }
+@utility scroll-soft { scrollbar-width: thin; scrollbar-color: var(--color-line-2) transparent; }
+@utility no-scrollbar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+@utility safe-b { padding-bottom: env(safe-area-inset-bottom); }
+
+@keyframes shimmer { to { background-position: -200% 0; } }
+.skeleton { background: linear-gradient(90deg, #eef0f4 25%, #f6f7fa 37%, #eef0f4 63%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; border-radius: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+@media print { body { background: #fff; } .no-print { display: none !important; } @page { margin: 14mm; } }
