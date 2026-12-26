@@ -20,3 +20,4 @@ test("calculs de dates", () => {
   assert.equal(relDay("2027-01-14", "2027-01-15"), "hier"); assert.equal(relDay("2027-01-18", "2027-01-15"), "dans 3 jours");
 });
 test("téléphones français", () => { assert.equal(phoneFr("+33612345678"), "06 12 34 56 78"); assert.equal(phoneFr("0612345678"), "06 12 34 56 78"); assert.equal(phoneFr("abc"), "abc"); });
+test("écart relatif à côté d'une date", async () => { const { fromNow } = await import("../../src/lib/format.ts"); const t = "2026-12-26"; assert.deepEqual(["2026-12-26", "2026-12-27", "2027-01-15", "2026-10-17", "2027-12-26"].map((d) => fromNow(d, t)), ["aujourd’hui", "demain", "dans 20 jours", "il y a 2 mois", "dans 12 mois"]); });

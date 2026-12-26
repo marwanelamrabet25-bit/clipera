@@ -192,7 +192,8 @@ as $$
   man as (select * from public.mandates where organization_id = p_org and number is not null and signed_at between p_from and p_to and (p_user is null or assigned_to = p_user)),
   vis as (select v.* from public.visits v, b where v.organization_id = p_org and v.status = 'terminee' and v.scheduled_at >= b.f and v.scheduled_at < b.t and (p_user is null or v.assigned_to = p_user)),
   tr as (select * from public.transactions where organization_id = p_org and (p_user is null or assigned_to = p_user)),
-  ven as (select tr.*, coalesce(tr.deed_date, (tr.closed_at at time zone 'Europe/Paris')::date) as d from tr where status = 'gagne'),
+  -- Vente comptée à la date de l'acte, ou au jour de la clôture si l'acte n'était que prévu plus tard (least ignore les valeurs nulles).
+  ven as (select tr.*, least(tr.deed_date, (tr.closed_at at time zone 'Europe/Paris')::date) as d from tr where status = 'gagne'),
   venp as (select * from ven where d between p_from and p_to),
   mois as (select generate_series(date_trunc('month', p_from::timestamp), date_trunc('month', p_to::timestamp), interval '1 month')::date as m)
   select jsonb_build_object(

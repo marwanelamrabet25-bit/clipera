@@ -49,7 +49,7 @@ export function FormFields({ form, fields }: { form: ReturnType<typeof useEntity
     const change = (val: unknown) => { set(f.name, val); f.onSet?.(val, set, v); };
     if (t === "switch") return <div key={f.name} className="col-span-full flex items-center justify-between gap-4 rounded-md border bg-canvas px-3 py-2.5"><div><p className="text-sm font-medium">{f.label}</p>{f.hint && <p className="text-sm text-muted">{f.hint}</p>}</div><Switch label={f.label} checked={!!v[f.name]} onChange={change} /></div>;
     return (
-      <Field key={f.name} label={f.label} htmlFor={id} error={err} hint={f.hint} className={cn("col-span-full", SPAN[f.span ?? 6])}>
+      <Field key={f.name} label={f.label} htmlFor={id} error={err} hint={f.hint} className={cn((f.span ?? 6) <= 3 && ["date", "time", "number", "money", "select"].includes(t) ? "col-span-1" : "col-span-full", SPAN[f.span ?? 6])}>
         <Controller control={form.control} name={f.name} render={({ field: c }) => {
           const base = { id, name: c.name, ref: c.ref, onBlur: c.onBlur, "aria-invalid": err ? true : undefined, disabled: f.disabled, placeholder: f.placeholder, autoFocus: f.autoFocus };
           const s = (c.value ?? "") as string;
@@ -65,7 +65,7 @@ export function FormFields({ form, fields }: { form: ReturnType<typeof useEntity
     );
   };
   return (
-    <div className="grid grid-cols-1 gap-x-3 gap-y-4 sm:grid-cols-6">
+    <div className="grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-6">
       {fields.filter((f) => !f.more).map(render)}
       {hasMore && <button type="button" onClick={() => setMore((m) => !m)} aria-expanded={showMore} className="col-span-full flex items-center gap-1.5 border-t pt-3 text-sm font-medium text-brand-ink max-md:h-11"><ChevronDown className={cn("size-4 transition-transform", showMore && "rotate-180")} />{showMore ? "Moins de détails" : "Plus de détails"}</button>}
       {showMore && fields.filter((f) => f.more).map(render)}

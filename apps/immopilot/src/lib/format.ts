@@ -48,6 +48,11 @@ export const mondayOf = (date: string) => addDays(date, -((new Date(`${date}T12:
 export const daysBetween = (a: string, b: string) => Math.round((Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a}T12:00:00Z`)) / 864e5);
 
 /** « aujourd'hui », « demain », « il y a 3 jours »… à partir d'un jour civil. */
+/** Écart depuis aujourd'hui, toujours relatif : à placer à côté d'une date déjà affichée. */
+export function fromNow(date: string, today = parisDate()): string {
+  const n = daysBetween(today, date.length === 10 ? date : parisDate(date)); const a = Math.abs(n); if (a < 2) return relDay(date, today);
+  const w = a < 60 ? `${a} jours` : a < 700 ? `${Math.round(a / 30.4)} mois` : `${Math.round(a / 365)} ans`; return n < 0 ? `il y a ${w}` : `dans ${w}`;
+}
 export function relDay(date: string | null | undefined, today = parisDate()): string {
   if (!date) return "—";
   const n = daysBetween(today, date.length === 10 ? date : parisDate(date));

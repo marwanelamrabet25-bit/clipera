@@ -187,8 +187,10 @@ test("transactions, conflits d'agenda et statistiques calculées sur les vraies 
   assert.equal(t.status, "ouvert"); // le statut découle de l'étape, jamais de la saisie
   assert.ok((await db.as(a.id, "select rule from get_alerts($1)", [a.org])).some((x) => x.rule === "dossier_sans_action"));
   await db.as(a.id, "update transactions set stage_id=$1 where id=$2", [await db.stage(a.org, "Vente définitive"), t.id]);
-  const [{ s }] = await db.as(a.id, "select org_stats($1,current_date-30,current_date) s", [a.org]);
+  const [{ s }] = await db.as(a.id, "select org_stats($1,current_date-30,current_date+1) s", [a.org]);
   assert.deepEqual([s.ventes, s.honoraires, s.volume, s.mandats, s.agents.length], [1, 9000, 240000, 0, 1]);
+  const ventes = async (deed) => { await db.as(a.id, `update transactions set deed_date=${deed} where id=$1`, [t.id]); return (await db.as(a.id, "select org_stats($1,current_date-30,current_date+1) s", [a.org]))[0].s.ventes; };
+  assert.deepEqual([await ventes("current_date+60"), await ventes("current_date-60"), await ventes("current_date-3")], [1, 0, 1]); // acte prévu plus tard : compté à la clôture ; acte ancien : à sa date
   await db.as(a.id, "insert into appointments(organization_id,type,title,starts_at,ends_at,assigned_to) values ($1,'reunion','R','2030-01-07 10:00+01','2030-01-07 11:00+01',$2)", [a.org, a.id]);
   const conf = (f, u) => db.as(a.id, "select id from appointment_conflicts($1,$2,$3,$4)", [a.org, a.id, f, u]);
   assert.equal((await conf("2030-01-07 10:30+01", "2030-01-07 11:30+01")).length, 1);
