@@ -18,7 +18,7 @@
 
 ## Suite proposée, par ordre d'utilité
 
-1. **Mettre en ligne** : projet Supabase de production, hébergement, domaine, envoi d'emails.
+1. **Finir la mise en ligne** : adresse du site, envoi d'emails, clés de l'assistant et de la dictée, domaine.
 2. **Essai avec une agence** : une semaine d'usage réel, surtout la dictée après visite.
 3. **Import** des clients et des biens depuis un tableur ou un autre logiciel.
 4. **Échanges d'agenda** avec Google et Outlook.

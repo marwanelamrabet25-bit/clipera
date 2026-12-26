@@ -1,6 +1,6 @@
 # Avancement
 
-État au 26 décembre 2026. L'application fonctionne en local ; elle n'est pas en ligne.
+État au 26 décembre 2026. L'application est installée sur https://immopilot-lilac.vercel.app, avec une base Supabase dédiée à Paris. Avant d'ouvrir les inscriptions, il reste à régler l'adresse du site et l'envoi d'emails dans Supabase, puis à saisir les clés de l'assistant et de la dictée : voir [ENVIRONMENT.md](ENVIRONMENT.md#mettre-en-ligne).
 
 ## Fonctionne et testé
 
@@ -17,7 +17,7 @@ Chaque ligne est couverte par un parcours automatique dans un navigateur ou par 
 - **Tâches, documents, marketing, notifications, recherche globale, réglages, exports**.
 - **Étanchéité** : une autre agence n'obtient ni fiche, ni export, ni fichier, même avec l'identifiant exact.
 
-Total : 9 tests unitaires, 15 sur la base, 43 de parcours.
+Total : 9 tests unitaires, 15 sur la base, 44 de parcours.
 
 ## Construit, mais pas éprouvé en conditions réelles
 

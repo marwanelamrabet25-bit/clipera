@@ -85,7 +85,7 @@ export function FormSheet({ open, onClose, title, description, submitLabel = "En
   const formId = useMemo(() => `form-${title.replace(/\W+/g, "-")}`, [title]);
   return (
     <Sheet open={open} onOpenChange={(o) => !o && close()} title={title} description={description} footer={<><Button onClick={close}>Annuler</Button><Button variant="primary" type="submit" form={formId} loading={busy}>{submitLabel}</Button></>}>
-      <form id={formId} onSubmit={onSubmit} noValidate><FormFields form={form} fields={p.fields} /><FormWarning warn={warn} busy={busy} onForce={() => run(true)} root={form.formState.errors.root?.message} /></form>
+      <form id={formId} method="post" onSubmit={onSubmit} noValidate><FormFields form={form} fields={p.fields} /><FormWarning warn={warn} busy={busy} onForce={() => run(true)} root={form.formState.errors.root?.message} /></form>
     </Sheet>
   );
 }
