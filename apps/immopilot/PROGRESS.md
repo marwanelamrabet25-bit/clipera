@@ -6,7 +6,7 @@
 
 Chaque ligne est couverte par un parcours automatique dans un navigateur ou par un test sur la vraie base.
 
-- **Comptes** : inscription avec email, mot de passe oublié, changement de mot de passe, invitation, rôles, suppression du compte.
+- **Comptes** : inscription immédiate sans vérification par email (choix du produit), mot de passe oublié, changement de mot de passe, invitation, rôles, suppression du compte.
 - **Clients** : création, doublons signalés, critères, rapprochement avec les biens, recherche sans accents, export.
 - **Biens** : création, photos (ajout, photo principale, suppression), fiche imprimable.
 - **Mandats** : brouillon, honoraires calculés, inscription numérotée et définitive.
@@ -17,7 +17,7 @@ Chaque ligne est couverte par un parcours automatique dans un navigateur ou par 
 - **Tâches, documents, marketing, notifications, recherche globale, réglages, exports**.
 - **Étanchéité** : une autre agence n'obtient ni fiche, ni export, ni fichier, même avec l'identifiant exact.
 
-Total : 9 tests unitaires, 15 sur la base, 44 de parcours.
+Total : 9 tests unitaires, 15 sur la base, 46 de parcours.
 
 ## Construit, mais pas éprouvé en conditions réelles
 

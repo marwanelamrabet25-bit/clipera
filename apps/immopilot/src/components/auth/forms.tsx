@@ -46,7 +46,7 @@ export function SignUp({ next, email }: { next?: string; email?: string }) {
   const { err, busy, onSubmit, f } = useSubmit((r) => A.signUp(r, next), (r) => setSent(String(r.email).trim().toLowerCase()));
   if (sent) return <CheckMail title="Confirmez votre adresse" email={sent} note={again}><button type="button" className={link} onClick={async () => { const r = await A.resendConfirmation(sent, next); setAgain(r.ok ? "Un nouvel email est parti." : r.error); }}>Renvoyer l’email</button></CheckMail>;
   return (
-    <><Title sub="Votre espace de travail est prêt dès la confirmation de votre email.">Créer un compte</Title>{err && !err.fields && <Alert>{err.error}</Alert>}
+    <><Title sub="Votre espace de travail s’ouvre dès la création du compte.">Créer un compte</Title>{err && !err.fields && <Alert>{err.error}</Alert>}
       <form method="post" onSubmit={onSubmit} noValidate className="space-y-4">
         <div className="grid grid-cols-2 gap-3"><Field label="Prénom" htmlFor="first_name" error={f.first_name}><Input id="first_name" name="first_name" autoComplete="given-name" autoFocus className="h-10" /></Field><Field label="Nom" htmlFor="last_name" error={f.last_name}><Input id="last_name" name="last_name" autoComplete="family-name" className="h-10" /></Field></div>
         <Field label="Email professionnel" htmlFor="email" error={f.email}><Input id="email" name="email" type="email" autoComplete="username" defaultValue={email} readOnly={!!email} className="h-10" /></Field>

@@ -18,7 +18,7 @@ cp .env.example .env.local    # puis recopier l'adresse et les clés affichées 
 pnpm dev                      # http://127.0.0.1:3100
 ```
 
-Les emails envoyés en local (confirmation, invitation, mot de passe) arrivent sur http://127.0.0.1:54324.
+Les emails envoyés en local (invitation, mot de passe) arrivent sur http://127.0.0.1:54324.
 
 ### Données de démonstration
 
@@ -35,7 +35,7 @@ Crée une agence fictive et trois comptes (`camille.demo@example.com` propriéta
 | `pnpm lint` · `pnpm typecheck` | Règles de code et types |
 | `pnpm test` | 9 tests unitaires : dates de Paris, téléphones, textes d'annonce |
 | `pnpm db:test` | 15 tests sur la vraie base : isolation, rôles, registre, RGPD, statistiques |
-| `pnpm test:e2e` | 44 tests dans un vrai navigateur, application et démonstration lancées |
+| `pnpm test:e2e` | 46 tests dans un vrai navigateur, application et démonstration lancées |
 
 Les tests de l'assistant utilisent un faux serveur de modèle, à lancer à la place de l'API : voir [ENVIRONMENT.md](ENVIRONMENT.md#tester-lassistant-sans-clé).
 

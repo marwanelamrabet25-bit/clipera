@@ -16,11 +16,12 @@ import { Segmented } from "../ui/tabs";
 export function useNow() { const [now] = useState(() => Date.now()); return now; }
 /** Exécute une action serveur : indique l'attente, puis annonce le résultat réel. */
 export function useRun() {
-  const [busy, start] = useTransition(); const router = useRouter();
+  // `refreshing` dure jusqu'à l'arrivée des données à jour : à utiliser quand la page est réinitialisée avec elles.
+  const [busy, start] = useTransition(); const [refreshing, refresh] = useTransition(); const router = useRouter();
   const run = (fn: () => Promise<Result>, ok?: string, done?: (r: Result) => void) => start(async () => {
-    try { const r = await fn(); if (r.ok) { if (ok || r.message) toast.success(r.message ?? ok); router.refresh(); } else toast.error(r.error); done?.(r); } catch { toast.error("Connexion interrompue : rien n’a été enregistré."); }
+    try { const r = await fn(); if (r.ok) { if (ok || r.message) toast.success(r.message ?? ok); refresh(() => router.refresh()); } else toast.error(r.error); done?.(r); } catch { toast.error("Connexion interrompue : rien n’a été enregistré."); }
   });
-  return { busy, run };
+  return { busy, refreshing, run };
 }
 
 export function RecordHeader({ back, title, media, badges, sub, children }: { back: { href: string; label: string }; title: React.ReactNode; media?: React.ReactNode; badges?: React.ReactNode; sub?: React.ReactNode; children?: React.ReactNode }) {

@@ -4,7 +4,7 @@
 |---|---|---|
 | 0 Audit | Dépôt occupé par Clipera : IMMOPILOT placé à part dans `apps/immopilot`, rien de modifié ailleurs | Fait |
 | 1 Design system | Couleurs, typographie Geist, boutons, champs, tableaux, panneaux, états vides et de chargement | Fait |
-| 2 Authentification | Connexion, inscription, email de confirmation, mot de passe oublié, espaces, invitations, cinq rôles | Fait |
+| 2 Authentification | Connexion, inscription immédiate, mot de passe oublié, espaces, invitations, cinq rôles | Fait |
 | 3 Ordinateur | Barre latérale, tableau de bord, recherche et création rapide partout | Fait |
 | 4 Mobile | Navigation basse, fiches adaptées, mode terrain, installation | Fait |
 | 5 Base de données | 35 tables, isolation par agence, historique et journal | Fait |

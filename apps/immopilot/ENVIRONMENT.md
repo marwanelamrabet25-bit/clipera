@@ -22,7 +22,8 @@ Paramètres → Services connectés indique ce qui est configuré. Ne jamais pr�
 2. `supabase link` puis `supabase db push` depuis `apps/immopilot`. Les espaces de fichiers privés sont créés par les migrations.
 3. Dans Supabase, Authentication :
    - **URL Configuration** : *Site URL* = adresse de l'application, et `https://…/auth/confirm**` dans *Redirect URLs*. Sans cela, les liens des emails mènent à une page morte.
-   - **SMTP Settings** : votre serveur d'envoi. Celui fourni par défaut n'écrit qu'aux membres de votre organisation Supabase, quelques emails par heure.
+   - **Sign In / Providers → Email** : désactiver *Confirm email*. Le produit ouvre le compte sans vérifier l'adresse. Conséquence : une personne peut s'inscrire avec une adresse qui n'est pas la sienne. Elle n'accède à aucune agence pour autant, car une invitation exige son lien secret.
+   - **SMTP Settings** : votre serveur d'envoi. Il sert au mot de passe oublié. Celui fourni par défaut n'écrit qu'aux membres de votre organisation Supabase, quelques emails par heure.
    - **Email Templates** (conseillé) : les trois modèles de `supabase/templates`, en français et valables sur tout appareil. Les modèles standard fonctionnent aussi, mais le lien doit être ouvert dans le navigateur de la demande.
 4. Créer le projet d'hébergement avec `apps/immopilot` comme dossier racine, puis y saisir les variables.
 5. Vérifier les sauvegardes du plan Supabase : fréquence, durée, et un essai de restauration.
