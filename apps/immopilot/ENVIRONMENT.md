@@ -1,0 +1,36 @@
+# Environnement
+
+## Variables
+
+| Variable | Obligatoire | Rôle |
+|---|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | oui | Adresse du projet Supabase |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | oui | Clé publique |
+| `NEXT_PUBLIC_SITE_URL` | oui | Adresse de l'application, reprise dans les emails |
+| `SUPABASE_SECRET_KEY` | conseillée | Suppression de compte uniquement. **Serveur seulement** |
+| `ANTHROPIC_API_KEY` | non | Assistant et rédaction. Sans elle : réponses calculées et textes tirés de la fiche |
+| `IMMOPILOT_AI_MODEL` | non | Modèle, `claude-opus-5-6` par défaut |
+| `IMMOPILOT_AI_EFFORT` | non | `low`, `medium` (défaut) ou `high` |
+| `DEEPGRAM_API_KEY` | non | Dictée. Sans elle, les boutons sont masqués |
+| `SMTP_HOST` `SMTP_PORT` `SMTP_USER` `SMTP_PASSWORD` `SMTP_FROM` | non | Emails d'invitation. Sans eux, le lien s'affiche pour être transmis |
+
+Paramètres → Services connectés indique ce qui est configuré. Ne jamais préfixer un secret par `NEXT_PUBLIC_`.
+
+## Mettre en ligne
+
+1. Créer un projet Supabase **distinct de celui de Clipera**, en région européenne.
+2. `supabase link` puis `supabase db push` depuis `apps/immopilot`. Les espaces de fichiers privés sont créés par les migrations.
+3. Dans Supabase, Authentication : adresse du site, confirmation d'email activée, trois modèles d'email de `supabase/templates`, et un serveur d'envoi. Celui fourni par défaut est limité à des essais.
+4. Créer le projet d'hébergement avec `apps/immopilot` comme dossier racine, puis y saisir les variables.
+5. Vérifier les sauvegardes du plan Supabase : fréquence, durée, et un essai de restauration.
+6. Créer un premier compte et refaire le parcours : inscription, client, bien, visite, compte rendu, dictée.
+
+Ne jamais lancer les tests ni la démonstration sur la production : les deux refusent une base non locale.
+
+## Tester l'assistant sans clé
+
+```bash
+pnpm test:ai-mock                                     # faux serveur, port 3199
+ANTHROPIC_API_KEY=test ANTHROPIC_BASE_URL=http://127.0.0.1:3199 pnpm start
+DEMO_PASSWORD="…" pnpm seed:demo && DEMO_PASSWORD="…" pnpm test:e2e
+```
