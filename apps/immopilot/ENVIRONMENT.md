@@ -20,7 +20,10 @@ Paramètres → Services connectés indique ce qui est configuré. Ne jamais pr�
 
 1. Créer un projet Supabase **distinct de celui de Clipera**, en région européenne.
 2. `supabase link` puis `supabase db push` depuis `apps/immopilot`. Les espaces de fichiers privés sont créés par les migrations.
-3. Dans Supabase, Authentication : adresse du site, confirmation d'email activée, trois modèles d'email de `supabase/templates`, et un serveur d'envoi. Celui fourni par défaut est limité à des essais.
+3. Dans Supabase, Authentication :
+   - **URL Configuration** : *Site URL* = adresse de l'application, et `https://…/auth/confirm**` dans *Redirect URLs*. Sans cela, les liens des emails mènent à une page morte.
+   - **SMTP Settings** : votre serveur d'envoi. Celui fourni par défaut n'écrit qu'aux membres de votre organisation Supabase, quelques emails par heure.
+   - **Email Templates** (conseillé) : les trois modèles de `supabase/templates`, en français et valables sur tout appareil. Les modèles standard fonctionnent aussi, mais le lien doit être ouvert dans le navigateur de la demande.
 4. Créer le projet d'hébergement avec `apps/immopilot` comme dossier racine, puis y saisir les variables.
 5. Vérifier les sauvegardes du plan Supabase : fréquence, durée, et un essai de restauration.
 6. Créer un premier compte et refaire le parcours : inscription, client, bien, visite, compte rendu, dictée.

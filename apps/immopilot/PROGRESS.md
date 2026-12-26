@@ -17,7 +17,7 @@ Chaque ligne est couverte par un parcours automatique dans un navigateur ou par 
 - **Tâches, documents, marketing, notifications, recherche globale, réglages, exports**.
 - **Étanchéité** : une autre agence n'obtient ni fiche, ni export, ni fichier, même avec l'identifiant exact.
 
-Total : 9 tests unitaires, 15 sur la base, 42 de parcours.
+Total : 9 tests unitaires, 15 sur la base, 43 de parcours.
 
 ## Construit, mais pas éprouvé en conditions réelles
 

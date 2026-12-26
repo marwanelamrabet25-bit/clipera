@@ -13,6 +13,8 @@ import { safePath } from "@/lib/safe-path";
 import { ROLE, type Role } from "@/lib/constants";
 
 const site = () => process.env.NEXT_PUBLIC_SITE_URL ?? "http://127.0.0.1:3100";
+/** Page qui ouvre la session après un clic dans un email, quel que soit le modèle d’email de Supabase. */
+const landing = (path: string) => `${site()}/auth/confirm?next=${encodeURIComponent(path)}`;
 const authError = (e: { code?: string; status?: number }) =>
   ({ invalid_credentials: "Email ou mot de passe incorrect.", email_not_confirmed: "Confirmez d’abord votre adresse : le lien est dans l’email que nous vous avons envoyé.", weak_password: "Ce mot de passe est trop simple.", same_password: "Choisissez un mot de passe différent de l’actuel.", over_email_send_rate_limit: "Trop d’emails demandés. Réessayez dans quelques minutes.", over_request_rate_limit: "Trop de tentatives. Réessayez dans quelques minutes.", user_already_exists: "Un compte existe déjà avec cette adresse.", email_exists: "Un compte existe déjà avec cette adresse." } as Record<string, string>)[e.code ?? ""] ?? "Le service de connexion ne répond pas. Réessayez dans un instant.";
 
@@ -28,20 +30,20 @@ export async function signUp(raw: unknown, next?: string): Promise<Result<{ emai
   const p = S.signUpSchema.safeParse(raw);
   if (!p.success) return { ok: false, error: "Vérifiez les champs signalés.", fields: fieldErrors(p.error) };
   const db = await createClient(); const { email, password, first_name, last_name } = p.data;
-  const { data, error } = await db.auth.signUp({ email, password, options: { data: { first_name, last_name }, emailRedirectTo: `${site()}${safePath(next)}` } });
+  const { data, error } = await db.auth.signUp({ email, password, options: { data: { first_name, last_name }, emailRedirectTo: landing(safePath(next)) } });
   if (error) return { ok: false, error: authError(error) };
   if (data.session) redirect(safePath(next));
   return { ok: true, data: { email } }; // même réponse si l'adresse existe déjà : on ne révèle pas les comptes
 }
 export async function resendConfirmation(email: string, next?: string): Promise<Result> {
   const e = z.email().safeParse(email.trim().toLowerCase()); if (!e.success) return { ok: false, error: "Adresse email invalide" };
-  const { error } = await (await createClient()).auth.resend({ type: "signup", email: e.data, options: { emailRedirectTo: `${site()}${safePath(next)}` } });
+  const { error } = await (await createClient()).auth.resend({ type: "signup", email: e.data, options: { emailRedirectTo: landing(safePath(next)) } });
   return error ? { ok: false, error: authError(error) } : { ok: true };
 }
 export async function requestReset(raw: unknown): Promise<Result> {
   const p = z.object({ email: z.preprocess((v) => String(v ?? "").trim().toLowerCase(), z.email("Adresse email invalide")) }).safeParse(raw);
   if (!p.success) return { ok: false, error: "Adresse email invalide", fields: fieldErrors(p.error) };
-  const { error } = await (await createClient()).auth.resetPasswordForEmail(p.data.email);
+  const { error } = await (await createClient()).auth.resetPasswordForEmail(p.data.email, { redirectTo: landing("/nouveau-mot-de-passe") });
   return error && error.status === 429 ? { ok: false, error: authError(error) } : { ok: true };
 }
 export async function setNewPassword(raw: unknown): Promise<Result> {

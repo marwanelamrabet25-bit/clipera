@@ -24,7 +24,7 @@ function useSubmit(fn: (raw: Record<string, unknown>) => Promise<Result | void>,
 const withNext = (p: string, next?: string) => (next ? `${p}?suite=${encodeURIComponent(next)}` : p);
 
 const NOTICE: Record<string, string> = { "compte-supprime": "Votre compte et vos données personnelles ont été supprimés.", "mot-de-passe": "Mot de passe modifié. Connectez-vous avec le nouveau." };
-const PROBLEM: Record<string, string> = { lien: "Ce lien n’est plus valable ou a déjà servi. Connectez-vous, ou demandez-en un nouveau.", session: "Votre session a expiré. Reconnectez-vous." };
+const PROBLEM: Record<string, string> = { navigateur: "Connectez-vous avec votre mot de passe. Pour en choisir un nouveau, refaites la demande et ouvrez le lien dans le même navigateur.", lien: "Ce lien n’est plus valable ou a déjà servi. Connectez-vous, ou demandez-en un nouveau.", session: "Votre session a expiré. Reconnectez-vous." };
 
 export function SignIn({ next, message, problem }: { next?: string; message?: string; problem?: string }) {
   const { err, busy, onSubmit, last, f } = useSubmit((r) => A.signIn(r, next)); const [sent, setSent] = useState(false);
