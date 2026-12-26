@@ -1,6 +1,6 @@
 # Avancement
 
-État au 26 décembre 2026. L'application est installée sur https://immopilot-lilac.vercel.app, avec une base Supabase dédiée à Paris. Avant d'ouvrir les inscriptions, il reste à régler l'adresse du site et l'envoi d'emails dans Supabase, puis à saisir les clés de l'assistant et de la dictée : voir [ENVIRONMENT.md](ENVIRONMENT.md#mettre-en-ligne).
+État au 26 décembre 2026. L'application est installée sur https://immopilot25.vercel.app, avec une base Supabase dédiée à Paris. Avant d'ouvrir les inscriptions, il reste à régler l'adresse du site et l'envoi d'emails dans Supabase, puis à saisir les clés de l'assistant et de la dictée : voir [ENVIRONMENT.md](ENVIRONMENT.md#mettre-en-ligne).
 
 ## Fonctionne et testé
 
@@ -21,7 +21,7 @@ Total : 9 tests unitaires, 15 sur la base, 53 de parcours, dont 6 avec l’offre
 
 ## Construit, mais pas éprouvé en conditions réelles
 
-- **Assistant** : vérifié avec un faux serveur de modèle (six scénarios, refus, pannes, double validation). Aucune clé Anthropic n'était disponible : la qualité des réponses du vrai modèle n'a pas été mesurée. Même limite pour Mistral par Vercel AI Gateway : nos demandes suivent sa documentation, mais n'ont pas encore été essayées sur le vrai service.
+- **Assistant** : vérifié avec un faux serveur de modèle (six scénarios, refus, pannes, double validation). Aucune clé Anthropic n'était disponible : la qualité des réponses du vrai modèle n'a pas été mesurée. Même limite pour Mistral par Vercel AI Gateway : nos demandes suivent sa documentation, mais le vrai service n'a pas encore répondu : l'offre attend un moyen de paiement. Essai prêt : `tests/ai/essai-reel.mjs`, 13 demandes sur des données fictives.
 - **Dictée** : la chaîne complète marche avec le vrai service, mais seulement sur une voix de synthèse médiocre, avec des erreurs sur les noms propres. À essayer avec de vraies voix, en extérieur.
 - **Téléphones** : écrans vérifiés dans un navigateur simulé, pas sur un iPhone ni un Android. L'installation et le micro sur iPhone sont à contrôler.
 - **Autres navigateurs** : seul Chromium a été testé.
