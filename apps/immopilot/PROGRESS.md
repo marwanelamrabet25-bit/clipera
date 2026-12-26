@@ -17,11 +17,11 @@ Chaque ligne est couverte par un parcours automatique dans un navigateur ou par 
 - **Tâches, documents, marketing, notifications, recherche globale, réglages, exports**.
 - **Étanchéité** : une autre agence n'obtient ni fiche, ni export, ni fichier, même avec l'identifiant exact.
 
-Total : 9 tests unitaires, 15 sur la base, 46 de parcours.
+Total : 9 tests unitaires, 15 sur la base, 53 de parcours, dont 6 avec l’offre gratuite de Vercel.
 
 ## Construit, mais pas éprouvé en conditions réelles
 
-- **Assistant** : vérifié avec un faux serveur de modèle (six scénarios, refus, pannes, double validation). Aucune clé Anthropic n'était disponible : la qualité des réponses du vrai modèle n'a pas été mesurée.
+- **Assistant** : vérifié avec un faux serveur de modèle (six scénarios, refus, pannes, double validation). Aucune clé Anthropic n'était disponible : la qualité des réponses du vrai modèle n'a pas été mesurée. Même limite pour Mistral par Vercel AI Gateway : nos demandes suivent sa documentation, mais n'ont pas encore été essayées sur le vrai service.
 - **Dictée** : la chaîne complète marche avec le vrai service, mais seulement sur une voix de synthèse médiocre, avec des erreurs sur les noms propres. À essayer avec de vraies voix, en extérieur.
 - **Téléphones** : écrans vérifiés dans un navigateur simulé, pas sur un iPhone ni un Android. L'installation et le micro sur iPhone sont à contrôler.
 - **Autres navigateurs** : seul Chromium a été testé.

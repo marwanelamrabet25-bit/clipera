@@ -7,7 +7,10 @@ export const requests = [];
 function check(b) {
   const e = []; if (b.tool_choice && b.tool_choice.type !== "auto") e.push("tool_choice forcé"); if ("temperature" in b || "top_p" in b) e.push("échantillonnage"); if (b.thinking?.type === "disabled") e.push("thinking"); if (last(b.messages).role !== "user") e.push("dernier message assistant"); if (b.messages[0].role !== "user") e.push("premier message");
   b.messages.forEach((m, i) => { if (m.role === "assistant" && Array.isArray(m.content)) { const ids = m.content.filter((x) => x.type === "tool_use").map((x) => x.id), n = b.messages[i + 1], got = Array.isArray(n?.content) ? n.content.filter((x) => x.type === "tool_result").map((x) => x.tool_use_id) : []; if (ids.some((x) => !got.includes(x))) e.push("tool_result manquant"); } });
-  for (const t of b.tools ?? []) if (t.input_schema?.type !== "object") e.push(`schéma ${t.name}`); return e;
+  for (const t of b.tools ?? []) if (t.input_schema?.type !== "object") e.push(`schéma ${t.name}`);
+  if (b.model.includes("/")) { // passerelle Vercel : ni option propre à Claude, ni fournisseur qui s'entraîne sur les échanges
+    for (const k of ["fallbacks", "betas", "cache_control", "thinking"]) if (k in b) e.push(`${k} avec un autre modèle`); if (b.output_config?.effort) e.push("effort"); if (b.tools?.some((t) => "eager_input_streaming" in t)) e.push("eager_input_streaming"); if (b.providerOptions?.gateway?.disallowPromptTraining !== true) e.push("entraînement non exclu");
+  } else if (b.providerOptions) e.push("providerOptions"); return e;
 }
 /** Résultats d'outils reçus depuis le dernier message de l'utilisateur, indexés par nom. */
 function turn(messages) {
@@ -17,7 +20,7 @@ function turn(messages) {
 const call = (...l) => ({ tools: l }), say = (t) => ({ text: t });
 function script(b) {
   const { step, said, get, out } = turn(b.messages), msg = said.split("</contexte>").pop(); const today = said.match(/\((\d{4}-\d\d-\d\d)\)/)?.[1], tomorrow = said.match(/Demain : [^(]*\((\d{4}-\d\d-\d\d)\)/)?.[1];
-  if (/REFUS/.test(msg)) return { stop: "refusal" }; if (/PANNE/.test(msg)) return { status: 500 }; if (/DEBIT/.test(msg)) return { status: 429 };
+  if (/REFUS/.test(msg)) return { stop: "refusal" }; if (/PANNE/.test(msg)) return { status: 500 }; if (/DEBIT/.test(msg)) return { status: 429 }; if (/CREDIT/.test(msg)) return { status: 402 };
   if (/JSONCASSE/.test(msg)) return step === 0 ? { raw: ["search_contacts", '{"query": "Dup'], stop: "max_tokens" } : say("fini");
   if (/INVENTE/.test(msg)) return step === 0 ? call(["update_contact", { contact_id: "00000000-0000-4000-8000-000000000000", city: "Dole" }], ["outil_inconnu", {}], ["create_task", { title: "x", due_date: "demain" }]) : say(out.map((o) => `${o.name}:${o.error ? "erreur" : "ok"}`).join(" "));
   if (/ETRANGER/.test(msg)) return step === 0 ? call(["get_contact", { contact_id: msg.match(/[0-9a-f-]{36}/)[0] }]) : say(out[0].error ? "Fiche introuvable." : `FUITE ${out[0].text}`);
@@ -34,7 +37,7 @@ function script(b) {
 }
 let n = 0;
 export const serve = (port) => new Promise((ok) => { const s = http.createServer((req, res) => { let raw = ""; req.on("data", (d) => (raw += d)); req.on("end", () => {
-  const b = JSON.parse(raw); const problems = check(b); requests.push({ body: b, beta: req.headers["anthropic-beta"], problems }); const fail = (c, m) => { res.writeHead(c, { "content-type": "application/json" }); res.end(JSON.stringify({ type: "error", error: { type: c === 429 ? "rate_limit_error" : c === 400 ? "invalid_request_error" : "api_error", message: m } })); }; if (problems.length) return fail(400, problems.join(", "));
+  const b = JSON.parse(raw); const problems = check(b); requests.push({ body: b, beta: req.headers["anthropic-beta"], key: req.headers["x-api-key"] ?? req.headers.authorization?.replace("Bearer ", ""), problems }); const fail = (c, m) => { res.writeHead(c, { "content-type": "application/json" }); res.end(JSON.stringify({ type: "error", error: { type: c === 429 ? "rate_limit_error" : c === 400 ? "invalid_request_error" : "api_error", message: m } })); }; if (problems.length) return fail(400, problems.join(", "));
   const usage = { input_tokens: 10, output_tokens: 5 }; if (b.output_config?.format) { const f = JSON.parse(b.messages[0].content.match(/<fiche>\n([\s\S]*)\n<\/fiche>/)[1]); res.writeHead(200, { "content-type": "application/json" }); return res.end(JSON.stringify({ id: "msg", type: "message", role: "assistant", model: b.model, content: [{ type: "text", text: JSON.stringify({ titre: `${f.title} à ${f.city}`, texte: `Bien de ${f.surface} m² à ${f.city}. (texte simulé)` }) }], stop_reason: "end_turn", stop_sequence: null, usage })); }
   const r = script(b); if (r.status) return fail(r.status, "simulé"); res.writeHead(200, { "content-type": "text/event-stream" }); const ev = (t, d) => res.write(`event: ${t}\ndata: ${JSON.stringify({ type: t, ...d })}\n\n`); let i = 0;
   ev("message_start", { message: { id: `msg_${++n}`, type: "message", role: "assistant", model: b.model, content: [], stop_reason: null, stop_sequence: null, usage } });

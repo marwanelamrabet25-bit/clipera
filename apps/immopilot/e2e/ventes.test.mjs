@@ -6,10 +6,10 @@ const pick = async (scope, label, text) => { await scope.getByLabel(label, { exa
 before(async () => { b = await chromium.launch({ args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"] }); org = await orgId(); p = await open(b); }); after(async () => { await b?.close(); });
 
 test("choix d’un client : nom tapé puis Entrée aussitôt, c’est bien lui, sans doublon", async () => {
-  const before = (await one("contacts", (q) => q)).length; await p.goto(`${BASE}/transactions`); await p.getByRole("button", { name: "Nouveau dossier" }).first().click(); const f = dlg().getByLabel("Acquéreur", { exact: true });
+  const same = async () => (await one("contacts", (q) => q.or("last_name.ilike.%Ferrandier%,last_name.ilike.%Inconnu%"))).length, before = await same(); await p.goto(`${BASE}/transactions`); await p.getByRole("button", { name: "Nouveau dossier" }).first().click(); const f = dlg().getByLabel("Acquéreur", { exact: true });
   await f.click(); await p.locator("li[role=option]").nth(2).waitFor(); await p.keyboard.type("Ferrandier"); await p.keyboard.press("Enter"); await until(async () => /Ferrandier/.test(await f.innerText())); assert.match(await f.innerText(), /Odile Ferrandier/);
   await f.click(); await p.keyboard.type("Zyxw Inconnu"); assert.equal(await p.getByRole("option", { name: /Créer «/ }).count(), 0, "pas de création avant la fin de la recherche"); await p.getByRole("option", { name: /Créer « Zyxw Inconnu »/ }).waitFor();
-  assert.equal((await one("contacts", (q) => q)).length, before); await p.keyboard.press("Escape"); await p.goto(`${BASE}/transactions`);
+  assert.equal(await same(), before); await p.keyboard.press("Escape"); await p.goto(`${BASE}/transactions`);
 });
 test("estimation : calcul sur les références saisies, avis validé par un professionnel, puis remise", async () => {
   const [pr] = await one("properties", (q) => q.eq("reference", "2026-002")); await p.goto(`${BASE}/estimations/nouvelle?bien=${pr.id}`); await p.locator("main").getByRole("button").last().click(); await p.waitForURL(/\/estimations\/[0-9a-f]{8}-/); assert.match(await p.locator("main").innerText(), /le calcul au m² s’affichera ici/); assert.ok(await p.getByRole("button", { name: "Valider mon avis" }).isDisabled(), "pas d’avis sans prix choisi");

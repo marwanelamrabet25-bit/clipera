@@ -34,6 +34,7 @@ La clé serveur Supabase, qui contourne les droits, ne sert qu'à supprimer un c
 - Il ne peut ni supprimer, ni envoyer, ni publier.
 - Sans clé d'API, l'assistant répond aux demandes courantes (journée, relances, retards, bilan) par calcul sur les données.
 - Modèle : `claude-opus-5-6` par défaut. Il impose une conservation de 30 jours des échanges chez Anthropic. Si le modèle décline une demande, un modèle de repli est essayé (`fallbacks`).
+- Autre voie : un modèle nommé `fournisseur/modèle` passe par Vercel AI Gateway, au même format de messages, sans les options propres à Claude (`src/lib/ai/client.ts`). Les outils, les validations et les contrôles sont identiques.
 
 ## Voix
 

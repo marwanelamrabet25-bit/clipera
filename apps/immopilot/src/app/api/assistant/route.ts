@@ -5,7 +5,7 @@ import { getMembers, getSession, getStatuses } from "@/lib/session";
 import { createClient } from "@/lib/supabase/server";
 import { UserError } from "@/lib/action";
 import { aiConfigured } from "@/lib/ai/config";
-import { COMMON, aiError, anthropic } from "@/lib/ai/client";
+import { aiError, getAI, outOfCredit } from "@/lib/ai/client";
 import { nowContext, pageContext, systemPrompt } from "@/lib/ai/prompt";
 import { TOOLS, asJson, describeTools } from "@/lib/ai/tools";
 import { essential } from "@/lib/ai/essential";
@@ -24,7 +24,7 @@ export async function POST(req: NextRequest) {
   if (!conv) conv = (await s.db.from("ai_conversations").insert({ organization_id: s.org, title: message.replace(/\s+/g, " ").slice(0, 80) }).select("id, title").single()).data; if (!conv) return Response.json({ error: "La conversation n’a pas pu être ouverte." }, { status: 500 }); const cid = conv.id;
   const [past, props, where] = await Promise.all([s.db.from("ai_messages").select("role, content, cards").eq("conversation_id", cid).order("created_at", { ascending: false }).limit(24), s.db.from("ai_action_proposals").select("summary, status").eq("conversation_id", cid).order("created_at", { ascending: false }).limit(10), pageContext(s, path)]);
   const um = await s.db.from("ai_messages").insert({ organization_id: s.org, conversation_id: cid, role: "user", content: message, input_mode: mode, context: { path: path ?? null } }).select("id").single(); if (um.error) return Response.json({ error: "Votre message n’a pas pu être enregistré." }, { status: 500 });
-  const abort = new AbortController(); req.signal.addEventListener("abort", () => abort.abort()); const enc = new TextEncoder();
+  const ai = aiConfigured() ? await getAI() : null; const abort = new AbortController(); req.signal.addEventListener("abort", () => abort.abort()); const enc = new TextEncoder();
 
   const stream = new ReadableStream({ async start(ctl) {
     const send = (e: Ev) => { try { ctl.enqueue(enc.encode(JSON.stringify(e) + "\n")); } catch { /* client parti */ } };
@@ -32,15 +32,15 @@ export async function POST(req: NextRequest) {
     const finish = async () => { const { data } = await s.db.from("ai_messages").insert({ organization_id: s.org, conversation_id: cid, role: "assistant", content: text.trim(), cards: asJson(cards) }).select("id").single(); if (data && made.length) await s.db.from("ai_action_proposals").update({ message_id: data.id }).in("id", made); await s.db.from("ai_conversations").update({ updated_at: new Date().toISOString() }).eq("id", cid); send({ e: "done", id: data?.id ?? "" }); };
     try {
       send({ e: "conv", id: cid, title: conv!.title });
-      if (!aiConfigured()) { const r = await essential(message, s); text = r.text; send({ e: "text", d: text }); addCards(r.cards); await finish(); return; }
+      if (!ai) { const r = await essential(message, s); text = r.text; send({ e: "text", d: text }); addCards(r.cards); await finish(); return; }
       const [members, statuses] = await Promise.all([getMembers(), getStatuses()]); const old = (past.data ?? []).reverse(); while (old.length && old[0].role !== "user") old.shift();
       const history: M[] = []; for (const m of old) { const c = m.content || "(sans texte)"; const last = history.at(-1); if (last && last.role === m.role) last.content = `${last.content as string}\n\n${c}`; else history.push({ role: m.role as "user" | "assistant", content: c }); } if (history.at(-1)?.role === "user") history.push({ role: "assistant", content: "(réponse interrompue)" });
       const seen = old.flatMap((m) => (m.cards as unknown as Card[]) ?? []).slice(-6).map((c) => `${c.title} (${c.href})`); const state = (props.data ?? []).reverse().map((x) => `${x.summary} : ${{ proposee: "en attente de validation", executee: "validée et enregistrée", annulee: "annulée par l’utilisateur", echouee: "échec" }[x.status]}`);
       const ctx = [nowContext(), where, seen.length && `Fiches déjà affichées : ${[...new Set(seen)].join(" ; ")}`, state.length && `Actions préparées plus tôt : ${state.join(" ; ")}`, mode === "voix" && "Message dicté, transcrit automatiquement."].filter(Boolean).join("\n");
-      const messages: M[] = [...history, { role: "user", content: [{ type: "text", text: `<contexte>\n${ctx}\n</contexte>` }, { type: "text", text: message }] }]; const system = systemPrompt(s, members, statuses); const tools = describeTools(); let retry = 0, max = 6000;
+      const messages: M[] = [...history, { role: "user", content: [{ type: "text", text: `<contexte>\n${ctx}\n</contexte>` }, { type: "text", text: message }] }]; const system = systemPrompt(s, members, statuses); const tools = describeTools(ai.claude); let retry = 0, max = 6000;
       for (let round = 0; ; round++) {
         if (round >= ROUNDS) { const t = "Cette demande comporte trop d’étapes. Découpez-la en deux messages."; send({ e: "text", d: `\n\n${t}` }); text += `\n\n${t}`; break; }
-        let started = false; const st = anthropic().beta.messages.stream({ ...COMMON, max_tokens: max, system, tools, messages, cache_control: { type: "ephemeral" } }, { signal: abort.signal });
+        let started = false; const st = ai.client.beta.messages.stream({ ...ai.common, max_tokens: max, system, tools, messages, ...(ai.claude && { cache_control: { type: "ephemeral" as const } }) }, { signal: abort.signal });
         st.on("text", (d) => { if (!started && text && !/\n$/.test(text)) { text += "\n\n"; send({ e: "text", d: "\n\n" }); } started = true; text += d; send({ e: "text", d }); });
         let msg: Anthropic.Beta.BetaMessage; const before = text; try { msg = await st.finalMessage(); retry = 0; } catch (e) { if (abort.signal.aborted || e instanceof Anthropic.APIError || retry++ >= 2 || text !== before) throw e; continue; } // entrée d'outil illisible : on relance ce tour
         const stop = msg.stop_reason as string;
@@ -60,8 +60,10 @@ export async function POST(req: NextRequest) {
         messages.push({ role: "user", content: results });
       }
       if (!text.trim()) { text = made.length ? "J’ai préparé ce qui suit. Vérifiez, puis validez." : "Je n’ai pas de réponse à cette demande."; send({ e: "text", d: text }); } await finish();
-    } catch (e) { if (!abort.signal.aborted) { console.error("assistant", e instanceof Error ? e.message : e); send({ e: "error", message: aiError(e) }); } if (text.trim() || made.length) await finish(); }
-    finally { try { ctl.close(); } catch { /* déjà fermé */ } }
+    } catch (e) {
+      if (!abort.signal.aborted && outOfCredit(e) && !text.trim() && !made.length) { console.error("assistant", (e as Error).message); try { const r = await essential(message, s); text = `${aiError(e)} Voici ce que je peux calculer sur vos données.\n\n${r.text}`; send({ e: "text", d: text }); addCards(r.cards); await finish(); return; } catch (x) { console.error("assistant", x); } }
+      if (!abort.signal.aborted) { console.error("assistant", e instanceof Error ? e.message : e); send({ e: "error", message: aiError(e) }); } if (text.trim() || made.length) await finish();
+    } finally { try { ctl.close(); } catch { /* déjà fermé */ } }
   }, cancel() { abort.abort(); } });
   return new Response(stream, { headers: { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-store", "X-Accel-Buffering": "no" } });
 }

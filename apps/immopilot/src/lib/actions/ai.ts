@@ -6,7 +6,7 @@ import { getSession } from "@/lib/session";
 import { MARKETING_KIND } from "@/lib/constants";
 import { missingFacts, type ListingProperty } from "@/lib/listing";
 import { aiConfigured } from "@/lib/ai/config";
-import { COMMON, aiError, anthropic } from "@/lib/ai/client";
+import { aiError, getAI } from "@/lib/ai/client";
 import { TOOLS, asJson } from "@/lib/ai/tools";
 import type { Card, Msg, Proposal, ProposalPayload } from "@/lib/ai/types";
 
@@ -39,7 +39,7 @@ export async function aiListing(propertyId: string, kind: string, wish: string):
     const p = must(await s.db.from("properties").select("title, type, reference, city, postal_code, price, surface, land_surface, rooms, bedrooms, bathrooms, floor, year_built, heating, dpe, ges, features, description").eq("id", v.p).eq("organization_id", s.org).single()); const m = (await s.db.from("mandates").select("fee_payer, fee_percent, fee_amount").eq("property_id", v.p).eq("status", "actif").limit(1).maybeSingle()).data;
     const facts = Object.fromEntries(Object.entries({ ...p, honoraires: m, contact: `${s.profile.first_name} ${s.profile.last_name}, ${s.orgName}`, telephone: s.profile.phone }).filter(([, x]) => x != null && !(Array.isArray(x) && !x.length))); const len = { annonce: "900 à 1 400 caractères", email: "600 à 900 caractères, avec objet, salutation et signature", facebook: "400 à 700 caractères", instagram: "300 à 500 caractères, suivis de 3 à 5 mots-dièse sobres" }[v.k];
     try {
-      const r = await anthropic().beta.messages.create({ ...COMMON, output_config: { ...COMMON.output_config, format: { type: "json_schema", schema: { type: "object", properties: { titre: { type: "string" }, texte: { type: "string" } }, required: ["titre", "texte"], additionalProperties: false } } }, max_tokens: 6000,
+      const { client, common } = await getAI(); const r = await client.beta.messages.create({ ...common, output_config: { ...common.output_config, format: { type: "json_schema", schema: { type: "object", properties: { titre: { type: "string" }, texte: { type: "string" } }, required: ["titre", "texte"], additionalProperties: false } } }, max_tokens: 6000,
         system: "Tu rédiges des textes commerciaux pour une agence immobilière française. Tu n’utilises que les informations de la fiche fournie : aucune surface, aucun équipement, diagnostic, distance, commerce, transport ou qualité qui n’y figure pas. Si une information manque, n’en parle pas. Style précis et sobre, phrases courtes, sans superlatif creux, sans emoji, sans majuscules d’accroche. Reprends le prix, les honoraires et le DPE exactement tels que fournis. Rien qui décrive l’acquéreur souhaité ou le voisinage par ses habitants.",
         messages: [{ role: "user", content: `Type de texte : ${MARKETING_KIND[v.k as keyof typeof MARKETING_KIND]} (${len}).\n<fiche>\n${JSON.stringify(facts, null, 1)}\n</fiche>\nNon renseigné, donc à ne pas mentionner : ${missingFacts(p as ListingProperty).join(", ") || "rien de notable"}.${v.w ? `\nConsigne de l’utilisateur : ${v.w}` : ""}` }] });
       if ((r.stop_reason as string) !== "end_turn") throw new UserError("La rédaction n’a pas abouti. Réessayez."); const o = Out.parse(JSON.parse(r.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join(""))); return { ok: true, data: { title: o.titre.slice(0, 200), body: o.texte.slice(0, 10_000) } };

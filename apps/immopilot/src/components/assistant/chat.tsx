@@ -16,8 +16,8 @@ import { Mark } from "../shell/logo";
 import { Wave, clock, useRecorder } from "./recorder";
 
 export type ChatApi = ReturnType<typeof useChat>;
-export function useChat(initial: Msg[] = [], cid: string | null = null, onConv?: (id: string) => void) {
-  const [msgs, setMsgs] = useState<Msg[]>(initial); const [conv, setConv] = useState(cid); const [busy, setBusy] = useState(false); const [step, setStep] = useState<string | null>(null); const path = usePathname(); const router = useRouter(); const ctl = useRef<AbortController | null>(null); const live = useRef({ conv, busy, path, onConv }); useEffect(() => { live.current = { conv, busy, path, onConv }; });
+export function useChat(initial: Msg[] = [], cid: string | null = null) {
+  const [msgs, setMsgs] = useState<Msg[]>(initial); const [conv, setConv] = useState(cid); const [busy, setBusy] = useState(false); const [step, setStep] = useState<string | null>(null); const path = usePathname(); const router = useRouter(); const ctl = useRef<AbortController | null>(null); const live = useRef({ conv, busy, path }); useEffect(() => { live.current = { conv, busy, path }; });
   const send = useCallback(async (text: string, mode: "texte" | "voix" = "texte") => {
     const t = text.trim(); if (!t || live.current.busy) return; live.current.busy = true; const uid = crypto.randomUUID(), aid = crypto.randomUUID(); const now = new Date().toISOString(); const patch = (f: (m: Msg) => Msg) => setMsgs((l) => l.map((m) => (m.id === aid ? f(m) : m)));
     setMsgs((l) => [...l, { id: uid, role: "user", content: t, input_mode: mode, cards: [], proposals: [], created_at: now }, { id: aid, role: "assistant", content: "", input_mode: "texte", cards: [], proposals: [], created_at: now }]); setBusy(true); setStep("Analyse de la demande"); ctl.current = new AbortController(); let failed: string | null = null, any = false;
@@ -26,7 +26,7 @@ export function useChat(initial: Msg[] = [], cid: string | null = null, onConv?:
       if (!r.ok || !r.body) failed = (await r.json().catch(() => ({}))).error ?? "L’assistant ne répond pas."; else {
         const rd = r.body.pipeThrough(new TextDecoderStream()).getReader(); let buf = "";
         for (;;) { const { value, done } = await rd.read(); if (done) break; buf += value; const parts = buf.split("\n"); buf = parts.pop()!; for (const line of parts) { if (!line) continue; const e = JSON.parse(line) as Ev; any = true;
-          if (e.e === "conv") { setConv(e.id); live.current.conv = e.id; live.current.onConv?.(e.id); } else if (e.e === "step") setStep(e.label); else if (e.e === "text") { setStep(null); patch((m) => ({ ...m, content: m.content + e.d })); } else if (e.e === "card") patch((m) => ({ ...m, cards: [...m.cards, e.card] })); else if (e.e === "proposal") patch((m) => ({ ...m, proposals: [...m.proposals, e.p] })); else if (e.e === "error") failed = e.message; } }
+          if (e.e === "conv") { setConv(e.id); live.current.conv = e.id; } else if (e.e === "step") setStep(e.label); else if (e.e === "text") { setStep(null); patch((m) => ({ ...m, content: m.content + e.d })); } else if (e.e === "card") patch((m) => ({ ...m, cards: [...m.cards, e.card] })); else if (e.e === "proposal") patch((m) => ({ ...m, proposals: [...m.proposals, e.p] })); else if (e.e === "error") failed = e.message; } }
       }
     } catch (e) { if ((e as Error).name !== "AbortError") failed = navigator.onLine ? "La réponse a été interrompue." : "Pas de connexion : l’assistant a besoin du réseau."; }
     if (failed) { const f = failed; patch((m) => ({ ...m, content: m.content ? `${m.content}\n\n${f}` : f })); } else if (!any) setMsgs((l) => l.filter((m) => m.id !== aid)); setBusy(false); live.current.busy = false; setStep(null);

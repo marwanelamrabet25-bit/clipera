@@ -35,7 +35,7 @@ Crée une agence fictive et trois comptes (`camille.demo@example.com` propriéta
 | `pnpm lint` · `pnpm typecheck` | Règles de code et types |
 | `pnpm test` | 9 tests unitaires : dates de Paris, téléphones, textes d'annonce |
 | `pnpm db:test` | 15 tests sur la vraie base : isolation, rôles, registre, RGPD, statistiques |
-| `pnpm test:e2e` | 46 tests dans un vrai navigateur, application et démonstration lancées |
+| `pnpm test:e2e` | 53 tests dans un vrai navigateur, application et démonstration lancées. Les 6 de `passerelle` demandent une seconde application (voir l’en-tête du fichier) |
 
 Les tests de l'assistant utilisent un faux serveur de modèle, à lancer à la place de l'API : voir [ENVIRONMENT.md](ENVIRONMENT.md#tester-lassistant-sans-clé).
 

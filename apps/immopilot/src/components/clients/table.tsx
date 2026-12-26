@@ -20,7 +20,7 @@ const COLS: Column<ContactRow>[] = [
   { key: "email", label: "Email", hidden: true, cell: (c) => (c.email ? <a href={`mailto:${c.email}`} className="block truncate hover:text-brand-ink">{c.email}</a> : <span className="text-muted">—</span>) },
   { key: "ville", label: "Ville", sort: "ville", cell: (c) => (c.city ? <span className="block max-w-36 truncate" title={c.city}>{c.city}</span> : <span className="text-muted">—</span>) },
   { key: "budget", label: "Budget", right: true, cell: (c) => (c.buyer_criteria?.budget_max ? eur(c.buyer_criteria.budget_max) : <span className="text-muted">—</span>) },
-  { key: "echange", label: "Dernier échange", sort: "echange", cell: (c) => <span className="whitespace-nowrap text-ink-2">{c.last_contact_at ? ago(c.last_contact_at) : <span className="text-muted">Aucun</span>}</span> },
+  { key: "echange", label: "Dernier échange", sort: "echange", cell: (c) => <span className="whitespace-nowrap text-ink-2" suppressHydrationWarning>{c.last_contact_at ? ago(c.last_contact_at) : <span className="text-muted">Aucun</span>}</span> },
   { key: "responsable", label: "Responsable", cell: (c) => <span className="whitespace-nowrap text-ink-2"><MemberName id={c.assigned_to} /></span> },
 ];
 

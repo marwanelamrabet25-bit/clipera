@@ -9,8 +9,9 @@
 | `NEXT_PUBLIC_SITE_URL` | oui | Adresse de l'application, reprise dans les emails |
 | `SUPABASE_SECRET_KEY` | conseillée | Suppression de compte uniquement. **Serveur seulement** |
 | `ANTHROPIC_API_KEY` | non | Assistant et rédaction. Sans elle : réponses calculées et textes tirés de la fiche |
-| `IMMOPILOT_AI_MODEL` | non | Modèle, `claude-opus-5-6` par défaut |
-| `IMMOPILOT_AI_EFFORT` | non | `low`, `medium` (défaut) ou `high` |
+| `IMMOPILOT_AI_MODEL` | non | Modèle, `claude-opus-5-6` par défaut. Avec un « / », par exemple `mistral/mistral-large-3`, l'assistant passe par Vercel AI Gateway au lieu de l'API Claude |
+| `AI_GATEWAY_API_KEY` | non | Inutile sur Vercel, où l'identité du déploiement suffit. À fournir ailleurs pour utiliser AI Gateway |
+| `IMMOPILOT_AI_EFFORT` | non | `low`, `medium` (défaut) ou `high`. Modèles Claude directs seulement |
 | `DEEPGRAM_API_KEY` | non | Dictée. Sans elle, les boutons sont masqués |
 | `SMTP_HOST` `SMTP_PORT` `SMTP_USER` `SMTP_PASSWORD` `SMTP_FROM` | non | Emails d'invitation. Sans eux, le lien s'affiche pour être transmis |
 
@@ -30,6 +31,15 @@ Paramètres → Services connectés indique ce qui est configuré. Ne jamais pr�
 6. Créer un premier compte et refaire le parcours : inscription, client, bien, visite, compte rendu, dictée.
 
 Ne jamais lancer les tests ni la démonstration sur la production : les deux refusent une base non locale.
+
+## Assistant avec l'offre gratuite de Vercel
+
+Vercel offre 5 $ de crédit AI Gateway par mois, sans achat, sur une partie des modèles. Les modèles Claude n'en font pas partie ; `mistral/mistral-large-3` en fait partie (relevé le 26 décembre 2026).
+
+1. Dans Vercel, enregistrer un moyen de paiement : il est exigé pour débloquer le crédit. Ne pas acheter de crédit ni activer la recharge automatique : un achat met fin au crédit offert.
+2. Ajouter `IMMOPILOT_AI_MODEL=mistral/mistral-large-3` en production, puis redéployer.
+
+Chaque demande exclut les fournisseurs qui entraînent leurs modèles sur les échanges. Crédit épuisé : l'assistant le dit et répond par des calculs jusqu'au mois suivant.
 
 ## Tester l'assistant sans clé
 
