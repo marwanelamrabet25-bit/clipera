@@ -10,7 +10,7 @@ import { Badge, EmptyState } from "../ui/misc";
 import { Button } from "../ui/button";
 import { useForms } from "../forms";
 import { MemberName, useApp } from "../app-context";
-import { List } from "./bits";
+import { List, useNow } from "./bits";
 
 export type ApptRow = { id: string; type: string; title: string; starts_at: string; ends_at: string; status: string; location: string | null; assigned_to?: string | null; contacts?: { id: string; display_name: string | null } | null; properties?: { id: string; title: string | null; type: string; city: string } | null; visits?: { id: string; status?: string } | null };
 export const useEditAppointment = () => { const { edit } = useForms(); return async (id: string) => { const a = await loadAppointment(id); if (a) edit("appointment", id, { ...a, duration: String(a.duration), reminder_minutes: a.reminder_minutes == null ? "" : String(a.reminder_minutes) }); }; };
@@ -18,7 +18,7 @@ export const useEditAppointment = () => { const { edit } = useForms(); return as
 export function DateBlock({ at, muted }: { at: string; muted?: boolean }) { return <span className={cn("num w-14 shrink-0 text-center", muted && "opacity-60")}><span className="block text-xs capitalize text-muted">{weekday(at)}</span><span className="block font-medium">{dayMonth(at)}</span></span>; }
 
 export function ApptLine({ a, showDate = true }: { a: ApptRow; showDate?: boolean }) {
-  const open = useEditAppointment(); const c = APPOINTMENT_COLOR[a.type]; const off = a.status === "annule"; const past = Date.parse(a.ends_at) < Date.now();
+  const open = useEditAppointment(); const c = APPOINTMENT_COLOR[a.type]; const off = a.status === "annule"; const past = Date.parse(a.ends_at) < useNow();
   return (
     <button type="button" onClick={() => open(a.id)} className={cn("flex w-full items-center gap-3.5 px-4 py-3 text-left hover:bg-canvas", (off || past) && "opacity-70")}>{showDate && <DateBlock at={a.starts_at} />}<span className="w-1 self-stretch rounded-full" style={{ background: c.bar }} aria-hidden />
       <span className="min-w-0 flex-1"><span className={cn("block truncate font-medium", off && "line-through")}>{a.title}</span><span className="num block truncate text-sm text-muted">{time(a.starts_at)} à {time(a.ends_at)} · {label(APPOINTMENT_TYPE, a.type)}{a.location && ` · ${a.location}`}</span></span>{off && <Badge>Annulé</Badge>}</button>
@@ -33,8 +33,8 @@ export function ApptPanel({ items, defaults }: { items: ApptRow[]; defaults: Rec
 
 export type VisitLineRow = { id: string; status: string; scheduled_at: string; assigned_to: string | null; contacts?: { id: string; display_name: string | null } | null; properties?: { id: string; title: string | null; type: string; city: string; address?: string | null } | null; visit_reports?: { interest: string | null; next_action?: string | null; comments?: string | null } | null };
 export function VisitState({ v }: { v: VisitLineRow }) {
-  const { today } = useApp(); if (v.visit_reports) return v.visit_reports.interest ? <Badge tone={INTEREST_TONE[v.visit_reports.interest]}>Intérêt {label(INTEREST, v.visit_reports.interest).toLowerCase()}</Badge> : <Badge tone="ok">Compte rendu fait</Badge>;
-  if (v.status !== "annulee" && parisDate(v.scheduled_at) <= today && Date.parse(v.scheduled_at) < Date.now()) return <Badge tone="warn">Compte rendu à faire</Badge>; return <Badge tone={VISIT_TONE[v.status]}>{label(VISIT_STATUS, v.status)}</Badge>;
+  const { today } = useApp(); const now = useNow(); if (v.visit_reports) return v.visit_reports.interest ? <Badge tone={INTEREST_TONE[v.visit_reports.interest]}>Intérêt {label(INTEREST, v.visit_reports.interest).toLowerCase()}</Badge> : <Badge tone="ok">Compte rendu fait</Badge>;
+  if (v.status !== "annulee" && parisDate(v.scheduled_at) <= today && Date.parse(v.scheduled_at) < now) return <Badge tone="warn">Compte rendu à faire</Badge>; return <Badge tone={VISIT_TONE[v.status]}>{label(VISIT_STATUS, v.status)}</Badge>;
 }
 export function VisitLine({ v, by = "both" }: { v: VisitLineRow; by?: "contact" | "property" | "both" }) {
   const name = by === "contact" ? (v.contacts?.display_name ?? "Visiteur non précisé") : by === "property" ? propertyFull(v.properties) : [v.contacts?.display_name, propertyFull(v.properties)].filter(Boolean).join(" · ");

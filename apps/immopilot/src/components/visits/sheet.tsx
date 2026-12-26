@@ -7,14 +7,14 @@ import { dateTime } from "@/lib/format";
 import type { VisitFull } from "@/lib/visit";
 import { Button } from "../ui/button";
 import { Badge, Facts, Panel } from "../ui/misc";
-import { RecordHeader } from "../records/bits";
+import { RecordHeader, useNow } from "../records/bits";
 import { useEditAppointment } from "../records/appointments";
 import { useApp } from "../app-context";
 import { useUi } from "../shell/shell";
 import { ReportForm, visitTitle, when } from "./report-form";
 import { VisitInfo } from "./info";
 export function VisitSheet({ v }: { v: VisitFull }) {
-  const editAppt = useEditAppointment(); const { openAssistant } = useUi(); const { ai, voice } = useApp(); const r = v.visit_reports; const [editing, setEditing] = useState(false); const past = Date.parse(v.scheduled_at) < Date.now(); const off = v.status === "annulee";
+  const editAppt = useEditAppointment(); const { openAssistant } = useUi(); const { ai, voice } = useApp(); const r = v.visit_reports; const [editing, setEditing] = useState(false); const past = Date.parse(v.scheduled_at) < useNow(); const off = v.status === "annulee";
   return (
     <><RecordHeader back={{ href: "/visites", label: "Visites" }} title={visitTitle(v)} badges={<Badge tone={VISIT_TONE[v.status]}>{label(VISIT_STATUS, v.status)}</Badge>} sub={<span className="num">{when(v)}</span>}>{!off && !r && <Button variant={past ? "secondary" : "primary"} asChild className="max-md:flex-1"><Link href={`/visites/${v.id}/terrain`}><Footprints />Mode terrain</Link></Button>}<Button onClick={() => v.appointments && editAppt(v.appointments.id)}><Pencil />Modifier</Button></RecordHeader>
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">

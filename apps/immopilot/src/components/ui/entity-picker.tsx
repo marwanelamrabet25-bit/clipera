@@ -9,8 +9,8 @@ import { pickEntities, saveContact, type Pick } from "@/lib/actions/records";
 type Kind = "contact" | "property" | "transaction" | "mandate";
 const TXT: Record<Kind, [string, string]> = { contact: ["Choisir un client", "Nom, téléphone, ville…"], property: ["Choisir un bien", "Ville, adresse, référence…"], transaction: ["Choisir un dossier", "Nom du dossier…"], mandate: ["Choisir un mandat", "Rechercher…"] };
 
-export function EntityPicker({ kind, value, onChange, id, invalid, disabled }: { kind: Kind; value: string | null; onChange: (id: string | null, label?: string) => void; id?: string; invalid?: boolean; disabled?: boolean }) {
-  const [open, setOpen] = useState(false); const [q, setQ] = useState(""); const [items, setItems] = useState<Pick[]>([]); const [busy, setBusy] = useState(false);
+export function EntityPicker({ kind, value, onChange, id, invalid, disabled, autoOpen = false }: { kind: Kind; value: string | null; onChange: (id: string | null, label?: string) => void; id?: string; invalid?: boolean; disabled?: boolean; autoOpen?: boolean }) {
+  const [open, setOpen] = useState(autoOpen); const [q, setQ] = useState(""); const [items, setItems] = useState<Pick[]>([]); const [busy, setBusy] = useState(false);
   const [known, setKnown] = useState<Pick | null>(null); const [active, setActive] = useState(0); const [err, setErr] = useState(""); const list = useId(); const seq = useRef(0);
   useEffect(() => { if (value && known?.id !== value) pickEntities(kind, "", value).then((r) => setKnown(r[0] ?? null)); }, [value, kind, known?.id]);
   useEffect(() => {
@@ -28,7 +28,7 @@ export function EntityPicker({ kind, value, onChange, id, invalid, disabled }: {
   const shown = value ? known : null;
   return (
     <Popover open={open} onOpenChange={(o) => !disabled && setOpen(o)} className="w-[var(--radix-popover-trigger-width)] min-w-64 p-0" trigger={
-      <button type="button" id={id} disabled={disabled} aria-invalid={invalid || undefined} className={cn(inputStyles, "flex items-center gap-2 text-left")}>
+      <button type="button" id={id} disabled={disabled} role="combobox" aria-expanded={open} aria-haspopup="listbox" aria-controls={list} aria-invalid={invalid || undefined} className={cn(inputStyles, "flex items-center gap-2 text-left")}>
         <span className={cn("flex-1 truncate", !value && "text-[#98a2b3]")}>{value ? (shown?.label ?? "…") : TXT[kind][0]}</span>
         {value && !disabled ? <span role="button" tabIndex={0} aria-label="Retirer" className="-mr-1 grid size-7 place-items-center text-muted hover:text-ink" onPointerDown={(e) => { e.preventDefault(); e.stopPropagation(); onChange(null); }} onKeyDown={(e) => { if (e.key === "Enter") { e.stopPropagation(); onChange(null); } }}><X className="size-3.5" /></span> : <ChevronsUpDown className="size-3.5 text-muted" aria-hidden />}
       </button>}>

@@ -20,8 +20,8 @@ export const Input = ({ className, ...p }: React.ComponentProps<"input">) => <in
 export const Textarea = ({ className, ...p }: React.ComponentProps<"textarea">) => <textarea rows={3} className={cn(inputStyles, "h-auto min-h-20 resize-y py-2 leading-relaxed max-md:h-auto", className)} {...p} />;
 export function Select({ options, className, placeholder, ...p }: React.ComponentProps<"select"> & { options: Option[]; placeholder?: string }) {
   return (
-    <span className="relative block min-w-0">
-      <select className={cn(inputStyles, "appearance-none truncate pr-8", className)} {...p}>{placeholder != null && <option value="">{placeholder}</option>}{options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}</select>
+    <span className={cn("relative block min-w-0", className && /(^|\s)w-/.test(className) && "shrink-0", className)}>
+      <select className={cn(inputStyles, "appearance-none truncate pr-8")} {...p}>{placeholder != null && <option value="">{placeholder}</option>}{options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}</select>
       <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 size-4 -translate-y-1/2 text-muted" aria-hidden />
     </span>
   );
@@ -33,12 +33,12 @@ export function Switch({ checked, onChange, label, disabled }: { checked: boolea
   return <S.Root aria-label={label} checked={checked} disabled={disabled} onCheckedChange={onChange} className="relative h-5 w-9 shrink-0 rounded-full bg-line-2 transition-colors before:absolute before:-inset-3 data-[state=checked]:bg-brand disabled:opacity-50"><S.Thumb className="block size-4 translate-x-0.5 rounded-full bg-white shadow transition-transform data-[state=checked]:translate-x-[18px]" /></S.Root>;
 }
 /** Choix visibles d'un coup d'œil, unique ou multiple. */
-export function Chips({ options, value, onChange, multiple, label }: { options: Option[]; value: string | string[] | null | undefined; onChange: (v: string | string[]) => void; multiple?: boolean; label?: string }) {
+export function Chips({ options, value, onChange, multiple, label, required }: { options: Option[]; value: string | string[] | null | undefined; onChange: (v: string | string[]) => void; multiple?: boolean; label?: string; required?: boolean }) {
   const sel = Array.isArray(value) ? value : value ? [value] : [];
   return (
     <div role="group" aria-label={label} className="flex flex-wrap gap-1.5">
       {options.map((o) => { const on = sel.includes(o.value); return (
-        <button key={o.value} type="button" aria-pressed={on} onClick={() => onChange(multiple ? (on ? sel.filter((x) => x !== o.value) : [...sel, o.value]) : on ? "" : o.value)}
+        <button key={o.value} type="button" aria-pressed={on} onClick={() => onChange(multiple ? (on ? sel.filter((x) => x !== o.value) : [...sel, o.value]) : on && !required ? "" : o.value)}
           className={cn("h-8 rounded-md border px-2.5 text-sm transition-colors max-md:h-10 max-md:px-3", on ? "border-brand bg-brand-wash font-medium text-brand-ink" : "border-line-2 bg-surface text-ink-2 hover:border-[#c3c9d3] hover:bg-canvas")}>{o.label}</button>); })}
     </div>
   );

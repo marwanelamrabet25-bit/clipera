@@ -18,14 +18,14 @@ import { Menu, Modal, useConfirm } from "../ui/overlay";
 import { LinkTabs } from "../ui/tabs";
 import { MemberName, useApp } from "../app-context";
 import { useForms } from "../forms";
-import { RecordHeader, Timeline, useRun, type LogRow } from "../records/bits";
+import { RecordHeader, Timeline, useNow, useRun, type LogRow } from "../records/bits";
 import { TaskItem, TaskPanel, type TaskRow } from "../records/tasks";
 import { ApptLine, ApptPanel, type ApptRow } from "../records/appointments";
 import { DocumentPanel } from "../records/documents";
 type T = Tables<"transactions"> & { pipeline_stages: { label: string; kind: string } | null; properties: { id: string; title: string | null; type: string; city: string; price: number | null } | null; mandates: { id: string; number: number | null } | null; transaction_parties: { role: string; contacts: { id: string; display_name: string | null; phone: string | null; email: string | null } | null }[] };
 
 export function DealSheet({ t, logs, tasks, docs, appts, missing }: { t: T; logs: LogRow[]; tasks: TaskRow[]; docs: DocumentRow[]; appts: ApptRow[]; missing: { category: string; label: string }[] }) {
-  const tab = useSearchParams().get("onglet") ?? "vue"; const { stages, caps, today } = useApp(); const { create, edit } = useForms(); const { run, busy } = useRun(); const confirm = useConfirm(); const router = useRouter(); const ctx = { transaction_id: t.id, property_id: t.property_id }; const todo = tasks.filter((x) => x.status === "a_faire"); const nextA = appts.filter((a) => Date.parse(a.starts_at) > Date.now() && a.status !== "annule").reverse();
+  const now = useNow(); const tab = useSearchParams().get("onglet") ?? "vue"; const { stages, caps, today } = useApp(); const { create, edit } = useForms(); const { run, busy } = useRun(); const confirm = useConfirm(); const router = useRouter(); const ctx = { transaction_id: t.id, property_id: t.property_id }; const todo = tasks.filter((x) => x.status === "a_faire"); const nextA = appts.filter((a) => Date.parse(a.starts_at) > now && a.status !== "annule").reverse();
   const open = stages.filter((s) => s.kind === "ouvert"), ends = stages.filter((s) => s.kind !== "ouvert"); const cur = stages.find((s) => s.id === t.stage_id); const idx = open.findIndex((s) => s.id === t.stage_id); const editMe = () => edit("transaction", t.id, t);
   const go = async (id: string) => { const s = stages.find((x) => x.id === id)!; if (id === t.stage_id) return; if (s.kind !== "ouvert" && !(await confirm({ title: `Passer à « ${s.label} » ?`, body: s.kind === "gagne" ? (t.deed_date ? "Le dossier sera compté dans les ventes conclues." : "La date de l’acte n’est pas renseignée : la vente sera comptée à la date d’aujourd’hui.") : "Le dossier quitte le pipeline actif. Vous pourrez le rouvrir.", confirm: "Confirmer" }))) return; run(() => moveTransaction(t.id, id), `Dossier passé à « ${s.label} »`); };
   const dates: [string, string | null][] = [["Offre", t.offer_date], ["Compromis", t.compromis_date], ["Fin des conditions suspensives", t.loan_deadline], ["Acte définitif", t.deed_date]];

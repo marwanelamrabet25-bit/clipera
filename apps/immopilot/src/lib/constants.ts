@@ -4,6 +4,7 @@ export type Tone = "neutral" | "brand" | "ok" | "warn" | "bad";
 
 export const ROLE = { proprietaire: "Propriétaire", administrateur: "Administrateur", directeur: "Directeur", agent: "Agent", assistant: "Assistant" } as const;
 export const ROLE_HELP: Record<string, string> = {
+  proprietaire: "Tout, y compris nommer un autre propriétaire et supprimer l’espace.",
   administrateur: "Tout, y compris l’équipe et les réglages de l’espace.",
   directeur: "Tous les dossiers, les étapes, les alertes et les objectifs.",
   agent: "Clients, biens, mandats, visites et transactions.",

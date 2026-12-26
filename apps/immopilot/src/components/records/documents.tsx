@@ -54,7 +54,6 @@ export function useDocument() {
   const download = async (id: string) => { const r = await documentUrl(id, true); if (r.ok && r.data) window.location.assign(r.data.url); else if (!r.ok) toast.error(r.error); };
   const open = async (id: string) => { const r = await documentUrl(id); if (!r.ok || !r.data) { toast.error(r.ok ? "Fichier introuvable." : r.error); return; } if (/pdf|^image\/(png|jpe?g|webp)/.test(r.data.mime)) setView({ ...r.data, id }); else await download(id); };
   const viewer = <Modal open={!!view} onOpenChange={(o) => !o && setView(null)} title={view?.name ?? ""} className="flex h-[92dvh] max-w-5xl flex-col [&>div:first-of-type]:min-h-0 [&>div:first-of-type]:flex-1" footer={<><Button onClick={() => view && download(view.id)}><Download />Télécharger</Button><Button variant="primary" onClick={() => setView(null)}>Fermer</Button></>}>
-    {/* eslint-disable-next-line @next/next/no-img-element */}
     {view && (view.mime.includes("pdf") ? <iframe src={view.url} title={view.name} className="h-full w-full rounded-md border" /> : <img src={view.url} alt={view.name} className="mx-auto h-full max-w-full object-contain" />)}</Modal>;
   return { open, download, viewer };
 }

@@ -9,7 +9,7 @@ export const m2 = (n: number | null | undefined) => (n == null ? "—" : `${numF
 
 type D = string | Date;
 const d = (v: D) => (typeof v === "string" ? new Date(v.length === 10 ? `${v}T12:00:00Z` : v) : v);
-const fmt = (o: Intl.DateTimeFormatOptions) => { const f = new Intl.DateTimeFormat("fr-FR", { timeZone: TZ, ...o }); return (v: D | null | undefined) => (v ? f.format(d(v)) : "—"); };
+const fmt = (o: Intl.DateTimeFormatOptions) => { const f = new Intl.DateTimeFormat("fr-FR", { timeZone: TZ, ...o }); return (v: D | null | undefined) => (v ? f.format(d(v)).replace(/(^|\s)1 (?=\p{L})/u, "$11er ") : "—"); };
 
 export const dateShort = fmt({ day: "2-digit", month: "2-digit", year: "numeric" });
 export const dateMid = fmt({ day: "numeric", month: "short", year: "numeric" });

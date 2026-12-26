@@ -9,6 +9,7 @@ import { Sheet, useConfirm } from "./ui/overlay";
 import { Button } from "./ui/button";
 import { Chips, Field, Input, Select, Switch, Tags, Textarea } from "./ui/field";
 import { EntityPicker } from "./ui/entity-picker";
+import { phoneFr } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { Option } from "@/lib/constants";
 import type { Result } from "@/lib/action";
@@ -23,7 +24,7 @@ export type FormProps = { schema: z.ZodType; fields: FieldDef[]; defaults: V; su
 const SPAN = { 2: "sm:col-span-2", 3: "sm:col-span-3", 4: "sm:col-span-4", 6: "sm:col-span-6" };
 
 export function useEntityForm({ schema, fields, defaults, submit, success, onDone }: FormProps) {
-  const form = useForm<FieldValues>({ resolver: zodResolver(schema as never) as unknown as Resolver<FieldValues>, defaultValues: defaults, shouldFocusError: true });
+  const form = useForm<FieldValues>({ resolver: zodResolver(schema as never) as unknown as Resolver<FieldValues>, defaultValues: Object.fromEntries(Object.entries(defaults).map(([k, v]) => [k, typeof v === "string" && v && fields.some((f) => f.name === k && f.type === "tel") ? phoneFr(v) : v])), shouldFocusError: true });
   const [warn, setWarn] = useState<{ text: string; confirm?: string } | null>(null); const [busy, setBusy] = useState(false);
   const run = async (force?: boolean) => {
     setBusy(true); const raw = form.getValues();
@@ -54,7 +55,7 @@ export function FormFields({ form, fields }: { form: ReturnType<typeof useEntity
           const s = (c.value ?? "") as string;
           if (t === "textarea") return <Textarea {...base} rows={f.rows ?? 3} value={s} onChange={(e) => change(e.target.value)} />;
           if (t === "select") return <Select {...base} value={s} options={f.options ?? []} placeholder={f.placeholder} onChange={(e) => change(e.target.value)} />;
-          if (t === "chips" || t === "multi") return <Chips label={f.label} multiple={t === "multi"} options={f.options ?? []} value={c.value as string[]} onChange={change} />;
+          if (t === "chips" || t === "multi") return <Chips required label={f.label} multiple={t === "multi"} options={f.options ?? []} value={c.value as string[]} onChange={change} />;
           if (t === "tags") return <Tags id={id} value={(c.value as string[]) ?? []} onChange={change} placeholder={f.placeholder} suggestions={f.suggestions} />;
           if (t === "contact" || t === "property" || t === "transaction" || t === "mandate") return <EntityPicker id={id} kind={t} value={(c.value as string) || null} onChange={change} invalid={!!err} disabled={f.disabled} />;
           if (t === "money" || t === "number") return <span className="relative block"><Input {...base} inputMode="decimal" autoComplete="off" value={c.value == null ? "" : typeof c.value === "number" ? (t === "money" ? c.value.toLocaleString("fr-FR") : String(c.value).replace(".", ",")) : String(c.value)} className="num pr-9" onChange={(e) => change(e.target.value)} onBlur={() => { const n = s && Number(String(s).replace(/[\s\u202f\u00a0]/g, "").replace(",", ".")); if (typeof n === "number" && !Number.isNaN(n)) set(f.name, t === "money" ? n.toLocaleString("fr-FR", { maximumFractionDigits: 0 }) : String(n).replace(".", ",")); c.onBlur(); }} /><span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-muted">{f.suffix ?? (t === "money" ? "€" : "")}</span></span>;

@@ -13,7 +13,9 @@
     "db:types": "supabase gen types typescript --local --schema public > src/lib/supabase/database.types.ts",
     "db:test": "node --test tests/db/*.test.mjs",
     "test": "node --test --experimental-strip-types tests/unit/*.test.mts",
-    "seed:demo": "node scripts/seed-demo.mjs"
+    "seed:demo": "node scripts/seed-demo.mjs",
+    "test:e2e": "node --test e2e/*.test.mjs",
+    "test:ai-mock": "node tests/ai/mock-anthropic.mjs"
   },
   "packageManager": "pnpm@10.28.0",
   "dependencies": {

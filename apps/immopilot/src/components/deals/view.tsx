@@ -1,8 +1,8 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { DndContext, DragOverlay, KeyboardSensor, PointerSensor, TouchSensor, closestCorners, useDraggable, useDroppable, useSensor, useSensors } from "@dnd-kit/core";
+import { DndContext, DragOverlay, KeyboardSensor, PointerSensor, TouchSensor, closestCorners, pointerWithin, useDraggable, useDroppable, useSensor, useSensors } from "@dnd-kit/core";
 import { Handshake, KanbanSquare, List as ListIcon, MoreHorizontal, Pencil, Plus } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
@@ -41,6 +41,7 @@ export function DealsView({ rows, total, next, list }: { rows: T[]; total: numbe
 
 function Board({ rows, next }: { rows: T[]; next: Next }) {
   const { stages, caps } = useApp(); const router = useRouter(); const confirm = useConfirm(); const [at, setAt] = useState<Record<string, { to: string; from: string }>>({}); const [drag, setDrag] = useState<T | null>(null); const [tab, setTab] = useState(stages.find((s) => rows.some((r) => r.stage_id === s.id))?.id ?? stages[0]?.id);
+  const box = useRef<HTMLDivElement>(null); useEffect(() => { const b = box.current, f = b?.querySelector<HTMLElement>("section:not([data-n=\"0\"])"); if (b && f && f.offsetLeft + f.offsetWidth > b.clientWidth) b.scrollLeft = f.offsetLeft - b.offsetLeft - 24; }, []);
   const stageOf = (t: T) => (at[t.id]?.from === t.stage_id ? at[t.id].to : t.stage_id); const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }), useSensor(TouchSensor, { activationConstraint: { delay: 220, tolerance: 8 } }), useSensor(KeyboardSensor));
   const move = async (t: T, to: string) => {
     if (to === stageOf(t)) return; const s = stages.find((x) => x.id === to)!; if (s.kind !== "ouvert" && !(await confirm({ title: `Passer « ${t.title} » à « ${s.label} » ?`, body: s.kind === "gagne" ? "Le dossier sera compté dans les ventes conclues, à la date de l’acte si elle est renseignée." : "Le dossier quitte le pipeline actif. Vous pourrez le rouvrir.", confirm: "Confirmer" }))) return;
@@ -48,16 +49,16 @@ function Board({ rows, next }: { rows: T[]; next: Next }) {
     if (r.ok) { toast.success(`Dossier passé à « ${s.label} »`); router.refresh(); } else { setAt((x) => { const n = { ...x }; delete n[t.id]; return n; }); toast.error(r.error); }
   };
   return (
-    <DndContext id="pipeline" sensors={sensors} collisionDetection={closestCorners} onDragStart={(e) => setDrag(rows.find((r) => r.id === e.active.id) ?? null)} onDragCancel={() => setDrag(null)} onDragEnd={(e) => { const t = drag; setDrag(null); if (t && e.over) void move(t, String(e.over.id)); }}>
+    <DndContext id="pipeline" sensors={sensors} collisionDetection={(a) => { const over = pointerWithin(a); return over.length ? over : closestCorners(a); }} onDragStart={(e) => setDrag(rows.find((r) => r.id === e.active.id) ?? null)} onDragCancel={() => setDrag(null)} onDragEnd={(e) => { const t = drag; setDrag(null); if (t && e.over) void move(t, String(e.over.id)); }}>
       <div className="no-scrollbar -mx-4 mb-3 flex gap-1.5 overflow-x-auto px-4 md:hidden">{stages.map((s) => { const n = rows.filter((r) => stageOf(r) === s.id).length; return <button key={s.id} type="button" aria-pressed={tab === s.id} onClick={() => setTab(s.id)} className={cn("h-10 shrink-0 rounded-md border px-3 text-sm", tab === s.id ? "border-brand bg-brand-wash font-medium text-brand-ink" : "bg-surface text-ink-2")}>{s.label}{n > 0 && <span className="num ml-1.5 text-muted">{n}</span>}</button>; })}</div>
-      <div className="scroll-soft -mx-6 flex gap-3 overflow-x-auto px-6 pb-4 max-md:-mx-4 max-md:px-4 lg:-mx-8 lg:px-8">{stages.map((s) => <Col key={s.id} s={s} show={tab === s.id} items={rows.filter((r) => stageOf(r) === s.id)} next={next} move={caps.metier ? move : undefined} />)}</div>
+      <div ref={box} className="scroll-soft -mx-6 flex gap-3 overflow-x-auto px-6 pb-4 max-md:-mx-4 max-md:px-4 lg:-mx-8 lg:px-8">{stages.map((s) => <Col key={s.id} s={s} show={tab === s.id} items={rows.filter((r) => stageOf(r) === s.id)} next={next} move={caps.metier ? move : undefined} />)}</div>
       <DragOverlay dropAnimation={null}>{drag && <Card t={drag} n={next[drag.id]} lifted />}</DragOverlay>
     </DndContext>
   );
 }
 function Col({ s, items, next, move, show }: { s: { id: string; label: string; kind: string }; items: T[]; next: Next; move?: (t: T, to: string) => void; show: boolean }) {
   const { setNodeRef, isOver } = useDroppable({ id: s.id }); const sum = items.reduce((n, t) => n + (t.price ?? 0), 0);
-  return <section ref={setNodeRef} aria-label={s.label} className={cn("flex w-68 shrink-0 flex-col rounded-lg bg-sunken/70 p-2 transition-colors max-md:w-full md:min-h-[calc(100dvh-250px)]", isOver && "bg-brand-wash", !show && "max-md:hidden")}><header className="flex items-center justify-between gap-2 px-1.5 pb-2 pt-1"><h2 className="flex items-center gap-1.5 truncate text-sm font-medium">{s.kind !== "ouvert" && <span className={cn("size-2 rounded-full", s.kind === "gagne" ? "bg-[#17b26a]" : "bg-[#98a2b3]")} />}{s.label}{!!items.length && <span className="num font-normal text-muted">{items.length}</span>}</h2>{sum > 0 && <span className="num text-xs text-muted">{eur(sum)}</span>}</header><div className="flex-1 space-y-2">{items.map((t) => <Drag key={t.id} t={t} n={next[t.id]} move={move} />)}{!items.length && <p className="px-2 py-6 text-center text-sm text-[#98a2b3]">Aucun dossier</p>}</div></section>;
+  return <section ref={setNodeRef} aria-label={s.label} data-n={items.length} className={cn("flex shrink-0 flex-col rounded-lg bg-sunken/70 p-2 transition-[width,background-color] max-md:w-full md:min-h-[calc(100dvh-250px)]", items.length || isOver ? "w-68" : "w-40", isOver && "bg-brand-wash", !show && "max-md:hidden")}><header className="flex items-center justify-between gap-2 px-1.5 pb-2 pt-1"><h2 className="flex items-center gap-1.5 truncate text-sm font-medium">{s.kind !== "ouvert" && <span className={cn("size-2 rounded-full", s.kind === "gagne" ? "bg-[#17b26a]" : "bg-[#98a2b3]")} />}{s.label}{!!items.length && <span className="num font-normal text-muted">{items.length}</span>}</h2>{sum > 0 && <span className="num text-xs text-muted">{eur(sum)}</span>}</header><div className="flex-1 space-y-2">{items.map((t) => <Drag key={t.id} t={t} n={next[t.id]} move={move} />)}{!items.length && <p className="px-2 py-6 text-center text-sm text-[#98a2b3]">Aucun dossier</p>}</div></section>;
 }
 function Drag({ t, n, move }: { t: T; n?: Next[string]; move?: (t: T, to: string) => void }) {
   const { setNodeRef, listeners, attributes, isDragging } = useDraggable({ id: t.id, disabled: !move }); return <div ref={setNodeRef} {...listeners} {...attributes} role="group" aria-roledescription="dossier déplaçable" className={cn("touch-manipulation outline-none", isDragging && "opacity-30")}><Card t={t} n={n} move={move} /></div>;

@@ -12,6 +12,8 @@ import { EmptyState } from "../ui/misc";
 import { MemberName } from "../app-context";
 import { Segmented } from "../ui/tabs";
 
+/** Heure figée au premier affichage : le rendu reste stable. */
+export function useNow() { const [now] = useState(() => Date.now()); return now; }
 /** Exécute une action serveur : indique l'attente, puis annonce le résultat réel. */
 export function useRun() {
   const [busy, start] = useTransition(); const router = useRouter();
@@ -59,7 +61,6 @@ export function Timeline({ logs, only, filterable, links, empty = "Les échanges
 type PL = { id: string; title: string | null; type: string; city: string; price?: number | null; surface?: number | null; rooms?: number | null; reference?: string };
 export function Thumb({ src, className, alt = "" }: { src?: string | null; className?: string; alt?: string }) {
   // Photos privées : liens signés de courte durée, donc pas d'optimiseur d'images partagé.
-  // eslint-disable-next-line @next/next/no-img-element
   return src ? <img src={src} alt={alt} loading="lazy" className={cn("shrink-0 rounded-md bg-sunken object-cover", className)} /> : <span className={cn("grid shrink-0 place-items-center rounded-md bg-sunken text-[#98a2b3]", className)}><Building2 className="size-[38%] max-h-8 max-w-8" strokeWidth={1.5} aria-hidden /></span>;
 }
 export function PropertyLine({ p, src, right, href }: { p: PL; src?: string | null; right?: React.ReactNode; href?: string }) {

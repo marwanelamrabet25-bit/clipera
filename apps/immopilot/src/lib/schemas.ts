@@ -1,5 +1,7 @@
 import { z } from "zod";
+import fr from "zod/v4/locales/fr.js";
 import * as C from "./constants.ts";
+z.config(fr()); // tout message non prévu ci-dessous reste en français
 
 // Schémas partagés : formulaires (navigateur), actions serveur et propositions de l'assistant passent par la même validation.
 const blank = (v: unknown) => (typeof v === "string" && v.trim() === "" ? null : v);
@@ -21,7 +23,7 @@ const date = z.preprocess(blank, z.string().refine(safeDate, "Date invalide").nu
 const requiredDate = (msg: string) => z.preprocess((v) => v ?? "", z.string().min(1, msg).refine(safeDate, "Date invalide"));
 const hour = z.preprocess((v) => { const b = blank(v); return typeof b === "string" ? b.slice(0, 5) : b; }, z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Heure invalide").nullish().transform((v) => v ?? null));
 const requiredHour = (msg: string) => z.preprocess((v) => (typeof v === "string" ? v.slice(0, 5) : ""), z.string().min(1, msg).regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Heure invalide"));
-const oneOf = <T extends Record<string, string>>(o: T) => z.enum(keys(o));
+const oneOf = <T extends Record<string, string>>(o: T) => z.enum(keys(o), { error: "Choisissez une option" });
 const optOneOf = <T extends Record<string, string>>(o: T) => z.preprocess(blank, z.enum(keys(o)).nullish().transform((v) => v ?? null));
 const list = (max = 60) => z.array(z.string().trim().min(1).max(max)).max(40).nullish().transform((v) => [...new Set(v ?? [])]);
 const email = z.preprocess((v) => { const b = blank(v); return typeof b === "string" ? b.trim().toLowerCase() : b; }, z.email("Adresse email invalide").max(200).nullish().transform((v) => v ?? null));

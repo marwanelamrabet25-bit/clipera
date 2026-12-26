@@ -9,7 +9,7 @@ export function LinkTabs({ tabs, param = "onglet", className }: { tabs: { key: s
   return (
     <nav aria-label="Sections" className={cn("no-scrollbar -mx-4 mb-5 flex gap-1 overflow-x-auto border-b px-4 md:mx-0 md:px-0", className)}>
       {tabs.map((t, i) => { const on = cur === t.key; const q = new URLSearchParams(param === "onglet" ? "" : sp.toString()); if (i) q.set(param, t.key); else q.delete(param); q.delete("page"); const s = q.toString();
-        return <Link key={t.key} href={s ? `${path}?${s}` : path} scroll={false} aria-current={on ? "page" : undefined} className={cn("relative flex h-10 shrink-0 items-center gap-1.5 px-2.5 text-base transition-colors max-md:h-11", on ? "font-medium text-navy after:absolute after:inset-x-2 after:-bottom-px after:h-0.5 after:rounded-full after:bg-brand" : "text-muted hover:text-ink")}>{t.label}{!!t.count && <span className={cn("num rounded-full px-1.5 text-xs", on ? "bg-brand-wash text-brand-ink" : "bg-sunken text-muted")}>{t.count}</span>}</Link>; })}
+        return <Link key={t.key} href={s ? `${path}?${s}` : path} scroll={false} aria-current={on ? "page" : undefined} className={cn("relative flex h-10 shrink-0 items-center gap-1.5 px-2.5 text-base transition-colors max-md:h-11", on ? "font-medium text-navy after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:rounded-full after:bg-brand" : "text-muted hover:text-ink")}>{t.label}{!!t.count && <span className={cn("num rounded-full px-1.5 text-xs", on ? "bg-brand-wash text-brand-ink" : "bg-sunken text-muted")}>{t.count}</span>}</Link>; })}
     </nav>
   );
 }

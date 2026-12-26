@@ -1,5 +1,5 @@
-import { eur, m2, norm, num } from "./format";
-import { PROPERTY_TYPE } from "./constants";
+import { eur, m2, norm, num, phoneFr } from "./format.ts";
+import { PROPERTY_TYPE } from "./constants.ts";
 /** Textes commerciaux construits uniquement à partir des champs renseignés de la fiche. Ce qui manque est signalé, jamais inventé. */
 export type ListingProperty = { title: string | null; type: string; reference: string; city: string; postal_code: string | null; price: number | null; surface: number | null; land_surface: number | null; rooms: number | null; bedrooms: number | null; bathrooms: number | null; floor: number | null; year_built: number | null; heating: string | null; dpe: string | null; ges: string | null; features: string[]; description: string | null };
 export type ListingFees = { fee_payer: string | null; fee_percent: number | null; fee_amount: number | null } | null;
@@ -22,7 +22,7 @@ export function legal(p: ListingProperty, fees: ListingFees) {
   if (built(p) && p.dpe && p.dpe !== "NC") out.push(`Classe énergie : ${p.dpe}${p.ges && p.ges !== "NC" ? `. Classe climat : ${p.ges}` : ""}.`); return out;
 }
 export function draftListing(kind: ListingKind, p: ListingProperty, a: Agency, fees: ListingFees): { title: string; body: string } {
-  const title = listingTitle(p); const body = p.description?.trim(); const sign = `${a.agent}${a.agency && a.agency !== a.agent ? `, ${a.agency}` : ""}${a.phone ? ` — ${a.phone}` : ""}`; const j = (l: (string | false | null | undefined)[]) => l.filter(Boolean).join("\n\n");
+  const title = listingTitle(p); const body = p.description?.trim(); const sign = `${a.agent}${a.agency && a.agency !== a.agent ? `, ${a.agency}` : ""}${a.phone ? `, ${phoneFr(a.phone)}` : ""}`; const j = (l: (string | false | null | undefined)[]) => l.filter(Boolean).join("\n\n");
   if (kind === "annonce") return { title, body: j([intro(p), body, details(p).join("\n"), legal(p, fees).join("\n"), `Référence ${p.reference}. Renseignements et visites : ${sign}.`]) };
   if (kind === "email") return { title: `${title}${p.price ? `, ${eur(p.price)}` : ""}`, body: j(["Bonjour,", `Je vous présente un bien susceptible de correspondre à votre recherche. ${intro(p)}`, body, details(p).join("\n"), legal(p, fees).slice(1).join("\n"), "Souhaitez-vous le visiter ? Indiquez-moi vos disponibilités et je m’occupe du rendez-vous.", `Cordialement,\n${sign}`]) };
   const facts = [p.surface && m2(p.surface), p.rooms && built(p) && `${p.rooms} pièces`, p.bedrooms && `${p.bedrooms} chambres`, p.land_surface && `terrain de ${m2(p.land_surface)}`].filter(Boolean).join(" · "); const law = legal(p, fees).join("\n");
