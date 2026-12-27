@@ -63,7 +63,10 @@ test("isolation : aucune table d'une autre organisation n'est lisible ni modifia
   const tables = await db.admin(`select table_name t from information_schema.columns where table_schema='public' and column_name='organization_id'
     and table_name in (select tablename from pg_tables where schemaname='public')`);
   assert.ok(tables.length >= 30);
-  for (const { t } of tables) if (t !== "mandate_counters") assert.equal((await db.as(b.id, `select 1 from ${t} where organization_id=$1`, [a.org])).length, 0, t);
+  // Fermées à tous depuis l'application : compteur des mandats, anciennes conversations conservées.
+  const closed = ["mandate_counters", "ai_conversations", "ai_messages", "ai_action_proposals"];
+  for (const { t } of tables) if (!closed.includes(t)) assert.equal((await db.as(b.id, `select 1 from ${t} where organization_id=$1`, [a.org])).length, 0, t);
+  for (const t of closed.slice(1)) await db.fails(a.id, `select 1 from ${t}`, [], /permission denied/);
   assert.equal((await db.as(b.id, "update contacts set last_name='pirate' where id=$1 returning id", [c.id])).length, 0);
   assert.equal((await db.as(b.id, "delete from properties where id=$1 returning id", [p.id])).length, 0);
   await db.fails(b.id, "insert into contacts(organization_id,last_name) values ($1,'x')", [a.org], /row-level security/);

@@ -13,5 +13,5 @@ export async function GET() {
   const enc = new TextEncoder(); const body = new ReadableStream({ async start(c) { const w = (x: string) => c.enqueue(enc.encode(x)); try {
     w(`{"exporte_le":${JSON.stringify(new Date().toISOString())},"espace":${JSON.stringify(org)}`); for (const t of TABLES) { w(`,\n"${t}":[`); let first = true; for await (const chunk of rows(s, t)) for (const r of chunk) { w((first ? "\n" : ",\n") + JSON.stringify(r)); first = false; } w("]"); } w("}\n"); c.close();
   } catch (e) { console.error("export", e); c.error(e); } } }); // une erreur interrompt le téléchargement : jamais de fichier tronqué présenté comme complet
-  return new Response(body, { headers: { "Content-Type": "application/json; charset=utf-8", "Content-Disposition": `attachment; filename="immopilot-export-${parisDate()}.json"`, "Cache-Control": "no-store" } });
+  return new Response(body, { headers: { "Content-Type": "application/json; charset=utf-8", "Content-Disposition": `attachment; filename="pilot-immo-export-${parisDate()}.json"`, "Cache-Control": "no-store" } });
 }

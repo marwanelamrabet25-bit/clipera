@@ -2,20 +2,19 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { CalendarPlus, Check, CloudOff, MessageCircle, Play, Square, X } from "lucide-react";
+import { CalendarPlus, Check, CloudOff, Play, Square, X } from "lucide-react";
 import { toast } from "sonner";
 import { startVisit } from "@/lib/actions/records";
 import type { VisitFull } from "@/lib/visit";
 import { Button } from "../ui/button";
 import { useForms } from "../forms";
-import { useUi } from "../shell/shell";
 import { useOnline } from "../shell/offline";
-import { clock } from "../assistant/recorder";
 import { ReportForm, visitTitle, when } from "./report-form";
 import { VisitInfo } from "./info";
+const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 /** Mode terrain : une étape à la fois, gros boutons, utilisable d'une main et sans réseau pendant la visite. */
 export function FieldMode({ v }: { v: VisitFull }) {
-  const router = useRouter(); const online = useOnline(); const { openAssistant } = useUi(); const { create } = useForms(); const [step, setStep] = useState<"avant" | "pendant" | "apres" | "fin">(v.visit_reports ? "fin" : v.status === "en_cours" ? "pendant" : v.status === "terminee" ? "apres" : "avant"); const [t0, setT0] = useState(v.started_at ? Date.parse(v.started_at) : 0); const [sec, setSec] = useState(0); const [busy, setBusy] = useState(false); const [synced, setSynced] = useState(true);
+  const router = useRouter(); const online = useOnline(); const { create } = useForms(); const [step, setStep] = useState<"avant" | "pendant" | "apres" | "fin">(v.visit_reports ? "fin" : v.status === "en_cours" ? "pendant" : v.status === "terminee" ? "apres" : "avant"); const [t0, setT0] = useState(v.started_at ? Date.parse(v.started_at) : 0); const [sec, setSec] = useState(0); const [busy, setBusy] = useState(false); const [synced, setSynced] = useState(true);
   useEffect(() => { if (step !== "pendant" || !t0) return; const f = () => setSec(Math.max(0, Math.floor((Date.now() - t0) / 1000))); const i = setInterval(f, 1000); return () => clearInterval(i); }, [step, t0]);
   const go = async () => { setBusy(true); try { const r = await startVisit(v.id); if (!r.ok) { toast.error(r.error); setBusy(false); return; } } catch { toast.warning("Pas de réseau : la visite continue, le compte rendu sera envoyé plus tard."); } setT0(Date.now()); setStep("pendant"); setBusy(false); };
   const over = sec > 6 * 3600;
@@ -28,7 +27,7 @@ export function FieldMode({ v }: { v: VisitFull }) {
         {step === "apres" && <><h1 className="mb-5 text-xl font-semibold text-navy">Compte rendu</h1><ReportForm v={v} big onSaved={(s) => { setSynced(s); setStep("fin"); }} /></>}
         {step === "fin" && <div className="py-10 text-center"><span className={`mx-auto mb-5 grid size-14 place-items-center rounded-full ${synced ? "bg-ok-wash text-ok" : "bg-warn-wash text-warn"}`}>{synced ? <Check className="size-7" /> : <CloudOff className="size-7" />}</span><h1 className="text-xl font-semibold text-navy">{synced ? "Visite terminée" : "Compte rendu en attente d’envoi"}</h1><p className="mx-auto mt-1 max-w-xs text-ink-2">{synced ? "Le compte rendu est dans la fiche du client et celle du bien." : "Il est gardé sur cet appareil et partira dès le retour du réseau. Ne vous déconnectez pas d’ici là."}</p><div className="mx-auto mt-8 grid max-w-xs gap-2.5"><Button size="lg" onClick={() => create("appointment", { contact_id: v.contact_id, property_id: v.property_id, type: "rdv_acheteur" }, { stay: true })}><CalendarPlus />Planifier la suite</Button><Button size="lg" variant="primary" asChild><Link href="/tableau-de-bord">Retour à ma journée</Link></Button></div></div>}
       </div>
-      {(step === "avant" || step === "pendant") && <footer className="safe-b fixed inset-x-0 bottom-0 z-20 border-t bg-surface"><div className="mx-auto flex max-w-xl gap-2 px-4 py-3">{online && <Button size="lg" onClick={() => openAssistant()} aria-label="Parler à l’assistant"><MessageCircle className="text-brand" />Assistant</Button>}{step === "avant" ? <Button size="lg" variant="primary" className="flex-1" loading={busy} onClick={go}>{!busy && <Play />}Démarrer la visite</Button> : <Button size="lg" className="flex-1" onClick={() => setStep("apres")}><Square />Terminer la visite</Button>}</div></footer>}
+      {(step === "avant" || step === "pendant") && <footer className="safe-b fixed inset-x-0 bottom-0 z-20 border-t bg-surface"><div className="mx-auto flex max-w-xl gap-2 px-4 py-3">{step === "avant" ? <Button size="lg" variant="primary" className="flex-1" loading={busy} onClick={go}>{!busy && <Play />}Démarrer la visite</Button> : <Button size="lg" className="flex-1" onClick={() => setStep("apres")}><Square />Terminer la visite</Button>}</div></footer>}
     </div>
   );
 }

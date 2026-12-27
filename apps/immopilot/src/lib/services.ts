@@ -5,9 +5,9 @@ import type { Session } from "./session";
 import * as S from "./schemas";
 import { parisToUtc, time, dateMid } from "./format";
 import { APPOINTMENT_TYPE, PROPERTY_TYPE } from "./constants";
-import type { Json, TablesUpdate } from "./supabase/database.types";
+import type { Json } from "./supabase/database.types";
 
-// Services métier : la seule porte d'écriture, commune aux écrans et à l'assistant. Toutes les requêtes portent la session (RLS).
+// Services métier : la seule porte d'écriture. Toutes les requêtes portent la session (RLS).
 type In<T extends z.ZodType> = z.output<T>;
 const orMe = (s: Session, v: string | null) => v ?? s.uid;
 
@@ -22,10 +22,6 @@ export async function saveContact(s: Session, id: string | null, v: In<typeof S.
   const criteria = !id && (budget_max || property_types.length || cities.length) ? { budget_max, property_types, cities } : null;
   const r = criteria && !roles.some((x) => x === "acheteur" || x === "acquereur") ? [...roles, "acheteur"] : roles;
   return must(await s.db.rpc("save_contact", { p_org: s.org, p_id: id as unknown as string, p_contact: { ...c, assigned_to: id ? c.assigned_to : orMe(s, c.assigned_to) }, p_roles: r, p_criteria: criteria as Json }));
-}
-export const CONTACT_PATCH = ["phone", "phone_alt", "email", "address", "postal_code", "city", "status", "contact_preference", "notes", "assigned_to"] as const;
-export async function patchContact(s: Session, id: string, patch: TablesUpdate<"contacts">) {
-  return affected(await s.db.from("contacts").update(patch).eq("id", id).eq("organization_id", s.org).select("id"));
 }
 export async function saveCriteria(s: Session, contactId: string, v: In<typeof S.criteriaSchema>) {
   const { criteria_notes, ...k } = v;
@@ -51,10 +47,6 @@ export async function saveProperty(s: Session, id: string | null, v: In<typeof S
     if (r.error?.code === "23505" && !reference && i < 4) continue; // deux créations simultanées : numéro suivant
     return must(r).id;
   }
-}
-export const PROPERTY_PATCH = ["price", "status_id", "surface", "land_surface", "rooms", "bedrooms", "description", "features", "owner_id"] as const;
-export async function patchProperty(s: Session, id: string, patch: TablesUpdate<"properties">) {
-  return affected(await s.db.from("properties").update(patch).eq("id", id).eq("organization_id", s.org).select("id"));
 }
 
 // ───────── Mandats & estimations ─────────

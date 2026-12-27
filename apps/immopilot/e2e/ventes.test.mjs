@@ -1,9 +1,9 @@
-/* Estimation → mandat → dossier de vente, notifications, dictée au micro. */
+/* Estimation → mandat → dossier de vente, notifications. */
 import { after, before, test } from "node:test";
 import { admin, assert, chromium, BASE, ok, open, orgId, until } from "./lib.mjs";
 let b, p, org; const dlg = () => p.getByRole("dialog").last(); const one = async (t, q) => ok(await q(admin.from(t).select("*").eq("organization_id", org))); const flat = (s) => s.replace(/[\u202f\u00a0]/g, " ");
 const pick = async (scope, label, text) => { await scope.getByLabel(label, { exact: true }).click(); await p.keyboard.type(text.source); await p.getByRole("option", { name: text }).first().click(); };
-before(async () => { b = await chromium.launch({ args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"] }); org = await orgId(); p = await open(b); }); after(async () => { await b?.close(); });
+before(async () => { b = await chromium.launch(); org = await orgId(); p = await open(b); }); after(async () => { await b?.close(); });
 
 test("choix d’un client : nom tapé puis Entrée aussitôt, c’est bien lui, sans doublon", async () => {
   const same = async () => (await one("contacts", (q) => q.or("last_name.ilike.%Ferrandier%,last_name.ilike.%Inconnu%"))).length, before = await same(); await p.goto(`${BASE}/transactions`); await p.getByRole("button", { name: "Nouveau dossier" }).first().click(); const f = dlg().getByLabel("Acquéreur", { exact: true });
@@ -26,19 +26,8 @@ test("dossier de vente : création, parties, et clôture avec confirmation", asy
   await p.goto(`${BASE}/transactions`); const card = p.locator("article", { hasText: "Vente maison Ornans" }).first(); await card.getByRole("button", { name: "Déplacer vers" }).click(); await p.getByRole("menuitem", { name: "Vente définitive" }).click(); const d = p.getByRole("alertdialog").or(p.getByRole("dialog")).last(); await d.waitFor(); assert.equal((await one("transactions", (q) => q.eq("title", "Vente maison Ornans")))[0].status, "ouvert", "rien avant confirmation"); await d.getByRole("button", { name: "Confirmer" }).click(); assert.ok(await until(async () => (await one("transactions", (q) => q.eq("title", "Vente maison Ornans")))[0].status === "gagne"));
   await p.goto(`${BASE}/statistiques`); await p.getByText("Ventes conclues").first().waitFor(); assert.match(flat(await p.locator("main").innerText()), /12 200 €/, "honoraires réels dans les statistiques");
 });
-test("dictée : le son du micro est envoyé, le texte reste modifiable avant envoi", async () => {
-  let sent = 0, type = ""; await p.route("**/api/assistant/transcribe", async (r) => { sent = r.request().postDataBuffer()?.length ?? 0; type = r.request().headers()["content-type"]; await r.fulfill({ json: { text: "Visite agréable, séjour lumineux.", confidence: 0.98 } }); });
-  const [v] = await one("visits", (q) => q.eq("status", "planifiee").limit(1)); await p.goto(`${BASE}/visites/${v.id}`); await p.getByRole("button", { name: "Dicter mes observations" }).click(); await p.waitForTimeout(1500); await p.getByRole("button", { name: "Terminer la dictée" }).click(); assert.ok(await until(async () => /séjour lumineux/.test(await p.locator("main textarea").first().inputValue()))); assert.ok(sent > 800, `${sent} octets`); assert.match(type, /^audio\//); assert.equal((await one("visit_reports", (q) => q.eq("visit_id", v.id))).length, 0, "rien d’enregistré sans validation"); await p.unroute("**/api/assistant/transcribe");
-});
-test("dictée : fonctionne même si le navigateur refuse l’onde sonore, et nomme la panne du micro", async () => {
-  let sent = 0; await p.route("**/api/assistant/transcribe", async (r) => { sent = r.request().postDataBuffer()?.length ?? 0; await r.fulfill({ json: { text: "Cuisine à rafraîchir.", confidence: 0.9 } }); });
-  const [v] = await one("visits", (q) => q.eq("status", "planifiee").limit(1)); await p.goto(`${BASE}/visites/${v.id}`); const dictate = p.getByRole("button", { name: "Dicter mes observations" }); await dictate.waitFor();
-  await p.evaluate(() => { window.AudioContext = class { constructor() { throw new DOMException("refus", "NotSupportedError"); } }; }); await dictate.click(); await p.waitForTimeout(1500); await p.getByRole("button", { name: "Terminer la dictée" }).click(); assert.ok(await until(async () => /Cuisine à rafraîchir/.test(await p.locator("main textarea").first().inputValue()))); assert.ok(sent > 800, `${sent} octets`);
-  for (const [name, text] of [["NotAllowedError", /micro est bloqué/], ["NotReadableError", /déjà utilisé/], ["NotFoundError", /Aucun micro/]]) { await p.evaluate((n) => { navigator.mediaDevices.getUserMedia = () => Promise.reject(new DOMException("x", n)); }, name); await dictate.click(); await p.getByText(text).first().waitFor(); }
-  await p.unroute("**/api/assistant/transcribe");
-});
 test("état du service : public, réduit à un mot", async () => {
-  const r = await fetch(`${BASE}/api/sante`); assert.equal(r.status, 200); const j = await r.json(); assert.deepEqual(Object.keys(j).sort(), ["application", "dictee"]); assert.match(j.dictee, /^(absente|ok|cle_refusee|cle_mal_copiee|credit_epuise|injoignable|refus)$/);
+  const r = await fetch(`${BASE}/api/sante`); assert.equal(r.status, 200); const j = await r.json(); assert.deepEqual(j, { application: "ok" });
 });
 test("notifications : rappel créé une seule fois, puis marqué comme lu", async () => {
   const [me] = ok(await admin.from("profiles").select("id").eq("email", "camille.demo@example.com")); ok(await admin.from("appointments").insert({ organization_id: org, type: "appel", title: "Rappel de test", assigned_to: me.id, starts_at: new Date(Date.now() + 9e5).toISOString(), ends_at: new Date(Date.now() + 18e5).toISOString(), reminder_minutes: 30 }).select("id")); await p.goto(`${BASE}/tableau-de-bord`); await p.reload(); const bell = p.getByRole("button", { name: /^Notifications/ }); await p.getByRole("button", { name: /^Notifications, \d+ non lue/ }).waitFor(); await bell.click(); await p.getByRole("listitem").getByRole("link", { name: /Rappel de test/ }).last().waitFor(); assert.equal((await one("notifications", (q) => q.eq("user_id", me.id).ilike("title", "%Rappel de test%"))).length + (await one("notifications", (q) => q.eq("user_id", me.id).ilike("body", "%Rappel de test%"))).length, 1); await p.getByRole("button", { name: "Tout marquer comme lu" }).click(); assert.ok(await until(async () => !(await one("notifications", (q) => q.eq("user_id", me.id).is("read_at", null))).length));

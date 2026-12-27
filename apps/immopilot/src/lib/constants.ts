@@ -2,7 +2,7 @@ export type Option = { value: string; label: string };
 const opts = <T extends Record<string, string>>(o: T): Option[] => Object.entries(o).map(([value, label]) => ({ value, label }));
 export type Tone = "neutral" | "brand" | "ok" | "warn" | "bad";
 
-export const ROLE = { proprietaire: "Propriétaire", administrateur: "Administrateur", directeur: "Directeur", agent: "Agent", assistant: "Assistant" } as const;
+export const ROLE = { proprietaire: "Propriétaire", administrateur: "Administrateur", directeur: "Directeur", agent: "Agent", assistant: "Assistant commercial" } as const;
 export const ROLE_HELP: Record<string, string> = {
   proprietaire: "Tout, y compris nommer un autre propriétaire et supprimer l’espace.",
   administrateur: "Tout, y compris l’équipe et les réglages de l’espace.",

@@ -4,9 +4,9 @@ import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "IMMOPILOT", template: "%s · IMMOPILOT" }, applicationName: "IMMOPILOT",
+  title: { default: "PILOT IMMO", template: "%s · PILOT IMMO" }, applicationName: "PILOT IMMO",
   description: "Toute votre activité immobilière. Un seul espace.", robots: { index: false, follow: false }, formatDetection: { telephone: false },
-  appleWebApp: { capable: true, title: "IMMOPILOT", statusBarStyle: "default" }, icons: { icon: "/icons/icon.svg", apple: "/icons/apple-touch-icon.png" },
+  appleWebApp: { capable: true, title: "PILOT IMMO", statusBarStyle: "default" }, icons: { icon: "/icons/icon.svg", apple: "/icons/apple-touch-icon.png" },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#ffffff" };
 

@@ -1,4 +1,4 @@
-/* IMMOPILOT. Ne met en cache que l'interface (fichiers statiques) et la page hors ligne.
+/* PILOT IMMO. Ne met en cache que l'interface (fichiers statiques) et la page hors ligne.
    Aucune donnée de l'agence n'est stockée : une fiche affichée vient toujours du serveur. */
 const V = "immopilot-v1", OFFLINE = "/hors-ligne";
 const page = async () => { const c = await caches.open(V); const r = await fetch(OFFLINE, { cache: "reload", credentials: "omit" }); if (!r.ok) return; const html = await r.clone().text(); await c.put(OFFLINE, r); await Promise.allSettled([...new Set(html.match(/\/_next\/static\/[^"'\\\s)]+/g) ?? [])].map((u) => c.add(u))); };

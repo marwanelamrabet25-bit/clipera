@@ -3,9 +3,9 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Command } from "cmdk";
 import { Dialog } from "radix-ui";
-import { Building2, CheckSquare, FileText, Footprints, Handshake, Loader2, ScrollText, Search, Sparkles, Users, type LucideIcon } from "lucide-react";
+import { Building2, CheckSquare, FileText, Footprints, Handshake, Loader2, ScrollText, Search, Users, type LucideIcon } from "lucide-react";
 import { globalSearch } from "@/lib/actions/records";
-import { useQuickActions, useUi } from "./shell";
+import { useQuickActions } from "./shell";
 import { NAV, NAV_BOTTOM } from "./nav";
 import { Kbd } from "../ui/misc";
 import { norm, phoneFr } from "@/lib/format";
@@ -30,7 +30,7 @@ export function CommandPalette({ mode, onClose }: { mode: null | "search" | "act
 
 function Body({ mode, onClose }: { mode: "search" | "actions"; onClose: () => void }) {
   const [q, setQ] = useState(""); const [res, setRes] = useState<{ q: string; hits: Hit[] }>({ q: "", hits: [] }); const [failed, setFailed] = useState(false);
-  const router = useRouter(); const actions = useQuickActions(); const { openAssistant } = useUi(); const seq = useRef(0); const term = q.trim();
+  const router = useRouter(); const actions = useQuickActions(); const seq = useRef(0); const term = q.trim();
   const active = mode === "search" && term.length >= 2; const busy = active && res.q !== term && !failed;
   useEffect(() => { if (!active) return; const n = ++seq.current; const t = setTimeout(() => globalSearch(term).then((hits) => { if (n === seq.current) { setRes({ q: term, hits }); setFailed(false); } }).catch(() => n === seq.current && setFailed(true)), 140); return () => clearTimeout(t); }, [term, active]);
   const go = (href: string) => { onClose(); router.push(href); }; const f = (l: string) => !term || norm(l).includes(norm(term));
@@ -44,7 +44,6 @@ function Body({ mode, onClose }: { mode: "search" | "actions"; onClose: () => vo
         {!!acts.length && <Command.Group heading="Actions" className={group}>{acts.map((a) => { const I = a.icon!; return <Command.Item key={a.label} value={a.label} onSelect={() => { onClose(); if (a.href) router.push(a.href); else setTimeout(() => a.onSelect?.(), 0); }} className={item}><I className="size-4 text-muted" aria-hidden />{a.label}</Command.Item>; })}</Command.Group>}
         {mode === "search" && !!pages.length && !hits.length && <Command.Group heading="Aller à" className={group}>{pages.map((p) => <Command.Item key={p.href} value={p.href} onSelect={() => go(p.href)} className={item}><p.icon className="size-4 text-muted" aria-hidden />{p.label}</Command.Item>)}</Command.Group>}
         {active && !busy && !hits.length && <p className="px-3 py-4 text-center text-sm text-muted">{failed ? "La recherche n’a pas abouti. Vérifiez votre connexion." : `Aucune fiche ne correspond à « ${term} ».`}</p>}
-        {term.length > 3 && <Command.Group className="mt-1 border-t pt-1"><Command.Item value="assistant" onSelect={() => { onClose(); openAssistant(term); }} className={item}><Sparkles className="size-4 text-brand" aria-hidden /><span className="truncate">Demander à l’assistant : « {term} »</span></Command.Item></Command.Group>}
       </Command.List>
     </Command>
   );

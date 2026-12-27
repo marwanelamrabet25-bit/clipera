@@ -1,8 +1,8 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { Building2, CalendarPlus, Calculator, CheckSquare, ChevronsLeft, ChevronsUpDown, Footprints, Handshake, LogOut, Menu as MenuIcon, NotebookPen, Plus, ScrollText, Search, Settings, Sparkles, UserPlus, Check } from "lucide-react";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { Building2, CalendarPlus, Calculator, CheckSquare, ChevronsLeft, ChevronsUpDown, Footprints, Handshake, LogOut, Menu as MenuIcon, NotebookPen, Plus, ScrollText, Search, Settings, UserPlus, Check } from "lucide-react";
 import { Toaster, toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { Button } from "../ui/button";
@@ -14,14 +14,13 @@ import { Logo, Mark } from "./logo";
 import { NAV, NAV_BOTTOM, REST, TABS, isOn, type NavItem } from "./nav";
 import { CommandPalette } from "./command";
 import { Bell } from "./bell";
-import { AssistantPanel } from "../assistant/panel";
 import { signOut, switchOrganization } from "@/lib/actions/account";
 import { ROLE } from "@/lib/constants";
 import { OfflineSync } from "./offline";
 import { clearDrafts, readDrafts } from "@/lib/drafts";
 
-type Ui = { openSearch: () => void; openActions: () => void; openAssistant: (prompt?: string, voice?: boolean) => void };
-const UiCtx = createContext<Ui>({ openSearch: () => {}, openActions: () => {}, openAssistant: () => {} });
+type Ui = { openSearch: () => void; openActions: () => void };
+const UiCtx = createContext<Ui>({ openSearch: () => {}, openActions: () => {} });
 export const useUi = () => useContext(UiCtx);
 
 export function useQuickActions(): Exclude<MenuItem, "sep" | { heading: string }>[] {
@@ -44,22 +43,21 @@ export function Shell({ app, collapsed: init, children }: { app: AppData; collap
 
 function Frame({ init, children }: { init: boolean; children: React.ReactNode }) {
   const path = usePathname(); const [mini, setMini] = useState(init); const [palette, setPalette] = useState<null | "search" | "actions">(null);
-  const [assist, setAssist] = useState<{ open: boolean; prompt?: string; voice?: boolean; n: number }>({ open: false, n: 0 }); const [more, setMore] = useState(false);
+  const [more, setMore] = useState(false);
   const toggle = () => setMini((m) => { document.cookie = `nav=${m ? "1" : "0"};path=/;max-age=31536000;samesite=lax`; return !m; });
-  const openAssistant = useCallback((prompt?: string, voice?: boolean) => setAssist((a) => ({ open: true, prompt, voice, n: a.n + 1 })), []);
-  const ui = useMemo<Ui>(() => ({ openSearch: () => setPalette("search"), openActions: () => setPalette("actions"), openAssistant }), [openAssistant]);
+  const ui = useMemo<Ui>(() => ({ openSearch: () => setPalette("search"), openActions: () => setPalette("actions") }), []);
   useEffect(() => {
     const h = (e: KeyboardEvent) => { if (!(e.metaKey || e.ctrlKey) || e.altKey || e.shiftKey) return; const k = e.key.toLowerCase(); if (k === "k") { e.preventDefault(); setPalette((p) => (p === "search" ? null : "search")); } if (k === "j") { e.preventDefault(); setPalette((p) => (p === "actions" ? null : "actions")); } };
     window.addEventListener("keydown", h); return () => window.removeEventListener("keydown", h);
   }, []);
-  const field = /\/terrain$/.test(path); const onAssistant = isOn(path, "/assistant");
+  const field = /\/terrain$/.test(path);
   return (
     <UiCtx.Provider value={ui}>
       <a href="#contenu" className="sr-only z-[70] rounded-md bg-navy px-3 py-2 text-white focus:not-sr-only focus:fixed focus:left-3 focus:top-3">Aller au contenu</a>
       <div className="flex min-h-dvh">
         <aside className={cn("no-print sticky top-0 hidden h-dvh shrink-0 flex-col border-r bg-canvas transition-[width] duration-200 ease-out md:flex", mini ? "w-16" : "w-60")}>
           <div className={cn("flex h-14 items-center", mini ? "justify-center" : "justify-between pl-4 pr-2")}>
-            <Link href="/tableau-de-bord" aria-label="IMMOPILOT, tableau de bord">{mini ? <Mark /> : <Logo />}</Link>
+            <Link href="/tableau-de-bord" aria-label="PILOT IMMO, tableau de bord">{mini ? <Mark /> : <Logo />}</Link>
             {!mini && <Tip label="Réduire le menu"><Button variant="ghost" size="iconSm" aria-label="Réduire le menu" onClick={toggle}><ChevronsLeft /></Button></Tip>}
           </div>
           <OrgSwitch mini={mini} />
@@ -71,13 +69,12 @@ function Frame({ init, children }: { init: boolean; children: React.ReactNode })
         </aside>
         <div className="flex min-w-0 flex-1 flex-col">
           {!field && <Topbar onMore={() => setMore(true)} />}
-          <main id="contenu" className={cn("mx-auto w-full min-w-0 max-w-[1480px] flex-1", field ? "" : onAssistant ? "md:px-6" : "px-4 pb-28 pt-4 md:px-6 md:pb-12 md:pt-5 lg:px-8")}>{children}</main>
+          <main id="contenu" className={cn("mx-auto w-full min-w-0 max-w-[1480px] flex-1", field ? "" : "px-4 pb-28 pt-4 md:px-6 md:pb-12 md:pt-5 lg:px-8")}>{children}</main>
         </div>
       </div>
       {!field && <nav aria-label="Navigation mobile" className="no-print safe-b fixed inset-x-0 bottom-0 z-30 border-t bg-surface/95 backdrop-blur md:hidden"><ul className="grid grid-cols-5">{TABS.map((it) => { const on = isOn(path, it.href); return <li key={it.href}><Link href={it.href} aria-current={on ? "page" : undefined} className={cn("flex h-14 flex-col items-center justify-center gap-0.5 text-[11px]", on ? "font-medium text-brand-ink" : "text-muted")}><it.icon className="size-[22px]" strokeWidth={on ? 2.2 : 1.8} aria-hidden />{it.short ?? it.label}</Link></li>; })}</ul></nav>}
       <Sheet open={more} onOpenChange={setMore} title="Menu"><MobileMenu close={() => setMore(false)} path={path} /></Sheet>
       <CommandPalette mode={palette} onClose={() => setPalette(null)} />
-      <AssistantPanel state={assist} onClose={() => setAssist((a) => ({ ...a, open: false }))} />
       <OfflineSync />
     </UiCtx.Provider>
   );
@@ -106,14 +103,13 @@ function OrgSwitch({ mini }: { mini: boolean }) {
 }
 
 function Topbar({ onMore }: { onMore: () => void }) {
-  const { openSearch, openAssistant } = useUi(); const app = useApp(); const actions = useQuickActions(); const path = usePathname(); const leave = useSignOut();
+  const { openSearch } = useUi(); const app = useApp(); const actions = useQuickActions(); const leave = useSignOut();
   return (
     <header className="no-print sticky top-0 z-20 flex h-14 items-center gap-2 border-b bg-surface/90 px-4 backdrop-blur md:px-6 lg:px-8">
       <Link href="/tableau-de-bord" className="md:hidden" aria-label="Accueil"><Mark /></Link>
       <button type="button" onClick={openSearch} className="flex h-9 min-w-0 flex-1 items-center gap-2 rounded-md border border-line-2 bg-canvas px-3 text-left text-base text-muted transition-colors hover:border-[#c3c9d3] max-md:h-10 md:max-w-md"><Search className="size-4 shrink-0" aria-hidden /><span className="flex-1 truncate">Rechercher<span className="max-lg:hidden"> un client, un bien, un dossier</span></span><span className="hidden gap-1 md:flex"><Kbd>Ctrl</Kbd><Kbd>K</Kbd></span></button>
       <div className="ml-auto flex items-center gap-1 md:gap-1.5">
         <Menu items={actions} trigger={<Button variant="primary" className="max-md:size-10 max-md:p-0" aria-label="Créer"><Plus /><span className="max-md:hidden">Créer</span></Button>} />
-        {!isOn(path, "/assistant") && <Tip label="Assistant"><Button className="max-md:hidden" onClick={() => openAssistant()}><Sparkles className="text-brand" />Assistant</Button></Tip>}
         <Bell />
         <Button variant="ghost" size="icon" className="md:hidden" aria-label="Menu" onClick={onMore}><MenuIcon /></Button>
         <span className="max-md:hidden"><Menu className="w-60" trigger={<button type="button" aria-label="Mon compte" className="rounded-full"><Avatar name={app.fullName} size={32} /></button>} items={[{ heading: `${app.fullName} · ${ROLE[app.role]}` }, { label: "Mon profil", icon: Settings, href: "/parametres" }, "sep", { label: "Se déconnecter", icon: LogOut, onSelect: () => void leave() }]} /></span>

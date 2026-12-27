@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight, BellRing, Building2, CalendarDays, CalendarPlus, Check, CheckSquare, EyeOff, Footprints, MapPin, Phone, Settings2, Sparkles, SunMedium, UserPlus } from "lucide-react";
+import { ArrowRight, BellRing, Building2, CalendarDays, CalendarPlus, Check, CheckSquare, EyeOff, Footprints, MapPin, Phone, Settings2, SunMedium, UserPlus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { APPOINTMENT_COLOR, APPOINTMENT_TYPE, RULES, label } from "@/lib/constants";
 import { dateLong, plural, relDay, parisDate, time } from "@/lib/format";
@@ -14,7 +14,7 @@ import { Segmented } from "../ui/tabs";
 import { MemberName, useApp } from "../app-context";
 import { useForms } from "../forms";
 import { useQuery } from "../table/data-table";
-import { useQuickActions, useUi } from "../shell/shell";
+import { useQuickActions } from "../shell/shell";
 import { Timeline, useRun, type LogRow } from "../records/bits";
 import { TaskItem, type TaskRow } from "../records/tasks";
 import { useEditAppointment, type ApptRow } from "../records/appointments";
@@ -24,13 +24,13 @@ type Appt = Omit<ApptRow, "contacts" | "properties" | "visits"> & { contacts: { 
 type Props = { team: boolean; hour: number; kpis: Record<"clients" | "biens" | "mandats" | "visites" | "transactions" | "taches", number>; agenda: Appt[]; next: { id: string; title: string; starts_at: string } | null; tasks: TaskRow[]; alerts: Alert[]; activity: LogRow[]; fresh: boolean };
 
 export function Dashboard(d: Props) {
-  const app = useApp(); const { set } = useQuery(); const { openAssistant } = useUi(); const late = d.tasks.filter((t) => t.due_date && t.due_date < app.today).length; const now = new Date().toISOString(); const nextUp = d.agenda.find((a) => a.starts_at > now);
+  const app = useApp(); const { set } = useQuery(); const late = d.tasks.filter((t) => t.due_date && t.due_date < app.today).length; const now = new Date().toISOString(); const nextUp = d.agenda.find((a) => a.starts_at > now);
   const line = [d.agenda.length && plural(d.agenda.length, "rendez-vous", "rendez-vous"), late && plural(late, "tâche en retard", "tâches en retard"), d.alerts.length && plural(d.alerts.length, "point à surveiller", "points à surveiller")].filter(Boolean) as string[]; const day = dateLong(app.today);
   const kpis: [string, number, string][] = [["Clients actifs", d.kpis.clients, "/clients?statut=nouveau,actif"], ["Biens en vente", d.kpis.biens, "/biens?categorie=marche"], ["Mandats en cours", d.kpis.mandats, "/mandats?statut=actif"], ["Visites prévues", d.kpis.visites, "/visites"], ["Dossiers de vente", d.kpis.transactions, "/transactions"], ["Tâches à faire", d.kpis.taches, "/taches"]];
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3"><div><p className="text-sm text-muted">{day[0].toUpperCase() + day.slice(1)}</p><h1 className="mt-0.5 text-3xl font-semibold text-navy max-md:text-2xl">{d.hour >= 18 || d.hour < 5 ? "Bonsoir" : "Bonjour"} {app.firstName}</h1><p className="mt-1 text-ink-2">{d.fresh ? "Votre espace est prêt. Trois premières fiches suffisent pour le rendre utile." : line.length ? `Aujourd’hui : ${line.join(", ")}.${nextUp ? ` Prochain rendez-vous à ${time(nextUp.starts_at)}.` : ""}` : "Rien d’urgent aujourd’hui."}</p></div>
-        <div className="flex items-center gap-2">{app.caps.gestion && app.members.length > 1 && <Segmented label="Périmètre" value={d.team ? "equipe" : "moi"} onChange={(v) => set({ vue: v === "equipe" ? "equipe" : null })} options={[{ value: "moi", label: "Moi" }, { value: "equipe", label: "Équipe" }]} />}<Button onClick={() => openAssistant("Organise ma journée")} className="max-md:hidden"><Sparkles className="text-brand" />Organiser ma journée</Button></div></div>
+        <div className="flex items-center gap-2">{app.caps.gestion && app.members.length > 1 && <Segmented label="Périmètre" value={d.team ? "equipe" : "moi"} onChange={(v) => set({ vue: v === "equipe" ? "equipe" : null })} options={[{ value: "moi", label: "Moi" }, { value: "equipe", label: "Équipe" }]} />}</div></div>
       {d.fresh ? <FirstSteps /> : <>
         <Quick />
         <ul className="grid grid-cols-3 overflow-hidden rounded-lg border bg-surface lg:grid-cols-6">{kpis.map(([l, n, h], i) => <li key={l} className={cn("border-line", i % 3 && "border-l", i > 2 && "max-lg:border-t", i === 3 && "lg:border-l")}><Link href={h} className="group block px-4 py-3.5 transition-colors hover:bg-canvas max-md:px-3"><span className="num block text-2xl font-semibold text-navy">{n.toLocaleString("fr-FR")}</span><span className="block text-sm text-muted group-hover:text-brand-ink max-md:text-xs">{l}</span></Link></li>)}</ul>
@@ -76,12 +76,12 @@ export function AlertAction({ a, primary }: { a: Alert; primary?: boolean }) {
     default: return go(a.link, "Ouvrir");
   }
 }
-/** Recommandations : trois actions au plus, chacune avec sa raison ; le reste se déplie. */
+/** Points à surveiller : trois actions au plus, chacune avec sa raison ; le reste se déplie. */
 function Watch({ alerts }: { alerts: Alert[] }) {
   const { caps } = useApp(); const { run } = useRun(); const [all, setAll] = useState(false); const rest = alerts.slice(3);
   const hide = (a: Alert) => <Menu className="w-56" trigger={<Button variant="ghost" size="iconSm" aria-label={`Masquer : ${a.title}`} className="text-muted opacity-60 hover:opacity-100"><EyeOff /></Button>} items={[{ heading: `Règle : ${RULES[a.rule]?.label}` }, ...([[1, "Masquer jusqu’à demain"], [7, "Masquer une semaine"], [30, "Masquer un mois"]] as const).map(([n, l]) => ({ label: l, onSelect: () => run(() => dismissAlert(a.alert_key, n), "Alerte masquée") }))]} />;
   return (
-    <Panel title="IMMOPILOT vous recommande" icon={Sparkles} action={caps.gestion && <Tip label="Régler les alertes"><Button variant="ghost" size="iconSm" asChild><Link href="/parametres?section=alertes" aria-label="Régler les alertes"><Settings2 /></Link></Button></Tip>}>
+    <Panel title="À surveiller" icon={BellRing} action={caps.gestion && <Tip label="Régler les alertes"><Button variant="ghost" size="iconSm" asChild><Link href="/parametres?section=alertes" aria-label="Régler les alertes"><Settings2 /></Link></Button></Tip>}>
       {!alerts.length ? <EmptyState className="py-9" icon={BellRing} title="Rien à signaler">Visites sans compte rendu, clients à relancer, mandats qui expirent : vous serez prévenu ici.</EmptyState> : <>
         <ul className="divide-y">{alerts.slice(0, 3).map((a) => <li key={a.alert_key} className="px-4 py-3.5"><div className="flex items-start gap-2"><div className="min-w-0 flex-1"><Link href={a.link} className="font-medium hover:text-brand-ink">{a.title}</Link><p className="mt-0.5 text-sm text-muted">{a.reason}</p></div>{hide(a)}</div><div className="mt-2.5"><AlertAction a={a} primary /></div></li>)}</ul>
         {!!rest.length && <div className="border-t"><button type="button" onClick={() => setAll(!all)} aria-expanded={all} className="flex w-full items-center justify-between px-4 py-2.5 text-sm font-medium text-brand-ink hover:bg-canvas">{all ? "Réduire" : plural(rest.length, "autre point à surveiller", "autres points à surveiller")}<ArrowRight className={cn("size-3.5 transition-transform", all ? "-rotate-90" : "rotate-90")} /></button>

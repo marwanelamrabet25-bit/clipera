@@ -3,7 +3,7 @@ import fr from "zod/v4/locales/fr.js";
 import * as C from "./constants.ts";
 z.config(fr()); // tout message non prévu ci-dessous reste en français
 
-// Schémas partagés : formulaires (navigateur), actions serveur et propositions de l'assistant passent par la même validation.
+// Schémas partagés : formulaires (navigateur) et actions serveur passent par la même validation.
 const blank = (v: unknown) => (typeof v === "string" && v.trim() === "" ? null : v);
 const keys = <T extends Record<string, string>>(o: T) => Object.keys(o) as [keyof T & string, ...(keyof T & string)[]];
 export const parseAmount = (v: unknown) => {
@@ -82,13 +82,13 @@ export const appointmentSchema = z.object({
   type: oneOf(C.APPOINTMENT_TYPE), title: text(160), date: requiredDate("Choisissez une date"), start: requiredHour("Indiquez l’heure"), duration: z.preprocess((v) => (v == null || v === "" ? 60 : Number(v)), z.number().int().min(5, "5 minutes au minimum").max(1440, "Une journée au maximum")),
   location: text(), notes: text(5000), assigned_to: id, contact_id: id, property_id: id, transaction_id: id, reminder_minutes: z.preprocess((v) => (v === "" || v == null ? null : Number(v)), z.number().int().min(0).max(10080).nullable()),
 }).refine((v) => v.type !== "visite" || v.property_id, { path: ["property_id"], message: "Choisissez le bien à visiter" });
-export const visitReportSchema = z.object({ visit_id: requiredId("Visite introuvable"), interest: optOneOf(C.INTEREST), positives: list(120), negatives: list(120), questions: text(3000), comments: text(10_000), next_action: text(500), source: z.enum(["manuel", "vocal", "assistant"]).nullish().transform((v) => v ?? "manuel") })
+export const visitReportSchema = z.object({ visit_id: requiredId("Visite introuvable"), interest: optOneOf(C.INTEREST), positives: list(120), negatives: list(120), questions: text(3000), comments: text(10_000), next_action: text(500), source: z.enum(["manuel"]).nullish().transform((v) => v ?? "manuel") })
   .refine((v) => v.interest || v.positives.length || v.negatives.length || v.comments || v.questions, { path: ["comments"], message: "Indiquez au moins un élément" });
 export const taskSchema = z.object({ title: required("Donnez un titre à la tâche"), description: text(5000), kind: oneOf(C.TASK_KIND).nullish().transform((v) => v ?? "autre"), priority: oneOf(C.PRIORITY).nullish().transform((v) => v ?? "normale"), due_date: date, due_time: hour, assigned_to: id, contact_id: id, property_id: id, transaction_id: id, mandate_id: id });
 
 // ───────── Documents, marketing, réglages ─────────
 export const documentSchema = z.object({ name: required("Donnez un nom au document"), category: oneOf(C.DOC_CATEGORY), visibility: z.enum(["organisation", "restreint"]).nullish().transform((v) => v ?? "organisation"), contact_id: id, property_id: id, mandate_id: id, transaction_id: id });
-export const marketingSchema = z.object({ property_id: requiredId("Choisissez un bien"), kind: oneOf(C.MARKETING_KIND), title: text(200), body: required("Le texte est vide", 10_000), origin: z.enum(["manuel", "modele", "ia"]).nullish().transform((v) => v ?? "manuel") });
+export const marketingSchema = z.object({ property_id: requiredId("Choisissez un bien"), kind: oneOf(C.MARKETING_KIND), title: text(200), body: required("Le texte est vide", 10_000), origin: z.enum(["manuel", "modele"]).nullish().transform((v) => v ?? "manuel") });
 export const templateSchema = z.object({ name: required("Donnez un nom au modèle", 80), subject: text(), body: required("Le message est vide", 5000) });
 export const organizationSchema = z.object({ name: required("Donnez un nom à l’espace", 120), siret: z.preprocess((v) => { const b = blank(v); return typeof b === "string" ? b.replace(/\s/g, "") : b; }, z.string().regex(/^\d{14}$/, "14 chiffres attendus").nullish().transform((v) => v ?? null)), professional_card: text(60), address: text(), postal_code: text(10), city: text(80), phone, email, website: text() });
 export const profileSchema = z.object({ first_name: required("Indiquez votre prénom", 80), last_name: required("Indiquez votre nom", 80), phone, job_title: text(80) });

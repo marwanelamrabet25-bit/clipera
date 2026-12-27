@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-/* IMMOPILOT — jetons de design. Palette de marque : #101828 · #3478F6 · #5B91F8 · #F7F9FC · #182230 · #667085 · #EAECF0 */
+/* PILOT IMMO — jetons de design. Palette de marque : #101828 · #3478F6 · #5B91F8 · #F7F9FC · #182230 · #667085 · #EAECF0 */
 @theme {
   --color-navy: #101828;
   --color-brand: #3478f6;

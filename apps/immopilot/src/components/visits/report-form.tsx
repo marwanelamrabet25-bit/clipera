@@ -12,16 +12,15 @@ import type { VisitFull } from "@/lib/visit";
 import { Button } from "../ui/button";
 import { Chips, Field, Input, Switch, Textarea } from "../ui/field";
 import { useApp } from "../app-context";
-import { Dictate } from "../assistant/recorder";
 
 type R = { interest: string; positives: string[]; negatives: string[]; questions: string; comments: string; next_action: string };
 /** Compte rendu court. Chaque frappe est gardée sur l'appareil jusqu'à la confirmation du serveur. */
 export function ReportForm({ v, onSaved, big, onSkip }: { v: VisitFull; onSaved: (synced: boolean) => void; big?: boolean; onSkip?: () => void }) {
   const { today } = useApp(); const router = useRouter(); const x = v.visit_reports; const init: R = { interest: x?.interest ?? "", positives: x?.positives ?? [], negatives: x?.negatives ?? [], questions: x?.questions ?? "", comments: x?.comments ?? "", next_action: x?.next_action ?? "" };
-  const [r, setR] = useState(init); const [follow, setFollow] = useState(!x && !!v.contact_id); const [due, setDue] = useState(addDays(today, 2)); const [busy, setBusy] = useState(false); const [err, setErr] = useState<string | null>(null); const [restored, setRestored] = useState(false); const [voiced, setVoiced] = useState(false); const [touched, setTouched] = useState(false);
+  const [r, setR] = useState(init); const [follow, setFollow] = useState(!x && !!v.contact_id); const [due, setDue] = useState(addDays(today, 2)); const [busy, setBusy] = useState(false); const [err, setErr] = useState<string | null>(null); const [restored, setRestored] = useState(false); const [touched, setTouched] = useState(false);
   useEffect(() => { const d = readDrafts()[v.id]; if (d) { const t = setTimeout(() => { setR({ ...init, ...(d.report as Partial<R>) }); setFollow(!!d.followUp); if (d.followUp) setDue(d.followUp.due_date); setRestored(true); setTouched(true); }, 0); return () => clearTimeout(t); } }, [v.id]); // eslint-disable-line react-hooks/exhaustive-deps
   const followUp = () => (follow && due ? { title: r.next_action.trim().slice(0, 190) || `Relancer ${v.contacts?.display_name ?? "le visiteur"} après la visite`, due_date: due, contact_id: v.contact_id, property_id: v.property_id } : null);
-  const draft = (ready: boolean): VisitDraft => ({ visit_id: v.id, title: `Visite du ${dateMid(v.scheduled_at)}`, report: { ...r, visit_id: v.id, source: voiced ? "vocal" : "manuel" }, followUp: followUp(), ready, saved_at: new Date().toISOString() });
+  const draft = (ready: boolean): VisitDraft => ({ visit_id: v.id, title: `Visite du ${dateMid(v.scheduled_at)}`, report: { ...r, visit_id: v.id, source: "manuel" }, followUp: followUp(), ready, saved_at: new Date().toISOString() });
   useEffect(() => { if (touched) putDraft(draft(false)); }); // brouillon à jour à chaque rendu
   const set = (p: Partial<R>) => { setTouched(true); setErr(null); setR((o) => ({ ...o, ...p })); };
   const toggle = (k: "positives" | "negatives") => ({ options: (k === "positives" ? POSITIVES : NEGATIVES).map((o) => ({ value: o, label: o })), value: r[k], onChange: (l: string | string[]) => set({ [k]: l as string[] }) }); const extra = (k: "positives" | "negatives", base: string[]) => r[k].filter((z) => !base.includes(z));
@@ -38,7 +37,7 @@ export function ReportForm({ v, onSaved, big, onSkip }: { v: VisitFull; onSaved:
       <Field label="Intérêt du visiteur"><Chips label="Intérêt" options={toOptions(INTEREST)} value={r.interest} onChange={(i) => set({ interest: i as string })} /></Field>
       <Field label="Ce qui a plu"><Chips multiple label="Points forts" {...toggle("positives")} />{extra("positives", POSITIVES).length > 0 && <p className="mt-2 text-sm text-ink-2">Aussi : {extra("positives", POSITIVES).join(", ")}</p>}</Field>
       <Field label="Ce qui a freiné"><Chips multiple label="Freins" {...toggle("negatives")} />{extra("negatives", NEGATIVES).length > 0 && <p className="mt-2 text-sm text-ink-2">Aussi : {extra("negatives", NEGATIVES).join(", ")}</p>}</Field>
-      <Field label="Observations" htmlFor="obs"><Textarea id="obs" rows={big ? 4 : 5} value={r.comments} onChange={(e) => set({ comments: e.target.value })} placeholder="Réactions, questions, délai, financement…" /><Dictate className="mt-2" label="Dicter mes observations" onText={(t) => { setVoiced(true); setR((o) => ({ ...o, comments: [o.comments.trim(), t].filter(Boolean).join("\n") })); setTouched(true); }} /></Field>
+      <Field label="Observations" htmlFor="obs"><Textarea id="obs" rows={big ? 4 : 5} value={r.comments} onChange={(e) => set({ comments: e.target.value })} placeholder="Réactions, questions, délai, financement…" /></Field>
       <div className="space-y-4 rounded-lg border bg-canvas/60 p-4"><div className="flex items-center justify-between gap-3"><span className="font-medium">Prévoir une relance</span><Switch label="Prévoir une relance" checked={follow} onChange={(f) => { setTouched(true); setFollow(f); }} /></div>
         {follow && <div className="grid gap-3 sm:grid-cols-[1fr_170px]"><Field label="À faire" htmlFor="na"><Input id="na" value={r.next_action} placeholder={`Relancer ${v.contacts?.display_name ?? "le visiteur"}`} onChange={(e) => set({ next_action: e.target.value })} /></Field><Field label="Pour le" htmlFor="due"><Input id="due" type="date" value={due} min={today} onChange={(e) => { setTouched(true); setDue(e.target.value); }} /></Field></div>}</div>
       {err && <p role="alert" className="rounded-md border border-bad-line bg-bad-wash px-3 py-2.5 text-sm text-bad">{err}</p>}

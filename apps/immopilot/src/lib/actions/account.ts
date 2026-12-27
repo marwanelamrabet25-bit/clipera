@@ -125,7 +125,7 @@ export async function inviteMember(raw: unknown): Promise<Result<{ url: string; 
     must(await s.db.from("invitations").insert({ organization_id: s.org, email: v.email, role: v.role, token_hash: createHash("sha256").update(token).digest("hex") }).select("id"));
     const url = `${site()}/invitation/${token}`; const inviter = `${s.profile.first_name} ${s.profile.last_name}`.trim();
     const m = invitationEmail({ org: s.orgName, inviter, role: ROLE[v.role], url });
-    return { ok: true, data: { url, sent: await sendEmail(v.email, `${inviter} vous invite sur IMMOPILOT`, m.html, m.text) } };
+    return { ok: true, data: { url, sent: await sendEmail(v.email, `${inviter} vous invite sur PILOT IMMO`, m.html, m.text) } };
   });
 }
 export async function revokeInvitation(id: string): Promise<Result> { return act(z.guid(), id, async (v, s) => { affected(await s.db.from("invitations").update({ revoked_at: new Date().toISOString() }).eq("id", v).eq("organization_id", s.org).select("id")); }); }

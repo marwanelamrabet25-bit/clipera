@@ -274,15 +274,15 @@
       // Emails en français ; les liens passent par /auth/confirm (jeton haché, session créée côté serveur).
       "template": {
         "confirmation": {
-          "subject": "Confirmez votre adresse email — IMMOPILOT",
+          "subject": "Confirmez votre adresse email — PILOT IMMO",
           "content_path": "./supabase/templates/confirmation.html"
         },
         "recovery": {
-          "subject": "Réinitialisation de votre mot de passe — IMMOPILOT",
+          "subject": "Réinitialisation de votre mot de passe — PILOT IMMO",
           "content_path": "./supabase/templates/recovery.html"
         },
         "email_change": {
-          "subject": "Confirmez votre nouvelle adresse — IMMOPILOT",
+          "subject": "Confirmez votre nouvelle adresse — PILOT IMMO",
           "content_path": "./supabase/templates/email_change.html"
         }
       },

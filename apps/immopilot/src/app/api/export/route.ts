@@ -31,5 +31,5 @@ export async function GET(req: NextRequest) {
   } else return Response.json({ error: "Export inconnu" }, { status: 400 });
   const log = await s.db.rpc("log_export", { p_org: s.org, p_what: what, p_count: rows.length });
   if (log.error) return Response.json({ error: "L’export n’a pas pu être journalisé. Réessayez." }, { status: 403 });
-  return new Response("\ufeff" + [head, ...rows].map((r) => r.map(cell).join(";")).join("\r\n"), { headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="immopilot-${what}-${parisDate()}.csv"`, "Cache-Control": "no-store" } });
+  return new Response("\ufeff" + [head, ...rows].map((r) => r.map(cell).join(";")).join("\r\n"), { headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="pilot-immo-${what}-${parisDate()}.csv"`, "Cache-Control": "no-store" } });
 }
