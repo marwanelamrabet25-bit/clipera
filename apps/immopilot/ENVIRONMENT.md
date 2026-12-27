@@ -12,7 +12,7 @@
 | `IMMOPILOT_AI_MODEL` | non | Modèle, `claude-opus-5-6` par défaut. Avec un « / », par exemple `mistral/mistral-large-3`, l'assistant passe par Vercel AI Gateway au lieu de l'API Claude |
 | `AI_GATEWAY_API_KEY` | non | Inutile sur Vercel, où l'identité du déploiement suffit. À fournir ailleurs pour utiliser AI Gateway |
 | `IMMOPILOT_AI_EFFORT` | non | `low`, `medium` (défaut) ou `high`. Modèles Claude directs seulement |
-| `DEEPGRAM_API_KEY` | non | Dictée. Sans elle, les boutons sont masqués |
+| `DEEPGRAM_API_KEY` | non | Dictée. Sans elle, les boutons sont masqués. Copier la clé elle-même, pas son identifiant. `/api/sante` indique si Deepgram l'accepte |
 | `SMTP_HOST` `SMTP_PORT` `SMTP_USER` `SMTP_PASSWORD` `SMTP_FROM` | non | Emails d'invitation. Sans eux, le lien s'affiche pour être transmis |
 
 Paramètres → Services connectés indique ce qui est configuré. Ne jamais préfixer un secret par `NEXT_PUBLIC_`.

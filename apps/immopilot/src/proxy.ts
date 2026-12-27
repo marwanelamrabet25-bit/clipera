@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 const PUBLIC = ["/connexion", "/inscription", "/mot-de-passe-oublie"];
-const OPEN = ["/invitation", "/auth", "/hors-ligne", "/manifest.webmanifest", "/sw.js"];
+const OPEN = ["/invitation", "/auth", "/hors-ligne", "/manifest.webmanifest", "/sw.js", "/api/sante"];
 
 /** Rafraîchit la session et protège toutes les routes, sauf la connexion. */
 export async function proxy(request: NextRequest) {

@@ -8,6 +8,7 @@ import { useApp } from "../app-context";
 
 export type RecState = "idle" | "demande" | "ecoute" | "transcription";
 const LIMIT = 300; // secondes
+const micError = (n: string) => n === "NotFoundError" || n === "OverconstrainedError" ? "Aucun micro détecté sur cet appareil." : n === "NotReadableError" || n === "AbortError" ? "Le micro est déjà utilisé par une autre application. Fermez-la, puis réessayez." : n === "NotAllowedError" || n === "SecurityError" ? "Le micro est bloqué pour ce site. Touchez l’icône à gauche de l’adresse, autorisez le micro, puis rechargez la page. Sur iPhone : Réglages, Apps, Safari, Micro." : `Le micro n’a pas pu démarrer (${n || "cause inconnue"}).`;
 /** Micro → transcription. L'audio reste en mémoire le temps de l'envoi, rien n'est conservé. */
 export function useRecorder(onText: (t: string) => void) {
   const [state, setState] = useState<RecState>("idle"); const [seconds, setSeconds] = useState(0); const [error, setError] = useState<string | null>(null);
@@ -20,17 +21,21 @@ export function useRecorder(onText: (t: string) => void) {
     setError(null); drop.current = false; if (!navigator.mediaDevices || typeof MediaRecorder === "undefined") { setError("Ce navigateur ne permet pas l’enregistrement."); return; }
     setState("demande");
     try { stream.current = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
-    catch (e) { setState("idle"); const n = (e as DOMException).name; setError(n === "NotFoundError" ? "Aucun micro détecté sur cet appareil." : "Le micro est bloqué. Autorisez-le dans les réglages du navigateur, puis réessayez."); return; }
+    catch (e) { setState("idle"); setError(micError((e as DOMException).name)); return; }
     if (drop.current) { free(); return; }
-    const type = ["audio/webm;codecs=opus", "audio/mp4", "audio/ogg;codecs=opus"].find((t) => MediaRecorder.isTypeSupported(t)); const r = new MediaRecorder(stream.current, { ...(type ? { mimeType: type } : {}), audioBitsPerSecond: 48_000 }); const chunks: Blob[] = []; rec.current = r;
+    const type = ["audio/webm;codecs=opus", "audio/mp4", "audio/ogg;codecs=opus"].find((t) => MediaRecorder.isTypeSupported(t)); const chunks: Blob[] = []; let r: MediaRecorder;
+    try { r = new MediaRecorder(stream.current, { ...(type ? { mimeType: type } : {}), audioBitsPerSecond: 48_000 }); } catch { try { r = new MediaRecorder(stream.current); } catch (e) { free(); setState("idle"); setError(`L’enregistrement n’a pas pu démarrer sur ce navigateur (${(e as DOMException).name}).`); return; } } rec.current = r;
     r.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
     r.onstop = async () => {
       free(); if (drop.current) return; setState("transcription"); const mime = r.mimeType || "audio/webm"; abort.current = new AbortController();
       try { const res = await fetch("/api/assistant/transcribe", { method: "POST", headers: { "Content-Type": mime }, body: new Blob(chunks, { type: mime }), signal: abort.current.signal }); const j = await res.json().catch(() => ({})); if (drop.current) return; if (res.ok) cb.current(j.text); else setError(j.error ?? "La transcription a échoué."); } catch { if (!drop.current) setError("Pas de connexion : la dictée n’a pas pu être transcrite."); }
       setState("idle");
     };
-    ctx.current = new AudioContext(); analyser.current = ctx.current.createAnalyser(); analyser.current.fftSize = 256; analyser.current.smoothingTimeConstant = 0.75; ctx.current.createMediaStreamSource(stream.current).connect(analyser.current);
-    r.start(1000); setSeconds(0); const t0 = Date.now(); timer.current = setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); setSeconds(s); if (s >= LIMIT) stop(); }, 250); setState("ecoute");
+    // L'onde n'est qu'un repère visuel : si le navigateur la refuse (micro Bluetooth, fréquence différente), l'enregistrement continue sans elle.
+    try { ctx.current = new AudioContext(); const a = ctx.current.createAnalyser(); a.fftSize = 256; a.smoothingTimeConstant = 0.75; ctx.current.createMediaStreamSource(stream.current).connect(a); analyser.current = a; void ctx.current.resume().catch(() => {}); } catch { analyser.current = null; }
+    r.onerror = () => { drop.current = true; free(); setState("idle"); setError("L’enregistrement s’est interrompu. Réessayez."); };
+    try { r.start(1000); } catch (e) { free(); setState("idle"); setError(`L’enregistrement n’a pas pu démarrer sur ce navigateur (${(e as DOMException).name}).`); return; }
+    setSeconds(0); const t0 = Date.now(); timer.current = setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); setSeconds(s); if (s >= LIMIT) stop(); }, 250); setState("ecoute");
   }, [free, stop]);
   useEffect(() => () => { drop.current = true; if (rec.current?.state === "recording") rec.current.stop(); free(); }, [free]);
   return { state, seconds, error, start, stop, cancel, analyser, clearError: () => setError(null) };
