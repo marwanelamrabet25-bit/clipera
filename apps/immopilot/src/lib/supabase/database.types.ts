@@ -437,6 +437,20 @@ isOneToOne: false
       referencedColumns: ["id","organization_id"]
     }
                   ]
+                },"events": {
+                  Row: {
+                    "at": string,"event": string,"id": number,"key": string | null,"path": string | null,"place": string | null,"plan": string | null,"subject": string | null,"variant": string | null,"visit": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "at"?: string,"event": string,"id"?: never,"key"?: string | null,"path"?: string | null,"place"?: string | null,"plan"?: string | null,"subject"?: string | null,"variant"?: string | null,"visit"?: string | null
+                  }
+                  Update: {
+                    "at"?: string,"event"?: string,"id"?: never,"key"?: string | null,"path"?: string | null,"place"?: string | null,"plan"?: string | null,"subject"?: string | null,"variant"?: string | null,"visit"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"invitations": {
                   Row: {
                     "accepted_at": string | null,"created_at": string,"email": string,"expires_at": string,"id": string,"invited_by": string | null,"organization_id": string,"revoked_at": string | null,"role": string,"token_hash": string
@@ -673,6 +687,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"platform_admins": {
+                  Row: {
+                    "created_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"profiles": {
                   Row: {
                     "active_organization_id": string | null,"created_at": string,"email": string,"first_name": string,"id": string,"job_title": string | null,"last_name": string,"phone": string | null,"preferences": NonNullable<Json>,"updated_at": string
@@ -767,6 +795,60 @@ isOneToOne: false
       foreignKeyName: "property_statuses_organization_id_fkey"
       columns: ["organization_id"]
 isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"sent_emails": {
+                  Row: {
+                    "claimed_at": string,"key": string,"kind": string,"organization_id": string | null,"sent_at": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "claimed_at"?: string,"key": string,"kind": string,"organization_id"?: string | null,"sent_at"?: string | null
+                  }
+                  Update: {
+                    "claimed_at"?: string,"key"?: string,"kind"?: string,"organization_id"?: string | null,"sent_at"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "sent_emails_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"stripe_events": {
+                  Row: {
+                    "id": string,"processed_at": string | null,"received_at": string,"type": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id": string,"processed_at"?: string | null,"received_at"?: string,"type": string
+                  }
+                  Update: {
+                    "id"?: string,"processed_at"?: string | null,"received_at"?: string,"type"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"subscriptions": {
+                  Row: {
+                    "access_until": string | null,"amount_cents": number | null,"cancel_at": string | null,"canceled_at": string | null,"created_at": string,"ended_at": string | null,"livemode": boolean | null,"offered": boolean,"organization_id": string,"period_end": string | null,"period_start": string | null,"plan": string | null,"status": string | null,"stripe_customer_id": string | null,"stripe_subscription_id": string | null,"synced_at": string | null,"trial_end": string | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "access_until"?: string | null,"amount_cents"?: number | null,"cancel_at"?: string | null,"canceled_at"?: string | null,"created_at"?: string,"ended_at"?: string | null,"livemode"?: boolean | null,"offered"?: boolean,"organization_id": string,"period_end"?: string | null,"period_start"?: string | null,"plan"?: string | null,"status"?: string | null,"stripe_customer_id"?: string | null,"stripe_subscription_id"?: string | null,"synced_at"?: string | null,"trial_end"?: string | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "access_until"?: string | null,"amount_cents"?: number | null,"cancel_at"?: string | null,"canceled_at"?: string | null,"created_at"?: string,"ended_at"?: string | null,"livemode"?: boolean | null,"offered"?: boolean,"organization_id"?: string,"period_end"?: string | null,"period_start"?: string | null,"plan"?: string | null,"status"?: string | null,"stripe_customer_id"?: string | null,"stripe_subscription_id"?: string | null,"synced_at"?: string | null,"trial_end"?: string | null,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "subscriptions_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: true
       referencedRelation: "organizations"
       referencedColumns: ["id"]
     }
@@ -911,6 +993,20 @@ isOneToOne: false
       referencedColumns: ["id","organization_id"]
     }
                   ]
+                },"trial_uses": {
+                  Row: {
+                    "organization_id": string,"started_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "organization_id": string,"started_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "organization_id"?: string,"started_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"visit_reports": {
                   Row: {
                     "comments": string | null,"created_at": string,"created_by": string | null,"id": string,"interest": string | null,"negatives": (string)[],"next_action": string | null,"organization_id": string,"positives": (string)[],"questions": string | null,"source": string,"updated_at": string,"visit_id": string
@@ -983,6 +1079,12 @@ isOneToOne: false
               "ends_at": string,"id": string,"starts_at": string,"title": string
             }[]
                            },
+"claim_email":
+{ Args: { "p_key": string,"p_kind": string,"p_org": string }; Returns: boolean
+                           },
+"claim_stripe_event":
+{ Args: { "p_id": string,"p_type": string }; Returns: boolean
+                           },
 "create_organization":
 { Args: { "p_name": string }; Returns: string
                            },
@@ -1042,6 +1144,9 @@ isOneToOne: false
                            },
 "save_transaction":
 { Args: { "p_id": string,"p_org": string,"p_parties"?: Json,"p_transaction": Json }; Returns: string
+                           },
+"sync_subscription":
+{ Args: { "p": Json,"p_org": string,"p_read_at": string }; Returns: Json
                            }
           }
           Enums: {

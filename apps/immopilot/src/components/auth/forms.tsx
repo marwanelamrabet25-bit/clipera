@@ -21,6 +21,8 @@ function useSubmit(fn: (raw: Record<string, unknown>) => Promise<Result | void>,
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => { e.preventDefault(); const raw = Object.fromEntries(new FormData(e.currentTarget)); setLast(raw); start(async () => { const r = await fn(raw); if (r && !r.ok) setErr(r); else { setErr(null); if (r) done?.(raw); } }); };
   return { err, busy, onSubmit, last, f: err?.fields ?? {} };
 }
+/** Depuis la connexion, l'inscription garde l'invitation reçue ou la formule choisie. */
+const inscription = (next?: string) => { const f = next?.match(/^\/abonnement\?formule=(mensuel|annuel)$/)?.[1]; return next?.startsWith("/invitation/") ? withNext("/inscription", next) : f ? `/inscription?formule=${f}` : "/inscription"; };
 const withNext = (p: string, next?: string) => (next ? `${p}?suite=${encodeURIComponent(next)}` : p);
 
 const NOTICE: Record<string, string> = { "compte-supprime": "Votre compte et vos données personnelles ont été supprimés.", "mot-de-passe": "Mot de passe modifié. Connectez-vous avec le nouveau." };
@@ -38,26 +40,12 @@ export function SignIn({ next, message, problem }: { next?: string; message?: st
         <Button type="submit" variant="primary" size="lg" className="w-full" loading={busy}>Se connecter</Button>
       </form>
       <p className="mt-4 text-center text-sm"><Link href="/mot-de-passe-oublie" className={link}>Mot de passe oublié ?</Link></p>
-      <p className="mt-8 border-t pt-5 text-center text-sm text-ink-2">Première visite ? <Link href={withNext("/inscription", next)} className={link}>Créer un compte</Link></p></>
+      <p className="mt-8 border-t pt-5 text-center text-sm text-ink-2">Première visite ? <Link href={inscription(next)} className={link}>Créer un compte</Link></p></>
   );
 }
-export function SignUp({ next, email }: { next?: string; email?: string }) {
-  const [sent, setSent] = useState<string | null>(null); const [again, setAgain] = useState<string | null>(null);
-  const { err, busy, onSubmit, f } = useSubmit((r) => A.signUp(r, next), (r) => setSent(String(r.email).trim().toLowerCase()));
-  if (sent) return <CheckMail title="Confirmez votre adresse" email={sent} note={again}><button type="button" className={link} onClick={async () => { const r = await A.resendConfirmation(sent, next); setAgain(r.ok ? "Un nouvel email est parti." : r.error); }}>Renvoyer l’email</button></CheckMail>;
-  return (
-    <><Title sub="Votre espace de travail s’ouvre dès la création du compte.">Créer un compte</Title>{err && !err.fields && <Alert>{err.error}</Alert>}
-      <form method="post" onSubmit={onSubmit} noValidate className="space-y-4">
-        <div className="grid grid-cols-2 gap-3"><Field label="Prénom" htmlFor="first_name" error={f.first_name}><Input id="first_name" name="first_name" autoComplete="given-name" autoFocus className="h-10" /></Field><Field label="Nom" htmlFor="last_name" error={f.last_name}><Input id="last_name" name="last_name" autoComplete="family-name" className="h-10" /></Field></div>
-        <Field label="Email professionnel" htmlFor="email" error={f.email}><Input id="email" name="email" type="email" autoComplete="username" defaultValue={email} readOnly={!!email} className="h-10" /></Field>
-        <Password name="password" label="Mot de passe" auto="new-password" error={f.password} hint="8 caractères au minimum." /><Password name="confirm" label="Confirmer le mot de passe" auto="new-password" error={f.confirm} />
-        <Button type="submit" variant="primary" size="lg" className="w-full" loading={busy}>Créer mon compte</Button>
-      </form>
-      <p className="mt-8 border-t pt-5 text-center text-sm text-ink-2">Déjà inscrit ? <Link href={withNext("/connexion", next)} className={link}>Se connecter</Link></p></>
-  );
-}
-function CheckMail({ title, email, children, note }: { title: string; email: string; children?: React.ReactNode; note?: string | null }) {
-  return <div role="status"><span className="mb-5 grid size-11 place-items-center rounded-lg bg-brand-wash text-brand"><MailCheck className="size-5" /></span><h1 className="text-2xl font-semibold text-navy">{title}</h1><p className="mt-2 text-ink-2">Un email est parti vers <b className="font-medium text-ink">{email}</b>. Ouvrez-le et suivez le lien. Pensez à regarder dans les courriers indésirables.</p><p className="mt-5 text-sm text-muted">Rien reçu ? {children}</p>{note && <p className="mt-2 text-sm text-ink-2">{note}</p>}<p className="mt-8 border-t pt-5 text-sm"><Link href="/connexion" className={link}>Retour à la connexion</Link></p></div>;
+export function CheckMail({ title, email, children, note, suite }: { title: string; email: string; children?: React.ReactNode; note?: string | null; suite?: string }) {
+  const [again, setAgain] = useState<string | null>(null); const n = note ?? again;
+  return <div role="status"><span className="mb-5 grid size-11 place-items-center rounded-lg bg-brand-wash text-brand"><MailCheck className="size-5" /></span><h1 className="text-2xl font-semibold text-navy">{title}</h1><p className="mt-2 text-ink-2">Un email est parti vers <b className="font-medium text-ink">{email}</b>. Ouvrez-le et suivez le lien. Pensez à regarder dans les courriers indésirables.</p><p className="mt-5 text-sm text-muted">Rien reçu ? {children ?? <button type="button" className={link} onClick={async () => { const r = await A.resendConfirmation(email, suite); setAgain(r.ok ? "Un nouvel email est parti." : r.error); }}>Renvoyer l’email</button>}</p>{n && <p className="mt-2 text-sm text-ink-2">{n}</p>}<p className="mt-8 border-t pt-5 text-sm"><Link href="/connexion" className={link}>Retour à la connexion</Link></p></div>;
 }
 export function Forgot() {
   const [sent, setSent] = useState<string | null>(null); const { err, busy, onSubmit, f } = useSubmit(A.requestReset, (r) => setSent(String(r.email)));

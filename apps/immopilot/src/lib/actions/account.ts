@@ -6,10 +6,15 @@ import { createClient as createBare } from "@supabase/supabase-js";
 import { z } from "zod";
 import { act, affected, explain, fieldErrors, must, UserError, type Result } from "@/lib/action";
 import * as S from "@/lib/schemas";
-import { getSession } from "@/lib/session";
+import { lireSession } from "@/lib/session";
 import { adminClient, createClient } from "@/lib/supabase/server";
 import { invitationEmail, sendEmail } from "@/lib/email";
-import { safePath } from "@/lib/safe-path";
+import { after } from "next/server";
+import { estFormule } from "@/content/offre";
+import { arreterAvantSuppression, confirmerSuppression } from "@/lib/abonnement/arret";
+import { inscriptionsOuvertes } from "@/lib/abonnement/stripe";
+import { noter } from "@/lib/mesure/serveur";
+import { invitationDans, safePath } from "@/lib/safe-path";
 import { ROLE, type Role } from "@/lib/constants";
 
 const site = () => process.env.NEXT_PUBLIC_SITE_URL ?? "http://127.0.0.1:3100";
@@ -26,14 +31,17 @@ export async function signIn(raw: unknown, next?: string): Promise<Result> {
   if (error) return { ok: false, error: authError(error), confirm: error.code === "email_not_confirmed" ? "resend" : undefined };
   redirect(safePath(next));
 }
-export async function signUp(raw: unknown, next?: string): Promise<Result<{ email: string }>> {
+/** Crée le compte. Renvoie la page suivante, ou l'adresse à confirmer si la vérification par email est activée dans Supabase. */
+export async function signUp(raw: unknown, next?: string): Promise<Result<{ email: string; suite?: string }>> {
+  const suite = safePath(next), formule = new URLSearchParams(suite.split("?")[1]).get("formule");
+  if (!invitationDans(next) && !inscriptionsOuvertes()) return { ok: false, error: "Les inscriptions ne sont pas encore ouvertes." };
   const p = S.signUpSchema.safeParse(raw);
   if (!p.success) return { ok: false, error: "Vérifiez les champs signalés.", fields: fieldErrors(p.error) };
   const db = await createClient(); const { email, password, first_name, last_name } = p.data;
-  const { data, error } = await db.auth.signUp({ email, password, options: { data: { first_name, last_name }, emailRedirectTo: landing(safePath(next)) } });
-  if (error) return { ok: false, error: authError(error) };
-  if (data.session) redirect(safePath(next));
-  return { ok: true, data: { email } }; // même réponse si l'adresse existe déjà : on ne révèle pas les comptes
+  const { data, error } = await db.auth.signUp({ email, password, options: { data: { first_name, last_name }, emailRedirectTo: landing(suite) } });
+  if (error) return { ok: false, error: authError(error), ...(error.code === "user_already_exists" || error.code === "email_exists" ? { confirm: "existe" } : error.code === "weak_password" ? { fields: { password: authError(error) } } : {}) };
+  if (data.session && !invitationDans(next)) after(() => noter("inscription_terminee", data.user!.id, estFormule(formule) ? formule : null));
+  return { ok: true, data: { email, ...(data.session ? { suite } : {}) } }; // sans session, même réponse si l'adresse existe déjà : on ne révèle pas les comptes
 }
 export async function resendConfirmation(email: string, next?: string): Promise<Result> {
   const e = z.email().safeParse(email.trim().toLowerCase()); if (!e.success) return { ok: false, error: "Adresse email invalide" };
@@ -57,7 +65,7 @@ export async function setNewPassword(raw: unknown): Promise<Result> {
 /** Depuis les paramètres : le mot de passe actuel est revérifié par Supabase Auth, sans toucher à la session en cours. */
 export async function changePassword(raw: unknown): Promise<Result> {
   const p = S.changePasswordSchema.safeParse(raw); if (!p.success) return { ok: false, error: "Vérifiez les champs signalés.", fields: fieldErrors(p.error) };
-  const { profile } = await getSession(); const probe = createBare(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!, { auth: { persistSession: false, autoRefreshToken: false } });
+  const { profile } = await lireSession(); const probe = createBare(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!, { auth: { persistSession: false, autoRefreshToken: false } });
   const { error } = await probe.auth.signInWithPassword({ email: profile.email, password: p.data.current });
   if (error) return error.code === "invalid_credentials" ? { ok: false, error: "Vérifiez les champs signalés.", fields: { current: "Mot de passe actuel incorrect" } } : { ok: false, error: authError(error) };
   await probe.auth.signOut({ scope: "local" }); return setNewPassword({ password: p.data.password, confirm: p.data.confirm });
@@ -80,17 +88,20 @@ export async function acceptInvitation(token: string): Promise<Result> {
   if (error) return { ok: false, error: explain(error) };
   revalidatePath("/", "layout"); redirect("/tableau-de-bord");
 }
+const ARRET = "L’abonnement n’a pas pu être arrêté chez Stripe, donc rien n’a été supprimé. Réessayez dans un instant.";
 export async function deleteOrganization(confirmName: string): Promise<Result> {
-  const s = await getSession();
+  const s = await lireSession();
   if (confirmName.trim() !== s.orgName) return { ok: false, error: "Le nom saisi ne correspond pas." };
   if (!s.caps.proprietaire) return { ok: false, error: "Seul le propriétaire peut supprimer l’espace." };
+  const arret = await arreterAvantSuppression(s.org); if (!arret) return { ok: false, error: ARRET };
   await emptyStorage(s.org);
   const { error } = await s.db.rpc("delete_organization", { p_org: s.org });
   if (error) return { ok: false, error: explain(error) };
+  after(() => confirmerSuppression(arret));
   revalidatePath("/", "layout"); redirect("/tableau-de-bord");
 }
 async function emptyStorage(org: string) {
-  const { db } = await getSession();
+  const { db } = await lireSession();
   for (const [bucket, table] of [["documents", "documents"], ["photos", "property_photos"]] as const)
     for (;;) {
       const { data } = await db.from(table).select("id, storage_path").eq("organization_id", org).limit(100);
@@ -100,7 +111,7 @@ async function emptyStorage(org: string) {
     }
 }
 export async function deleteAccount(confirmEmail: string): Promise<Result> {
-  const s = await getSession(); const admin = adminClient();
+  const s = await lireSession(); const admin = adminClient();
   if (confirmEmail.trim().toLowerCase() !== s.profile.email) return { ok: false, error: "L’adresse saisie ne correspond pas." };
   if (!admin) return { ok: false, error: "La suppression de compte n’est pas activée sur ce serveur. Contactez l’administrateur." };
   const { data: mine } = await s.db.from("organization_members").select("organization_id, role, organizations(name)").eq("user_id", s.uid);
@@ -108,7 +119,7 @@ export async function deleteAccount(confirmEmail: string): Promise<Result> {
     if (m.role !== "proprietaire") continue;
     const { data: others } = await s.db.from("organization_members").select("user_id, role").eq("organization_id", m.organization_id).neq("user_id", s.uid);
     if (others?.length && !others.some((o) => o.role === "proprietaire")) return { ok: false, error: `« ${m.organizations!.name} » compte d’autres membres : nommez d’abord un autre propriétaire dans Équipe.` };
-    if (!others?.length) { await emptyStorage(m.organization_id); const { error } = await s.db.rpc("delete_organization", { p_org: m.organization_id }); if (error) return { ok: false, error: explain(error) }; }
+    if (!others?.length) { const arret = await arreterAvantSuppression(m.organization_id); if (!arret) return { ok: false, error: ARRET }; after(() => confirmerSuppression(arret)); await emptyStorage(m.organization_id); const { error } = await s.db.rpc("delete_organization", { p_org: m.organization_id }); if (error) return { ok: false, error: explain(error) }; }
   }
   const { error } = await admin.auth.admin.deleteUser(s.uid);
   if (error) return { ok: false, error: "La suppression a échoué. Réessayez." };
@@ -176,12 +187,12 @@ export async function deleteObjective(id: string): Promise<Result> { return act(
 
 // ───────── Notifications & alertes ─────────
 export async function getNotifications() {
-  const s = await getSession(); const { data: unread } = await s.db.rpc("refresh_notifications");
+  const s = await lireSession(); const { data: unread } = await s.db.rpc("refresh_notifications");
   const { data } = await s.db.from("notifications").select("id, type, title, body, link, read_at, created_at").eq("organization_id", s.org).order("created_at", { ascending: false }).limit(30);
   return { unread: unread ?? 0, items: data ?? [] };
 }
 export async function markNotificationsRead(id?: string) {
-  const s = await getSession(); let q = s.db.from("notifications").update({ read_at: new Date().toISOString() }).eq("user_id", s.uid).is("read_at", null); if (id) q = q.eq("id", id); await q;
+  const s = await lireSession(); let q = s.db.from("notifications").update({ read_at: new Date().toISOString() }).eq("user_id", s.uid).is("read_at", null); if (id) q = q.eq("id", id); await q;
 }
 export async function dismissAlert(key: string, days: number): Promise<Result> {
   return act(z.object({ key: z.string().max(120), days: z.number().int().min(1).max(365) }), { key, days }, async (v, s) => { must(await s.db.from("alert_dismissals").upsert({ user_id: s.uid, organization_id: s.org, alert_key: v.key, until: new Date(Date.now() + v.days * 864e5).toISOString() }, { onConflict: "user_id,organization_id,alert_key" }).select("alert_key")); });

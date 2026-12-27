@@ -17,6 +17,7 @@ import { Bell } from "./bell";
 import { signOut, switchOrganization } from "@/lib/actions/account";
 import { ROLE } from "@/lib/constants";
 import { OfflineSync } from "./offline";
+import { BandeauAbonnement, LienEssai } from "./abonnement";
 import { clearDrafts, readDrafts } from "@/lib/drafts";
 
 type Ui = { openSearch: () => void; openActions: () => void };
@@ -64,11 +65,11 @@ function Frame({ init, children }: { init: boolean; children: React.ReactNode })
           <nav aria-label="Navigation principale" className="scroll-soft flex-1 space-y-4 overflow-y-auto px-2 py-3">
             {NAV.map((g, i) => <div key={i}>{g.title && !mini && <p className="px-2.5 pb-1 text-xs text-muted">{g.title}</p>}{g.title && mini && <div className="mx-2 mb-2 border-t" />}<ul className="space-y-0.5">{g.items.map((it) => <SideLink key={it.href} it={it} on={isOn(path, it.href)} mini={mini} />)}</ul></div>)}
           </nav>
-          <div className="border-t px-2 py-2"><ul className="space-y-0.5">{NAV_BOTTOM.map((it) => <SideLink key={it.href} it={it} on={isOn(path, it.href)} mini={mini} />)}</ul>
+          <div className="border-t px-2 py-2">{!mini && <LienEssai />}<ul className="space-y-0.5">{NAV_BOTTOM.map((it) => <SideLink key={it.href} it={it} on={isOn(path, it.href)} mini={mini} />)}</ul>
             {mini && <Tip label="Agrandir le menu" side="right"><Button variant="ghost" className="mt-1 w-full px-0" aria-label="Agrandir le menu" onClick={toggle}><ChevronsLeft className="rotate-180" /></Button></Tip>}</div>
         </aside>
         <div className="flex min-w-0 flex-1 flex-col">
-          {!field && <Topbar onMore={() => setMore(true)} />}
+          {!field && <><Topbar onMore={() => setMore(true)} /><BandeauAbonnement /></>}
           <main id="contenu" className={cn("mx-auto w-full min-w-0 max-w-[1480px] flex-1", field ? "" : "px-4 pb-28 pt-4 md:px-6 md:pb-12 md:pt-5 lg:px-8")}>{children}</main>
         </div>
       </div>
@@ -124,6 +125,7 @@ function MobileMenu({ close, path }: { close: () => void; path: string }) {
     <div className="space-y-5">
       <div className="flex items-center gap-3"><Avatar name={app.fullName} size={44} /><div className="min-w-0"><p className="truncate font-medium">{app.fullName}</p><p className="truncate text-sm text-muted">{app.orgName} · {ROLE[app.role]}</p></div></div>
       <ul className="grid grid-cols-2 gap-2">{REST.map((it) => <li key={it.href}><Link href={it.href} onClick={close} className={cn("flex h-12 items-center gap-2.5 rounded-md border px-3", isOn(path, it.href) ? "border-brand-line bg-brand-wash font-medium text-brand-ink" : "bg-surface")}><it.icon className="size-[18px] text-muted" aria-hidden />{it.label}</Link></li>)}</ul>
+      <LienEssai onClick={close} />
       {app.memberships.length > 1 && <div><p className="mb-2 text-sm text-muted">Vos espaces</p><OrgSwitch mini={false} /></div>}
       <Button className="w-full" onClick={() => void leave()}><LogOut />Se déconnecter</Button>
     </div>

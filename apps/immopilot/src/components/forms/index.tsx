@@ -1,6 +1,7 @@
 "use client";
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 import { FormSheet, type FieldDef } from "../form-sheet";
 import { useApp, type AppData } from "../app-context";
 import * as S from "@/lib/schemas";
@@ -111,7 +112,8 @@ export const useForms = () => useContext(FormsCtx);
 
 export function FormsProvider({ children }: { children: React.ReactNode }) {
   const app = useApp(); const router = useRouter(); const [req, setReq] = useState<Req | null>(null); const [n, setN] = useState(0);
-  const open = useCallback((r: Req) => { setN((x) => x + 1); setReq(r); }, []);
+  const ferme = !app.acces.ouvert; // la base refuserait l'écriture : on le dit avant que la personne ait rempli le formulaire
+  const open = useCallback((r: Req) => { if (ferme) { toast.error("Votre espace est en lecture seule.", { description: "Vous pouvez consulter et exporter vos données, mais plus les modifier." }); return; } setN((x) => x + 1); setReq(r); }, [ferme]);
   const api = useMemo(() => ({ create: (kind: FormKind, values?: V, x?: Opts) => open({ kind, id: null, values, ...x }), edit: (kind: FormKind, id: string, values: V) => open({ kind, id, values }) }), [open]);
   const d = req && DEFS[req.kind]; const vals = useMemo(() => (req && d ? { ...(req.id ? {} : d.defaults(app)), ...Object.fromEntries(Object.entries(req.values ?? {}).filter(([, v]) => v !== undefined)) } : {}), [req, d, app]);
   return (

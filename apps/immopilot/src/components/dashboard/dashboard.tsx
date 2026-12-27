@@ -6,6 +6,8 @@ import { cn } from "@/lib/utils";
 import { APPOINTMENT_COLOR, APPOINTMENT_TYPE, RULES, label } from "@/lib/constants";
 import { dateLong, plural, relDay, parisDate, time } from "@/lib/format";
 import { propertyFull } from "@/lib/names";
+import { prix } from "@/content/offre";
+import { jour } from "@/lib/dates";
 import { dismissAlert } from "@/lib/actions/account";
 import { Badge, EmptyState, Panel } from "../ui/misc";
 import { Button } from "../ui/button";
@@ -21,7 +23,7 @@ import { useEditAppointment, type ApptRow } from "../records/appointments";
 
 export type Alert = { alert_key: string; rule: string; priority: number; title: string; reason: string; link: string; contact_id: string | null; property_id: string | null; transaction_id: string | null; mandate_id: string | null; visit_id: string | null };
 type Appt = Omit<ApptRow, "contacts" | "properties" | "visits"> & { contacts: { id: string; display_name: string | null; phone: string | null } | null; properties: { id: string; title: string | null; type: string; city: string; address: string | null } | null; visits: { id: string; status: string; visit_reports: { id: string } | null } | null };
-type Props = { team: boolean; hour: number; kpis: Record<"clients" | "biens" | "mandats" | "visites" | "transactions" | "taches", number>; agenda: Appt[]; next: { id: string; title: string; starts_at: string } | null; tasks: TaskRow[]; alerts: Alert[]; activity: LogRow[]; fresh: boolean };
+type Props = { team: boolean; hour: number; kpis: Record<"clients" | "biens" | "mandats" | "visites" | "transactions" | "taches", number>; agenda: Appt[]; next: { id: string; title: string; starts_at: string } | null; tasks: TaskRow[]; alerts: Alert[]; activity: LogRow[]; fresh: boolean; bienvenue: boolean };
 
 export function Dashboard(d: Props) {
   const app = useApp(); const { set } = useQuery(); const late = d.tasks.filter((t) => t.due_date && t.due_date < app.today).length; const now = new Date().toISOString(); const nextUp = d.agenda.find((a) => a.starts_at > now);
@@ -31,6 +33,7 @@ export function Dashboard(d: Props) {
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3"><div><p className="text-sm text-muted">{day[0].toUpperCase() + day.slice(1)}</p><h1 className="mt-0.5 text-3xl font-semibold text-navy max-md:text-2xl">{d.hour >= 18 || d.hour < 5 ? "Bonsoir" : "Bonjour"} {app.firstName}</h1><p className="mt-1 text-ink-2">{d.fresh ? "Votre espace est prêt. Trois premières fiches suffisent pour le rendre utile." : line.length ? `Aujourd’hui : ${line.join(", ")}.${nextUp ? ` Prochain rendez-vous à ${time(nextUp.starts_at)}.` : ""}` : "Rien d’urgent aujourd’hui."}</p></div>
         <div className="flex items-center gap-2">{app.caps.gestion && app.members.length > 1 && <Segmented label="Périmètre" value={d.team ? "equipe" : "moi"} onChange={(v) => set({ vue: v === "equipe" ? "equipe" : null })} options={[{ value: "moi", label: "Moi" }, { value: "equipe", label: "Équipe" }]} />}</div></div>
+      {d.bienvenue && <Bienvenue />}
       {d.fresh ? <FirstSteps /> : <>
         <Quick />
         <ul className="grid grid-cols-3 overflow-hidden rounded-lg border bg-surface lg:grid-cols-6">{kpis.map(([l, n, h], i) => <li key={l} className={cn("border-line", i % 3 && "border-l", i > 2 && "max-lg:border-t", i === 3 && "lg:border-l")}><Link href={h} className="group block px-4 py-3.5 transition-colors hover:bg-canvas max-md:px-3"><span className="num block text-2xl font-semibold text-navy">{n.toLocaleString("fr-FR")}</span><span className="block text-sm text-muted group-hover:text-brand-ink max-md:text-xs">{l}</span></Link></li>)}</ul>
@@ -90,6 +93,11 @@ function Watch({ alerts }: { alerts: Alert[] }) {
   );
 }
 
+/** Juste après l'activation : la date, le montant et comment arrêter. Ensuite, ces informations restent dans les paramètres. */
+function Bienvenue() {
+  const { acces: a } = useApp(); const { set } = useQuery(); if ((a.etat !== "essai" && a.etat !== "actif") || a.arret) return null; const m = prix(a.centimes ?? 0), essai = a.etat === "essai";
+  return <section aria-label="Votre abonnement" className="flex flex-wrap items-start justify-between gap-x-8 gap-y-4 rounded-lg border border-brand-line bg-brand-wash/50 p-5"><div className="min-w-0 max-w-2xl"><h2 className="text-lg font-semibold text-navy">{essai ? <>Votre essai est ouvert jusqu’au {jour(a.echeance)}</> : "Votre espace est ouvert"}</h2><p className="mt-1 text-ink-2">{essai ? <>Rien n’a été prélevé. Le premier paiement de {m} aura lieu ce jour-là, sauf si vous résiliez avant dans <Link href="/parametres?section=abonnement" className="font-medium text-brand-ink hover:underline">Paramètres, rubrique Abonnement</Link>. Un email vous préviendra trois jours avant.</> : <>Votre paiement de {m} est accepté. Le prochain aura lieu le {jour(a.echeance)}. Tout se gère dans <Link href="/parametres?section=abonnement" className="font-medium text-brand-ink hover:underline">Paramètres, rubrique Abonnement</Link>.</>}</p></div><Button size="sm" onClick={() => set({ bienvenue: null })}><Check />C’est noté</Button></section>;
+}
 function FirstSteps() {
   const { create } = useForms(); const steps = [["Ajoutez un client", "Un nom et un téléphone suffisent. Pour un acheteur, indiquez aussi budget et secteurs.", UserPlus, () => create("contact")], ["Ajoutez un bien", "Type, ville et prix. Les acheteurs compatibles apparaissent aussitôt sur sa fiche.", Building2, () => create("property")], ["Planifiez un rendez-vous", "Visite, estimation ou appel : il s’affiche ici le jour venu, avec un rappel.", CalendarPlus, () => create("appointment")]] as const;
   return <ol className="overflow-hidden rounded-lg border bg-surface md:grid md:grid-cols-3 md:divide-x max-md:divide-y">{steps.map(([t, p, I, go], i) => <li key={t}><button type="button" onClick={go} className="group flex h-full w-full flex-col items-start p-6 text-left transition-colors hover:bg-canvas"><span className="mb-5 flex w-full items-center justify-between"><I className="size-5 text-brand" /><span className="num text-sm text-muted">{i + 1} sur 3</span></span><span className="text-lg font-semibold text-navy group-hover:text-brand-ink">{t}</span><span className="mt-1 text-ink-2">{p}</span></button></li>)}</ol>;
