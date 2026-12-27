@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
-import { Building2, CalendarPlus, Calculator, CheckSquare, ChevronsLeft, ChevronsUpDown, Footprints, Handshake, LogOut, Menu as MenuIcon, NotebookPen, Plus, ScrollText, Search, Settings, UserPlus, Check } from "lucide-react";
+import { Building2, CalendarPlus, Calculator, CheckSquare, ChevronsLeft, ChevronsUpDown, Footprints, Gauge, Handshake, LogOut, Menu as MenuIcon, NotebookPen, Plus, ScrollText, Search, Settings, UserPlus, Check } from "lucide-react";
 import { Toaster, toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { Button } from "../ui/button";
@@ -113,7 +113,7 @@ function Topbar({ onMore }: { onMore: () => void }) {
         <Menu items={actions} trigger={<Button variant="primary" className="max-md:size-10 max-md:p-0" aria-label="Créer"><Plus /><span className="max-md:hidden">Créer</span></Button>} />
         <Bell />
         <Button variant="ghost" size="icon" className="md:hidden" aria-label="Menu" onClick={onMore}><MenuIcon /></Button>
-        <span className="max-md:hidden"><Menu className="w-60" trigger={<button type="button" aria-label="Mon compte" className="rounded-full"><Avatar name={app.fullName} size={32} /></button>} items={[{ heading: `${app.fullName} · ${ROLE[app.role]}` }, { label: "Mon profil", icon: Settings, href: "/parametres" }, "sep", { label: "Se déconnecter", icon: LogOut, onSelect: () => void leave() }]} /></span>
+        <span className="max-md:hidden"><Menu className="w-60" trigger={<button type="button" aria-label="Mon compte" className="rounded-full"><Avatar name={app.fullName} size={32} /></button>} items={[{ heading: `${app.fullName} · ${ROLE[app.role]}` }, { label: "Mon profil", icon: Settings, href: "/parametres" }, ...(app.pilote ? [{ label: "Pilotage du site", icon: Gauge, href: "/pilotage" }] : []), "sep", { label: "Se déconnecter", icon: LogOut, onSelect: () => void leave() }]} /></span>
       </div>
     </header>
   );
@@ -126,6 +126,7 @@ function MobileMenu({ close, path }: { close: () => void; path: string }) {
       <div className="flex items-center gap-3"><Avatar name={app.fullName} size={44} /><div className="min-w-0"><p className="truncate font-medium">{app.fullName}</p><p className="truncate text-sm text-muted">{app.orgName} · {ROLE[app.role]}</p></div></div>
       <ul className="grid grid-cols-2 gap-2">{REST.map((it) => <li key={it.href}><Link href={it.href} onClick={close} className={cn("flex h-12 items-center gap-2.5 rounded-md border px-3", isOn(path, it.href) ? "border-brand-line bg-brand-wash font-medium text-brand-ink" : "bg-surface")}><it.icon className="size-[18px] text-muted" aria-hidden />{it.label}</Link></li>)}</ul>
       <LienEssai onClick={close} />
+      {app.pilote && <Button className="w-full" asChild><Link href="/pilotage" onClick={close}><Gauge />Pilotage du site</Link></Button>}
       {app.memberships.length > 1 && <div><p className="mb-2 text-sm text-muted">Vos espaces</p><OrgSwitch mini={false} /></div>}
       <Button className="w-full" onClick={() => void leave()}><LogOut />Se déconnecter</Button>
     </div>

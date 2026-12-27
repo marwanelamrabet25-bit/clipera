@@ -14,7 +14,7 @@ const CAPS: Record<string, Role[]> = {
 };
 export type Caps = { metier: boolean; gestion: boolean; admin: boolean; proprietaire: boolean };
 
-const ABONNEMENT = "organization_id, offered, status, plan, amount_cents, trial_end, period_end, cancel_at, ended_at, access_until" as const;
+const ABONNEMENT = "organization_id, offered, status, plan, next_plan, amount_cents, trial_end, period_end, cancel_at, ended_at, access_until" as const;
 /** Une panne de lecture est une panne, jamais « pas d'abonnement ». */
 const lireAbonnements = async (db: Db) => { const { data, error } = await db.from("subscriptions").select(ABONNEMENT); if (error) throw new Error(`abonnements ${error.code}`); return data; };
 

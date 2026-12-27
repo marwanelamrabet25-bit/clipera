@@ -1,18 +1,16 @@
-import { FORMULES, prix, type Formule } from "../../content/offre.ts";
+import { FORMULES, prix } from "../../content/offre.ts";
 import { jour, jourCourt as sansAnnee } from "../dates.ts";
 import { gabarit, type Contenu } from "../gabarit-email.ts";
-import { joursAvant, type Ligne, type Modele } from "./etat.ts";
+import { aVenir, joursAvant, type Ligne, type Modele } from "./etat.ts";
 
-/** « 149,90 € par an » : le montant réellement prélevé, pas celui de la page d'accueil. */
-export const montantDe = (l: { plan: Formule | null; amount_cents: number | null }) => prix(l.amount_cents ?? FORMULES[l.plan ?? "mensuel"].centimes);
 const RUBRIQUE = "Paramètres, rubrique Abonnement";
 const PIED = "Email de service, envoyé au propriétaire de l’espace. Il concerne votre abonnement à PILOT IMMO.";
 const dans = (n: number) => (n <= 0 ? "aujourd’hui" : n === 1 ? "demain" : `dans ${["", "", "deux", "trois"][n] ?? n} jours`);
 
 export type ModeleEmail = Modele | "echec" | "suppression";
-type Contexte = { ligne: Pick<Ligne, "plan" | "amount_cents" | "trial_end" | "period_end" | "cancel_at" | "status">; espace: string; site: string; /** Dernier refus de paiement : montant et prochaine tentative. */ echec?: { centimes: number; prochaine: string | null }; paiementRefuse?: boolean; maintenant?: number };
+type Contexte = { ligne: Pick<Ligne, "plan" | "next_plan" | "amount_cents" | "trial_end" | "period_end" | "cancel_at" | "status">; espace: string; site: string; /** Dernier refus de paiement : montant et prochaine tentative. */ echec?: { centimes: number; prochaine: string | null }; paiementRefuse?: boolean; maintenant?: number };
 export function email(modele: ModeleEmail, { ligne: l, espace, site, echec, paiementRefuse, maintenant }: Contexte): { sujet: string; html: string; text: string } {
-  const m = montantDe(l), f = FORMULES[l.plan ?? "mensuel"], annuel = l.plan === "annuel";
+  /* Le montant réellement prélevé à la prochaine échéance, pas celui de la page d’accueil. */ const v = aVenir(l), m = prix(v.centimes), f = FORMULES[v.formule], annuel = v.formule === "annuel";
   const gerer = { texte: "Gérer mon abonnement", url: `${site}/parametres?section=abonnement` }, ouvrir = { texte: "Ouvrir mon espace", url: `${site}/tableau-de-bord` };
   const formule: [string, string] = ["Formule", `${f.titre}, ${m} ${f.parPeriode}`];
   const c: Contenu & { sujet: string } = (() => { switch (modele) {
@@ -24,7 +22,7 @@ export function email(modele: ModeleEmail, { ligne: l, espace, site, echec, paie
       suite: ["Vous continuez ? Vous n’avez rien à faire.", `Vous préférez arrêter ? Avant le ${sansAnnee(l.trial_end!)}, ouvrez ${RUBRIQUE}, puis « Résilier ». Rien ne sera prélevé.`], bouton: gerer, pied: PIED }; }
     case "abonne": return { sujet: "Votre abonnement a repris", titre: "Votre espace est de nouveau ouvert", intro: ["Votre paiement est accepté. Vous et votre équipe pouvez de nouveau travailler dans PILOT IMMO, avec toutes vos données."],
       faits: [["Payé aujourd’hui", m], formule, ["Prochain paiement", `${m}, le ${jour(l.period_end)}`]], suite: [`Vous pouvez résilier à tout moment dans ${RUBRIQUE}.`], bouton: ouvrir, pied: PIED };
-    case "renouvellement": { const le = jour(l.period_end); return { sujet: `Votre abonnement annuel se renouvelle le ${le}`, titre: "Votre abonnement se renouvelle bientôt", intro: [`Votre année se termine le ${le}. Ce jour-là, ${m} seront prélevés sur votre carte pour une nouvelle année.`],
+    case "renouvellement": { const le = jour(l.period_end); return { sujet: annuel ? `Votre abonnement annuel se renouvelle le ${le}` : `Votre abonnement devient mensuel le ${le}`, titre: "Votre abonnement se renouvelle bientôt", intro: [`Votre année se termine le ${le}. Ce jour-là, ${annuel ? `${m} seront prélevés sur votre carte pour une nouvelle année` : `votre abonnement passe en formule mensuelle : ${m} seront prélevés sur votre carte, puis chaque mois`}.`],
       faits: [["Renouvellement", le], formule], suite: ["Vous continuez ? Vous n’avez rien à faire.", `Vous préférez arrêter ? Avant le ${sansAnnee(l.period_end!)}, ouvrez ${RUBRIQUE}, puis « Résilier ».`], bouton: gerer, pied: PIED }; }
     case "resiliation": { const le = jour(l.cancel_at); return { sujet: "Votre résiliation est confirmée", titre: "Résiliation confirmée", intro: [l.status === "trialing" ? `Votre essai s’arrêtera le ${le}. Rien ne sera prélevé.` : `Votre abonnement s’arrêtera le ${le}. Aucun autre paiement ne sera prélevé.`, "D’ici là, vous gardez l’accès complet. Ensuite, votre espace passera en lecture seule : vous pourrez encore consulter et exporter vos données."],
       suite: ["Vous changez d’avis ? Vous pouvez revenir sur cette décision jusqu’à cette date, au même endroit."], bouton: gerer, pied: PIED }; }

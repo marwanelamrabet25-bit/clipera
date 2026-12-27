@@ -1,4 +1,6 @@
 import "server-only";
+import { createHmac, timingSafeEqual } from "node:crypto";
+import { cookies } from "next/headers";
 import Stripe from "stripe";
 import { FORMULES, type Formule } from "@/content/offre";
 import { EMAILS, societeComplete } from "@/content/societe";
@@ -21,29 +23,40 @@ export function stripe(): Stripe | null {
 }
 
 /** Ce qu'il reste à régler avant d'ouvrir les inscriptions. Une promesse faite à l'écran (rappel par email, factures, résiliation) doit pouvoir être tenue. */
-export function manques(): string[] {
-  const m: string[] = []; const s = secret(), p = cleNavigateur();
-  if (!s) m.push("STRIPE_SECRET_KEY : la clé secrète de Stripe");
-  if (!p) m.push("STRIPE_PUBLISHABLE_KEY : la clé publique de Stripe");
-  if (s && p && enDirect() !== /_live_/.test(p)) m.push("Les deux clés Stripe ne sont pas du même mode : l’une est de test, l’autre est réelle");
-  if (!process.env.STRIPE_WEBHOOK_SECRET) m.push("STRIPE_WEBHOOK_SECRET : la clé qui authentifie les messages de Stripe");
-  if (!process.env.SUPABASE_SECRET_KEY) m.push("SUPABASE_SECRET_KEY : la clé secrète de la base");
-  if (!emailConfigured()) m.push("SMTP_HOST et SMTP_FROM : l’envoi des emails, dont le rappel avant la fin de l’essai");
-  if (s && enDirect() && !societeComplete()) m.push("L’identité de l’éditeur, dans src/content/societe.ts : obligatoire pour vendre");
-  if (s && enDirect() && !EMAILS) m.push("Le nom du prestataire d’emails, dans src/content/societe.ts : il figure dans la page Confidentialité");
+export type Manque = { nom: string; quoi: string };
+export function manques(): Manque[] {
+  const m: Manque[] = []; const s = secret(), p = cleNavigateur(); const dire = (nom: string, quoi: string) => m.push({ nom, quoi });
+  if (!s) dire("STRIPE_SECRET_KEY", "La clé secrète de Stripe");
+  if (!p) dire("STRIPE_PUBLISHABLE_KEY", "La clé publiable de Stripe");
+  if (s && p && enDirect() !== /_live_/.test(p)) dire("STRIPE_PUBLISHABLE_KEY", "Les deux clés Stripe ne vont pas ensemble : l’une est une clé de test, l’autre une clé réelle");
+  if (!process.env.STRIPE_WEBHOOK_SECRET) dire("STRIPE_WEBHOOK_SECRET", "La clé qui authentifie les messages de Stripe. Le bouton « Préparer Stripe » la donne");
+  if (!process.env.SUPABASE_SECRET_KEY) dire("SUPABASE_SECRET_KEY", "La clé secrète de Supabase");
+  if (!emailConfigured()) dire("SMTP_HOST, SMTP_FROM", "L’envoi des emails, dont le rappel avant la fin de l’essai");
+  if (!process.env.CRON_SECRET) dire("CRON_SECRET", "Une longue suite de caractères au hasard. Elle protège le passage quotidien, qui prépare les rappels");
+  if (s && enDirect() && !societeComplete()) dire("src/content/societe.ts", "L’identité de l’éditeur, obligatoire pour vendre");
+  if (s && enDirect() && !EMAILS) dire("src/content/societe.ts", "Le nom du prestataire d’emails, qui figure dans la page Confidentialité");
   return m;
 }
-export const inscriptionsOuvertes = () => manques().length === 0;
+/** Sur le site public, des clés de test n'ouvrent rien aux visiteurs : une carte d'essai ne doit pas donner un accès. Seul le lien de la page Pilotage le permet, pour vérifier le parcours. */
+export const TEMOIN = "pilot-test";
+export const codeDeTest = () => createHmac("sha256", secret() ?? "").update("inscription de test").digest("hex").slice(0, 32);
+export const reserveAuxTests = () => process.env.VERCEL_ENV === "production" && !enDirect();
+export async function inscriptionsOuvertes(): Promise<boolean> {
+  if (manques().length) return false; if (!reserveAuxTests()) return true;
+  const recu = Buffer.from((await cookies()).get(TEMOIN)?.value ?? ""), attendu = Buffer.from(codeDeTest()); return recu.length === attendu.length && timingSafeEqual(recu, attendu);
+}
 
 const garde = new Map<string, { valeur: string; jusqua: number }>();
 async function retenir(cle: string, lire: () => Promise<string>) {
   const k = `${enDirect()}:${cle}`, g = garde.get(k); if (g && g.jusqua > Date.now()) return g.valeur;
   const valeur = await lire(); garde.set(k, { valeur, jusqua: Date.now() + 6e5 }); return valeur;
 }
+/** Après un changement de réglages, on relit tout. */
+export const oublier = () => garde.clear();
 /** Le prix chez Stripe doit être exactement celui qui est affiché, sinon personne ne s'abonne. */
 export const prixStripe = (f: Formule) => retenir(`prix:${f}`, async () => {
   const x = FORMULES[f]; const p = (await stripe()!.prices.list({ lookup_keys: [x.lookup], active: true, limit: 1 })).data[0];
-  if (!p) throw new Error(`Prix introuvable chez Stripe : ${x.lookup}. Lancez scripts/stripe-reglages.mjs.`);
+  if (!p) throw new Error(`Prix introuvable chez Stripe : ${x.lookup}. Ouvrez /pilotage, puis « Préparer Stripe ».`);
   if (p.unit_amount !== x.centimes || p.currency !== "eur" || p.recurring?.interval !== x.intervalle || p.recurring.interval_count !== 1) throw new Error(`Le prix ${x.lookup} chez Stripe n’est pas celui affiché sur le site.`);
   return p.id;
 });

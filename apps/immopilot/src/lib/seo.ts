@@ -21,7 +21,7 @@ export const donneesAccueil = (description: string, questions: { q: string; r: s
     ORGANISATION,
     { "@type": "WebSite", "@id": `${ADRESSE}/#site`, url: adresse("/"), name: "PILOT IMMO", inLanguage: "fr-FR", publisher: { "@id": ORGANISATION["@id"] } },
     { "@type": "SoftwareApplication", name: "PILOT IMMO", url: adresse("/"), description, applicationCategory: "BusinessApplication", operatingSystem: "Navigateur web", inLanguage: "fr-FR", image: adresse(IMAGE.url), publisher: { "@id": ORGANISATION["@id"] },
-      offers: Object.values(FORMULES).map((f) => ({ "@type": "Offer", name: `Accès complet, ${f.titre.toLowerCase()}`, price: (f.centimes / 100).toFixed(2), priceCurrency: "EUR", url: adresse("/#tarifs"), priceSpecification: { "@type": "UnitPriceSpecification", price: (f.centimes / 100).toFixed(2), priceCurrency: "EUR", unitCode: f.intervalle === "month" ? "MON" : "ANN", billingDuration: 1 } })) },
+      offers: Object.values(FORMULES).map((f) => ({ "@type": "Offer", name: `Accès complet, abonnement ${f.titre.toLowerCase()}`, price: (f.centimes / 100).toFixed(2), priceCurrency: "EUR", url: adresse("/#tarifs"), priceSpecification: { "@type": "UnitPriceSpecification", price: (f.centimes / 100).toFixed(2), priceCurrency: "EUR", unitCode: f.intervalle === "month" ? "MON" : "ANN", billingDuration: 1 } })) },
     { "@type": "FAQPage", mainEntity: questions.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.r } })) },
   ],
 });

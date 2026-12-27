@@ -14,5 +14,5 @@ export async function GET(req: NextRequest) {
     const client = typeof c.customer === "string" ? c.customer : c.customer?.id;
     for (let i = 0; client && i < 4; i++) { if (i) await new Promise((r) => setTimeout(r, 700)); if (vivant((await synchroniser(client))?.ligne.status)) return aller("/tableau-de-bord?bienvenue=1"); }
   } catch (e) { console.error("abonnement", (e as Error).message); }
-  return aller(`/abonnement?attente=${id}`);
+  return aller(`/abonnement?attente=${id}&n=${(Number(req.nextUrl.searchParams.get("n")) || 0) + 1}`);
 }

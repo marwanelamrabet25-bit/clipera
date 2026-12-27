@@ -8,6 +8,7 @@ const PEOPLE = [["camille.vitrine", "Camille", "Rousselin", "Direction", "propri
 const uid = []; for (const [m, first_name, last_name] of PEOPLE) uid.push(ok(await admin.auth.admin.createUser({ email: `${m}@example.com`, password: PASSWORD, email_confirm: true, user_metadata: { first_name, last_name } })).user.id);
 const [camille, alix, noa, sacha] = uid; const as = {}; for (let i = 0; i < 4; i++) { const c = pub(); ok(await c.auth.signInWithPassword({ email: `${PEOPLE[i][0]}@example.com`, password: PASSWORD })); as[uid[i]] = c; }
 const db = as[camille]; const org = ok(await db.rpc("create_organization", { p_name: "Agence Rive Douce" })); const O = { organization_id: org };
+ok(await admin.from("subscriptions").insert({ ...O, offered: true, access_until: "infinity" })); // espace de démonstration : ouvert sans abonnement
 for (let i = 0; i < 4; i++) { if (i) ok(await admin.from("organization_members").insert({ ...O, user_id: uid[i], role: PEOPLE[i][4] })); ok(await admin.from("profiles").update({ active_organization_id: org, job_title: PEOPLE[i][3], phone: `+3363998010${i}` }).eq("id", uid[i])); }
 ok(await db.from("organizations").update({ address: "12 place des Contes", postal_code: "25290", city: "Ornans", phone: "+33353010100", email: "contact@example.com" }).eq("id", org));
 await sql.query("insert into public.mandate_counters(organization_id, last_number) values ($1, 213) on conflict (organization_id) do update set last_number = 213", [org]);

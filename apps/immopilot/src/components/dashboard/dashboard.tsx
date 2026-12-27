@@ -95,7 +95,7 @@ function Watch({ alerts }: { alerts: Alert[] }) {
 
 /** Juste après l'activation : la date, le montant et comment arrêter. Ensuite, ces informations restent dans les paramètres. */
 function Bienvenue() {
-  const { acces: a } = useApp(); const { set } = useQuery(); if ((a.etat !== "essai" && a.etat !== "actif") || a.arret) return null; const m = prix(a.centimes ?? 0), essai = a.etat === "essai";
+  const { acces: a } = useApp(); const { set } = useQuery(); if ((a.etat !== "essai" && a.etat !== "actif") || a.arret) return null; const m = prix(a.aPayer ?? 0), essai = a.etat === "essai";
   return <section aria-label="Votre abonnement" className="flex flex-wrap items-start justify-between gap-x-8 gap-y-4 rounded-lg border border-brand-line bg-brand-wash/50 p-5"><div className="min-w-0 max-w-2xl"><h2 className="text-lg font-semibold text-navy">{essai ? <>Votre essai est ouvert jusqu’au {jour(a.echeance)}</> : "Votre espace est ouvert"}</h2><p className="mt-1 text-ink-2">{essai ? <>Rien n’a été prélevé. Le premier paiement de {m} aura lieu ce jour-là, sauf si vous résiliez avant dans <Link href="/parametres?section=abonnement" className="font-medium text-brand-ink hover:underline">Paramètres, rubrique Abonnement</Link>. Un email vous préviendra trois jours avant.</> : <>Votre paiement de {m} est accepté. Le prochain aura lieu le {jour(a.echeance)}. Tout se gère dans <Link href="/parametres?section=abonnement" className="font-medium text-brand-ink hover:underline">Paramètres, rubrique Abonnement</Link>.</>}</p></div><Button size="sm" onClick={() => set({ bienvenue: null })}><Check />C’est noté</Button></section>;
 }
 function FirstSteps() {

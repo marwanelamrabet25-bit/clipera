@@ -11,8 +11,8 @@ function lire(texte) { const o = {}; for (const [k, v] of new URLSearchParams(te
 class Refus extends Error { constructor(m, status = 400, code) { super(m); this.status = status; this.code = code; } }
 const suivant = (debut, interval) => { const d = new Date(debut * 1000); if (interval === "year") d.setUTCFullYear(d.getUTCFullYear() + 1); else d.setUTCMonth(d.getUTCMonth() + 1); return Math.floor(d / 1000); };
 
-export async function demarrer({ port = 12111, app = "http://127.0.0.1:3100" } = {}) {
-  const e = { clients: new Map(), sessions: new Map(), abonnements: new Map(), factures: new Map(), cles: new Map(), portails: [], demandes: [], messages: [], silencieux: false, panne: false };
+export async function demarrer({ port = 12111, app = "http://127.0.0.1:3100", /** Compte Stripe neuf : ni prix, ni portail. */ vide = false } = {}) {
+  const e = { clients: new Map(), sessions: new Map(), abonnements: new Map(), factures: new Map(), cles: new Map(), portails: [], calendriers: new Map(), produits: new Map(), prix: vide ? [] : structuredClone(PRIX), configurations: vide ? [] : [{ id: "bpc_pilot", object: "billing_portal.configuration", active: true, metadata: { app: "pilot-immo" } }], receptions: [], demandes: [], messages: [], silencieux: false, /** Stripe en panne pour tous, ou pour un seul client. */ panne: false, panneDe: null };
   const trouve = (m, k, quoi) => m.get(k) ?? (() => { throw new Refus(`No such ${quoi}: '${k}'`, 404, "resource_missing"); })();
   const message = async (type, object, extra = {}) => { const m = { id: extra.id ?? id("evt"), object: "event", api_version: "2026-12-16.endive", created: S(), livemode: false, pending_webhooks: 1, request: null, type, data: { object } }; const corps = JSON.stringify(m); const r = await fetch(`${app}/api/stripe/webhook`, { method: "POST", body: corps, headers: { "content-type": "application/json", "stripe-signature": faux.webhooks.generateTestHeaderString({ payload: corps, secret: extra.secret ?? SECRET_MESSAGES }) } }); e.messages.push({ type, status: r.status, id: m.id }); return r.status; };
   const annonce = (type, o) => { if (!e.silencieux) setTimeout(() => void message(type, structuredClone(o)).catch(() => {}), 40); };
@@ -22,32 +22,44 @@ export async function demarrer({ port = 12111, app = "http://127.0.0.1:3100" } =
   const routes = {
     "POST /v1/customers": (b) => { const c = { id: id("cus"), object: "customer", livemode: false, created: S(), ...b }; e.clients.set(c.id, c); return c; },
     "POST /v1/customers/:id": (b, k) => Object.assign(trouve(e.clients, k, "customer"), b),
-    "GET /v1/prices": (q) => liste(PRIX.filter((p) => !q.lookup_keys || Object.values(q.lookup_keys).includes(p.lookup_key))),
+    "GET /v1/prices": (q) => liste(e.prix.filter((p) => p.active).filter((p) => !q.lookup_keys || Object.values(q.lookup_keys).includes(p.lookup_key))),
     "GET /v1/checkout/sessions": (q) => liste([...e.sessions.values()].filter((s) => s.customer === q.customer && (!q.status || s.status === q.status))),
     "GET /v1/checkout/sessions/:id": (_q, k) => trouve(e.sessions, k, "checkout.session"),
     "POST /v1/checkout/sessions": (b) => {
       if (b.ui_mode === "elements") for (const k of ["success_url", "cancel_url", "custom_text", "custom_fields", "branding_settings", "after_expiration", "submit_type", "origin_context"]) if (k in b) throw new Refus(`You can not pass \`${k}\` when \`ui_mode\` is \`elements\`.`);
       for (const k of ["payment_method_types", "trial_period_days"]) if (k in b) throw new Refus(`Received unknown parameter: ${k}`);
-      trouve(e.clients, b.customer, "customer"); const p = PRIX.find((x) => x.id === b.line_items?.[0]?.price); if (!p) throw new Refus("No such price"); if (!b.return_url?.includes("{CHECKOUT_SESSION_ID}")) throw new Refus("return_url");
+      trouve(e.clients, b.customer, "customer"); const p = e.prix.find((x) => x.id === b.line_items?.[0]?.price); if (!p) throw new Refus("No such price"); if (!b.return_url?.includes("{CHECKOUT_SESSION_ID}")) throw new Refus("return_url");
       const x = +b.expires_at - S(); if (!(x >= 1800 - 5 && x <= J)) throw new Refus("The `expires_at` timestamp must be at least 30 minutes and at most 24 hours from Checkout Session creation."); const t = b.subscription_data?.trial_end; if (t && +t - S() < 2 * J) throw new Refus("The `trial_end` date has to be at least 2 days in the future.");
       const k = id("cs_test"); const s = { id: k, object: "checkout.session", livemode: false, status: "open", payment_status: "unpaid", mode: b.mode, ui_mode: b.ui_mode, customer: b.customer, metadata: b.metadata ?? {}, client_reference_id: b.client_reference_id, client_secret: `${k}_secret_${id("x")}`, expires_at: +b.expires_at, subscription: null, _demande: b }; e.sessions.set(k, s); return s; },
     "POST /v1/checkout/sessions/:id/expire": (_b, k) => { const s = trouve(e.sessions, k, "checkout.session"); if (s.status !== "open") throw new Refus("Only Checkout Sessions with a status in [\"open\"] can be expired."); s.status = "expired"; return s; },
-    "GET /v1/subscriptions": (q) => liste([...e.abonnements.values()].filter((a) => a.customer === q.customer && (q.status === "all" || a.status !== "canceled")).sort((a, b) => b.created - a.created)),
+    "GET /v1/subscriptions": (q) => liste([...e.abonnements.values()].filter((a) => a.customer === q.customer && (q.status === "all" || a.status !== "canceled")).sort((a, b) => b.created - a.created).map((a) => ({ ...a, schedule: a.schedule && Object.values(q.expand ?? {}).includes("data.schedule") ? e.calendriers.get(a.schedule) : a.schedule }))),
     "GET /v1/subscriptions/:id": (_q, k) => trouve(e.abonnements, k, "subscription"),
     "POST /v1/subscriptions/:id": (b, k) => {
-      const a = trouve(e.abonnements, k, "subscription"); if (a.status === "canceled") throw new Refus("A canceled subscription can only update its cancellation_details and metadata."); if ("cancel_at" in b && "cancel_at_period_end" in b) throw new Refus("You may only specify one of these parameters: cancel_at, cancel_at_period_end.");
+      const a = trouve(e.abonnements, k, "subscription"); if (a.status === "canceled") throw new Refus("A canceled subscription can only update its cancellation_details and metadata."); if ("cancel_at" in b && "cancel_at_period_end" in b) throw new Refus("You may only specify one of these parameters: cancel_at, cancel_at_period_end."); if (a.schedule) throw new Refus(`The subscription is managed by the subscription schedule \`${a.schedule}\`, and updating any cancelation behavior directly is not allowed. Please update the schedule instead.`);
       if (b.cancel_at_period_end === "true") Object.assign(a, { cancel_at_period_end: true, cancel_at: a.items.data[0].current_period_end, canceled_at: S(), cancellation_details: { ...a.cancellation_details, reason: "cancellation_requested" } });
       if (b.cancel_at_period_end === "false" || b.cancel_at === "") Object.assign(a, { cancel_at_period_end: false, cancel_at: null, canceled_at: null, cancellation_details: { comment: null, feedback: null, reason: null } }); annonce("customer.subscription.updated", a); return a; },
     "DELETE /v1/subscriptions/:id": (b, k) => finir(trouve(e.abonnements, k, "subscription"), "cancellation_requested", b.cancellation_details ?? {}),
-    "GET /v1/invoices": (q) => liste([...e.factures.values()].filter((f) => f.customer === q.customer).reverse()),
-    "GET /v1/billing_portal/configurations": () => liste([{ id: "bpc_pilot", object: "billing_portal.configuration", active: true, metadata: { app: "pilot-immo" } }]),
+    "GET /v1/invoices": (q) => liste([...e.factures.values()].filter((f) => f.customer === q.customer && (!q.status || f.status === q.status)).reverse()),
+    "POST /v1/invoices/:id/void": (_b, k) => { const f = trouve(e.factures, k, "invoice"); if (f.status !== "open") throw new Refus("You can only pass in open invoices."); f.status = "void"; f.next_payment_attempt = null; return f; },
+    "POST /v1/subscription_schedules/:id/release": (_b, k) => { const c = trouve(e.calendriers, k, "subscription_schedule"); if (c.status !== "active") throw new Refus("You cannot release a subscription schedule that is currently in the `released` status."); c.status = "released"; for (const a of e.abonnements.values()) if (a.schedule === k) { a.schedule = null; annonce("customer.subscription.updated", a); } return c; },
+    "GET /v1/products/:id": (_q, k) => trouve(e.produits, k, "product"),
+    "POST /v1/products": (b) => { if (e.produits.has(b.id)) throw new Refus("Product already exists.", 400, "resource_already_exists"); const p = { id: b.id ?? id("prod"), object: "product", active: true, ...b }; e.produits.set(p.id, p); return p; },
+    "POST /v1/products/:id": (b, k) => Object.assign(trouve(e.produits, k, "product"), b, { active: b.active !== "false" }),
+    "POST /v1/prices": (b) => { trouve(e.produits, b.product, "product"); const v = e.prix.find((p) => p.lookup_key === b.lookup_key); if (v) { if (b.transfer_lookup_key !== "true") throw new Refus("lookup_key"); v.lookup_key = null; } const p = { id: id("price"), object: "price", active: true, ...b, unit_amount: +b.unit_amount, recurring: { interval_count: 1, ...b.recurring } }; e.prix.push(p); return p; },
+    "POST /v1/billing_portal/configurations": (b) => { const c = { id: id("bpc"), object: "billing_portal.configuration", active: true, ...b }; e.configurations.push(c); return c; },
+    "POST /v1/billing_portal/configurations/:id": (b, k) => Object.assign(e.configurations.find((c) => c.id === k), b),
+    "GET /v1/webhook_endpoints": () => liste(e.receptions.map(({ secret: _s, ...w }) => w)),
+    "POST /v1/webhook_endpoints": (b) => { const w = { id: id("we"), object: "webhook_endpoint", status: "enabled", ...b, enabled_events: Object.values(b.enabled_events), secret: SECRET_MESSAGES }; e.receptions.push(w); return w; },
+    "POST /v1/webhook_endpoints/:id": (b, k) => Object.assign(e.receptions.find((w) => w.id === k), b.enabled_events ? { enabled_events: Object.values(b.enabled_events) } : {}, { status: b.disabled === "true" ? "disabled" : "enabled" }),
+    "DELETE /v1/webhook_endpoints/:id": (_b, k) => { e.receptions = e.receptions.filter((w) => w.id !== k); return { id: k, object: "webhook_endpoint", deleted: true }; },
+    "GET /v1/billing_portal/configurations": () => liste(e.configurations),
     "POST /v1/billing_portal/sessions": (b) => { trouve(e.clients, b.customer, "customer"); e.portails.push(b); return { id: id("bps"), object: "billing_portal.session", url: `https://billing.stripe.com/p/session/local?flux=${b.flow_data?.type ?? "accueil"}` }; },
   };
   const liste = (data) => ({ object: "list", data, has_more: false, url: "/v1" });
   const serveur = createServer(async (req, res) => {
     const u = new URL(req.url, "http://x"); let t = ""; for await (const c of req) t += c; const rendre = (o, status = 200) => { res.writeHead(status, { "content-type": "application/json", "request-id": id("req") }); res.end(JSON.stringify(o)); };
     try {
-      if (!/^Bearer sk_test_/.test(req.headers.authorization ?? "")) throw new Refus("Invalid API Key provided", 401); if (e.panne) throw new Refus("Panne simulée", 500);
+      if (!/^Bearer sk_test_/.test(req.headers.authorization ?? "")) throw new Refus("Invalid API Key provided", 401); if (e.panne || (e.panneDe && (u.search + t).includes(e.panneDe))) throw new Refus("Panne simulée", 500);
       const m = u.pathname.split("/").filter(Boolean); const cle = Object.keys(routes).find((r) => { const [v, c] = r.split(" "); const w = c.split("/").filter(Boolean); return v === req.method && w.length === m.length && w.every((x, i) => x[0] === ":" || x === m[i]); }); if (!cle) throw new Refus(`Unrecognized request URL (${req.method}: ${u.pathname})`, 404);
       const b = lire(req.method === "GET" || !t ? u.search.slice(1) : t); const param = m[cle.split(" ")[1].split("/").filter(Boolean).findIndex((x) => x[0] === ":")]; e.demandes.push({ route: cle, b, param });
       const i = req.headers["idempotency-key"]; if (i && !i.startsWith("stripe-node-retry") && e.cles.has(i)) { const c = e.cles.get(i); if (c.t !== t) throw new Refus("Keys for idempotent requests can only be used with the same parameters they were first used with."); return rendre(c.r); }
@@ -59,8 +71,8 @@ export async function demarrer({ port = 12111, app = "http://127.0.0.1:3100" } =
   /** Ce que Stripe fait quand la carte est acceptée : l'abonnement naît, avec son essai s'il y en a un. */
   const confirmer = (k, numero) => {
     const s = trouve(e.sessions, k, "checkout.session"); if (s.status !== "open") return { erreur: "Cette session a expiré." }; const c = String(numero ?? "").replace(/\s/g, ""); if (c.length < 16) return { erreur: "Votre numéro de carte est incomplet." }; if (c === "4000000000000002") return { erreur: "Votre carte a été refusée." };
-    const b = s._demande, p = PRIX.find((x) => x.id === b.line_items[0].price), fin = b.subscription_data.trial_end ? +b.subscription_data.trial_end : null, debut = S();
-    const a = { id: id("sub"), object: "subscription", livemode: false, created: debut, customer: s.customer, status: fin ? "trialing" : "active", metadata: b.subscription_data.metadata ?? {}, trial_start: fin ? debut : null, trial_end: fin, cancel_at: null, cancel_at_period_end: false, canceled_at: null, ended_at: null, cancellation_details: { comment: null, feedback: null, reason: null }, items: { object: "list", data: [{ id: id("si"), price: p, quantity: 1, current_period_start: debut, current_period_end: fin ?? suivant(debut, p.recurring.interval) }] } };
+    const b = s._demande, p = e.prix.find((x) => x.id === b.line_items[0].price), fin = b.subscription_data.trial_end ? +b.subscription_data.trial_end : null, debut = S();
+    const a = { id: id("sub"), object: "subscription", livemode: false, created: debut, customer: s.customer, status: fin ? "trialing" : "active", metadata: b.subscription_data.metadata ?? {}, trial_start: fin ? debut : null, trial_end: fin, cancel_at: null, cancel_at_period_end: false, canceled_at: null, ended_at: null, schedule: null, cancellation_details: { comment: null, feedback: null, reason: null }, items: { object: "list", data: [{ id: id("si"), price: p, quantity: 1, current_period_start: debut, current_period_end: fin ?? suivant(debut, p.recurring.interval) }] } };
     e.abonnements.set(a.id, a); Object.assign(s, { status: "complete", payment_status: fin ? "no_payment_required" : "paid", subscription: a.id }); const f = facture(a, fin ? 0 : p.unit_amount);
     annonce("customer.subscription.created", a); annonce("checkout.session.completed", s); annonce("invoice.paid", f); return { session: s, abonnement: a };
   };
@@ -72,6 +84,12 @@ export async function demarrer({ port = 12111, app = "http://127.0.0.1:3100" } =
     async echeance(a, { refuse } = {}) {
       const i = a.items.data[0]; if (a.cancel_at) { finir(a, "cancellation_requested"); return null; } i.current_period_start = S(); i.current_period_end = suivant(S(), i.price.recurring.interval); if (a.trial_end > S()) a.trial_end = S();
       const m = i.price.unit_amount; a.status = refuse ? "past_due" : "active"; const f = facture(a, m, refuse ? { status: "open", amount_paid: 0, next_payment_attempt: S() + 3 * J } : {}); await message("customer.subscription.updated", a); await message(refuse ? "invoice.payment_failed" : "invoice.paid", f); return f; },
+    /** Ce que fait la page de Stripe quand le client change de formule : tout de suite vers l'annuel, à la fin de l'année payée vers le mensuel. */
+    async changer(a, formule) {
+      const i = a.items.data[0], p = e.prix.find((x) => x.lookup_key === `pilot_immo_${formule}`); if (a.status === "trialing") i.price = p;
+      else if (formule === "annuel") { const f = facture(a, p.unit_amount - i.price.unit_amount); Object.assign(i, { price: p, current_period_start: S(), current_period_end: suivant(S(), "year") }); await message("invoice.paid", f); }
+      else { const c = { id: id("sub_sched"), object: "subscription_schedule", status: "active", phases: [{ start_date: i.current_period_start, end_date: i.current_period_end, items: [{ price: i.price.id, quantity: 1 }] }, { start_date: i.current_period_end, end_date: i.current_period_end + 30 * J, items: [{ price: p.id, quantity: 1 }] }] }; e.calendriers.set(c.id, c); a.schedule = c.id; }
+      return message("customer.subscription.updated", a); },
     /** Une nouvelle tentative aboutit. */ async regler(a, f) { Object.assign(f, { status: "paid", amount_paid: f.total, next_payment_attempt: null }); a.status = "active"; await message("invoice.paid", f); await message("customer.subscription.updated", a); },
     /** Toutes les tentatives ont échoué. */ async abandonner(a) { Object.assign(a, { status: "canceled", ended_at: S(), canceled_at: S(), cancellation_details: { ...a.cancellation_details, reason: "payment_failed" } }); return message("customer.subscription.deleted", a); },
   };

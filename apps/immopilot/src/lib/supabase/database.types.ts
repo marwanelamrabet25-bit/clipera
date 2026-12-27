@@ -835,14 +835,14 @@ isOneToOne: false
                   ]
                 },"subscriptions": {
                   Row: {
-                    "access_until": string | null,"amount_cents": number | null,"cancel_at": string | null,"canceled_at": string | null,"created_at": string,"ended_at": string | null,"livemode": boolean | null,"offered": boolean,"organization_id": string,"period_end": string | null,"period_start": string | null,"plan": string | null,"status": string | null,"stripe_customer_id": string | null,"stripe_subscription_id": string | null,"synced_at": string | null,"trial_end": string | null,"updated_at": string
+                    "access_until": string | null,"amount_cents": number | null,"cancel_at": string | null,"canceled_at": string | null,"created_at": string,"ended_at": string | null,"livemode": boolean | null,"next_plan": string | null,"offered": boolean,"organization_id": string,"period_end": string | null,"period_start": string | null,"plan": string | null,"status": string | null,"stripe_customer_id": string | null,"stripe_subscription_id": string | null,"synced_at": string | null,"trial_end": string | null,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "access_until"?: string | null,"amount_cents"?: number | null,"cancel_at"?: string | null,"canceled_at"?: string | null,"created_at"?: string,"ended_at"?: string | null,"livemode"?: boolean | null,"offered"?: boolean,"organization_id": string,"period_end"?: string | null,"period_start"?: string | null,"plan"?: string | null,"status"?: string | null,"stripe_customer_id"?: string | null,"stripe_subscription_id"?: string | null,"synced_at"?: string | null,"trial_end"?: string | null,"updated_at"?: string
+                    "access_until"?: string | null,"amount_cents"?: number | null,"cancel_at"?: string | null,"canceled_at"?: string | null,"created_at"?: string,"ended_at"?: string | null,"livemode"?: boolean | null,"next_plan"?: string | null,"offered"?: boolean,"organization_id": string,"period_end"?: string | null,"period_start"?: string | null,"plan"?: string | null,"status"?: string | null,"stripe_customer_id"?: string | null,"stripe_subscription_id"?: string | null,"synced_at"?: string | null,"trial_end"?: string | null,"updated_at"?: string
                   }
                   Update: {
-                    "access_until"?: string | null,"amount_cents"?: number | null,"cancel_at"?: string | null,"canceled_at"?: string | null,"created_at"?: string,"ended_at"?: string | null,"livemode"?: boolean | null,"offered"?: boolean,"organization_id"?: string,"period_end"?: string | null,"period_start"?: string | null,"plan"?: string | null,"status"?: string | null,"stripe_customer_id"?: string | null,"stripe_subscription_id"?: string | null,"synced_at"?: string | null,"trial_end"?: string | null,"updated_at"?: string
+                    "access_until"?: string | null,"amount_cents"?: number | null,"cancel_at"?: string | null,"canceled_at"?: string | null,"created_at"?: string,"ended_at"?: string | null,"livemode"?: boolean | null,"next_plan"?: string | null,"offered"?: boolean,"organization_id"?: string,"period_end"?: string | null,"period_start"?: string | null,"plan"?: string | null,"status"?: string | null,"stripe_customer_id"?: string | null,"stripe_subscription_id"?: string | null,"synced_at"?: string | null,"trial_end"?: string | null,"updated_at"?: string
                   }
                   Relationships: [
                     {

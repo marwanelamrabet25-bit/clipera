@@ -87,13 +87,15 @@ function Formulaire({ p, email, reprise, recommencer }: { p: Paiement; email: st
       {err && <div className="mt-5 [&>div]:mb-0"><Alerte>{err}</Alerte></div>}
       <button type="submit" disabled={!pret || occupe} className={cn(boutonSite(), "mt-6 w-full disabled:opacity-60")}><Lock className="size-4" aria-hidden />{occupe ? "Un instant…" : bouton}</button>
       <p className="mt-3.5 text-corps leading-7 text-ink">{fin ? <><strong className="font-semibold">0 € aujourd’hui.</strong> Premier paiement de {montant} le {jour(fin)}, sauf si vous résiliez avant.</> : <><strong className="font-semibold">{montant} aujourd’hui</strong>, puis {annuel ? "chaque année" : "chaque mois"}, jusqu’à ce que vous résiliiez en ligne.</>}</p>
-      {fin && <p className="mt-1.5 text-[0.9375rem] leading-6 text-ink-2">Un email vous le rappellera trois jours avant, à l’adresse <span className="break-all font-medium text-ink">{email}</span>.</p>}
+      {fin && <p className="mt-1.5 text-[0.9375rem] leading-6 text-ink-2">Un email vous le rappellera trois jours avant, à l’adresse <span className="[overflow-wrap:anywhere] font-medium text-ink">{email}</span>.</p>}
       <p className="mt-4 text-[0.875rem] leading-6 text-muted">{fin ? "En activant votre essai" : "En payant"}, vous acceptez les <Link href="/conditions" target="_blank" className="font-medium text-brand-ink hover:underline">conditions générales</Link> et le renouvellement automatique de l’abonnement. Votre banque peut vous demander de confirmer {fin ? "l’enregistrement de la carte" : "le paiement"}.</p>
     </form>
   );
 }
 /** Stripe a accepté la carte, l'espace s'ouvre d'une seconde à l'autre. */
-export function Ouverture({ session }: { session: string }) {
-  useEffect(() => { const t = setTimeout(() => window.location.assign(`/abonnement/retour?session_id=${encodeURIComponent(session)}`), 4e3); return () => clearTimeout(t); }, [session]);
+export function Ouverture({ session, essais }: { session: string; essais: number }) {
+  const long = essais > 5; const revoir = `/abonnement/retour?session_id=${encodeURIComponent(session)}`;
+  useEffect(() => { if (long) return; const t = setTimeout(() => window.location.assign(`${revoir}&n=${essais}`), 4e3); return () => clearTimeout(t); }, [revoir, essais, long]);
+  if (long) return <div role="status"><TitreTunnel sous="Votre carte est bien enregistrée, mais la confirmation de Stripe se fait attendre. Vous n’avez pas à la saisir à nouveau : revenez dans quelques minutes, votre espace sera ouvert.">C’est un peu plus long que prévu</TitreTunnel><a href={revoir} className={boutonSite({ ton: "contour" })}>Vérifier maintenant</a></div>;
   return <div role="status"><TitreTunnel sous="Votre carte est bien enregistrée. Stripe finit de créer votre abonnement : votre espace s’ouvre dans quelques secondes.">Un instant</TitreTunnel><Skeleton className="h-2 w-full rounded-full" /></div>;
 }

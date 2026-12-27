@@ -24,13 +24,16 @@ async function sandbox(fn) {
         await assert.rejects(() => db.as(uid, sql, p), re ?? /./);
         await c.query("rollback to savepoint s");
       },
-      user: async (first, last) => {
+      /** Un compte et son espace, ouvert comme s'il était abonné. `ferme` : jamais activé. */
+      user: async (first, last, ferme = false) => {
         const id = randomUUID();
         await db.admin("insert into auth.users(id, email, email_confirmed_at, raw_user_meta_data, aud, role) values ($1,$2,now(),$3,'authenticated','authenticated')",
           [id, `${id}@exemple.test`, { first_name: first, last_name: last }]);
         const [{ active_organization_id: org }] = await db.admin("select active_organization_id from profiles where id=$1", [id]);
+        if (!ferme) await db.ouvrir(org);
         return { id, org };
       },
+      ouvrir: (org, jusqua = "infinity", offert = true) => db.admin("insert into subscriptions(organization_id, offered, access_until) values ($1,$3,$2) on conflict (organization_id) do update set offered=excluded.offered, access_until=excluded.access_until", [org, jusqua, offert]),
       join: (org, uid, role) => db.admin("insert into organization_members(organization_id,user_id,role) values ($1,$2,$3)", [org, uid, role]),
       contact: async (u, last, extra = {}) => {
         const f = { organization_id: u.org, last_name: last, assigned_to: u.id, ...extra }; const k = Object.keys(f);
@@ -63,8 +66,8 @@ test("isolation : aucune table d'une autre organisation n'est lisible ni modifia
   const tables = await db.admin(`select table_name t from information_schema.columns where table_schema='public' and column_name='organization_id'
     and table_name in (select tablename from pg_tables where schemaname='public')`);
   assert.ok(tables.length >= 30);
-  // Fermées à tous depuis l'application : compteur des mandats, anciennes conversations conservées.
-  const closed = ["mandate_counters", "ai_conversations", "ai_messages", "ai_action_proposals"];
+  // Fermées à tous depuis l'application : compteur des mandats, anciennes conversations conservées, essais et emails de l'abonnement.
+  const closed = ["mandate_counters", "ai_conversations", "ai_messages", "ai_action_proposals", "trial_uses", "sent_emails"];
   for (const { t } of tables) if (!closed.includes(t)) assert.equal((await db.as(b.id, `select 1 from ${t} where organization_id=$1`, [a.org])).length, 0, t);
   for (const t of closed.slice(1)) await db.fails(a.id, `select 1 from ${t}`, [], /permission denied/);
   assert.equal((await db.as(b.id, "update contacts set last_name='pirate' where id=$1 returning id", [c.id])).length, 0);
@@ -227,4 +230,63 @@ test("suppression d'une organisation : propriétaire uniquement, tout disparaît
   await db.fails(g.id, "select delete_organization($1)", [a.org], /forbidden/);
   await db.as(a.id, "select delete_organization($1)", [a.org]);
   assert.equal((await db.admin("select 1 from contacts where organization_id=$1", [a.org])).length, 0);
+}));
+
+// ───────── Abonnement ─────────
+const sync = (db, org, lu, p) => db.admin("select sync_subscription($1,$2,$3) r", [org, lu, JSON.stringify({ status: "trialing", plan: "mensuel", amount_cents: 1990, livemode: false, customer: "cus_x", subscription: "sub_x", ...p })]).then((r) => r[0].r);
+
+test("abonnement : un espace jamais activé ou terminé se lit et se vide, mais ne s'enrichit plus", () => sandbox(async (db) => {
+  const a = await db.user("A", "A", true), g = await db.user("G", "G"); await db.join(a.org, g.id, "agent"); const ajout = ["insert into contacts(organization_id,last_name) values ($1,'x')", [a.org]];
+  await db.fails(a.id, ...ajout, /row-level security/); await db.fails(g.id, ...ajout, /row-level security/); // un autre espace ouvert n'aide pas
+  await db.ouvrir(a.org, new Date(Date.now() + 6e4).toISOString(), false); const c = await db.contact(a, "Client"), d = await db.contact(a, "Départ"); const p = await db.property(a);
+  await db.ouvrir(a.org, new Date(Date.now() - 1e3).toISOString(), false);
+  await db.fails(a.id, ...ajout, /row-level security/); await db.fails(a.id, "insert into tasks(organization_id,title) values ($1,'x')", [a.org], /row-level security/);
+  await db.fails(a.id, "insert into storage.objects(bucket_id,name,owner_id) values ('documents',$1,$2)", [`${a.org}/x.pdf`, a.id], /row-level security/);
+  assert.equal((await db.as(a.id, "update contacts set last_name='y' where id=$1 returning id", [c.id])).length, 0);
+  assert.equal((await db.as(a.id, "update properties set price=1 where id=$1 returning id", [p.id])).length, 0);
+  assert.equal((await db.as(g.id, "select * from contacts where organization_id=$1", [a.org])).length, 2, "la lecture reste ouverte à l'équipe");
+  assert.equal((await db.as(a.id, "delete from contacts where id=$1 returning id", [d.id])).length, 1, "une personne peut toujours être effacée");
+  await db.as(a.id, "select delete_organization($1)", [a.org]);
+}));
+
+test("abonnement : toutes les tables métier sont protégées en écriture", () => sandbox(async (db) => {
+  const manquent = await db.admin(`select table_name t from information_schema.columns c where table_schema='public' and column_name='organization_id'
+    and exists (select 1 from information_schema.role_table_grants g where g.table_schema='public' and g.table_name=c.table_name and g.grantee='authenticated' and g.privilege_type='INSERT')
+    and not exists (select 1 from pg_policies p where p.schemaname='public' and p.tablename=c.table_name and p.policyname='abonnement_ajout' and p.permissive='RESTRICTIVE')`);
+  assert.deepEqual(manquent.map((x) => x.t), ["alert_dismissals"], "seul geste permis en lecture seule : masquer une alerte");
+}));
+
+test("abonnement : personne ne s'ouvre l'accès depuis le navigateur, et chacun ne voit que le sien", () => sandbox(async (db) => {
+  const a = await db.user("A", "A", true), b = await db.user("B", "B"); await db.admin("insert into subscriptions(organization_id,status,stripe_customer_id,stripe_subscription_id) values ($1,'canceled','cus_a','sub_a')", [a.org]);
+  for (const q of ["insert into subscriptions(organization_id,offered,access_until) values ($1,true,'infinity')", "update subscriptions set access_until='infinity' where organization_id=$1", "update subscriptions set offered=true where organization_id=$1", "delete from subscriptions where organization_id=$1"]) await db.fails(a.id, q, [a.org], /permission denied/);
+  await db.fails(a.id, "select stripe_customer_id from subscriptions", [], /permission denied/); await db.fails(a.id, "select * from subscriptions", [], /permission denied/);
+  assert.deepEqual((await db.as(a.id, "select organization_id, status from subscriptions")), [{ organization_id: a.org, status: "canceled" }]);
+  assert.equal((await db.as(b.id, "select status from subscriptions where organization_id=$1", [a.org])).length, 0);
+  for (const f of ["sync_subscription($1,now(),'{}')", "claim_email('x',$1,'essai')"]) await db.fails(a.id, `select ${f}`, [a.org], /permission denied/);
+  await db.fails(a.id, "select claim_stripe_event('x','y')", [], /permission denied/);
+  for (const t of ["trial_uses", "stripe_events", "sent_emails", "events"]) { await db.fails(a.id, `select 1 from ${t}`, [], /permission denied/); await db.fails(a.id, `insert into ${t} default values`, [], /permission denied/); }
+  await db.fails(a.id, "insert into platform_admins(user_id) values ($1)", [a.id], /permission denied/); await db.admin("insert into platform_admins(user_id) values ($1)", [b.id]);
+  assert.equal((await db.as(a.id, "select 1 from platform_admins")).length, 0); assert.equal((await db.as(b.id, "select 1 from platform_admins")).length, 1);
+}));
+
+test("abonnement : seule la lecture la plus récente compte, un espace offert le reste, l'essai laisse une trace", () => sandbox(async (db) => {
+  const a = await db.user("A", "A", true), t0 = Date.now(), h = (m) => new Date(t0 + m * 6e4).toISOString();
+  assert.deepEqual(await sync(db, a.org, h(0), { access_until: h(60), trial_end: h(60), user_id: a.id }).then((r) => [r.applied, r.previous.status]), [true, null]); await db.contact(a, "Pendant l'essai");
+  assert.equal((await sync(db, a.org, h(-5), { status: "canceled", access_until: h(-5) })).applied, false, "une lecture plus ancienne arrivée en retard est ignorée"); await db.contact(a, "Toujours ouvert");
+  const r = await sync(db, a.org, h(5), { status: "canceled", access_until: h(-1), ended_at: h(-1), next_plan: null }); assert.deepEqual([r.applied, r.previous.status], [true, "trialing"]); await db.fails(a.id, "insert into contacts(organization_id,last_name) values ($1,'x')", [a.org], /row-level security/);
+  await db.as(a.id, "select delete_organization($1)", [a.org]); assert.equal((await db.admin("select 1 from trial_uses where user_id=$1", [a.id])).length, 1, "supprimer l'espace ne rend pas un second essai");
+  assert.equal(await sync(db, a.org, h(9), {}), null, "l'espace supprimé ne renaît pas");
+  const o = await db.user("O", "O"); await sync(db, o.org, h(0), { status: "canceled", access_until: h(-60), customer: "cus_o", subscription: "sub_o" }); await db.contact(o, "Offert");
+}));
+
+test("abonnement : un message de Stripe et un email ne comptent qu'une fois", () => sandbox(async (db) => {
+  const a = await db.user("A", "A"); const ev = async () => (await db.admin("select claim_stripe_event('evt_1','invoice.paid') r"))[0].r, em = async () => (await db.admin("select claim_email('rappel:sub:1',$1,'rappel') r", [a.org]))[0].r;
+  assert.deepEqual([await ev(), await ev()], [true, true], "tant qu'il n'est pas traité, il peut être rejoué"); await db.admin("update stripe_events set processed_at=now()"); assert.equal(await ev(), false);
+  assert.deepEqual([await em(), await em()], [true, false]); await db.admin("update sent_emails set claimed_at=now()-interval '3 minutes'"); assert.equal(await em(), true, "un envoi interrompu est repris"); await db.admin("update sent_emails set sent_at=now(), claimed_at=now()-interval '1 day'"); assert.equal(await em(), false);
+}));
+
+test("abonnement : pas de rappel pour un espace fermé", () => sandbox(async (db) => {
+  const a = await db.user("A", "A"); await db.as(a.id, "insert into appointments(organization_id,type,title,starts_at,ends_at,assigned_to,reminder_minutes,status) values ($1,'appel','R',now()+interval '10 min',now()+interval '30 min',$2,30,'planifie')", [a.org, a.id]);
+  await db.ouvrir(a.org, new Date(Date.now() - 1e3).toISOString(), false); await db.as(a.id, "select refresh_notifications()"); assert.equal((await db.as(a.id, "select 1 from notifications")).length, 0);
+  await db.ouvrir(a.org); await db.as(a.id, "select refresh_notifications()"); assert.equal((await db.as(a.id, "select 1 from notifications")).length, 1);
 }));

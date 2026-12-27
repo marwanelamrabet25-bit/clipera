@@ -32,6 +32,7 @@ if (old.length) {
 const uid = []; for (const [email, first_name, last_name] of PEOPLE) uid.push(ok(await admin.auth.admin.createUser({ email, password, email_confirm: true, user_metadata: { first_name, last_name } })).user.id);
 const db = pub(); ok(await db.auth.signInWithPassword({ email: PEOPLE[0][0], password }));
 const org = ok(await db.rpc("create_organization", { p_name: "Agence du Plateau (démonstration)" })); const O = { organization_id: org };
+ok(await admin.from("subscriptions").insert({ ...O, offered: true, access_until: "infinity" })); // espace de démonstration : ouvert sans abonnement
 for (let i = 0; i < 3; i++) { if (i) ok(await admin.from("organization_members").insert({ ...O, user_id: uid[i], role: PEOPLE[i][4] })); ok(await admin.from("profiles").update({ active_organization_id: org, job_title: PEOPLE[i][3], phone: `+3363998010${i}` }).eq("id", uid[i])); }
 ok(await db.from("organizations").update({ address: "12 rue du Marché-Fictif", postal_code: "25800", city: "Valdahon", phone: "+33353010100", email: "contact@example.com" }).eq("id", org));
 const [camille, alix] = uid; const ins = async (t, rows) => ok(await db.from(t).insert(rows.map((r) => ({ ...O, ...r })), { defaultToNull: false }).select("id")).map((r) => r.id);

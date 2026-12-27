@@ -37,14 +37,14 @@ export function Modal({ open, onOpenChange, title, children, footer, className }
         <Dialog.Content aria-describedby={undefined} className={cn("fixed left-1/2 top-1/2 z-50 w-[calc(100vw-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-lg bg-surface p-5 shadow-pop outline-none duration-200 data-[state=open]:animate-in data-[state=open]:fade-in data-[state=open]:zoom-in-[0.97] data-[state=closed]:animate-out data-[state=closed]:fade-out", className)}>
           <Dialog.Title className="text-lg font-semibold text-navy">{title}</Dialog.Title>
           <div className="mt-2 text-ink-2">{children}</div>
-          {footer && <div className="mt-5 flex justify-end gap-2">{footer}</div>}
+          {footer && <div className="mt-5 flex flex-wrap justify-end gap-2">{footer}</div>}
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>
   );
 }
 
-type Ask = { title: string; body?: React.ReactNode; confirm?: string; danger?: boolean };
+type Ask = { title: string; body?: React.ReactNode; confirm?: string; /** Le bouton qui ne fait rien. « Annuler » par défaut. */ cancel?: string; danger?: boolean };
 const ConfirmCtx = createContext<(a: Ask) => Promise<boolean>>(async () => false);
 export const useConfirm = () => useContext(ConfirmCtx);
 export function ConfirmProvider({ children }: { children: React.ReactNode }) {
@@ -54,7 +54,7 @@ export function ConfirmProvider({ children }: { children: React.ReactNode }) {
   const close = (v: boolean) => { done.current(v); setOpen(false); };
   return (
     <ConfirmCtx.Provider value={fn}>{children}
-      <Modal open={open} onOpenChange={(o) => !o && close(false)} title={ask?.title ?? ""} footer={<><Button onClick={() => close(false)}>Annuler</Button><Button variant={ask?.danger ? "danger" : "primary"} onClick={() => close(true)}>{ask?.confirm ?? "Confirmer"}</Button></>}>{ask?.body}</Modal>
+      <Modal open={open} onOpenChange={(o) => !o && close(false)} title={ask?.title ?? ""} footer={<><Button onClick={() => close(false)}>{ask?.cancel ?? "Annuler"}</Button><Button variant={ask?.danger ? "danger" : "primary"} onClick={() => close(true)}>{ask?.confirm ?? "Confirmer"}</Button></>}>{ask?.body}</Modal>
     </ConfirmCtx.Provider>
   );
 }

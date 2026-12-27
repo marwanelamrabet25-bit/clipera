@@ -13,6 +13,9 @@ const dans = (liste: string[], p: string) => liste.some((x) => p === x || p.star
 /** Rafraîchit la session et protège toutes les routes de l’application. */
 export async function proxy(request: NextRequest) {
   if (request.nextUrl.pathname === "/" || dans([...SITE, ...MACHINES], request.nextUrl.pathname)) return NextResponse.next();
+  // Lien de vérification donné par la page Pilotage : le code passe dans un cookie, puis l'adresse redevient ordinaire.
+  if (request.nextUrl.pathname === "/inscription" && request.nextUrl.searchParams.has("test")) { const url = request.nextUrl.clone(), code = url.searchParams.get("test")!.slice(0, 64); url.searchParams.delete("test"); const r = NextResponse.redirect(url); r.cookies.set("pilot-test", code, { httpOnly: true, secure: url.protocol === "https:", sameSite: "lax", maxAge: 86400, path: "/" }); return r; }
+  request.headers.set("x-chemin", request.nextUrl.pathname); // lu par la mise en page de l'application, voir (app)/layout.tsx
   let response = NextResponse.next({ request });
   const supabase = createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!, {
     cookies: {

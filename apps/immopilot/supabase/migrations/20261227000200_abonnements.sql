@@ -6,6 +6,7 @@ create table public.subscriptions (
   offered boolean not null default false,              -- accès offert, sans paiement
   status text,                                         -- état exact chez Stripe ; null : jamais abonné
   plan text check (plan in ('mensuel','annuel')),
+  next_plan text check (next_plan in ('mensuel','annuel')),  -- changement de formule déjà programmé pour la prochaine échéance
   amount_cents int check (amount_cents >= 0),
   trial_end timestamptz, period_start timestamptz, period_end timestamptz,
   cancel_at timestamptz,                               -- date d'arrêt déjà demandée
@@ -41,7 +42,7 @@ grant all on public.subscriptions, public.trial_uses, public.stripe_events, publ
 
 -- L'équipe voit l'état de son abonnement. Personne ne l'écrit depuis le navigateur, et les identifiants Stripe restent côté serveur.
 create policy lecture on public.subscriptions for select to authenticated using (organization_id in (select private.orgs_with('membre')));
-grant select (organization_id, offered, status, plan, amount_cents, trial_end, period_end, cancel_at, ended_at, access_until) on public.subscriptions to authenticated;
+grant select (organization_id, offered, status, plan, next_plan, amount_cents, trial_end, period_end, cancel_at, ended_at, access_until) on public.subscriptions to authenticated;
 
 -- Les espaces ouverts avant les abonnements restent ouverts, sans paiement.
 insert into public.subscriptions(organization_id, offered, access_until) select id, true, 'infinity' from public.organizations;
@@ -81,7 +82,7 @@ begin
   select * into prev from public.subscriptions where organization_id = p_org for update;
   if prev.synced_at > p_read_at then return jsonb_build_object('applied', false, 'previous', to_jsonb(prev)); end if;
   update public.subscriptions set
-    status = p->>'status', plan = p->>'plan', amount_cents = (p->>'amount_cents')::int,
+    status = p->>'status', plan = p->>'plan', next_plan = p->>'next_plan', amount_cents = (p->>'amount_cents')::int,
     trial_end = (p->>'trial_end')::timestamptz, period_start = (p->>'period_start')::timestamptz, period_end = (p->>'period_end')::timestamptz,
     cancel_at = (p->>'cancel_at')::timestamptz, canceled_at = (p->>'canceled_at')::timestamptz, ended_at = (p->>'ended_at')::timestamptz,
     access_until = case when prev.offered then 'infinity'::timestamptz else (p->>'access_until')::timestamptz end,

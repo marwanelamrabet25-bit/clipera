@@ -8,11 +8,11 @@ const ETAPES = ["Votre compte", "Votre carte"];
 export function EnTete({ etape, droite }: { etape?: 1 | 2; droite?: React.ReactNode }) {
   return (
     <header className="border-b border-line bg-white">
-      <div className="mx-auto grid h-16 max-w-[77.5rem] grid-cols-[auto_1fr] items-center gap-4 px-5 md:grid-cols-[1fr_auto_1fr] lg:px-10">
+      <div className="mx-auto grid h-16 max-w-[77.5rem] grid-cols-[auto_1fr] items-center gap-4 px-5 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:px-10">
         <Link href="/" aria-label="PILOT IMMO, accueil" className="w-fit rounded-md"><Logo /></Link>
         {etape ? <ol aria-label="Étapes de l’inscription" className="flex items-center gap-3 text-[0.9375rem] max-md:hidden">{ETAPES.map((l, i) => { const n = i + 1, fait = n < etape, ici = n === etape; return (
           <li key={l} aria-current={ici ? "step" : undefined} className={cn("flex items-center gap-2.5", ici ? "font-medium text-navy" : "text-muted")}>{i > 0 && <span aria-hidden className="mr-0.5 h-px w-8 bg-line-2" />}<span aria-hidden className={cn("num grid size-6 place-items-center rounded-full text-[0.8125rem] font-medium", ici ? "bg-navy text-white" : fait ? "bg-ok-wash text-ok" : "border border-line-2 bg-white text-muted")}>{fait ? <Check className="size-3.5" strokeWidth={2.5} /> : n}</span>{l}{fait && <span className="sr-only">, terminé</span>}</li>); })}</ol> : <span className="max-md:hidden" />}
-        <div className="justify-self-end text-right text-[0.9375rem] text-ink-2">{droite}</div>
+        <div className="min-w-0 max-w-full justify-self-end text-right text-[0.9375rem] text-ink-2">{droite}</div>
       </div>
     </header>
   );

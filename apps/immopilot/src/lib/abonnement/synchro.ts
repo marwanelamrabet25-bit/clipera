@@ -17,7 +17,7 @@ type Suivi = { org: string; ligne: Ligne; abonnement: Stripe.Subscription };
 export async function synchroniser(client: string, { emails = false } = {}): Promise<Suivi | null> {
   const s = stripe(), db = adminClient(); if (!s || !db) return null;
   const lu = new Date().toISOString();
-  const abonnement = choisir((await s.subscriptions.list({ customer: client, status: "all", limit: 100 })).data);
+  const abonnement = choisir((await s.subscriptions.list({ customer: client, status: "all", limit: 100, expand: ["data.schedule"] })).data);
   const org = abonnement?.metadata.organization_id; if (!abonnement || !estId(org)) return null; // client d'un autre produit, ou premier paiement jamais abouti
   const l = ligne(abonnement);
   const { data, error } = await db.rpc("sync_subscription", { p_org: org, p_read_at: lu, p: l });

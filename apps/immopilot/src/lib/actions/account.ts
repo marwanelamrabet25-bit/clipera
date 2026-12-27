@@ -34,7 +34,7 @@ export async function signIn(raw: unknown, next?: string): Promise<Result> {
 /** Crée le compte. Renvoie la page suivante, ou l'adresse à confirmer si la vérification par email est activée dans Supabase. */
 export async function signUp(raw: unknown, next?: string): Promise<Result<{ email: string; suite?: string }>> {
   const suite = safePath(next), formule = new URLSearchParams(suite.split("?")[1]).get("formule");
-  if (!invitationDans(next) && !inscriptionsOuvertes()) return { ok: false, error: "Les inscriptions ne sont pas encore ouvertes." };
+  if (!invitationDans(next) && !(await inscriptionsOuvertes())) return { ok: false, error: "Les inscriptions ne sont pas encore ouvertes." };
   const p = S.signUpSchema.safeParse(raw);
   if (!p.success) return { ok: false, error: "Vérifiez les champs signalés.", fields: fieldErrors(p.error) };
   const db = await createClient(); const { email, password, first_name, last_name } = p.data;

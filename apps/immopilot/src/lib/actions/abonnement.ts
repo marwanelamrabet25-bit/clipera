@@ -36,7 +36,7 @@ export async function preparerPaiement(choix: string): Promise<Result<Paiement>>
   const s = await lireSession(); const db = adminClient(), st = stripe(), cle = cleNavigateur();
   if (!estFormule(choix)) return { ok: false, error: "Choisissez une formule." };
   if (!s.caps.proprietaire) return { ok: false, error: RESERVE };
-  if (!inscriptionsOuvertes() || !db || !st || !cle) return { ok: false, error: "Le paiement en ligne n’est pas encore ouvert." };
+  if (!(await inscriptionsOuvertes()) || !db || !st || !cle) return { ok: false, error: "Le paiement en ligne n’est pas encore ouvert." };
   if (s.acces.etat !== "jamais" && s.acces.etat !== "termine") return { ok: false, error: "Cet espace a déjà un abonnement.", confirm: "deja" };
   try {
     const client = await clientStripe(s);
@@ -50,7 +50,7 @@ export async function preparerPaiement(choix: string): Promise<Result<Paiement>>
     const session = await st.checkout.sessions.create({
       mode: "subscription", ui_mode: "elements", customer: client, client_reference_id: s.org, line_items: [{ price: prix, quantity: 1 }],
       allowed_payment_method_types: ["card"], payment_method_collection: "always", adaptive_pricing: { enabled: false }, expires_at: expire, metadata, return_url: `${site()}/abonnement/retour?session_id={CHECKOUT_SESSION_ID}`,
-      subscription_data: { metadata, description: `${OFFRE}, formule ${FORMULES[choix].titre.toLowerCase()}`, ...(fin ? { trial_end: fin, trial_settings: { end_behavior: { missing_payment_method: "cancel" } } } : {}) },
+      subscription_data: { metadata, description: `${OFFRE}, abonnement ${FORMULES[choix].titre.toLowerCase()}`, ...(fin ? { trial_end: fin, trial_settings: { end_behavior: { missing_payment_method: "cancel" } } } : {}) },
     });
     if (!session.client_secret) throw new Error("session sans clé");
     return { ok: true, data: { secret: session.client_secret, cle, test: !enDirect(), formule: choix, centimes: FORMULES[choix].centimes, finEssai: fin ? new Date(fin * 1000).toISOString() : null, expire: new Date(expire * 1000).toISOString() } };
@@ -65,11 +65,17 @@ async function courant() {
   if (!l?.stripe_customer_id || !l.stripe_subscription_id) return { s, refus: "Cet espace n’a pas d’abonnement." } as const;
   return { s, st, client: l.stripe_customer_id, id: l.stripe_subscription_id, ligne: l } as const;
 }
+/** Un changement de formule programmé empêche Stripe de modifier l'abonnement : on l'annule d'abord. */
+async function deprogrammer(st: Stripe, id: string) { const x = await st.subscriptions.retrieve(id); const k = typeof x.schedule === "string" ? x.schedule : x.schedule?.id; if (k) await st.subscriptionSchedules.release(k); }
 /** Résiliation en ligne : l'accès reste ouvert jusqu'à la date déjà acquise. Après un paiement refusé, il n'y a rien d'acquis : l'arrêt est immédiat et Stripe ne réessaie plus. */
 export async function resilier(): Promise<Result> {
   const c = await courant(); if ("refus" in c) return { ok: false, error: c.refus! };
   try {
-    if (c.ligne.status === "past_due") await c.st.subscriptions.cancel(c.id); else await c.st.subscriptions.update(c.id, { cancel_at_period_end: true });
+    await deprogrammer(c.st, c.id);
+    if (c.ligne.status === "past_due") {
+      await c.st.subscriptions.cancel(c.id); // la facture refusée est annulée : elle ne reste pas due après le départ
+      for (const f of (await c.st.invoices.list({ customer: c.client, status: "open", limit: 20 })).data) { const a = f.parent?.subscription_details?.subscription; if ((typeof a === "string" ? a : a?.id) === c.id) await c.st.invoices.voidInvoice(f.id!); }
+    } else await c.st.subscriptions.update(c.id, { cancel_at_period_end: true });
     await synchroniser(c.client);
   } catch (e) { return panne(e); }
   revalidatePath("/", "layout"); return { ok: true };
@@ -83,6 +89,12 @@ export async function garderAbonnement(): Promise<Result> {
     const suivi = await synchroniser(c.client);
     if (suivi) await envoyer("maintien", `maintien:${c.id}:${c.ligne.canceled_at}`, suivi).catch((e) => console.error("abonnement", (e as Error).message));
   } catch (e) { return panne(e); }
+  revalidatePath("/", "layout"); return { ok: true };
+}
+/** Annule un changement de formule programmé, tant qu'il n'a pas eu lieu. */
+export async function garderFormule(): Promise<Result> {
+  const c = await courant(); if ("refus" in c) return { ok: false, error: c.refus! };
+  try { await deprogrammer(c.st, c.id); await synchroniser(c.client); } catch (e) { return panne(e); }
   revalidatePath("/", "layout"); return { ok: true };
 }
 /** Pages sécurisées de Stripe pour changer de carte, de formule, ou compléter les coordonnées de facturation. */
