@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MiseEnService } from "@/components/pilotage/service";
+import { PageHeader } from "@/components/ui/misc";
 import { codeDeTest, enDirect, manques, reserveAuxTests, stripe } from "@/lib/abonnement/stripe";
 import { ago } from "@/lib/format";
 import { estPilote } from "@/lib/pilotage";
@@ -13,7 +14,7 @@ export default async function Page() {
   if (!(await estPilote())) notFound(); const db = adminClient();
   const { data: dernier } = db ? await db.from("stripe_events").select("received_at").order("received_at", { ascending: false }).limit(1).maybeSingle() : { data: null };
   return (
-    <div className="space-y-5"><h1 className="text-3xl font-semibold text-navy">Pilotage</h1>
+    <div className="space-y-5"><PageHeader title="Pilotage du site" />
       <MiseEnService manques={manques()} stripe={!!stripe()} reel={enDirect()} lienTest={stripe() && reserveAuxTests() ? adresse(`/inscription?test=${codeDeTest()}`) : null} dernierMessage={dernier ? ago(dernier.received_at) : null} adresse={ADRESSE} /></div>
   );
 }

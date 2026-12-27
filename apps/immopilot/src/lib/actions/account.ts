@@ -33,14 +33,15 @@ export async function signIn(raw: unknown, next?: string): Promise<Result> {
 }
 /** Crée le compte. Renvoie la page suivante, ou l'adresse à confirmer si la vérification par email est activée dans Supabase. */
 export async function signUp(raw: unknown, next?: string): Promise<Result<{ email: string; suite?: string }>> {
-  const suite = safePath(next), formule = new URLSearchParams(suite.split("?")[1]).get("formule");
-  if (!invitationDans(next) && !(await inscriptionsOuvertes())) return { ok: false, error: "Les inscriptions ne sont pas encore ouvertes." };
+  const suite = safePath(next), formule = new URLSearchParams(suite.split("?")[1]).get("formule"), invitation = invitationDans(next); const db = await createClient();
+  if (invitation) { const { data } = await db.rpc("invitation_preview", { p_token: invitation.split("/").pop()! }); if (data?.[0]?.state !== "valide") return { ok: false, error: "Cette invitation n’est plus valable. Demandez-en une nouvelle à votre agence." }; }
+  else if (!(await inscriptionsOuvertes())) return { ok: false, error: "Les inscriptions ne sont pas encore ouvertes." };
   const p = S.signUpSchema.safeParse(raw);
   if (!p.success) return { ok: false, error: "Vérifiez les champs signalés.", fields: fieldErrors(p.error) };
-  const db = await createClient(); const { email, password, first_name, last_name } = p.data;
+  const { email, password, first_name, last_name } = p.data;
   const { data, error } = await db.auth.signUp({ email, password, options: { data: { first_name, last_name }, emailRedirectTo: landing(suite) } });
   if (error) return { ok: false, error: authError(error), ...(error.code === "user_already_exists" || error.code === "email_exists" ? { confirm: "existe" } : error.code === "weak_password" ? { fields: { password: authError(error) } } : {}) };
-  if (data.session && !invitationDans(next)) after(() => noter("inscription_terminee", data.user!.id, estFormule(formule) ? formule : null));
+  if (data.session && !invitation) after(() => noter("inscription_terminee", data.user!.id, estFormule(formule) ? formule : null));
   return { ok: true, data: { email, ...(data.session ? { suite } : {}) } }; // sans session, même réponse si l'adresse existe déjà : on ne révèle pas les comptes
 }
 export async function resendConfirmation(email: string, next?: string): Promise<Result> {

@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { usePathname, useSearchParams } from "next/navigation";
 import { Lock, TriangleAlert } from "lucide-react";
 import { jour, jourCourt } from "@/lib/dates";
 import { useApp } from "../app-context";
@@ -8,7 +9,9 @@ import { Button } from "../ui/button";
 const RUBRIQUE = "/parametres?section=abonnement";
 /** Visible seulement quand il y a quelque chose à savoir : paiement refusé, espace terminé ou pas encore ouvert. */
 export function BandeauAbonnement() {
-  const { acces: a, caps } = useApp(); const chef = caps.proprietaire; if (a.ouvert && (a.etat !== "impaye" || !chef)) return null;
+  const { acces: a, caps } = useApp(); const chef = caps.proprietaire; const chemin = usePathname(), rubrique = useSearchParams().get("section");
+  if (chef && chemin === "/parametres" && rubrique === "abonnement") return null; // la rubrique dit déjà la même chose, avec les boutons
+  if (a.ouvert && (a.etat !== "impaye" || !chef)) return null;
   const [texte, action, vers] = a.ouvert ? ["Votre dernier paiement a été refusé. L’accès reste ouvert pendant les nouvelles tentatives.", "Régler", RUBRIQUE]
     : a.etat === "jamais" ? ["Cet espace n’est pas encore ouvert.", "Activer l’essai gratuit", "/abonnement"]
     : a.etat === "termine" ? [`Espace en lecture seule : l’abonnement s’est terminé le ${jour(a.fin)}. Vos données restent consultables et exportables.`, "Reprendre l’abonnement", "/abonnement"]
