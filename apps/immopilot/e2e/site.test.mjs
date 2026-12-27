@@ -27,6 +27,12 @@ describe("site public", { concurrency: 3 }, () => {
   test("aucune page ne déborde, du grand écran au plus petit téléphone", async () => {
     const vues = [[1440, 900], [1366, 768], [768, 1024], [390, 844], [375, 812], [320, 640]]; await Promise.all(vues.map(async ([width, height]) => { const p = await page({ viewport: { width, height } }); for (const c of [...plan, ...LEGALES, "/inscription", "/connexion"]) { await p.goto(BASE + c); const x = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); assert.ok(x <= 0, `${c} déborde de ${x} px à ${width} px`); } assert.deepEqual(p.problemes, [], `${width} px`); await p.context().close(); }));
   });
+  test("adresse inconnue : page introuvable, avec un retour vers l’accueil ; page privée : connexion, puis retour au même endroit", async () => {
+    const p = await page({ viewport: { width: 390, height: 844 } }); assert.equal((await p.goto(`${BASE}/tarif-inconnu`)).status(), 404); await p.getByRole("heading", { level: 1, name: "Cette page n’existe pas" }).waitFor(); assert.match(await p.title(), /introuvable/); assert.match(await p.locator("meta[name=robots]").first().getAttribute("content"), /noindex/); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await p.getByRole("link", { name: "Revenir à l’accueil" }).click(); await p.waitForURL(`${BASE}/`); assert.equal((await p.goto(`${BASE}/blog/article-inconnu`)).status(), 404); await p.getByRole("link", { name: "Revenir à l’accueil" }).waitFor(); await p.context().close();
+    for (const c of ["/clients", "/biens/inconnu", "/pilotage", "/abonnement"]) { const r = await fetch(BASE + c, { redirect: "manual" }); assert.equal(r.status, 307, c); assert.match(r.headers.get("location"), new RegExp(`/connexion\\?suite=${encodeURIComponent(c)}$`), c); }
+    assert.equal((await fetch(`${BASE}/api/export`, { redirect: "manual" })).status, 401, "une route de données reste fermée"); assert.equal((await fetch(`${BASE}/api/inconnue`, { redirect: "manual" })).status, 401);
+  });
   test("l’application reste hors des moteurs de recherche", async () => { for (const c of ["/connexion", "/inscription", "/tableau-de-bord", "/abonnement", "/pilotage", "/invitation/x", "/v/reference"]) { const r = await fetch(BASE + c, { redirect: "manual" }); assert.match(r.headers.get("x-robots-tag") ?? "", /noindex/, c); } assert.match(await (await fetch(`${BASE}/robots.txt`)).text(), /Sitemap: .*\/sitemap\.xml/); });
 });
 

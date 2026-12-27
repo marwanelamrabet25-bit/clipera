@@ -26,7 +26,7 @@ Chaque ligne est couverte par un parcours automatique dans un navigateur ou par 
 - Ventes par étape, tâches, documents, annonces, alertes, statistiques, réglages, équipe, cinq rôles.
 - Étanchéité : une autre agence n’obtient ni fiche, ni export, ni fichier, même avec l’identifiant exact.
 
-Total : 20 tests de calcul, 22 sur la base, 62 parcours. Accessibilité contrôlée sur 12 pages, en deux tailles, sans erreur relevée par l’outil (axe).
+Total : 22 tests de calcul, 22 sur la base, 63 parcours. Accessibilité contrôlée sur 12 pages, en deux tailles, sans erreur relevée par l’outil (axe).
 
 ## Construit, mais pas éprouvé en conditions réelles
 

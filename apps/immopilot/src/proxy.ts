@@ -1,16 +1,9 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { EXPERIENCE } from "@/content/experience";
+import { dans, MACHINES, OPEN, PRIVEES, PUBLIC, SITE } from "@/lib/adresses";
 import { attribuer, ROBOT } from "@/lib/mesure/experience";
 import { invitationDans } from "@/lib/safe-path";
-
-/** Le site public : aucune session à lire, les pages sont servies telles quelles. */
-const SITE = ["/blog", "/mentions-legales", "/conditions", "/confidentialite", "/robots.txt", "/sitemap.xml", "/opengraph-image", "/api/mesure"];
-const PUBLIC = ["/connexion", "/inscription", "/mot-de-passe-oublie"];
-/** Sans session : chaque route vérifie elle-même ce qu'elle reçoit (signature de Stripe, clé du passage quotidien). */
-const MACHINES = ["/api/sante", "/api/stripe/webhook", "/api/cron/abonnements"];
-const OPEN = ["/invitation", "/auth", "/hors-ligne", "/manifest.webmanifest", "/sw.js"];
-const dans = (liste: string[], p: string) => liste.some((x) => p === x || p.startsWith(`${x}/`));
 
 /** Une seule adresse pour le site : le jour du nom de domaine, l'ancienne adresse *.vercel.app y renvoie. Les messages de Stripe et le passage quotidien ne sont jamais redirigés. */
 function ailleurs(request: NextRequest) {
@@ -52,6 +45,7 @@ export async function proxy(request: NextRequest) {
   if (PUBLIC.includes(pathname)) return signedIn ? go("/tableau-de-bord") : response;
   if (!signedIn) {
     if (pathname.startsWith("/api/")) return NextResponse.json({ error: "Votre session a expiré. Reconnectez-vous." }, { status: 401 });
+    if (!dans(PRIVEES, pathname)) return response; // adresse inconnue : page introuvable, voir src/app/not-found.tsx
     return go("/connexion", `?suite=${encodeURIComponent(pathname + search)}`);
   }
   return response;

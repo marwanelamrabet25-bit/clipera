@@ -67,6 +67,7 @@ Le service worker garde uniquement les fichiers de l’interface, **aucune donn�
 - Jetons d’invitation hachés, à usage unique, liés à une adresse.
 - La carte est saisie dans un cadre de Stripe : son numéro ne passe jamais par nos serveurs. Les adresses de Stripe ne sont autorisées que sur la page `/abonnement`.
 - Politique de contenu stricte, pas d’HTML injecté, redirections internes uniquement, contenu des formulaires absent des journaux.
+- Chaque adresse est rangée dans `src/lib/adresses.ts` : publique, privée ou réservée aux machines. Sans session, une page privée mène à la connexion et une adresse inconnue à la page « introuvable ». Un test refuse qu’un dossier de l’application manque à la liste.
 - `/pilotage` répond « page introuvable » à toute personne absente de `platform_admins`, table que l’application ne peut pas modifier.
 
 ## RGPD

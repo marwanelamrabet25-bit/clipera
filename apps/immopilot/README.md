@@ -46,9 +46,9 @@ Crée une agence fictive et trois comptes : `camille.demo@example.com` propriét
 | Commande | Contenu |
 |---|---|
 | `pnpm lint` et `pnpm typecheck` | Règles de code et types |
-| `pnpm test` | 20 tests de calcul : dates de Paris, accès, emails, montants, règle des tests A/B |
+| `pnpm test` | 22 tests de calcul : dates de Paris, accès, emails, montants, règle des tests A/B, adresses publiques et privées |
 | `pnpm db:test` | 22 tests sur la base : séparation des agences, rôles, registre, lecture seule, abonnements, mesure |
-| `pnpm test:e2e` | 62 parcours dans un vrai navigateur, sur ordinateur et téléphone simulé |
+| `pnpm test:e2e` | 63 parcours dans un vrai navigateur, sur ordinateur et téléphone simulé |
 
 Les parcours demandent l’application construite et lancée, la démonstration chargée et les réglages de test décrits dans [ENVIRONMENT.md](ENVIRONMENT.md#lancer-les-parcours). Le paiement y passe par un faux Stripe installé sur la machine : aucun appel ne part vers l’extérieur.
 
