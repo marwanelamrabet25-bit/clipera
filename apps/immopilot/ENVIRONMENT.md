@@ -1,50 +1,55 @@
 # Environnement
 
+La marche à suivre pour la production, dans l’ordre et sans vocabulaire technique, est dans [docs/MISE_EN_SERVICE.md](docs/MISE_EN_SERVICE.md). Cette page sert de référence.
+
 ## Variables
 
-| Variable | Obligatoire | Rôle |
+| Variable | Rôle | Sans elle |
 |---|---|---|
-| `NEXT_PUBLIC_SUPABASE_URL` | oui | Adresse du projet Supabase |
-| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | oui | Clé publique |
-| `NEXT_PUBLIC_SITE_URL` | oui | Adresse de l'application, reprise dans les emails |
-| `SUPABASE_SECRET_KEY` | conseillée | Suppression de compte uniquement. **Serveur seulement** |
-| `ANTHROPIC_API_KEY` | non | Assistant et rédaction. Sans elle : réponses calculées et textes tirés de la fiche |
-| `IMMOPILOT_AI_MODEL` | non | Modèle, `claude-opus-5-6` par défaut. Avec un « / », par exemple `mistral/mistral-large-3`, l'assistant passe par Vercel AI Gateway au lieu de l'API Claude |
-| `AI_GATEWAY_API_KEY` | non | Inutile sur Vercel, où l'identité du déploiement suffit. À fournir ailleurs pour utiliser AI Gateway |
-| `IMMOPILOT_AI_EFFORT` | non | `low`, `medium` (défaut) ou `high`. Modèles Claude directs seulement |
-| `DEEPGRAM_API_KEY` | non | Dictée. Sans elle, les boutons sont masqués. Copier la clé elle-même, pas son identifiant. `/api/sante` indique si Deepgram l'accepte |
-| `SMTP_HOST` `SMTP_PORT` `SMTP_USER` `SMTP_PASSWORD` `SMTP_FROM` | non | Emails d'invitation. Sans eux, le lien s'affiche pour être transmis |
+| `NEXT_PUBLIC_SUPABASE_URL` | Adresse du projet Supabase | Rien ne démarre |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Clé publique | Rien ne démarre |
+| `NEXT_PUBLIC_SITE_URL` | Adresse du site : liens des emails, retour de Stripe, référencement | Liens faux |
+| `SUPABASE_SECRET_KEY` | Clé serveur : abonnements, mesure, suppression de compte | Inscriptions fermées, aucune mesure |
+| `STRIPE_SECRET_KEY` `STRIPE_PUBLISHABLE_KEY` | Clés de Stripe, du même mode toutes les deux | Inscriptions fermées |
+| `STRIPE_WEBHOOK_SECRET` | Donnée par le bouton « Préparer Stripe » de `/pilotage` | Inscriptions fermées |
+| `CRON_SECRET` | Protège le passage quotidien | Inscriptions fermées |
+| `SMTP_HOST` `SMTP_FROM` `SMTP_PORT` `SMTP_USER` `SMTP_PASSWORD` | Envoi des emails | Inscriptions fermées ; les liens d’invitation s’affichent pour être transmis |
 
-Paramètres → Services connectés indique ce qui est configuré. Ne jamais préfixer un secret par `NEXT_PUBLIC_`.
+Seules les trois premières sont publiques. Ne jamais préfixer un secret par `NEXT_PUBLIC_` : il partirait dans le navigateur. `/pilotage` liste ce qui manque.
 
-## Mettre en ligne
+En mode réel s’ajoutent deux conditions, dans `src/content/societe.ts` : l’identité de l’éditeur et le nom du service d’emails.
 
-1. Créer un projet Supabase **distinct de celui de Clipera**, en région européenne.
-2. `supabase link` puis `supabase db push` depuis `apps/immopilot`. Les espaces de fichiers privés sont créés par les migrations.
-3. Dans Supabase, Authentication :
-   - **URL Configuration** : *Site URL* = adresse de l'application, et `https://…/auth/confirm**` dans *Redirect URLs*. Sans cela, les liens des emails mènent à une page morte.
-   - **Sign In / Providers → Email** : désactiver *Confirm email*. Le produit ouvre le compte sans vérifier l'adresse. Conséquence : une personne peut s'inscrire avec une adresse qui n'est pas la sienne. Elle n'accède à aucune agence pour autant, car une invitation exige son lien secret.
-   - **SMTP Settings** : votre serveur d'envoi. Il sert au mot de passe oublié. Celui fourni par défaut n'écrit qu'aux membres de votre organisation Supabase, quelques emails par heure.
-   - **Email Templates** (conseillé) : les trois modèles de `supabase/templates`, en français et valables sur tout appareil. Les modèles standard fonctionnent aussi, mais le lien doit être ouvert dans le navigateur de la demande.
-4. Créer le projet d'hébergement avec `apps/immopilot` comme dossier racine, puis y saisir les variables.
-5. Vérifier les sauvegardes du plan Supabase : fréquence, durée, et un essai de restauration.
-6. Créer un premier compte et refaire le parcours : inscription, client, bien, visite, compte rendu, dictée.
+## Supabase
 
-Ne jamais lancer les tests ni la démonstration sur la production : les deux refusent une base non locale.
+- Projet **distinct de celui de Clipera**, en région européenne. `supabase link`, puis `supabase db push` depuis `apps/immopilot`. Les espaces de fichiers privés sont créés par les migrations.
+- **Authentication, URL Configuration** : *Site URL* = adresse du site, et `https://…/auth/confirm**` dans *Redirect URLs*. Sans cela, les liens des emails mènent à une page morte.
+- **Authentication, Sign In / Providers, Email** : *Confirm email* est désactivé, le compte s’ouvre sans vérifier l’adresse. Une personne peut donc s’inscrire avec une adresse qui n’est pas la sienne ; elle n’accède à aucune agence pour autant, car une invitation exige son lien secret.
+- **SMTP Settings** : sert au mot de passe oublié. L’envoi fourni par défaut n’écrit qu’aux membres de votre organisation Supabase.
+- **Email Templates** : les trois modèles de `supabase/templates`, en français.
+- Sauvegardes : vérifier leur fréquence et essayer une restauration.
 
-## Assistant avec l'offre gratuite de Vercel
+## Vercel
 
-Vercel offre 5 $ de crédit AI Gateway par mois, sans achat, sur une partie des modèles. Les modèles Claude n'en font pas partie ; `mistral/mistral-large-3` en fait partie (relevé le 26 décembre 2026).
+- Dossier racine `apps/immopilot`, région Paris (`cdg1`).
+- `vercel.json` programme le passage quotidien à 8 h, heure universelle.
+- Le script `build` efface le cache de Next.js avant de construire. Sans cela, une ancienne feuille de style peut rester en ligne : ne pas remplacer la commande de construction dans les réglages du projet.
 
-1. Dans Vercel, enregistrer un moyen de paiement : il est exigé pour débloquer le crédit. Ne pas acheter de crédit ni activer la recharge automatique : un achat met fin au crédit offert.
-2. Ajouter `IMMOPILOT_AI_MODEL=mistral/mistral-large-3` en production, puis redéployer.
+## Lancer les parcours
 
-Chaque demande exclut les fournisseurs qui entraînent leurs modèles sur les échanges. Crédit épuisé : l'assistant le dit et répond par des calculs jusqu'au mois suivant.
+Base locale démarrée, démonstration chargée, puis dans `.env.local`, en plus de Supabase et de la boîte mail locale (`SMTP_HOST=127.0.0.1`, `SMTP_PORT=54325`) :
 
-## Tester l'assistant sans clé
+```
+STRIPE_API_LOCALE=http://127.0.0.1:12111
+STRIPE_SECRET_KEY=sk_test_local
+STRIPE_PUBLISHABLE_KEY=pk_test_local
+STRIPE_WEBHOOK_SECRET=whsec_local_pilot_immo
+CRON_SECRET=local
+```
 
 ```bash
-pnpm test:ai-mock                                     # faux serveur, port 3199
-ANTHROPIC_API_KEY=test ANTHROPIC_BASE_URL=http://127.0.0.1:3199 pnpm start
-DEMO_PASSWORD="…" pnpm seed:demo && DEMO_PASSWORD="…" pnpm test:e2e
+DEMO_PASSWORD="…" pnpm seed:demo
+pnpm build && pnpm start
+DEMO_PASSWORD="…" pnpm test:e2e     # dans une autre fenêtre ; Playwright requis : npm i -g playwright
 ```
+
+`STRIPE_API_LOCALE` n’est pris en compte que vers une adresse de la machine. Ne jamais lancer les tests ni la démonstration sur la production : les deux refusent une base non locale.

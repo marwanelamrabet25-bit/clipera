@@ -18,7 +18,7 @@ Il est nécessaire : sans lui, les emails de rappel risquent de finir dans les i
 
 ## 2. Les emails
 
-L’application envoie elle-même huit emails liés à l’abonnement (essai ouvert, rappel trois jours avant, renouvellement annuel, paiement refusé, résiliation, etc.) et les invitations. Sans envoi d’emails, la promesse du rappel ne peut pas être tenue : les inscriptions restent donc fermées.
+L’application envoie elle-même les invitations et tous les emails de l’abonnement : essai ouvert, rappels avant le premier prélèvement, renouvellement annuel, paiement refusé, résiliation, fin. Sans envoi d’emails, la promesse du rappel ne peut pas être tenue : les inscriptions restent donc fermées.
 
 1. Ouvrir un compte chez un service d’envoi, par exemple Brevo ou Resend, puis y valider votre domaine : il donne des lignes à recopier chez le vendeur du nom.
 2. Saisir dans Vercel :
@@ -50,7 +50,11 @@ L’application envoie elle-même huit emails liés à l’abonnement (essai ouv
 4. Copier la clé affichée (`whsec_…`) dans Vercel, sous le nom `STRIPE_WEBHOOK_SECRET`, puis redéployer. Elle ne s’affiche qu’une fois.
 5. Dans Stripe, **Billing**, **Revenue recovery**, **Retries** : garder les nouvelles tentatives automatiques et choisir **Cancel the subscription** (annuler l’abonnement) quand toutes ont échoué. C’est ce que disent les conditions générales.
 6. Dans Stripe, **Paramètres** : nom public, adresse du site, email de contact, logo et couleur `#3478F6`. Ils apparaissent sur les factures et sur la page de gestion.
-7. Emails de Stripe à désactiver, car l’application envoie déjà les siens : rappel de fin d’essai, renouvellement à venir, paiement refusé.
+7. Emails envoyés par Stripe à vos clients. **À activer** : le reçu après chaque paiement réussi (**Settings**, **Business**, **Customer emails**, *Successful payments*). **À laisser éteints**, car l’application envoie déjà les siens : rappel de fin d’essai, renouvellement à venir, paiement refusé (**Settings**, **Billing**, **Subscriptions and emails**).
+
+Les libellés de Stripe changent parfois de place ; ceux-ci ont été relevés en décembre 2026.
+
+**Pourquoi deux rappels.** Visa demande un rappel au moins sept jours avant la fin d’un essai, avec un lien pour résilier. Mastercard en demande un entre trois et sept jours avant. L’application en envoie donc un une semaine avant, puis un trois jours avant.
 
 ### Tout vérifier soi-même
 
@@ -71,14 +75,14 @@ Tant qu’une de ces lignes échoue, ne pas passer en mode réel. Dans Vercel, *
 
 ## 5. L’identité de l’éditeur
 
-La loi l’exige pour vendre. Compléter `src/content/societe.ts` : nom ou raison sociale, forme et capital, adresse, numéro SIREN, registre, numéro de TVA s’il y en a un, directeur de la publication, email et téléphone. Les pages légales se remplissent toutes seules.
+La loi l’exige pour vendre. Compléter `src/content/societe.ts` : nom ou raison sociale, forme et capital, adresse, numéro SIREN, registre, numéro de TVA s’il y en a un, directeur de la publication, email et téléphone. Les pages légales se remplissent toutes seules, et le champ `tva` ajoute la mention voulue à côté des prix.
 
 À faire relire par un professionnel : conditions générales, page Confidentialité, clause de responsabilité.
 
-**TVA.** Le site annonce 19,90 € et 149,90 € comme prix réellement prélevés, sans écrire HT ni TTC, et Stripe les traite comme des prix taxe comprise.
+**TVA.** Le site annonce 19,90 € et 149,90 € comme prix réellement prélevés, sans écrire HT ni TTC tant que le régime n’est pas indiqué, et Stripe les traite comme des prix taxe comprise.
 
-- *Franchise en base* : ajouter la mention « TVA non applicable, art. 293 B du CGI » au pied des factures, dans les réglages de facturation de Stripe.
-- *TVA facturée* : le montant prélevé ne change pas, la TVA est comprise dedans. Activer Stripe Tax ou un taux, avec votre comptable. Les agences étant des professionnels, l’affichage HT est aussi possible : c’est un choix à faire avant l’ouverture.
+- *Franchise en base* : mettre `tva: "franchise"` dans `src/content/societe.ts`, puis ajouter la mention « TVA non applicable, art. 293 B du CGI » au pied des factures, dans les réglages de facturation de Stripe.
+- *TVA facturée* : mettre `tva: "ttc"`, le site écrira « Prix TTC ». Le montant prélevé ne change pas, la TVA est comprise dedans. Activer Stripe Tax ou un taux, avec votre comptable. Les agences étant des professionnels, l’affichage HT est aussi possible : c’est un choix à faire avant l’ouverture.
 
 **Facturation électronique.** Entre professionnels français, une facture PDF ne suffira plus à partir du 1er septembre 2027 pour les petites entreprises, selon le calendrier connu en décembre 2026. À voir avec votre comptable : comment relier Stripe à une plateforme agréée.
 
@@ -87,14 +91,14 @@ La loi l’exige pour vendre. Compléter `src/content/societe.ts` : nom ou raiso
 1. Offre Vercel **Pro** : l’offre gratuite est réservée à un usage non commercial. Offre Supabase **Pro** : l’offre gratuite met la base en pause après une semaine calme et ne garde pas de sauvegarde quotidienne.
 2. Activer le compte Stripe (identité, compte bancaire), puis passer en mode réel.
 3. Remplacer dans Vercel les deux clés Stripe par les clés réelles (`pk_live_…` et `sk_live_…`), puis redéployer.
-4. `/pilotage`, **Refaire la clé des messages** : le mode réel a ses propres réglages, tout y est créé. Copier la nouvelle clé `whsec_…` dans Vercel, puis redéployer. Les espaces ouverts avec une carte de test se referment à ce moment.
+4. `/pilotage`, **Préparer Stripe** : le mode réel part de zéro, tout y est créé. Copier la nouvelle clé `whsec_…` dans Vercel, à la place de l’ancienne, puis redéployer. Les inscriptions restent fermées jusque-là. Les espaces ouverts avec une carte de test se referment à ce moment.
 5. Refaire dans Stripe, en mode réel, les points 5 à 7 de l’étape 4.
-6. S’inscrire avec une vraie carte, vérifier la date et le montant, puis résilier : rien n’est prélevé.
+6. S’inscrire avec une vraie carte. Vérifier la date, le montant et l’arrivée de l’email de confirmation, qui prouve que les messages de Stripe passent. Puis résilier : rien n’est prélevé.
 7. `/pilotage` doit afficher « Les visiteurs peuvent s’inscrire et payer ».
 
 ## Ensuite
 
-- **Changer d’adresse** : après l’étape 1, relancer « Préparer Stripe », copier la nouvelle clé des messages, puis supprimer l’ancienne adresse de réception dans Stripe, **Développeurs**, **Webhooks**.
+- **Changer d’adresse** : refaire l’étape 1. `/pilotage` signale alors que Stripe n’envoie pas encore ses messages à la nouvelle adresse, et les inscriptions se ferment. Relancer « Préparer Stripe », copier la nouvelle clé, redéployer, puis supprimer l’ancienne adresse dans Stripe, **Développeurs**, **Webhooks**.
 - **Changer un prix** : modifier `src/content/offre.ts`, déployer, relancer « Préparer Stripe ». Les abonnés en place gardent leur ancien prix. Les conditions promettent un préavis de trente jours pour toute hausse qui les concernerait.
 - **Offrir un accès** : dans Supabase, table `subscriptions`, ligne de l’espace, mettre `offered` à vrai et `access_until` à `infinity`. Les espaces créés avant la mise en vente sont déjà offerts.
 - **Ajouter un administrateur** de `/pilotage` : dans Supabase, ajouter son identifiant à la table `platform_admins`. Rien ne permet de le faire depuis l’application, par sécurité.

@@ -1,10 +1,23 @@
-# IMMOPILOT
+# PILOT IMMO
 
-**The intelligent real estate workspace.** Toute votre activité immobilière. Un seul espace.
+**Toute votre activité immobilière. Un seul espace.**
 
-Logiciel de travail pour agences immobilières françaises : clients, biens, mandats, agenda, visites, transactions, tâches, documents, marketing, statistiques et un assistant qui prépare les actions sans jamais les enregistrer seul.
+Logiciel de travail pour agents immobiliers, négociateurs et petites agences : clients, biens, mandats, agenda, visites, ventes, tâches, documents et statistiques. Une seule offre, 30 jours gratuits, puis 19,90 € par mois ou 149,90 € par an pour toute l’agence.
 
-Il n'y a pas de site vitrine : sans session, l'application ouvre la connexion ; avec une session, le tableau de bord.
+Le dépôt contient le site public, le parcours d’inscription et de paiement, et l’application.
+
+## Par où commencer
+
+| Je veux… | Lire |
+|---|---|
+| Ouvrir les inscriptions et encaisser | [docs/MISE_EN_SERVICE.md](docs/MISE_EN_SERVICE.md) |
+| Savoir ce qui marche, ce qui n’est pas vérifié, ce qui n’existe pas | [PROGRESS.md](PROGRESS.md) |
+| Suivre les visites, les essais et les abonnés | [docs/MESURE.md](docs/MESURE.md) |
+| Être trouvé sur Google | [docs/REFERENCEMENT.md](docs/REFERENCEMENT.md) |
+| Écrire un article | [docs/STRATEGIE_EDITORIALE.md](docs/STRATEGIE_EDITORIALE.md) |
+| Comprendre les choix commerciaux et les textes | [docs/STRATEGIE_COMMERCIALE.md](docs/STRATEGIE_COMMERCIALE.md) |
+| Reprendre le code | [ARCHITECTURE.md](ARCHITECTURE.md), [DATABASE_SCHEMA.md](DATABASE_SCHEMA.md), [ENVIRONMENT.md](ENVIRONMENT.md) |
+| Voir la suite proposée | [PROJECT_PLAN.md](PROJECT_PLAN.md) |
 
 ## Démarrer en local
 
@@ -14,11 +27,11 @@ Prérequis : Node 22, pnpm, Docker.
 cd apps/immopilot
 pnpm install
 pnpm db:start                 # base, comptes, fichiers et boîte mail de test
-cp .env.example .env.local    # puis recopier l'adresse et les clés affichées par db:start
+cp .env.example .env.local    # puis recopier l’adresse et les clés affichées par db:start
 pnpm dev                      # http://127.0.0.1:3100
 ```
 
-Les emails envoyés en local (invitation, mot de passe) arrivent sur http://127.0.0.1:54324.
+Les emails envoyés en local arrivent sur http://127.0.0.1:54324. Sans réglages Stripe, le site et l’application fonctionnent, et les inscriptions restent fermées.
 
 ### Données de démonstration
 
@@ -26,25 +39,20 @@ Les emails envoyés en local (invitation, mot de passe) arrivent sur http://127.
 DEMO_PASSWORD="un-mot-de-passe" pnpm seed:demo
 ```
 
-Crée une agence fictive et trois comptes (`camille.demo@example.com` propriétaire, `alix.demo@…` agent, `sacha.demo@…` assistant). Le script refuse toute base qui n'est pas locale. Le relancer remplace la démonstration précédente.
+Crée une agence fictive et trois comptes : `camille.demo@example.com` propriétaire, `alix.demo@example.com` agent, `sacha.demo@example.com` assistant commercial. Le script refuse toute base qui n’est pas locale. Le relancer remplace la démonstration précédente.
 
 ## Vérifier
 
 | Commande | Contenu |
 |---|---|
-| `pnpm lint` · `pnpm typecheck` | Règles de code et types |
-| `pnpm test` | 9 tests unitaires : dates de Paris, téléphones, textes d'annonce |
-| `pnpm db:test` | 15 tests sur la vraie base : isolation, rôles, registre, RGPD, statistiques |
-| `pnpm test:e2e` | 53 tests dans un vrai navigateur, application et démonstration lancées. Les 6 de `passerelle` demandent une seconde application (voir l’en-tête du fichier) |
+| `pnpm lint` et `pnpm typecheck` | Règles de code et types |
+| `pnpm test` | 20 tests de calcul : dates de Paris, accès, emails, montants, règle des tests A/B |
+| `pnpm db:test` | 22 tests sur la base : séparation des agences, rôles, registre, lecture seule, abonnements, mesure |
+| `pnpm test:e2e` | 62 parcours dans un vrai navigateur, sur ordinateur et téléphone simulé |
 
-Les tests de l'assistant utilisent un faux serveur de modèle, à lancer à la place de l'API : voir [ENVIRONMENT.md](ENVIRONMENT.md#tester-lassistant-sans-clé).
+Les parcours demandent l’application construite et lancée, la démonstration chargée et les réglages de test décrits dans [ENVIRONMENT.md](ENVIRONMENT.md#lancer-les-parcours). Le paiement y passe par un faux Stripe installé sur la machine : aucun appel ne part vers l’extérieur.
 
-## Documentation
+## Bon à savoir
 
-- [PROGRESS.md](PROGRESS.md) : ce qui fonctionne, ce qui n'est pas vérifié, ce qui reste
-- [ARCHITECTURE.md](ARCHITECTURE.md) : organisation du code, assistant, voix, sécurité
-- [DATABASE_SCHEMA.md](DATABASE_SCHEMA.md) : tables, règles et fonctions
-- [ENVIRONMENT.md](ENVIRONMENT.md) : variables et mise en ligne
-- [PROJECT_PLAN.md](PROJECT_PLAN.md) : phases et suite
-
-Cette application partage le dépôt avec Clipera, mais n'en dépend pas : elle a ses dépendances, sa base et ses migrations.
+- Le logiciel s’est d’abord appelé IMMOPILOT. Le dossier, le projet Vercel et la base Supabase gardent ce nom : les renommer n’apporterait rien et casserait des liens.
+- Cette application partage le dépôt avec Clipera, mais n’en dépend pas : elle a ses dépendances, sa base et ses migrations.

@@ -75,7 +75,7 @@ export const aRelire = (l: { status: string | null; period_end: string | null; s
 export type Modele = "essai" | "abonne" | "rappel" | "renouvellement" | "resiliation" | "maintien" | "fin";
 /** Nombre de jours civils, à l'heure de Paris, entre maintenant et une date. */
 export const joursAvant = (date: string, maintenant = Date.now()) => Math.round((Date.parse(parisDate(date)) - Date.parse(parisDate(new Date(maintenant)))) / JOUR);
-/** Les emails dus pour cet abonnement. Chacun porte une clé : la base refuse d'envoyer deux fois la même. */
+/** Les emails dus pour cet abonnement. Chacun porte une clé : la base refuse d'envoyer deux fois la même. La formule en fait partie quand l'email annonce un montant : si elle change après coup, le bon montant est annoncé à son tour. */
 export function emailsDus(l: Ligne, avant: { cancel_at: string | null; canceled_at: string | null; stripe_subscription_id: string | null } | null, maintenant = Date.now()): { cle: string; modele: Modele }[] {
   const du: { cle: string; modele: Modele }[] = []; const s = l.subscription; const v = vivant(l.status);
   if (l.status === "trialing") du.push({ cle: `essai:${s}`, modele: "essai" });
@@ -83,11 +83,11 @@ export function emailsDus(l: Ligne, avant: { cancel_at: string | null; canceled_
   if (v && l.cancel_at) du.push({ cle: `resiliation:${s}:${l.canceled_at}`, modele: "resiliation" });
   if (v && !l.cancel_at && avant?.cancel_at && avant.stripe_subscription_id === s) du.push({ cle: `maintien:${s}:${avant.canceled_at}`, modele: "maintien" });
   if (l.status === "trialing" && !l.cancel_at && l.trial_end) {
-    if (joursAvant(l.trial_end, maintenant) <= RAPPEL_JOURS) du.push({ cle: `rappel:${s}:${l.trial_end}`, modele: "rappel" });
+    if (joursAvant(l.trial_end, maintenant) <= RAPPEL_JOURS) du.push({ cle: `rappel:${s}:${l.trial_end}:${l.plan}`, modele: "rappel" });
     // Un seul passage par jour, à une heure près : il faut s'y prendre un jour et une heure plus tôt pour ne jamais être en retard.
-    else if (Date.parse(l.trial_end) - maintenant <= (PREMIER_RAPPEL_JOURS + 1) * JOUR + 36e5) du.push({ cle: `rappel-semaine:${s}:${l.trial_end}`, modele: "rappel" });
+    else if (Date.parse(l.trial_end) - maintenant <= (PREMIER_RAPPEL_JOURS + 1) * JOUR + 36e5) du.push({ cle: `rappel-semaine:${s}:${l.trial_end}:${l.plan}`, modele: "rappel" });
   }
-  if (l.status === "active" && l.plan === "annuel" && !l.cancel_at && l.period_end && joursAvant(l.period_end, maintenant) <= RENOUVELLEMENT_JOURS) du.push({ cle: `renouvellement:${s}:${l.period_end}`, modele: "renouvellement" });
+  if (l.status === "active" && l.plan === "annuel" && !l.cancel_at && l.period_end && joursAvant(l.period_end, maintenant) <= RENOUVELLEMENT_JOURS) du.push({ cle: `renouvellement:${s}:${l.period_end}:${aVenir(l).formule}`, modele: "renouvellement" });
   if (!v && l.ended_at) du.push({ cle: `fin:${s}`, modele: "fin" });
   return du;
 }

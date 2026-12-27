@@ -1,26 +1,35 @@
 # Plan du projet
 
-| Phase | Contenu | État |
-|---|---|---|
-| 0 Audit | Dépôt occupé par Clipera : IMMOPILOT placé à part dans `apps/immopilot`, rien de modifié ailleurs | Fait |
-| 1 Design system | Couleurs, typographie Geist, boutons, champs, tableaux, panneaux, états vides et de chargement | Fait |
-| 2 Authentification | Connexion, inscription immédiate, mot de passe oublié, espaces, invitations, cinq rôles | Fait |
-| 3 Ordinateur | Barre latérale, tableau de bord, recherche et création rapide partout | Fait |
-| 4 Mobile | Navigation basse, fiches adaptées, mode terrain, installation | Fait |
-| 5 Base de données | 35 tables, isolation par agence, historique et journal | Fait |
-| 6 CRM et immobilier | Clients, biens, mandats, estimations, agenda, visites, transactions, tâches | Fait |
-| 7 Documents et marketing | Fichiers privés, pièces manquantes, annonces, modèles, fiche commerciale | Fait |
-| 8 Assistant | Lecture et préparation d'actions, validation obligatoire | Fait, à éprouver avec le vrai modèle |
-| 9 Voix | Dictée française vers l'assistant et le compte rendu | Fait, à éprouver sur de vraies voix |
-| 10 Automatisations | Huit règles d'alerte réglables, rappels, résumé quotidien | Fait |
-| 11 Statistiques | Indicateurs, objectifs, taux de conversion, par collaborateur | Fait |
-| 12 Optimisation | Parcours testés dans Chromium, ordinateur et téléphone simulé | À compléter sur de vrais appareils |
+## Fait
 
-## Suite proposée, par ordre d'utilité
+| Phase | Contenu |
+|---|---|
+| Socle | Comptes, espaces, invitations, cinq rôles, base séparée par agence, ordinateur et téléphone |
+| Métier | Clients, biens, estimations, mandats, agenda, visites et mode terrain, ventes, tâches, documents, annonces, statistiques, alertes |
+| Commercialisation, 1 : audit et stratégie | [docs/STRATEGIE_COMMERCIALE.md](docs/STRATEGIE_COMMERCIALE.md) : proposition de valeur, profils, objections, prix, parcours, textes |
+| 2 : nom et périmètre | PILOT IMMO. Assistant, dictée et modèles d’IA retirés du code, des réglages et des dépendances. Aucune donnée effacée |
+| 3 : site public | Page d’accueil avec de vraies captures, tarifs, questions, pages légales, blog de trois articles |
+| 4 : inscription et abonnement | Une offre, deux prix, essai de 30 jours, carte avant l’essai, factures, changement de formule, résiliation en deux clics |
+| 5 : référencement, mesure, tests A/B | Données pour Google, tableau de suivi sans cookie, structure de comparaison prête et à l’arrêt |
+| 6 : vérifications | Tests automatiques et relecture visuelle à six tailles d’écran |
 
-1. **Finir la mise en ligne** : adresse du site, envoi d'emails, clés de l'assistant et de la dictée, domaine.
-2. **Essai avec une agence** : une semaine d'usage réel, surtout la dictée après visite.
-3. **Import** des clients et des biens depuis un tableur ou un autre logiciel.
-4. **Échanges d'agenda** avec Google et Outlook.
-5. **Diffusion des annonces** vers les portails (contrats à passer avec chacun).
+## Reste à faire avant de vendre
+
+Ce sont des comptes à ouvrir et des décisions, pas du développement. Dans l’ordre, avec le détail dans [docs/MISE_EN_SERVICE.md](docs/MISE_EN_SERVICE.md) :
+
+1. nom de domaine, après vérification de la marque à l’INPI ;
+2. envoi des emails ;
+3. compte Stripe réservé à PILOT IMMO, d’abord en mode test, avec les vérifications du guide ;
+4. identité de l’éditeur, TVA, relecture des pages légales par un professionnel ;
+5. offres payantes de Vercel et de Supabase, puis passage en réel.
+
+## Suite proposée, par ordre d’utilité
+
+1. **Import d’un fichier de contacts.** C’est le premier frein d’un agent qui a déjà un tableur, et la question revient dans la FAQ.
+2. **Une semaine avec une vraie agence**, sur ses propres dossiers, avant toute publicité.
+3. **Vérification sur de vrais téléphones**, iPhone et Android.
+4. **Échanges d’agenda** avec Google et Outlook.
+5. **Diffusion des annonces** vers les portails, avec un contrat à passer avec chacun.
 6. **Signature électronique** des mandats.
+
+Un premier test A/B n’a de sens qu’avec plusieurs milliers de visites : voir [docs/MESURE.md](docs/MESURE.md).
