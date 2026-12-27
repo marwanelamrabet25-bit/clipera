@@ -9,6 +9,8 @@ const JOUR = 864e5;
 const MARGE_JOURS = 3;
 /** Paiement refusé : l'espace reste ouvert pendant que Stripe réessaie, sans dépasser cette durée. */
 export const REPRISES_JOURS = 30;
+/** Visa demande un rappel au moins sept jours avant la fin d'un essai, Mastercard un rappel entre trois et sept jours avant : il y en a donc deux. */
+export const PREMIER_RAPPEL_JOURS = 7;
 /** En formule annuelle, l'email part un mois avant le renouvellement. */
 export const RENOUVELLEMENT_JOURS = 30;
 
@@ -80,7 +82,11 @@ export function emailsDus(l: Ligne, avant: { cancel_at: string | null; canceled_
   if (l.status === "active" && !l.trial_end) du.push({ cle: `abonne:${s}`, modele: "abonne" });
   if (v && l.cancel_at) du.push({ cle: `resiliation:${s}:${l.canceled_at}`, modele: "resiliation" });
   if (v && !l.cancel_at && avant?.cancel_at && avant.stripe_subscription_id === s) du.push({ cle: `maintien:${s}:${avant.canceled_at}`, modele: "maintien" });
-  if (l.status === "trialing" && !l.cancel_at && l.trial_end && joursAvant(l.trial_end, maintenant) <= RAPPEL_JOURS) du.push({ cle: `rappel:${s}:${l.trial_end}`, modele: "rappel" });
+  if (l.status === "trialing" && !l.cancel_at && l.trial_end) {
+    if (joursAvant(l.trial_end, maintenant) <= RAPPEL_JOURS) du.push({ cle: `rappel:${s}:${l.trial_end}`, modele: "rappel" });
+    // Un seul passage par jour, à une heure près : il faut s'y prendre un jour et une heure plus tôt pour ne jamais être en retard.
+    else if (Date.parse(l.trial_end) - maintenant <= (PREMIER_RAPPEL_JOURS + 1) * JOUR + 36e5) du.push({ cle: `rappel-semaine:${s}:${l.trial_end}`, modele: "rappel" });
+  }
   if (l.status === "active" && l.plan === "annuel" && !l.cancel_at && l.period_end && joursAvant(l.period_end, maintenant) <= RENOUVELLEMENT_JOURS) du.push({ cle: `renouvellement:${s}:${l.period_end}`, modele: "renouvellement" });
   if (!v && l.ended_at) du.push({ cle: `fin:${s}`, modele: "fin" });
   return du;

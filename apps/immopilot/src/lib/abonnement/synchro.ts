@@ -74,10 +74,10 @@ export async function traiter(e: Stripe.Event) {
 /** Chaque jour : filet de sécurité si un message de Stripe s'est perdu, envoi des rappels dus, ménage. */
 export async function passageQuotidien() {
   const db = adminClient(); if (!db || !stripe()) return { relus: 0, erreurs: 0 };
-  const { data } = await db.from("subscriptions").select("stripe_customer_id, period_end, plan").eq("offered", false).in("status", ["trialing", "active", "past_due"]).lt("period_end", new Date(Date.now() + 32 * 864e5).toISOString()).not("stripe_customer_id", "is", null).order("period_end").limit(500);
+  const { data } = await db.from("subscriptions").select("stripe_customer_id, period_end, plan, status").eq("offered", false).in("status", ["trialing", "active", "past_due"]).lt("period_end", new Date(Date.now() + 32 * 864e5).toISOString()).not("stripe_customer_id", "is", null).order("period_end").limit(500);
   let relus = 0, erreurs = 0;
-  // Mensuel : seulement à l'approche ou après l'échéance. Annuel : aussi pendant le mois du renouvellement.
-  for (const a of (data ?? []).filter((a) => a.plan === "annuel" || Date.parse(a.period_end!) < Date.now() + 4 * 864e5)) { try { await synchroniser(a.stripe_customer_id!, { emails: true }); relus++; } catch (e) { erreurs++; console.error("abonnements", (e as Error).message); } }
+  // Mensuel : seulement à l'approche ou après l'échéance, plus tôt pendant l'essai à cause du premier rappel. Annuel : aussi pendant le mois du renouvellement.
+  for (const a of (data ?? []).filter((a) => a.plan === "annuel" || Date.parse(a.period_end!) < Date.now() + (a.status === "trialing" ? 9 : 4) * 864e5)) { try { await synchroniser(a.stripe_customer_id!, { emails: true }); relus++; } catch (e) { erreurs++; console.error("abonnements", (e as Error).message); } }
   const avant = (jours: number) => new Date(Date.now() - jours * 864e5).toISOString();
   await db.from("stripe_events").delete().lt("received_at", avant(90));
   await db.from("events").delete().lt("at", new Date(new Date().setMonth(new Date().getMonth() - 13)).toISOString());

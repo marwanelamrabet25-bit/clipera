@@ -4,7 +4,7 @@ import { FORMULES, OFFRE, type Formule } from "@/content/offre";
 import { adresse } from "@/lib/seo";
 import { adminClient } from "@/lib/supabase/server";
 import { APP } from "./etat";
-import { enDirect, oublier, stripe } from "./stripe";
+import { empreinte, enDirect, oublier, RECEPTION, stripe } from "./stripe";
 
 const PRODUIT = "pilot_immo";
 /** Les messages que l'application sait traiter, voir synchro.ts. */
@@ -43,10 +43,10 @@ export async function reglerStripe(nouvelleCle = false): Promise<{ reglages: Reg
   if (c) await s.billingPortal.configurations.update(c.id, portail); else await s.billingPortal.configurations.create(portail);
   reglages.push({ nom: "Page de gestion pour vos clients", etat: c ? "pret" : "cree" });
 
-  const url = adresse("/api/stripe/webhook"); const w = (await s.webhookEndpoints.list({ limit: 100 })).data.find((x) => x.url === url); let cleMessages: string | null = null;
+  const url = RECEPTION(); const w = (await s.webhookEndpoints.list({ limit: 100 })).data.find((x) => x.url === url); let cleMessages: string | null = null;
   // Stripe ne montre la clé qu'à la création : si elle manque, le point de réception est refait.
   if (w && process.env.STRIPE_WEBHOOK_SECRET && !nouvelleCle) { const complet = MESSAGES.every((m) => w.enabled_events.includes(m)) && w.status === "enabled"; if (!complet) await s.webhookEndpoints.update(w.id, { enabled_events: MESSAGES, disabled: false }); reglages.push({ nom: "Réception des messages de Stripe", etat: complet ? "pret" : "corrige" }); }
-  else { if (w) await s.webhookEndpoints.del(w.id); cleMessages = (await s.webhookEndpoints.create({ url, enabled_events: MESSAGES, api_version: VERSION, description: "PILOT IMMO", metadata: { app: APP } })).secret ?? null; reglages.push({ nom: "Réception des messages de Stripe", etat: w ? "corrige" : "cree" }); }
+  else { if (w) await s.webhookEndpoints.del(w.id); const n = await s.webhookEndpoints.create({ url, enabled_events: MESSAGES, api_version: VERSION, description: "PILOT IMMO", metadata: { app: APP } }); cleMessages = n.secret ?? null; if (cleMessages) await s.webhookEndpoints.update(n.id, { metadata: { app: APP, empreinte: empreinte(cleMessages) } }); reglages.push({ nom: "Réception des messages de Stripe", etat: w ? "corrige" : "cree" }); }
 
   // Au passage en réel, les abonnements ouverts avec une carte d'essai disparaissent : ces espaces devront s'abonner pour de vrai.
   const db = adminClient();
