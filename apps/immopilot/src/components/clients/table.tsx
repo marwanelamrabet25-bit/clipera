@@ -13,7 +13,7 @@ import { useForms } from "../forms";
 import { useRun } from "../records/bits";
 
 const COLS: Column<ContactRow>[] = [
-  { key: "nom", label: "Nom", sort: "nom", fixed: true, cell: (c) => <span className="flex items-center gap-3"><Avatar name={c.display_name!} size={30} /><span className="min-w-0"><span className="block truncate font-medium text-ink">{c.display_name}</span>{c.company && c.company !== c.display_name && <span className="block truncate text-xs text-muted">{c.company}</span>}</span></span> },
+  { key: "nom", label: "Nom", sort: "nom", fixed: true, className: "max-w-56 2xl:max-w-72", cell: (c) => <span className="flex items-center gap-3"><Avatar name={c.display_name!} size={30} /><span className="min-w-0"><span className="block truncate font-medium text-ink">{c.display_name}</span>{c.company && c.company !== c.display_name && <span className="block truncate text-xs text-muted">{c.company}</span>}</span></span> },
   { key: "role", label: "Type", cell: (c) => <span className="text-ink-2">{c.contact_roles.map((r) => label(CONTACT_ROLE, r.role)).join(", ") || <span className="text-muted">—</span>}</span> },
   { key: "statut", label: "Statut", sort: "statut", cell: (c) => <Badge tone={CONTACT_STATUS_TONE[c.status]}>{label(CONTACT_STATUS, c.status)}</Badge> },
   { key: "telephone", label: "Téléphone", cell: (c) => (c.phone ? <a href={`tel:${c.phone}`} className="num whitespace-nowrap hover:text-brand-ink">{phoneFr(c.phone)}</a> : <span className="text-muted">—</span>) },

@@ -6,6 +6,7 @@
   --color-navy: #101828;
   --color-brand: #3478f6;
   --color-brand-hover: #2566e0;
+  --color-cta: #2c6fef; /* le bleu de marque, juste assez foncé pour porter du texte blanc (4,5:1) */
   --color-brand-2: #5b91f8;
   --color-brand-ink: #1f5fd9; /* bleu de texte : contraste 5,6:1 sur blanc */
   --color-brand-wash: #eef4ff;
@@ -32,7 +33,7 @@
   --color-bad-line: #fecdca;
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --text-xs: 0.78125rem; --text-xs--line-height: 1.125rem;
   --text-sm: 0.84375rem; --text-sm--line-height: 1.25rem;
@@ -41,6 +42,13 @@
   --text-xl: 1.25rem; --text-xl--line-height: 1.75rem; --text-xl--letter-spacing: -0.015em;
   --text-2xl: 1.5rem; --text-2xl--line-height: 2rem; --text-2xl--letter-spacing: -0.022em;
   --text-3xl: 1.875rem; --text-3xl--line-height: 2.25rem; --text-3xl--letter-spacing: -0.028em;
+
+  /* Site public : textes plus grands que dans l'application */
+  --text-corps: 1.0625rem; --text-corps--line-height: 1.6;
+  --text-chapo: 1.1875rem; --text-chapo--line-height: 1.55; --text-chapo--letter-spacing: -0.008em;
+  --text-h3: 1.375rem; --text-h3--line-height: 1.25; --text-h3--letter-spacing: -0.02em;
+  --text-h2: clamp(1.8125rem, 1.35rem + 1.9vw, 2.75rem); --text-h2--line-height: 1.1; --text-h2--letter-spacing: -0.032em;
+  --text-h1: clamp(2.125rem, 1.35rem + 3.35vw, 3.75rem); --text-h1--line-height: 1.05; --text-h1--letter-spacing: -0.04em;
 
   --radius-sm: 6px;
   --radius-md: 8px;
@@ -72,6 +80,14 @@
 @utility no-scrollbar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
 @utility safe-b { padding-bottom: env(safe-area-inset-bottom); }
 
+/* Le fil : une ligne fine relie les étapes d'une même vente, et suit la lecture quand le navigateur le permet. */
+@keyframes fil { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.fil-lu { transform-origin: top; }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .fil-lu { animation: fil linear both; animation-timeline: view(); animation-range: entry 55% exit 45%; } } }
+html:has(.site) { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+@media (prefers-reduced-motion: reduce) { html:has(.site) { scroll-behavior: auto; } }
+.site p, .site li, .site dd { text-wrap: pretty; }
+
 @keyframes shimmer { to { background-position: -200% 0; } }
 .skeleton { background: linear-gradient(90deg, #eef0f4 25%, #f6f7fa 37%, #eef0f4 63%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; border-radius: 6px; }
 
@@ -79,3 +95,37 @@
   *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
 @media print { body { background: #fff; } .no-print, [data-sonner-toaster] { display: none !important; } @page { margin: 14mm; } }
+
+/* Textes longs du site public : pages légales et articles. */
+.texte { max-width: 42rem; font-size: 1.0625rem; line-height: 1.75; color: var(--color-ink-2); }
+@media (min-width: 1024px) { .texte { font-size: 1.125rem; } }
+.texte section + section { margin-top: 3.25rem; }
+.texte h2 { font-size: 1.5rem; line-height: 1.25; letter-spacing: -0.022em; font-weight: 600; color: var(--color-navy); }
+@media (min-width: 1024px) { .texte h2 { font-size: 1.75rem; } }
+.texte h2 + * { margin-top: 1rem; }
+.texte :is(p, ul, ol, blockquote, figure, .tableau) + :is(p, ul, ol, blockquote, figure, .tableau) { margin-top: 1.25rem; }
+.texte strong { font-weight: 600; color: var(--color-ink); }
+.texte :is(p, li, td) a { color: var(--color-brand-ink); text-decoration: underline; text-decoration-color: var(--color-brand-line); text-underline-offset: 3px; transition: text-decoration-color 150ms; }
+.texte :is(p, li, td) a:hover { text-decoration-color: currentColor; }
+.texte :is(ul, ol) { padding-left: 1.375rem; }
+.texte ul { list-style: disc; } .texte ol { list-style: decimal; }
+.texte li + li { margin-top: 0.5rem; }
+.texte li::marker { color: #98a2b3; }
+.texte ol > li::marker { font-weight: 500; font-variant-numeric: tabular-nums; color: var(--color-muted); }
+.texte blockquote { border-left: 2px solid var(--color-cta); padding: 0.125rem 0 0.125rem 1.25rem; color: var(--color-ink); }
+.texte figcaption { margin-top: 0.75rem; font-size: 0.9375rem; line-height: 1.5; color: var(--color-muted); }
+.texte table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.55; }
+.texte :is(th, td) { padding: 0.875rem 1.25rem 0.875rem 0; border-top: 1px solid var(--color-line-2); text-align: left; vertical-align: top; }
+.texte tbody tr:last-child > * { border-bottom: 1px solid var(--color-line-2); }
+.texte :is(th, td):last-child { padding-right: 0; }
+.texte thead th { border-top: 0; padding-top: 0; font-size: 0.9375rem; font-weight: 500; color: var(--color-muted); }
+.texte tbody th { font-weight: 500; color: var(--color-ink); }
+@media (max-width: 639px) {
+  .texte thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .texte tbody, .texte tr, .texte tbody th, .texte td { display: block; }
+  .texte tbody tr { border-top: 1px solid var(--color-line-2); padding: 1rem 0; }
+  .texte tbody tr:last-child { border-bottom: 1px solid var(--color-line-2); }
+  .texte tbody tr:is(tr) > :is(th, td), .texte tbody tr:last-child > :is(th, td) { border: 0; padding: 0; }
+  .texte tbody td { margin-top: 0.375rem; }
+  .texte tbody td[data-l]::before { content: attr(data-l) " : "; color: var(--color-muted); }
+}

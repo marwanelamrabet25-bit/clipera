@@ -19,6 +19,9 @@ const csp = [
   "frame-ancestors 'none'",
 ].join("; ");
 
+/** Ce que les moteurs de recherche peuvent lire. L'accueil n'y figure pas : la règle ci-dessous exige au moins un caractère après « / ». */
+const PUBLIC = ["blog", "mentions-legales", "conditions", "confidentialite", "captures", "icons", "partage\\.png", "robots\\.txt", "sitemap\\.xml", "_next", "favicon\\.ico"];
+
 const nextConfig: NextConfig = {
   agentRules: false,
   logging: { serverFunctions: false }, // jamais de saisies personnelles dans les journaux
@@ -34,9 +37,10 @@ const nextConfig: NextConfig = {
           { key: "X-Frame-Options", value: "DENY" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "Permissions-Policy", value: "camera=(), geolocation=(), microphone=()" },
-          { key: "X-Robots-Tag", value: "noindex, nofollow" },
         ],
       },
+      { source: `/((?!(?:${PUBLIC.join("|")})(?:/|$)).+)`, headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }, // l'application reste hors des moteurs de recherche
+      { source: "/captures/:fichier*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] }, // le nom des images change avec leur contenu
       { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache" }] },
     ];
   },

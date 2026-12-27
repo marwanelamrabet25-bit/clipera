@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --port 3100",
-    "build": "next build",
+    "build": "node -e \"require('node:fs').rmSync('.next/cache',{recursive:true,force:true})\" && next build",
     "start": "next start --port 3100",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
@@ -14,6 +14,7 @@
     "db:test": "node --test tests/db/*.test.mjs",
     "test": "node --test --experimental-strip-types tests/unit/*.test.mts",
     "seed:demo": "node scripts/seed-demo.mjs",
+    "vitrine": "node scripts/vitrine/captures.mjs",
     "test:e2e": "node --test e2e/*.test.mjs"
   },
   "packageManager": "pnpm@10.28.0",
