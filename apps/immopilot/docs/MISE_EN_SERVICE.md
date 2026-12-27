@@ -1,6 +1,6 @@
 # Mettre PILOT IMMO en vente
 
-Ce guide se suit dans l’ordre. Tant qu’il n’est pas terminé, le site est en ligne mais les inscriptions restent fermées : la page d’inscription l’annonce et ne demande aucune carte. La page `/pilotage` de l’application montre à tout moment ce qu’il reste à faire.
+Ce guide se suit dans l’ordre. Tant qu’il n’est pas terminé, le site est en ligne mais les inscriptions restent fermées : la page d’inscription l’annonce et ne demande aucune carte. La page `/pilotage` de l’application montre à tout moment ce qu’il reste à faire. Elle n’est visible que du compte du propriétaire du service.
 
 **Règle de sécurité** : une clé secrète se colle dans Vercel, nulle part ailleurs. Jamais dans une conversation, un email ou un fichier du projet.
 
@@ -39,6 +39,8 @@ L’application envoie elle-même les invitations et tous les emails de l’abon
 |---|---|
 | `SUPABASE_SECRET_KEY` | Supabase, projet `immopilot`, **Project Settings**, **API Keys**, clé secrète (`sb_secret_…`) |
 | `CRON_SECRET` | Une suite de 40 caractères au hasard, lettres et chiffres, par exemple avec un générateur de mots de passe. Elle protège le passage quotidien de 8 h (heure universelle), qui rattrape les messages perdus et prépare les rappels |
+
+Deux anciens réglages de l’assistant ne servent plus et peuvent être supprimés de Vercel : `DEEPGRAM_API_KEY` et `IMMOPILOT_AI_MODEL`. Supprimer aussi la clé chez Deepgram.
 
 ## 4. Stripe, d’abord en mode test
 
@@ -81,7 +83,7 @@ La loi l’exige pour vendre. Compléter `src/content/societe.ts` : nom ou raiso
 
 **TVA.** Le site annonce 19,90 € et 149,90 € comme prix réellement prélevés, sans écrire HT ni TTC tant que le régime n’est pas indiqué, et Stripe les traite comme des prix taxe comprise.
 
-- *Franchise en base* : mettre `tva: "franchise"` dans `src/content/societe.ts`, puis ajouter la mention « TVA non applicable, art. 293 B du CGI » au pied des factures, dans les réglages de facturation de Stripe.
+- *Franchise en base* : mettre `tva: "franchise"` dans `src/content/societe.ts`. La mention « TVA non applicable, article 293 B du CGI » s’ajoute alors à côté des prix du site et au pied des factures. À faire avant la première inscription : les factures des personnes déjà inscrites ne changent pas.
 - *TVA facturée* : mettre `tva: "ttc"`, le site écrira « Prix TTC ». Le montant prélevé ne change pas, la TVA est comprise dedans. Activer Stripe Tax ou un taux, avec votre comptable. Les agences étant des professionnels, l’affichage HT est aussi possible : c’est un choix à faire avant l’ouverture.
 
 **Facturation électronique.** Entre professionnels français, une facture PDF ne suffira plus à partir du 1er septembre 2027 pour les petites entreprises, selon le calendrier connu en décembre 2026. À voir avec votre comptable : comment relier Stripe à une plateforme agréée.
