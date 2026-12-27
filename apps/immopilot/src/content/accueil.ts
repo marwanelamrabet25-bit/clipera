@@ -4,6 +4,9 @@ import { typo } from "./typo";
 /** Tous les textes de la page d'accueil. Les intentions de chaque section sont expliquées dans docs/STRATEGIE_COMMERCIALE.md. */
 export const NAV = [{ href: "/#logiciel", label: "Le logiciel" }, { href: "/#fonctionnalites", label: "Fonctionnalités" }, { href: "/#tarifs", label: "Tarifs" }, { href: "/#faq", label: "FAQ" }];
 
+/** Ce que montrent les moteurs de recherche pour la page d'accueil. */
+export const SEO = { titre: "Logiciel immobilier pour agents et petites agences | PILOT IMMO", description: typo(`Clients, biens, mandats, agenda, visites et ventes reliés dans un seul logiciel. ${prix(FORMULES.mensuel.centimes)} par mois ou ${prix(FORMULES.annuel.centimes)} par an pour toute l’agence. 30 jours gratuits.`) };
+
 export const accueil = typo({
   hero: {
     categorie: "Logiciel immobilier pour agents, négociateurs et petites agences",

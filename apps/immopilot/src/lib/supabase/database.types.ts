@@ -439,14 +439,14 @@ isOneToOne: false
                   ]
                 },"events": {
                   Row: {
-                    "at": string,"event": string,"id": number,"key": string | null,"path": string | null,"place": string | null,"plan": string | null,"subject": string | null,"variant": string | null,"visit": string | null
+                    "at": string,"event": string,"id": number,"key": string | null,"path": string | null,"place": string | null,"plan": string | null,"subject": string | null,"test": boolean,"variant": string | null,"visit": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "at"?: string,"event": string,"id"?: never,"key"?: string | null,"path"?: string | null,"place"?: string | null,"plan"?: string | null,"subject"?: string | null,"variant"?: string | null,"visit"?: string | null
+                    "at"?: string,"event": string,"id"?: never,"key"?: string | null,"path"?: string | null,"place"?: string | null,"plan"?: string | null,"subject"?: string | null,"test"?: boolean,"variant"?: string | null,"visit"?: string | null
                   }
                   Update: {
-                    "at"?: string,"event"?: string,"id"?: never,"key"?: string | null,"path"?: string | null,"place"?: string | null,"plan"?: string | null,"subject"?: string | null,"variant"?: string | null,"visit"?: string | null
+                    "at"?: string,"event"?: string,"id"?: never,"key"?: string | null,"path"?: string | null,"place"?: string | null,"plan"?: string | null,"subject"?: string | null,"test"?: boolean,"variant"?: string | null,"visit"?: string | null
                   }
                   Relationships: [
                     
@@ -1121,6 +1121,9 @@ isOneToOne: false
 { Args: { "p_contact"?: string,"p_min"?: number,"p_org": string,"p_property"?: string }; Returns: {
               "city": string,"contact_id": string,"contact_name": string,"listed_at": string,"price": number,"property_id": string,"property_title": string,"reasons": Json,"score": number
             }[]
+                           },
+"measure_summary":
+{ Args: { "p_experiment_since"?: string,"p_since": string,"p_test"?: boolean }; Returns: Json
                            },
 "missing_documents":
 { Args: { "p_mandate"?: string,"p_org": string,"p_transaction"?: string }; Returns: {

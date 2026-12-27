@@ -1,4 +1,5 @@
-import { SectionAvis, SectionChangement, SectionConfiance, SectionDemonstration, SectionFaq, SectionFinale, SectionHero, SectionJournee, SectionProbleme, SectionTarifs, SectionVente } from "@/components/site/sections";
-export default function Page() {
-  return <><SectionHero /><SectionProbleme /><SectionChangement /><SectionVente /><SectionDemonstration /><SectionJournee /><SectionTarifs /><SectionConfiance /><SectionAvis /><SectionFaq /><SectionFinale /></>;
-}
+import { Accueil } from "@/components/site/accueil";
+import { SEO } from "@/content/accueil";
+import { metadonnees } from "@/lib/seo";
+export const metadata = metadonnees({ ...SEO, chemin: "/" });
+export default function Page() { return <Accueil />; }

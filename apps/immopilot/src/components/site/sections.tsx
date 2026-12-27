@@ -11,7 +11,7 @@ import { Commencer } from "./formule";
 import { Croisements } from "./probleme";
 import { OffreTarifs } from "./tarifs";
 
-type Hero = typeof accueil.hero;
+export type Hero = typeof accueil.hero;
 export function SectionHero({ textes: h = accueil.hero }: { textes?: Hero }) {
   return (
     <section className="overflow-hidden bg-white">
@@ -105,13 +105,14 @@ export function SectionVente() {
   );
 }
 
-export function SectionDemonstration() {
+/** `premier` : écran ouvert au départ. `bouton` : même texte que le premier écran. */
+export function SectionDemonstration({ premier, bouton = accueil.hero.bouton }: { premier?: string; bouton?: string }) {
   const d = accueil.demonstration;
   return (
     <section id="demonstration" className="bg-navy py-16 lg:py-24">
       <Cadre>
-        <Titre clair titre={d.titre} texte={d.texte} /><div className="mt-9 lg:mt-12"><Ecrans images={d.ecrans.map((e) => <Capture key={e.nom} nom={e.nom as NomCapture} mobile={`${e.nom}-m` as NomCapture} alt={`${e.titre}. ${e.texte}`} sizes="(min-width: 1240px) 1160px, 100vw" sizesMobile="304px" />)} /></div>
-        <div className="mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center lg:mt-12"><Commencer lieu="demonstration" ton="clair">{accueil.hero.bouton}</Commencer><p className="text-[0.9375rem] text-white/70">{accueil.hero.micro.slice(1).join(" · ")}</p></div>
+        <Titre clair titre={d.titre} texte={d.texte} /><div className="mt-9 lg:mt-12"><Ecrans premier={premier} images={d.ecrans.map((e) => <Capture key={e.nom} nom={e.nom as NomCapture} mobile={`${e.nom}-m` as NomCapture} alt={`${e.titre}. ${e.texte}`} sizes="(min-width: 1240px) 1160px, 100vw" sizesMobile="304px" />)} /></div>
+        <div className="mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center lg:mt-12"><Commencer lieu="demonstration" ton="clair">{bouton}</Commencer><p className="text-[0.9375rem] text-white/70">{accueil.hero.micro.slice(1).join(" · ")}</p></div>
       </Cadre>
     </section>
   );

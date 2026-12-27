@@ -17,8 +17,8 @@ export function Recherches({ titre, texte, images }: { titre: string; texte: str
   );
 }
 /** Les six écrans. Chaque image n'est téléchargée que lorsqu'on ouvre son onglet. */
-export function Ecrans({ images }: { images: React.ReactNode[] }) {
-  const { ecrans } = accueil.demonstration; const [actif, setActif] = useState<string>(ecrans[0].nom); const e = ecrans.find((x) => x.nom === actif)!;
+export function Ecrans({ images, premier }: { images: React.ReactNode[]; premier?: string }) {
+  const { ecrans } = accueil.demonstration; const [actif, setActif] = useState<string>(ecrans.find((x) => x.nom === premier)?.nom ?? ecrans[0].nom); const e = ecrans.find((x) => x.nom === actif)!;
   return (
     <Tabs.Root value={actif} onValueChange={setActif}>
       <Tabs.List aria-label="Écrans du logiciel" className="no-scrollbar -mx-5 flex gap-1 overflow-x-auto px-5 lg:mx-0 lg:px-0">{ecrans.map((x) => <Tabs.Trigger key={x.nom} value={x.nom} onPointerEnter={prechauffer} onFocus={prechauffer} onClick={(ev) => ev.currentTarget.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" })} className="h-11 shrink-0 rounded-lg px-4 text-[0.9375rem] font-medium text-white/70 transition-colors hover:text-white focus-visible:outline-white data-[state=active]:bg-white data-[state=active]:text-navy">{x.titre}</Tabs.Trigger>)}</Tabs.List>

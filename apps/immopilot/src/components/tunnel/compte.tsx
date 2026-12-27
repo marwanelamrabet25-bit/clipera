@@ -5,7 +5,7 @@ import { Eye, EyeOff } from "lucide-react";
 import { accueil } from "@/content/accueil";
 import { ESSAI_JOURS, FORMULES, OFFRE, prix, type Formule } from "@/content/offre";
 import { signUp } from "@/lib/actions/account";
-import { mesurer } from "@/lib/mesure/client";
+import { mesurer, varianteVue } from "@/lib/mesure/client";
 import { cn } from "@/lib/utils";
 import { CheckMail } from "../auth/forms";
 import { boutonSite } from "../site/bouton";
@@ -30,7 +30,7 @@ function Compte({ suite, formule, email, bouton, apres }: { suite: string; formu
   const montrer = (e: Partial<Valeurs>) => { setErr(e); const n = ORDRE.find((x) => e[x]); if (n) form.current?.querySelector<HTMLInputElement>(`#${n}`)?.focus(); };
   const envoyer = (e: React.FormEvent) => {
     e.preventDefault(); setGeneral(null); const faux = Object.fromEntries(ORDRE.flatMap((n) => { const m = REGLES[n](v); return m ? [[n, m]] : []; })); if (Object.keys(faux).length) return montrer(faux);
-    demarrer(async () => { const r = await signUp(v, suite); if (!r.ok) { if (r.fields) montrer(r.fields); else setGeneral({ texte: r.error, existe: r.confirm === "existe" }); } else if (r.data?.suite) { window.location.assign(r.data.suite); await new Promise(() => {}); /* le bouton reste occupé jusqu'à la page suivante */ } else setEnvoye(r.data!.email); });
+    demarrer(async () => { const r = await signUp(v, suite, varianteVue()); if (!r.ok) { if (r.fields) montrer(r.fields); else setGeneral({ texte: r.error, existe: r.confirm === "existe" }); } else if (r.data?.suite) { window.location.assign(r.data.suite); await new Promise(() => {}); /* le bouton reste occupé jusqu'à la page suivante */ } else setEnvoye(r.data!.email); });
   };
   const champ = (n: Nom, label: string, x: React.ComponentProps<"input"> & { hint?: string } = {}) => { const { hint, ...p } = x; const secret = p.type === "password"; return (
     <Field label={label} htmlFor={n} error={err[n]} hint={hint}><span className="relative block"><Input id={n} name={n} value={v[n]} required aria-invalid={!!err[n] || undefined} className={cn("h-12 rounded-lg text-[1rem]", secret && "pr-12")} {...p} type={secret && voir ? "text" : p.type}
