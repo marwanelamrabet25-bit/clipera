@@ -1,6 +1,6 @@
 # Avancement
 
-État au 26 décembre 2026. L'application est installée sur https://immopilot25.vercel.app, avec une base Supabase dédiée à Paris. Avant d'ouvrir les inscriptions, il reste à régler l'adresse du site et l'envoi d'emails dans Supabase, puis à saisir les clés de l'assistant et de la dictée : voir [ENVIRONMENT.md](ENVIRONMENT.md#mettre-en-ligne).
+État au 27 décembre 2026. L'application est installée sur https://immopilot25.vercel.app, avec une base Supabase dédiée à Paris. Avant d'ouvrir les inscriptions, il reste à régler l'envoi d'emails dans Supabase et, pour l'assistant, à ajouter une carte dans Vercel : voir [ENVIRONMENT.md](ENVIRONMENT.md#mettre-en-ligne).
 
 ## Fonctionne et testé
 
