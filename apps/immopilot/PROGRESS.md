@@ -22,7 +22,7 @@ Total : 9 tests unitaires, 15 sur la base, 55 de parcours, dont 6 avec l’offre
 ## Construit, mais pas éprouvé en conditions réelles
 
 - **Assistant** : vérifié avec un faux serveur de modèle (six scénarios, refus, pannes, double validation). Aucune clé Anthropic n'était disponible : la qualité des réponses du vrai modèle n'a pas été mesurée. Même limite pour Mistral par Vercel AI Gateway : nos demandes suivent sa documentation, mais le vrai service n'a pas encore répondu : l'offre attend un moyen de paiement. Essai prêt : `tests/ai/essai-reel.mjs`, 13 demandes sur des données fictives.
-- **Dictée** : la chaîne complète marche avec le vrai service, mais seulement sur une voix de synthèse médiocre, avec des erreurs sur les noms propres. À essayer avec de vraies voix, en extérieur.
+- **Dictée** : fonctionne en ligne, confirmé par un premier essai réel le 27 décembre 2026. La justesse sur les noms propres et en extérieur reste à juger à l'usage.
 - **Téléphones** : écrans vérifiés dans un navigateur simulé, pas sur un iPhone ni un Android. L'installation et le micro sur iPhone sont à contrôler.
 - **Autres navigateurs** : seul Chromium a été testé.
 - **Volume** : essayé avec quelques dizaines de fiches, pas avec des milliers.
