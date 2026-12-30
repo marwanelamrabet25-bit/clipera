@@ -8,7 +8,7 @@ Un seul serveur, une seule base et un code découpé en modules indépendants. P
 
 ```
  Alertes Leboncoin (application officielle)
-        │  tu ouvres l'annonce et tu colles son texte
+        │  tu envoies le texte ou une capture d'écran de l'annonce
         ▼
 ┌───────────────────────── Serveur (Docker) ─────────────────────────┐
 │                                                                    │
@@ -97,12 +97,12 @@ Chaque phase se termine par une preuve. Sans elle, on ne passe pas à la suivant
 
 La base se remplit à partir de la phase 4. Plus la saisie commence tôt, plus les phases 5 à 7 auront de vraies données. Sans elles, ces phases seront validées sur des données de test signalées comme telles, et **ne seront pas déclarées opérationnelles**.
 
-## 5. Décisions attendues
+## 5. Décisions
 
 | N° | Décision | Recommandation | Bloque |
 |---|---|---|---|
-| 1 | Quel adulte est titulaire des comptes et de l'activité ? | Un parent, qui relit l'audit et les CGU | La première revente et l'envoi de la demande à Leboncoin |
+| 1 | Titulaire des comptes et de l'activité | **Décidé** : toi, majeur. Relire les CGU et déclarer l'activité | La première revente |
 | 2 | Mode de collecte Leboncoin | Saisie assistée maintenant, demande d'accord en parallèle | Phase 4 |
-| 3 | Emplacement du code | Nouveau dépôt privé, séparé de CLIPERA | Phase 3 |
-| 4 | Les 6 références de départ et le budget par téléphone | Liste proposée au § 6 de l'audit | Phase 4 |
+| 3 | Emplacement du code | **Décidé** : nouveau dépôt privé, séparé de CLIPERA | Phase 3 |
+| 4 | Les 6 références de départ | **Décidé** : téléphones peu chers, liste au § 6 de l'audit | Phase 4 |
 | 5 | Hébergement à environ 10 € par mois | Accord de principe, dépense seulement en phase 12 | Phase 12 |

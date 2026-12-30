@@ -1,6 +1,6 @@
 # Demande d'autorisation à Leboncoin
 
-**À envoyer par l'adulte titulaire du compte.** Le formulaire du Service Clients se trouve en bas de la page [Tout ce qu'il faut savoir pour utiliser leboncoin via ChatGPT](https://assistance.leboncoin.info/hc/fr/articles/31779423230610). Garder une copie de la réponse : elle seule permettra d'activer le connecteur e-mail.
+**À envoyer en ton nom, depuis ton compte Leboncoin.** Le formulaire du Service Clients se trouve en bas de la page [Tout ce qu'il faut savoir pour utiliser leboncoin via ChatGPT](https://assistance.leboncoin.info/hc/fr/articles/31779423230610). Garder une copie de la réponse : elle seule permettra d'activer le connecteur e-mail.
 
 Compléter les passages entre crochets avant l'envoi.
 
@@ -28,4 +28,4 @@ Si l'un de ces usages n'est pas autorisé, pouvez-vous m'indiquer la solution qu
 
 Je vous remercie par avance de votre réponse.
 
-[Prénom et nom de l'adulte titulaire du compte]
+[Prénom et nom]

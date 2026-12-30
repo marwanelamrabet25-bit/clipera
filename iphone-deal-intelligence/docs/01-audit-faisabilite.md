@@ -16,7 +16,7 @@ Audit réalisé le 30 décembre 2026. Aucun code n'a été écrit. Ce document n
 
 Trois constats changent le projet :
 
-1. **L'activité doit être portée par un adulte.** Leboncoin et Telegram sont interdits aux moins de 18 ans, et un mineur non émancipé ne peut pas être commerçant (§ 4).
+1. **Acheter pour revendre est une activité professionnelle.** Elle doit être déclarée avant la première revente (§ 4).
 2. **La formule de marge du cahier des charges oublie les cotisations.** Dans ton exemple, le prix d'achat maximum n'est pas de 150 €, mais d'environ 125 € (§ 5).
 3. **Le facteur limitant sera le nombre d'observations, pas le code.** Il faut commencer par quelques références, pas par toutes (§ 6).
 
@@ -26,7 +26,7 @@ Trois constats changent le projet :
 - **B** : extrait de page officielle obtenu par un moteur de recherche. La page complète n'a pas été lue.
 - **C** : source secondaire ou connaissance générale, à confirmer.
 
-Les CGU de Leboncoin et la licence eBay sont au niveau B, car ces pages n'ont pas pu être ouvertes depuis l'environnement de travail. **Un adulte doit les relire en entier avant toute décision qui en dépend.**
+Les CGU de Leboncoin et la licence eBay sont au niveau B, car ces pages n'ont pas pu être ouvertes depuis l'environnement de travail. **Tu dois les relire en entier avant toute décision qui en dépend.**
 
 ## 2. Leboncoin, source prioritaire
 
@@ -46,7 +46,7 @@ Les CGU de Leboncoin et la licence eBay sont au niveau B, car ces pages n'ont pa
 
 | Voie | Fonctionnement | Verdict |
 |---|---|---|
-| **1. Saisie assistée** | Tu reçois l'alerte officielle, tu ouvres l'annonce et tu colles son texte dans l'application | **Retenue.** Un humain consulte et le volume reste modéré |
+| **1. Saisie assistée** | Tu reçois l'alerte officielle, tu ouvres l'annonce et tu envoies son texte (ou une capture d'écran) au logiciel | **Retenue.** Un humain consulte et le volume reste modéré |
 | **2. Lecture automatique des e-mails d'alerte** | Une boîte dédiée reçoit les alertes et le logiciel les lit | **En attente d'accord écrit.** Techniquement simple et sans contournement, mais c'est une extraction systématique à but commercial |
 | **3. Serveur MCP officiel** | Leboncoin l'a ouvert en février 2026 pour ChatGPT, puis Dots et Muse. Chaque agent est examiné, avec des quotas (C) | **À demander.** Accord peu probable pour un projet personnel, mais la demande est gratuite |
 | **4. Assistants officiels** | Muse, l'assistant gratuit de Meta, consulte les annonces Leboncoin (A). Réservé aux 18 ans et plus | Complément manuel, sans lien avec notre base |
@@ -81,7 +81,7 @@ La demande à envoyer est prête : [03-demande-leboncoin.md](03-demande-leboncoi
 
 ## 4. Cadre légal
 
-Ton cahier des charges prévoit qu'un parent « encadre » les transactions. **Si tu es mineur, cela ne suffit pas : l'adulte doit être le titulaire réel des comptes et de l'activité.**
+Tu as confirmé être majeur : les comptes et l'activité seront donc à ton nom. Les règles d'âge ci-dessous restent valables pour toute personne qui utiliserait l'outil.
 
 | Règle | Preuve |
 |---|---|
@@ -93,13 +93,13 @@ Ton cahier des charges prévoit qu'un parent « encadre » les transactions. **S
 | Un vendeur professionnel doit la garantie légale de conformité : 2 ans, dont 12 mois où le défaut est présumé d'origine sur l'occasion | C |
 | Il doit aussi 14 jours de rétractation pour une vente à distance, y compris sur l'occasion | B |
 
-**À faire par l'adulte avant la première revente :** confirmer ces points auprès de la chambre de commerce, d'un comptable ou de la préfecture.
+**À faire avant la première revente :** confirmer ces points auprès de la chambre de commerce, d'un comptable ou de la préfecture.
 
 **Effets sur le logiciel :**
 
 - Il produira un registre des achats et des ventes (IMEI, date, vendeur, prix). Sa validité comme registre officiel reste à confirmer en préfecture.
 - Les données personnelles des vendeurs ne seront pas enregistrées lors de l'analyse d'une annonce. Elles n'apparaîtront que dans le registre, si l'achat a lieu.
-- Les alertes passeront par défaut par l'application et par e-mail. Telegram sera un canal en option, sur le compte d'un adulte.
+- Les alertes passeront par Telegram, comme demandé. L'application et l'e-mail serviront de secours.
 
 ## 5. Rentabilité : la formule à corriger
 
@@ -137,7 +137,7 @@ La dispersion de 15 % est une hypothèse. Les seuils seront recalculés avec les
 
 **Décisions :**
 
-- **Commencer par 6 références**, à choisir selon ton budget. Proposition : iPhone 12 64 Go, 12 128 Go, 13 128 Go, 13 Pro 128 Go, 14 128 Go et 15 128 Go.
+- **Commencer par 6 références peu chères**, pour limiter l'argent engagé par achat : iPhone 11 64 Go, 11 128 Go, 12 64 Go, 12 128 Go, 13 mini 128 Go et 13 128 Go. Liste à ajuster selon les prix réellement observés.
 - **Viser 30 annonces par référence**, soit 180 saisies.
 - **Estimer d'abord par modèle et capacité.** L'effet de l'état et de la batterie ne sera appliqué que lorsque les données permettront de le mesurer.
 
@@ -163,7 +163,7 @@ Aucune dépense n'est nécessaire avant le déploiement (phase 12). Le coût de 
 | Trop peu d'observations | Élevée | 6 références au départ, niveau de confiance visible, pas de score sans données suffisantes |
 | Prix affichés supérieurs aux prix réels | Élevée | Estimation prudente, puis correction avec tes ventes réelles |
 | Téléphone volé, bloqué ou défectueux | Élevée | Liste de contrôle obligatoire. Aucun service officiel et gratuit de vérification d'IMEI volé n'a été trouvé pour la France |
-| Activité menée par un mineur ou non déclarée | Élevée | Un adulte titulaire, avant la première revente |
+| Activité non déclarée | Élevée | Démarches faites avant la première revente |
 | Changement des CGU ou des taux | Moyenne | Taux modifiables, relecture des règles tous les six mois |
 | Perte de données | Moyenne | Sauvegarde quotidienne hors du serveur, restauration testée |
 
@@ -173,7 +173,7 @@ Aucune dépense n'est nécessaire avant le déploiement (phase 12). Le coût de 
 |---|---|
 | 1, 3, 4 à 11, 14 à 16 | Atteignables avec l'architecture proposée |
 | 2. Collecte de données réelles autorisée | Atteignable **par saisie assistée**. Automatique : dépend de Leboncoin |
-| 12. Notifications | Atteignable. Telegram seulement avec un compte adulte |
+| 12. Notifications | Atteignable |
 | 13. Fonctionnement en arrière-plan | Analyses, statistiques et sauvegardes : oui. Réception de nouvelles annonces : dépend de Leboncoin |
 
 ## 10. Sources principales
