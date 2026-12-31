@@ -16,8 +16,8 @@ const pages: Record<string, string> = {
   "/a-propos": "2026-12-24",
   "/contact": "2026-12-24",
   "/blog": "2026-11-26",
-  "/mentions-legales": "2026-12-25",
-  "/politique-confidentialite": "2026-12-24",
+  "/mentions-legales": "2026-12-31",
+  "/politique-confidentialite": "2026-12-31",
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {

@@ -3,17 +3,19 @@ import type { NextConfig } from "next";
 const isDev = process.env.NODE_ENV !== "production";
 
 /**
- * Politique de sécurité du contenu : uniquement des ressources du site lui-même.
+ * Politique de sécurité du contenu : les ressources du site lui-même et la balise de mesure Google, chargée seulement
+ * après l'accord du visiteur (src/lib/google-tag.ts). Adresses : developers.google.com/tag-platform/security/guides/csp
+ * doubleclick.net est volontairement absent : il ne sert qu'à la publicité personnalisée, la mesure fonctionne sans.
  * 'unsafe-inline' reste nécessaire pour les scripts d'hydratation de Next.js et les données structurées.
  */
 const csp = [
   "default-src 'self'",
   // Statistiques Vercel : servies par le site lui-même en production (/_vercel/insights), version de test en développement.
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval' https://va.vercel-scripts.com" : ""}`,
+  `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com${isDev ? " 'unsafe-eval' https://va.vercel-scripts.com" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  "img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com",
   "font-src 'self'",
-  `connect-src 'self'${isDev ? " ws: wss:" : ""}`,
+  `connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com${isDev ? " ws: wss:" : ""}`,
   "frame-ancestors 'self'",
   "base-uri 'self'",
   "form-action 'self'",

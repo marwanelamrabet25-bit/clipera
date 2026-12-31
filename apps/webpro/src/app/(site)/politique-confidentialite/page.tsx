@@ -4,6 +4,7 @@ import { LegalSection, LegalValue } from "@/components/ui/legal";
 import { KeepWords } from "@/components/ui/typo";
 import { legal } from "@/config/legal";
 import { brand, contact } from "@/config/site";
+import { GOOGLE_TAG_ID } from "@/config/tracking";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -28,8 +29,8 @@ export default function Page() {
         title={[{ text: "Politique", br: "sm:hidden" }, "de confidentialité"]}
         lead={
           <p>
-            Ce site collecte le minimum de données : ce que vous choisissez de nous transmettre pour être recontacté, et des
-            statistiques de visite anonymes, sans cookie.
+            Ce site collecte le minimum de données : ce que vous choisissez de nous transmettre pour être recontacté, des
+            statistiques de visite anonymes et, seulement si vous l’acceptez, une mesure par cookies.
           </p>
         }
         className="!pb-12 md:!pb-16"
@@ -74,8 +75,14 @@ export default function Page() {
             l’autre ou d’un site à l’autre.
           </p>
           <p>
-            Aucune donnée n’est collectée à votre insu. Le site ne dépose pas de cookie de mesure d’audience ni de
-            cookie publicitaire.
+            <strong>Mesure par cookies, avec votre accord</strong> : si vous cliquez sur « Tout accepter », Google Analytics
+            enregistre les pages vues, votre provenance (par exemple une de nos annonces Google), votre zone géographique
+            approximative, votre type d’appareil, le fait qu’une demande a été envoyée et les clics sur notre numéro de
+            téléphone. Ce que vous écrivez dans les formulaires ne lui est jamais transmis.
+          </p>
+          <p>
+            Si vous refusez, ou tant que vous n’avez pas choisi, aucune donnée n’est envoyée à Google Analytics et aucun de ces
+            cookies n’est déposé.
           </p>
         </LegalSection>
         <LegalSection id="pc-finalite" title="Finalité et base légale">
@@ -95,6 +102,11 @@ export default function Page() {
             les intéressent. Elles reposent sur l’intérêt légitime de <KeepWords text={brand.name} /> à mesurer la fréquentation de son site
             (article 6.1 f du RGPD).
           </p>
+          <p>
+            La mesure par cookies sert à savoir quelles pages et quelles publicités Google amènent des demandes. Elle repose
+            uniquement sur votre consentement (article 6.1 a du RGPD). Elle n’est pas utilisée pour vous montrer des publicités
+            personnalisées.
+          </p>
         </LegalSection>
         <LegalSection id="pc-destinataires" title="Destinataires et prestataires">
           <p>
@@ -109,7 +121,11 @@ export default function Page() {
               <strong>Resend</strong> (États-Unis) : acheminement des emails envoyés depuis les formulaires ;
             </li>
             <li>
-              <strong>Google</strong> (messagerie Gmail de l’agence) : réception des demandes.
+              <strong>Google</strong> (messagerie Gmail de l’agence) : réception des demandes ;
+            </li>
+            <li>
+              <strong>Google Ireland Limited</strong> (Irlande) : Google Analytics et mesure des annonces Google Ads, seulement si
+              vous avez accepté les cookies de mesure.
             </li>
           </ul>
           <p>
@@ -136,6 +152,10 @@ export default function Page() {
             dans le tableau de bord de Vercel. L’empreinte qui permet de compter un visiteur est effacée au bout de
             24 heures.
           </p>
+          <p>
+            Les cookies de mesure sont conservés 13 mois au maximum après votre dernière visite. Les données détaillées de
+            Google Analytics sont effacées après 2 à 14 mois, selon le réglage du compte.
+          </p>
         </LegalSection>
         <LegalSection id="pc-droits" title="Vos droits">
           <p>
@@ -153,10 +173,31 @@ export default function Page() {
         </LegalSection>
         <LegalSection id="pc-cookies" title="Cookies et mémoire du navigateur">
           <p>
-            Ce site ne dépose aucun cookie et n’utilise ni traceur publicitaire, ni contenu tiers déposant des cookies.
-            Les statistiques de visite (Vercel Web Analytics) fonctionnent sans cookie. Aucun bandeau de consentement
-            n’est donc nécessaire. Si un outil déposant des cookies était ajouté, cette page serait mise à jour et votre
-            consentement recueilli au préalable lorsque la loi l’exige.
+            À votre première visite, un bandeau vous laisse accepter ou refuser les cookies de mesure. Refuser ne change rien au
+            fonctionnement du site. Votre choix est gardé 6 mois dans votre navigateur, puis redemandé.
+          </p>
+          <ul className="list-disc space-y-1 pl-5">
+            <li>
+              <strong>_ga</strong>
+              {GOOGLE_TAG_ID && (
+                <>
+                  {" "}
+                  et <strong>{GOOGLE_TAG_ID.replace("G-", "_ga_")}</strong>
+                </>
+              )}{" "}
+              (Google Analytics) : reconnaître une visite et compter les pages vues, 13 mois au maximum ;
+            </li>
+            <li>
+              cookies commençant par <strong>_gcl</strong> (Google Ads) : savoir si une demande vient d’une de nos annonces,
+              environ 3 mois.
+            </li>
+          </ul>
+          <p>
+            Pour changer d’avis : lien « Gérer les cookies », en bas de chaque page. Un refus arrête la mesure de la suite de votre visite et
+            efface ces cookies.
+          </p>
+          <p>
+            Les statistiques de visite de Vercel Web Analytics fonctionnent sans cookie et ne sont pas concernées par ce choix.
           </p>
           <p>
             <strong>Aperçus personnalisés</strong> : si vous indiquez votre activité, le nom de votre entreprise ou votre commune

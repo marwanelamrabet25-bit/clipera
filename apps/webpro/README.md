@@ -39,7 +39,7 @@ Vérifications : `pnpm typecheck`, `pnpm lint`, `pnpm build` (ou `pnpm check` po
 - Animations : CSS + un seul observateur `IntersectionObserver` + View Transitions natives. Aucune bibliothèque d'animation : c'est plus léger qu'un Framer Motion ou un GSAP pour le même rendu (voir `docs/DESIGN-SYSTEM.md`).
 - Une seule police, auto-hébergée (aucune requête vers Google Fonts) : Manrope, avec des polices de remplacement calibrées pour que rien ne bouge à son arrivée.
 - Styles écrits dans la page (`experimental.inlineCss`) : premier affichage plus rapide pour un nouveau visiteur (mesures dans `docs/CHECKLISTS.md`).
-- Aucun cookie, aucun traceur publicitaire : pas de bandeau de consentement nécessaire. Les statistiques de visite passent par Vercel Web Analytics (`<Analytics />` dans `src/app/layout.tsx`), qui fonctionne sans cookie ; à activer dans Vercel → Analytics pour un nouveau projet.
+- Balise Google (Google Analytics, `src/config/tracking.ts`) chargée **seulement après « Tout accepter »** : bandeau dans `src/components/consent`, choix gardé 6 mois, retrait par « Gérer les cookies » dans le pied de page. Événements : `generate_lead` (demande réellement envoyée) et `clic_telephone`. Jamais chargée en local ni en prévisualisation. Les statistiques de visite passent par Vercel Web Analytics (`<Analytics />` dans `src/app/layout.tsx`), qui fonctionne sans cookie ; à activer dans Vercel → Analytics pour un nouveau projet.
 
 ## Pages
 | URL | Rôle |

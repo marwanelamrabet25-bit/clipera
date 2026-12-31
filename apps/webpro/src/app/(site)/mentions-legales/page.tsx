@@ -130,8 +130,9 @@ export default function Page() {
         <LegalSection id="ml-donnees" title="Données personnelles et cookies">
           <p>
             Le traitement des données transmises via le formulaire de contact est décrit dans la{" "}
-            <Link href="/politique-confidentialite">politique de confidentialité</Link>. Ce site n’utilise aucun cookie de
-            mesure d’audience ou publicitaire.
+            <Link href="/politique-confidentialite">politique de confidentialité</Link>. Des cookies de
+            mesure (Google Analytics) ne sont déposés qu’avec votre accord ; le lien «&nbsp;Gérer les cookies&nbsp;», en bas de
+            chaque page, permet de changer d’avis à tout moment.
           </p>
         </LegalSection>
         <LegalSection id="ml-maj" title="Mise à jour">

@@ -5,6 +5,7 @@ import { requestMockup, type MockupState } from "@/app/(site)/maquette-gratuite/
 import { contact } from "@/config/site";
 import { DESCRIPTION_MAX, readMockup, validateMockup, type MockupErrors, type MockupField } from "@/lib/mockup-schema";
 import { cn } from "@/lib/cn";
+import { trackEvent } from "@/lib/google-tag";
 import { readProject } from "@/lib/project-store";
 import {
   BotTraps,
@@ -56,6 +57,8 @@ export function MockupForm({ sectors }: { sectors: Sector[] }) {
 
   useEffect(() => {
     if (state.status === "idle") return;
+    // Demande réellement envoyée : seul cas compté comme un contact.
+    if (state.status === "sent") trackEvent("generate_lead", { formulaire: "maquette" });
     if (state.status === "invalid" && state.errors) {
       formRef.current?.querySelector<HTMLElement>(`[name="${Object.keys(state.errors)[0]}"]`)?.focus();
     } else {

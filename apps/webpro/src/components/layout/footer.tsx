@@ -1,9 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ManageCookies } from "@/components/consent/cookie-consent";
 import { KeepWords, ServiceTitle } from "@/components/ui/typo";
 import { activeSocials, brand, contact, COPYRIGHT_YEAR, location, serviceArea } from "@/config/site";
 import { services } from "@/config/services";
 import { legalNav } from "@/config/navigation";
+import { GOOGLE_TAG_ID } from "@/config/tracking";
 
 const navCols = [
   { label: "Accueil", href: "/" },
@@ -118,6 +120,11 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+            {GOOGLE_TAG_ID && (
+              <li>
+                <ManageCookies />
+              </li>
+            )}
           </ul>
         </div>
       </div>

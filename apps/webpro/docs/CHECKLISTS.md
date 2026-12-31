@@ -129,6 +129,7 @@ Lighthouse mobile (ralentissement simulé, un passage) : accueil 94, Création d
 | Outil | État | Ce qu'il reste à faire |
 | --- | --- | --- |
 | Vercel Web Analytics | ✅ Actif depuis le 20 décembre 2026, sans cookie | Consulter Vercel → webpro-agency → Analytics |
+| Balise Google (Analytics) | Prête, après accord du visiteur | Site → « Tout accepter », puis Google Analytics → Rapports → Temps réel |
 | Google Search Console | Emplacement prêt : `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Récupérer la valeur `google-site-verification`, la mettre dans Vercel, redéployer (ou validation DNS chez IONOS) |
 | Bing Webmaster Tools | — | Importer depuis Search Console |
 | PageSpeed Insights (pagespeed.web.dev) | Rien à installer | Tester l'accueil et les deux pages services après chaque mise en ligne importante |

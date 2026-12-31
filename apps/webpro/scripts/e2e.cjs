@@ -10,6 +10,74 @@ const check = (name, ok, detail = "") => results.push({ name, ok: Boolean(ok), d
 (async () => {
   const browser = await chromium.launch();
 
+  // 0. Cookies : rien ne part vers Google sans accord. Le script de Google est remplacé par un faux (aucune visite de test comptée).
+  {
+    const google = /googletagmanager\.com|google-analytics\.com|analytics\.google\.com|doubleclick\.net/;
+    const FAKE = `document.cookie="_ga=GA1.1.1.1; path=/; max-age=9999"; document.cookie="_ga_TEST=GS1; path=/; max-age=9999"; document.cookie="_gcl_au=1.1; path=/; max-age=9999";`;
+    for (const width of [390, 1280]) {
+      const ctx = await browser.newContext({ viewport: { width, height: 844 } });
+      const calls = [];
+      const refused = [];
+      await ctx.route(google, (r) => {
+        calls.push(r.request().url());
+        return r.fulfill({ contentType: "text/javascript", body: FAKE });
+      });
+      const page = await ctx.newPage();
+      page.on("console", (m) => /Content Security Policy/i.test(m.text()) && refused.push(m.text()));
+      await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
+      const live = !/noindex/.test((await page.locator('meta[name="robots"]').getAttribute("content")) ?? "");
+      const panel = page.getByRole("region", { name: "Cookies de mesure" });
+      const no = panel.getByRole("button", { name: "Tout refuser" });
+      const yes = panel.getByRole("button", { name: "Tout accepter" });
+      const cookies = async () => (await ctx.cookies()).map((c) => c.name).join(" ");
+      const events = () => page.evaluate(() => (window.dataLayer ?? []).map((a) => [...a].slice(0, 2).map(String).join(":")));
+      check(`Cookies [${width}] : bandeau affiché à la première visite`, await panel.isVisible());
+      check(`Cookies [${width}] : aucune requête Google ni cookie avant le choix`, !calls.length && !(await cookies()), calls.join() + (await cookies()));
+      const [a, b] = [await no.boundingBox(), await yes.boundingBox()];
+      check(`Cookies [${width}] : « refuser » et « accepter » ont la même taille`, Math.abs(a.width - b.width) < 2 && a.height === b.height && a.height >= 44, `${a.width}×${a.height} / ${b.width}×${b.height}`);
+
+      await no.click();
+      await page.goto(`${BASE}/tarifs`, { waitUntil: "networkidle" });
+      check(`Cookies [${width}] : refus gardé, toujours aucune requête`, !(await panel.isVisible()) && !calls.length && !(await cookies()));
+
+      await page.getByRole("button", { name: "Gérer les cookies" }).click();
+      check(`Cookies [${width}] : « Gérer les cookies » rouvre le bandeau et y place le clavier`, await panel.evaluate((e) => e === document.activeElement));
+      await yes.click();
+      await page.waitForTimeout(500);
+      if (live) {
+        check(`Cookies [${width}] : la balise se charge après l'accord`, calls.length === 1 && calls[0].includes("gtag/js?id=G-9SG0BVWJ7E") && !refused.length, calls.join() + refused.join());
+        const log = await events();
+        check(`Cookies [${width}] : accord transmis avant la mesure`, log.indexOf("consent:update") > -1 && log.indexOf("consent:update") < log.indexOf("config:G-9SG0BVWJ7E"), log.join(" "));
+        const order = await page.evaluate(() => {
+          const names = window.dataLayer.map((x) => x[0]);
+          return { ok: names.indexOf("set") < names.indexOf("js"), days: window.dataLayer.find((x) => x[0] === "set")?.[1]?.cookie_expires / 86400 };
+        });
+        check(`Cookies [${width}] : durée de 13 mois réglée avant le démarrage de la balise`, order.ok && order.days === 395, JSON.stringify(order));
+        await page.evaluate(() => document.addEventListener("click", (e) => e.preventDefault()));
+        await page.locator('footer a[href^="tel:"]').click();
+        check(`Cookies [${width}] : clic sur le téléphone compté`, (await events()).includes("event:clic_telephone"));
+        await page.goto(`${BASE}/contact`, { waitUntil: "networkidle" });
+        check(`Cookies [${width}] : accord gardé sur la page suivante`, calls.length === 2 && !(await panel.isVisible()));
+        check(`Cookies [${width}] : aucun contact compté sans demande envoyée`, !(await events()).some((e) => e.includes("generate_lead")));
+        const before = await cookies();
+        await page.getByRole("button", { name: "Gérer les cookies" }).click();
+        await no.click();
+        await page.waitForTimeout(200);
+        const off = await page.evaluate(() => window["ga-disable-G-9SG0BVWJ7E"]);
+        check(`Cookies [${width}] : accord retiré, cookies effacés et mesure coupée`, /_ga/.test(before) && !(await cookies()) && off === true, `${before} → « ${await cookies()} »`);
+      } else check(`Cookies [${width}] : hors production, aucune visite de test comptée`, !calls.length);
+      await ctx.close();
+    }
+  }
+
+  // Les parcours suivants se font avec le bandeau déjà fermé (refus).
+  const openPage = browser.newPage.bind(browser);
+  browser.newPage = async (options) => {
+    const page = await openPage(options);
+    await page.addInitScript(() => localStorage.setItem("webpro-cookies", JSON.stringify({ choice: "refused", at: Date.now() })));
+    return page;
+  };
+
   // 1. Formulaire de contact
   {
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });

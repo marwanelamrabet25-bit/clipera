@@ -8,6 +8,7 @@ import { care, offers } from "@/config/offers";
 import { contact } from "@/config/site";
 import { budgetChoices, MESSAGE_MAX, readValues, serviceOptions, validate, type ContactErrors, type Field } from "@/lib/contact-schema";
 import { cn } from "@/lib/cn";
+import { trackEvent } from "@/lib/google-tag";
 import {
   BotTraps,
   buildMailto,
@@ -50,6 +51,8 @@ export function ContactForm() {
 
   useEffect(() => {
     if (state.status === "idle") return;
+    // Demande réellement envoyée : seul cas compté comme un contact.
+    if (state.status === "sent") trackEvent("generate_lead", { formulaire: "contact" });
     if (state.status === "invalid" && state.errors) {
       const first = Object.keys(state.errors)[0];
       formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
